@@ -1,0 +1,61 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-19-inc-II-base
+  title: RC16-art-19-inc-II-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "confederação de serviço de cooperativas centrais e administradora de consórcio: atuar como prestadora ou tomadora"
+  modality: prohibition
+  review:
+    status: pending
+    completeness: structured-draft
+    limitations:
+      - Os dois papéis estão vedados; tipo desconhecido ou outro tipo não confirma elegibilidade.
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-19-inc-II-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-19-inc-II
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: cb1b0f501b18d006143893c6a129be60e8f501ce51d6d52843f2b185fde50349
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: prohibition
+    quantifiers:
+      - kind: forall
+        variable: e
+        conceptRef: TERM-RC16-C-INSTITUICAO-CANDIDATA
+    assertion:
+      op: any
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-ATUA-PRESTADORA
+          bindings:
+            entidade: e
+        - op: fact
+          factRef: FACT-RC16-F-ATUA-TOMADORA
+          bindings:
+            entidade: e
+    when:
+      op: any
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-TIPO-CONFEDERACAO
+          bindings:
+            entidade: e
+        - op: fact
+          factRef: FACT-RC16-F-TIPO-CONSORCIO
+          bindings:
+            entidade: e
+links:
+  - relation: related-to
+    target: BR-RC16-R73

@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Term
+metadata:
+  id: TERM-RC17-C-CONDICAO
+  title: Condição a comunicar
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  definition: Condição de aderência ou de alteração exclusiva do nome empresarial, nos termos do art. 9 §5.
+  designations:
+    - Condição a comunicar
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/C-CONDICAO
+    revision: 68ef83008526d670380c155743282383bf5099f4

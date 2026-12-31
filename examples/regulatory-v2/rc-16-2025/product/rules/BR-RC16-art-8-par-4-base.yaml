@@ -1,0 +1,34 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-8-par-4-base
+  title: RC16-art-8-par-4-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "prestadora: definir parâmetros de relevância para notificação do inciso VI"
+  modality: obligation
+  review:
+    status: pending
+    completeness: review-required
+    limitations:
+      - Sem formulação lógica tipada aprovada para este candidato; preservar escopo, condições, exceções e sujeito antes da formalização.
+    questionRefs:
+      - Q-RC16-A07
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: governing-context
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-8-par-4-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-8-par-4
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 241569ef3759790604ee7259ed94f6c03e8f8234183a63fa67b4de0daa266136
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+links:
+  - relation: related-to
+    target: BR-RC16-R45

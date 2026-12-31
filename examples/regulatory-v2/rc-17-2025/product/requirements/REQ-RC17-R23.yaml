@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R23
+  title: Abrir plano de adequação diante de desacordo
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Quando a avaliação documentada identificar desacordo, o produto deve abrir ou vincular registro de plano de adequação, salvo hipótese do art. 9º, § 4º, cuja análise deve ficar explícita.
+  acceptance:
+    - O desacordo é relacionado aos dispositivos afetados e à avaliação que o identificou.
+    - O registro evidencia plano vinculado ou fundamentação da exceção aplicável.
+    - Exceção não confirmada permanece pendente e não encerra o acompanhamento do desacordo.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-17-r23
+    - system: bacen-navigator
+      identifier: 2025/normativos_52767#art-9-par-1
+  attributes:
+    classificationRationale: Abrir ou vincular plano após desacordo documentado e registrar eventual exceção constitui transição de fluxo observável.
+    domains: adequacao
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC17-R23
+  - relation: governed-by
+    target: BR-RC17-art-9-par-1-base

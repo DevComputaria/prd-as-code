@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R61
+  title: Relacionar política de relacionamento ao BaaS
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio assegurar aderencia da prestacao BaaS a politica institucional de relacionamento com clientes e usuarios.

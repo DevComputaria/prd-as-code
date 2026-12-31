@@ -1,0 +1,42 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R14
+  title: Verificar autorização e conformidade da prestadora
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: Registrar a instituição prestadora, sua autorização, o rol regulatório aplicável a cada serviço e as restrições pertinentes.
+  acceptance:
+    - Cada serviço tem evidência de autorização e enquadramento
+    - evidência ausente, vencida ou divergente impede concluir a verificação
+    - um cadastro empresarial isolado não prova autorização.
+    - O rol de operações do segmento é conferido especificamente quando a disciplina contempla rol exaustivo; registrar a condição de aplicabilidade.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r14
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-4-par-1-inc-I
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-4-par-1-inc-I-al-a
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-4-par-1-inc-I-al-b
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-4-par-1-inc-I-al-c
+  attributes:
+    classificationRationale: "Conserva a condição de autorização institucional e o rol regulatório quando aplicável: evidência ausente ou divergente impede conclusão da verificação."
+    domains: escopo;contratacao
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R14
+  - relation: governed-by
+    target: BR-RC16-art-4-par-1-inc-I-base
+  - relation: governed-by
+    target: BR-RC16-art-4-par-1-inc-I-al-a-base
+  - relation: governed-by
+    target: BR-RC16-art-4-par-1-inc-I-al-b-base
+  - relation: governed-by
+    target: BR-RC16-art-4-par-1-inc-I-al-c-base

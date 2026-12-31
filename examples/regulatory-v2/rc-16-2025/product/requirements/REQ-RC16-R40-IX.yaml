@@ -1,0 +1,31 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R40-IX
+  title: Cláusula IX — Informação contínua de limitações
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Registrar dever contratual de informar permanentemente à prestadora sobre limitações que afetem a prestação ou cumprimento da legislação/regulamentação.
+  acceptance:
+    - A obrigação e os canais definidos têm referência, inclusive comunicação de incidentes tratada em R46.
+    - Cláusula ausente ou inconclusiva fica pendente de revisão.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r40
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-8-inc-IX
+  parentRef: REQ-RC16-R40
+  attributes:
+    classificationRationale: Define registro do dever contratual de comunicar limitações continuamente, sem inventar frequência de comunicação ou inferir execução.
+    domains: contratacao;monitoramento
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R40
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-IX-base
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-IX-embedded

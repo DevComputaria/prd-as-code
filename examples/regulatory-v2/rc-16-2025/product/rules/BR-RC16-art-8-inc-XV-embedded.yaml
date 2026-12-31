@@ -1,0 +1,72 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-8-inc-XV-embedded
+  title: RC16-art-8-inc-XV-embedded
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "tomadora: subcontratar serviços do art. 4"
+  modality: prohibition
+  review:
+    status: pending
+    completeness: structured-draft
+    limitations:
+      - Não confundir subcontratação do serviço do art. 4º com processamento/armazenamento de dados previsto no inciso VI.
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: embedded-contract-term
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-8-inc-XV-embedded
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-8-inc-XV
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 5b14a105440b3489c056b484b3970f92c43957a472669e6345eb2966b1f036c4
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: prohibition
+    quantifiers:
+      - kind: forall
+        variable: t
+        conceptRef: TERM-RC16-C-TOMADORA
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+      - kind: forall
+        variable: c
+        conceptRef: TERM-RC16-C-CONTRATO
+      - kind: forall
+        variable: s
+        conceptRef: TERM-RC16-C-SERVICO
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-SUBCONTRATA-SERVICO
+      bindings:
+        tomadora: t
+        servico: s
+    when:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-PARTES-CONTRATO
+          bindings:
+            contrato: c
+            prestadora: p
+            tomadora: t
+        - op: fact
+          factRef: FACT-RC16-F-SERVICO-CONTRATO
+          bindings:
+            contrato: c
+            servico: s
+        - op: fact
+          factRef: FACT-RC16-F-SERVICO-ESPECIFICADO
+          bindings:
+            servico: s
+links:
+  - relation: related-to
+    target: BR-RC16-R40

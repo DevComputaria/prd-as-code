@@ -1,0 +1,31 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R02
+  title: Verificar referência no nome empresarial
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O produto deve relacionar o nome empresarial proposto ao objeto da autorização de funcionamento e registrar revisão de clareza antes da decisão sobre a nomenclatura.
+  acceptance:
+    - O registro identifica a versão do nome empresarial e a referência documental da autorização.
+    - A avaliação de correspondência entre os termos e o objeto autorizado registra a justificativa e o responsável.
+    - Referência ambígua, autorização ausente ou evidência insuficiente resulta em pendência de revisão; não em nome aprovado.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-17-r02
+    - system: bacen-navigator
+      identifier: 2025/normativos_52767#art-2-caput
+  attributes:
+    classificationRationale: Relacionar nome empresarial e autorização e registrar avaliação de clareza é comportamento observável do produto; clareza normativa não foi convertida em métrica de qualidade.
+    domains: nomenclatura
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC17-R02
+  - relation: governed-by
+    target: BR-RC17-art-2-caput-base
+  - relation: related-to
+    target: Q-RC17-A01

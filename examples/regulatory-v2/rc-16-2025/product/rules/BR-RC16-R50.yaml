@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R50
+  title: Mapear responsabilidade da tomadora regulada
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio aplicar responsabilidade do art. 9o tambem a tomadora que seja instituicao autorizada pelo BCB, no que lhe couber.
+links:
+- relation: related-to
+  target: BR-RC16-R49

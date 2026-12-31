@@ -1,0 +1,20 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-COMUNICA-CONDICAO
+  title: A instituição comunica a condição ao BCB na forma da regulamentação específica.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: A instituição comunica a condição ao BCB na forma da regulamentação específica.
+  roles:
+    - name: instituicao
+      conceptRef: TERM-RC17-C-INST
+    - name: condicao
+      conceptRef: TERM-RC17-C-CONDICAO
+    - name: autoridade
+      conceptRef: TERM-RC17-C-BCB
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-COMUNICA-CONDICAO
+    revision: 68ef83008526d670380c155743282383bf5099f4

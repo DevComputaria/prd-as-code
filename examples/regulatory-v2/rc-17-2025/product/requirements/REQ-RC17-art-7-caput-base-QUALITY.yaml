@@ -1,0 +1,25 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-art-7-caput-base-QUALITY
+  title: As informações de atividades, serviços e filiação aplicável exigidas pelo art. 7º devem constar de forma clara na apresentação ao público.
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: quality
+  statement: As informações de atividades, serviços e filiação aplicável exigidas pelo art. 7º devem constar de forma clara na apresentação ao público.
+  acceptance:
+    - Registrar avaliação de clareza da apresentação dos itens I a III, conservando a condição de aplicabilidade da filiação.
+  attributes:
+    classificationRationale: Atributo de qualidade do serviço/informação regulado, não do catálogo.
+    domains: apresentacao
+    projectionVersion: regulatory-v2
+    target: regulated-service-or-process
+  externalRefs:
+    - system: bacen-navigator
+      identifier: 2025/normativos_52767#art-7-caput
+    - system: lexflow-candidate
+      identifier: RC17-art-7-caput-base
+links:
+  - relation: governed-by
+    target: BR-RC17-art-7-caput-base

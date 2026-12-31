@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC17-A10
+  title: RC17-A-10
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como provar simultaneamente as condições do art. 3 §1 sem transformar uma evidência isolada em permissão?
+  blocking: true
+  suggestions:
+    - Composição cumulativa como Conjunto de condições a revisar
+    - Registrar verificações separadas e só avaliar permissão após validação jurídica da composição
+links:
+  - relation: related-to
+    target: BR-RC17-art-3-par-1-base

@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-ITEM-COMUNICACAO
+  title: O item eletrônico é utilizado pela instituição em comunicação abrangida realizada por sistema eletrônico ou aplicativo de mensagens.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: O item eletrônico é utilizado pela instituição em comunicação abrangida realizada por sistema eletrônico ou aplicativo de mensagens.
+  roles:
+    - name: instituicao
+      conceptRef: TERM-RC17-C-INST
+    - name: item
+      conceptRef: TERM-RC17-C-ITEM-ELETRONICO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-ITEM-COMUNICACAO
+    revision: 68ef83008526d670380c155743282383bf5099f4

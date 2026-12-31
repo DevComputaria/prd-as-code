@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Term
+metadata:
+  id: TERM-RC16-C-DOCUMENTACAO-PROCEDIMENTOS
+  title: documentação dos procedimentos do art. 7º, § 1º
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  definition: Documentação que integra a classe de retenção do art. 21, I, a.
+  designations:
+    - documentação dos procedimentos do art. 7º, § 1º
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/C-DOCUMENTACAO-PROCEDIMENTOS
+    revision: 68ef83008526d670380c155743282383bf5099f4

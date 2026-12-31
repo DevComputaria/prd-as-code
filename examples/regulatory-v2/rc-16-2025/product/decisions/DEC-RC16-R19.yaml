@@ -1,0 +1,57 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-RC16-R19
+  title: 'Triagem: Verificar devedor de crédito'
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+  - name: devedor
+    type: string
+    values:
+    - CLIENTE_CONFIRMADO
+    - OUTRO_DEVEDOR_CONFIRMADO
+    - VINCULO_INCONCLUSIVO
+  output:
+    name: resultado
+    type: string
+    values:
+    - CONDICAO_ATENDIDA_NO_RECORTE
+    - CONDICAO_NAO_ATENDIDA
+    - REVISAR_EVIDENCIA
+  rules:
+  - id: DROW-RC16-R19-01
+    when:
+      devedor: CLIENTE_CONFIRMADO
+    then: CONDICAO_ATENDIDA_NO_RECORTE
+  - id: DROW-RC16-R19-02
+    when:
+      devedor: OUTRO_DEVEDOR_CONFIRMADO
+    then: CONDICAO_NAO_ATENDIDA
+  - id: DROW-RC16-R19-03
+    when:
+      devedor: VINCULO_INCONCLUSIVO
+    then: REVISAR_EVIDENCIA
+  cases:
+  - id: CASE-RC16-R19-01
+    scenario: SCN-RC16-R19-01
+    input:
+      devedor: CLIENTE_CONFIRMADO
+    expected: CONDICAO_ATENDIDA_NO_RECORTE
+  - id: CASE-RC16-R19-02
+    scenario: SCN-RC16-R19-02
+    input:
+      devedor: OUTRO_DEVEDOR_CONFIRMADO
+    expected: CONDICAO_NAO_ATENDIDA
+  - id: CASE-RC16-R19-03
+    scenario: SCN-RC16-R19-03
+    input:
+      devedor: VINCULO_INCONCLUSIVO
+    expected: REVISAR_EVIDENCIA
+links:
+- relation: satisfies
+  target: REQ-RC16-R19
+- relation: governed-by
+  target: BR-RC16-R19

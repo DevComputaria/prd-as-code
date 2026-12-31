@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-CLAUSULA-SEGURANCA-DADOS
+  title: contrato prevê medidas de segurança da recepção e armazenamento pela tomadora dos dados de serviços ofertados e fornecidos pelos clientes
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: contrato prevê medidas de segurança da recepção e armazenamento pela tomadora dos dados de serviços ofertados e fornecidos pelos clientes
+  roles:
+    - name: contrato
+      conceptRef: TERM-RC16-C-CONTRATO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-CLAUSULA-SEGURANCA-DADOS
+    revision: 68ef83008526d670380c155743282383bf5099f4

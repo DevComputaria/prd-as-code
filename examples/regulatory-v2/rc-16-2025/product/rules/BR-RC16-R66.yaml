@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R66
+  title: Registrar atendimento delegado sem transferência de responsabilidade
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E permitido valer-se da tomadora para atendimento de demandas do cliente, sem eximir a responsabilidade da prestadora.
+links:
+- relation: related-to
+  target: BR-RC16-R65

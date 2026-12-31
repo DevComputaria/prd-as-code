@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Term
+metadata:
+  id: TERM-RC17-C-ITEM-ELETRONICO
+  title: Item eletrônico de comunicação
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  definition: E-mail ou hiperlink utilizado em apresentação ao público ou comunicação eletrônica abrangida pelo art. 6º; não presume que ambos existam.
+  designations:
+    - Item eletrônico de comunicação
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/C-ITEM-ELETRONICO
+    revision: 68ef83008526d670380c155743282383bf5099f4

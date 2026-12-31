@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-art-10-par-3-scr-data-CONSTRAINT
+  title: Nas tarefas acessórias de crédito do art. 4º, IV, é vedado fornecer informações obtidas do SCR à tomadora.
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: Nas tarefas acessórias de crédito do art. 4º, IV, é vedado fornecer informações obtidas do SCR à tomadora.
+  acceptance:
+    - Avaliar evidências sobre o fornecimento de informações do SCR nesse escopo, sem inferir permissão na falta de evidência.
+  attributes:
+    classificationRationale: Restrição explícita do serviço ou processo regulado, não prazo de execução do catálogo.
+    domains: seguranca
+    projectionVersion: regulatory-v2
+    target: regulated-service-or-process
+  externalRefs:
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-10-par-3
+    - system: lexflow
+      identifier: bcb-rc-16-r54
+    - system: lexflow-candidate
+      identifier: RC16-art-10-par-3-scr-data
+links:
+  - relation: governed-by
+    target: BR-RC16-art-10-par-3-scr-data
+  - relation: related-to
+    target: REQ-RC16-R54

@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-CLAUSULA-OBRIGACOES-TOMADORA
+  title: contrato prevê deveres da tomadora das alíneas a e b
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: contrato prevê deveres da tomadora das alíneas a e b
+  roles:
+    - name: contrato
+      conceptRef: TERM-RC16-C-CONTRATO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-CLAUSULA-OBRIGACOES-TOMADORA
+    revision: 68ef83008526d670380c155743282383bf5099f4

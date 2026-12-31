@@ -1,0 +1,78 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-4-par-1-inc-I-base
+  title: RC16-art-4-par-1-inc-I-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "prestadora: restringir prestação às instituições do art. 1"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - As normas de segmento e autorizações precisam de resolução e evidência independentes.
+      - O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-4-par-1-inc-I-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-4-par-1-inc-I
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: cdbbaae8a96a44992d68dd87d39f44aea498db6245390839cf42037ec051fd24
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+      - kind: forall
+        variable: s
+        conceptRef: TERM-RC16-C-SERVICO
+    assertion:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-PRESTADORA-INSTITUICAO-ART1
+          bindings:
+            prestadora: p
+        - op: fact
+          factRef: FACT-RC16-F-AUTORIZACAO-SERVICO
+          bindings:
+            prestadora: p
+            servico: s
+        - op: implies
+          antecedent:
+            op: fact
+            factRef: FACT-RC16-F-SEGMENTO-ROL-EXAUSTIVO
+            bindings:
+              prestadora: p
+          consequent:
+            op: fact
+            factRef: FACT-RC16-F-SERVICO-ROL-SEGMENTO
+            bindings:
+              prestadora: p
+              servico: s
+        - op: fact
+          factRef: FACT-RC16-F-LEGISLACAO-SERVICO-OBSERVADA
+          bindings:
+            prestadora: p
+            servico: s
+    when:
+      op: fact
+      factRef: FACT-RC16-F-SERVICO-PRESTADORA
+      bindings:
+        prestadora: p
+        servico: s
+links:
+  - relation: related-to
+    target: BR-RC16-R14

@@ -1,0 +1,67 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-art-5-par-3-base
+  title: RC17-art-5-par-3-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "cooperativa de crédito e demais integrantes do sistema: utilizar termo identificador do sistema cooperativo"
+  modality: permission
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Não estende automaticamente a permissão da nomenclatura à apresentação; faculdades separadas, com âmbito e evidências ainda dependentes de revisão.
+      - "Ambiguidades pendentes: RC17-A-04, RC17-A-12."
+    questionRefs:
+      - Q-RC17-A04
+      - Q-RC17-A12
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17-art-5-par-3-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52767#art-5-par-3
+    snapshotSha256: c007bc4de5fba5a8153375b018201cb73c1e1ba382357070d9c69257a989cd9d
+    sourceTextSha256: a97eb27895d0cc1bdefe0e607ba43ccfe154f55b5a1e535a1929ffa65ee63bc9
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: permission
+    quantifiers:
+      - kind: forall
+        variable: i
+        conceptRef: TERM-RC17-C-INST
+      - kind: forall
+        variable: s
+        conceptRef: TERM-RC17-C-SISTEMA
+      - kind: forall
+        variable: t
+        conceptRef: TERM-RC17-C-TERMO
+    assertion:
+      op: fact
+      factRef: FACT-RC17-F-APRESENTA-TERMO
+      bindings:
+        instituicao: i
+        termo: t
+    when:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC17-F-MEMBRO-SISTEMA
+          bindings:
+            instituicao: i
+            sistema: s
+        - op: fact
+          factRef: FACT-RC17-F-TERMO-SISTEMA
+          bindings:
+            termo: t
+            sistema: s
+links:
+  - relation: related-to
+    target: BR-RC17-R11

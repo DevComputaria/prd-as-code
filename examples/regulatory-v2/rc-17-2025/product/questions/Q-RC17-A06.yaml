@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC17-A06
+  title: Serviços acessórios ou operacionais
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como aplicar exceção de serviços acessórios ou operacionais em rol exemplificativo?
+  blocking: true
+  suggestions:
+    - Avaliar analogia funcional com exemplos do texto
+    - Avaliar cada contrato com fundamentação de papel acessório
+links:
+  - relation: related-to
+    target: BR-RC17-R21

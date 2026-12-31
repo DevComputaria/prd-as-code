@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R19
+  title: Acompanhar adequação dos vínculos anteriores à vigência
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O produto deve identificar os contratos de correspondente ou parcerias anteriores à entrada em vigor e acompanhar as medidas de adequação ao art. 8º, caput, no prazo de um ano contado dessa vigência.
+  acceptance:
+    - Datas do contrato e da vigência estão documentadas e a análise considera as exceções do § 2º.
+    - O registro contém medidas de adequação, responsável, marco de prazo e evidência de conclusão.
+    - Prazo avaliado como vencido sem conclusão gera alerta; datas ausentes ou regra de contagem não definida exigem revisão.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-17-r19
+    - system: bacen-navigator
+      identifier: 2025/normativos_52767#art-8-par-1
+  attributes:
+    classificationRationale: Identificar vínculos anteriores, acompanhar medidas e alertar prazo documentado são funções de fluxo contratual; um ano é janela normativa acompanhada, não latência de software.
+    domains: contratacao;adequacao;vigencia
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC17-R19
+  - relation: governed-by
+    target: BR-RC17-art-8-par-1-base

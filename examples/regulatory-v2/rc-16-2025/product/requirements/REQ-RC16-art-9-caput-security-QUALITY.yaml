@@ -1,0 +1,31 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-art-9-caput-security-QUALITY
+  title: A prestadora deve garantir a segurança dos serviços BaaS abrangidos.
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: quality
+  statement: A prestadora deve garantir a segurança dos serviços BaaS abrangidos.
+  acceptance:
+    - Registrar evidências e lacunas de segurança de serviços em escopo, sem impor tecnologia não prevista.
+  attributes:
+    classificationRationale: Atributo de qualidade do serviço/informação regulado, não do catálogo.
+    domains: seguranca
+    projectionVersion: regulatory-v2
+    target: regulated-service-or-process
+  externalRefs:
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-9-caput
+    - system: lexflow
+      identifier: bcb-rc-16-r49
+    - system: lexflow-candidate
+      identifier: RC16-art-9-caput-security
+links:
+  - relation: governed-by
+    target: BR-RC16-art-9-caput-security
+  - relation: related-to
+    target: REQ-RC16-R49
+  - relation: related-to
+    target: Q-RC16-A12

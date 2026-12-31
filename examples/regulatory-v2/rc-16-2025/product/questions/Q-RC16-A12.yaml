@@ -1,0 +1,30 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC16-A12
+  title: RC16-A-12
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como repartir responsabilidade e evidências de segurança entre prestadora e tomadora autorizada?
+  blocking: true
+  suggestions:
+    - Mapear controles por ambiente e responsável
+    - Mapear controles compartilhados com evidência e alçadas de cada parte
+links:
+  - relation: related-to
+    target: BR-RC16-art-9-caput-base
+  - relation: related-to
+    target: BR-RC16-art-9-caput-reliability
+  - relation: related-to
+    target: BR-RC16-art-9-caput-integrity
+  - relation: related-to
+    target: BR-RC16-art-9-caput-availability
+  - relation: related-to
+    target: BR-RC16-art-9-caput-security
+  - relation: related-to
+    target: BR-RC16-art-9-caput-confidentiality
+  - relation: related-to
+    target: BR-RC16-art-9-caput-regulation
+  - relation: related-to
+    target: BR-RC16-art-9-par-unico-base

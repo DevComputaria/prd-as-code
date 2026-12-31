@@ -1,0 +1,70 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-art-10-inc-I-base
+  title: RC17-art-10-inc-I-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "instituicao autorizada: efetuar alteração do nome empresarial"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Não supõe data de efetivação nem termo final; comunicação do inciso II tem marco posterior distinto.
+      - "Ambiguidades pendentes: RC17-A-13."
+      - "Referências condicionantes conservadas no catálogo: art-10-inc-II."
+    questionRefs:
+      - Q-RC17-A13
+  applicability:
+    conditionText: um ano da entrada em vigor
+    conditionRefs:
+      - art-10-inc-II
+    exceptionRefs: []
+  temporal:
+    - relation: deadline
+      amount: P1Y
+      event: Entrada em vigor da RC 17; efetivação da alteração exclusiva de nome empresarial.
+      date: null
+      evidenceFragment: art-10-inc-I
+      note: Um ano contado da vigência; não calcula data final.
+    - relation: effective
+      amount: null
+      event: Publicação no DOU; entrada em vigor da RC 17.
+      date: 2025-12-01
+      evidenceFragment: art-14-caput
+      note: Data documentada de publicação e vigência (catálogo de origem); não é data de vencimento.
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17-art-10-inc-I-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52767#art-10-inc-I
+    snapshotSha256: c007bc4de5fba5a8153375b018201cb73c1e1ba382357070d9c69257a989cd9d
+    sourceTextSha256: 699a1f4ab333f214c1e1b5892af15308ebe7bc1ccc5ff5be595374e1c1e03efd
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: i
+        conceptRef: TERM-RC17-C-INST
+      - kind: forall
+        variable: a
+        conceptRef: TERM-RC17-C-ALTERACAO
+    assertion:
+      op: fact
+      factRef: FACT-RC17-F-EFETIVA-NOME
+      bindings:
+        instituicao: i
+        alteracao: a
+    when:
+      op: fact
+      factRef: FACT-RC17-F-ALTERACAO-UNICA
+      bindings:
+        instituicao: i
+        alteracao: a
+links:
+  - relation: related-to
+    target: BR-RC17-R30

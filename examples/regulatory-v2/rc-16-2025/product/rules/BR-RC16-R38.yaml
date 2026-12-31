@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R38
+  title: Individualizar procedimentos segundo perfil da tomadora
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que procedimentos do art. 7o sejam compativeis com natureza, porte, complexidade, criticidade, relevancia, estrutura, perfil de risco e modelo de negocio da tomadora.
+links:
+- relation: related-to
+  target: BR-RC16-R32

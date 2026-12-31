@@ -1,0 +1,43 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R49
+  title: Evidenciar propriedades de segurança da prestadora
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: quality
+  statement: Mapear serviços BaaS aos controles e evidências de confiabilidade, integridade, disponibilidade, segurança, sigilo e regulamentação aplicável sob responsabilidade da prestadora.
+  acceptance:
+    - Cada dimensão tem responsável e evidência ou lacuna
+    - teste de disponibilidade não demonstra sigilo ou integridade
+    - avaliação global exige revisão.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r49
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-9-caput
+  attributes:
+    classificationRationale: As dimensões de confiabilidade, integridade, disponibilidade, segurança e sigilo fundamentam uma exigência de qualidade a evidenciar separadamente; não há SLO ou garantia comprovada pela matriz.
+    domains: seguranca;qualidade;responsabilidades
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R49
+  - relation: governed-by
+    target: BR-RC16-art-9-caput-base
+  - relation: governed-by
+    target: BR-RC16-art-9-caput-reliability
+  - relation: governed-by
+    target: BR-RC16-art-9-caput-integrity
+  - relation: governed-by
+    target: BR-RC16-art-9-caput-availability
+  - relation: governed-by
+    target: BR-RC16-art-9-caput-security
+  - relation: governed-by
+    target: BR-RC16-art-9-caput-confidentiality
+  - relation: governed-by
+    target: BR-RC16-art-9-caput-regulation
+  - relation: related-to
+    target: Q-RC16-A12

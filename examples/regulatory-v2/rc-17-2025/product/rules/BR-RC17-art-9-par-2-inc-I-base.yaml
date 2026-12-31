@@ -1,0 +1,95 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-art-9-par-2-inc-I-base
+  title: RC17-art-9-par-2-inc-I-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "plano de adequação: compreender procedimentos, etapas e prazo"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Não quantifica complexidade ou comprova suficiência do procedimento, etapa ou prazo. Prazo máximo do §3 é restrição temporal distinta.
+      - "Ambiguidades pendentes: RC17-A-07."
+    questionRefs:
+      - Q-RC17-A07
+  applicability:
+    conditionText: baseado na complexidade da adequação
+    conditionRefs: []
+    exceptionRefs: []
+  temporal:
+    - relation: maximum
+      amount: P1Y
+      event: Prazo previsto no plano referido no art. 9 §2 I.
+      date: null
+      evidenceFragment: art-9-par-3
+      note: Limite de duração de um ano; o dispositivo não fixa termo inicial específico para a contagem.
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17-art-9-par-2-inc-I-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52767#art-9-par-2-inc-I
+    snapshotSha256: c007bc4de5fba5a8153375b018201cb73c1e1ba382357070d9c69257a989cd9d
+    sourceTextSha256: 0b775aca590f30a4fe6ceab82c98ca8f4b2d506399209c5ab37a98a8a1bb9a41
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC17-C-PLANO
+      - kind: exists
+        variable: r
+        conceptRef: TERM-RC17-C-PROCEDIMENTO
+      - kind: exists
+        variable: e
+        conceptRef: TERM-RC17-C-ETAPA
+      - kind: exists
+        variable: z
+        conceptRef: TERM-RC17-C-PRAZO
+      - kind: exists
+        variable: c
+        conceptRef: TERM-RC17-C-COMPLEXIDADE
+    assertion:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC17-F-PLANO-PROCEDIMENTO
+          bindings:
+            plano: p
+            procedimento: r
+        - op: fact
+          factRef: FACT-RC17-F-PLANO-ETAPA
+          bindings:
+            plano: p
+            etapa: e
+        - op: fact
+          factRef: FACT-RC17-F-PLANO-PRAZO
+          bindings:
+            plano: p
+            prazo: z
+        - op: fact
+          factRef: FACT-RC17-F-PROCEDIMENTO-BASE
+          bindings:
+            plano: p
+            procedimento: r
+            complexidade: c
+        - op: fact
+          factRef: FACT-RC17-F-ETAPA-BASE
+          bindings:
+            plano: p
+            etapa: e
+            complexidade: c
+        - op: fact
+          factRef: FACT-RC17-F-PRAZO-BASE
+          bindings:
+            plano: p
+            prazo: z
+            complexidade: c
+links:
+  - relation: related-to
+    target: BR-RC17-R24

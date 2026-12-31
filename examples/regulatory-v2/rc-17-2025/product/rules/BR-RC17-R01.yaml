@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R01
+  title: Escopo da resolução
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio disciplinar a nomenclatura e a forma de apresentacao ao publico das instituicoes autorizadas a funcionar pelo BCB.

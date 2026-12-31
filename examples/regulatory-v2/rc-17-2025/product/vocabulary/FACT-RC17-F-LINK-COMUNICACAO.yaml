@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-LINK-COMUNICACAO
+  title: O hiperlink é usado pela instituição em comunicação abrangida com cliente ou usuário por sistema eletrônico ou aplicativo de mensagens.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: O hiperlink é usado pela instituição em comunicação abrangida com cliente ou usuário por sistema eletrônico ou aplicativo de mensagens.
+  roles:
+    - name: instituicao
+      conceptRef: TERM-RC17-C-INST
+    - name: link
+      conceptRef: TERM-RC17-C-LINK
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-LINK-COMUNICACAO
+    revision: 68ef83008526d670380c155743282383bf5099f4

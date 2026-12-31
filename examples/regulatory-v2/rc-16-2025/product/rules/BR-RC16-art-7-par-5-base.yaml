@@ -1,0 +1,78 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-7-par-5-base
+  title: RC16-art-7-par-5-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "prestadora: verificar capacidade certificação comprovada ou atestado de auditoria independente"
+  modality: permission
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - É faculdade a critério da prestadora, não obrigação de obter certificação ou auditoria; escopo e suficiência exigem revisão.
+      - "Revisão obrigatória das ambiguidades de origem: RC16-A-06."
+    questionRefs:
+      - Q-RC16-A06
+  applicability:
+    conditionText: a critério da prestadora
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-7-par-5-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-7-par-5
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: e9d21cbe90cb5848dc09ecb38813206734566b9e4ae41f83fe5d6950d94f7d13
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: permission
+    quantifiers:
+      - kind: forall
+        variable: a
+        conceptRef: TERM-RC16-C-DILIGENCIA
+      - kind: forall
+        variable: c
+        conceptRef: TERM-RC16-C-CONTRATO
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+      - kind: forall
+        variable: t
+        conceptRef: TERM-RC16-C-TOMADORA
+    assertion:
+      op: any
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-ADERENCIA-CERTIFICACAO-COMPROVADA
+          bindings:
+            avaliacao: a
+            tomadora: t
+        - op: fact
+          factRef: FACT-RC16-F-CAPACIDADE-ATESTADA-AUDITORIA
+          bindings:
+            avaliacao: a
+            tomadora: t
+    when:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-DILIGENCIA-CONTEXTO
+          bindings:
+            avaliacao: a
+            contrato: c
+            prestadora: p
+            tomadora: t
+        - op: fact
+          factRef: FACT-RC16-F-CRITERIO-PRESTADORA-ALTERNATIVO
+          bindings:
+            prestadora: p
+            avaliacao: a
+links:
+  - relation: related-to
+    target: BR-RC16-R39

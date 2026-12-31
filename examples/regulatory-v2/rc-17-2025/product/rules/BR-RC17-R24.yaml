@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R24
+  title: Detalhar procedimentos, etapas e prazo do plano
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que o plano de adequacao contenha, no minimo, procedimentos, etapas e prazo para adequacao com base na complexidade da adequacao.
+links:
+- relation: related-to
+  target: BR-RC17-R23

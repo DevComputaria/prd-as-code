@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R22
+  title: Registrar critérios de gestão de riscos BaaS
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que instituicoes do art. 1o assegurem que politicas, estrategias e estruturas de riscos contenham regras e criterios para prestacao de BaaS.

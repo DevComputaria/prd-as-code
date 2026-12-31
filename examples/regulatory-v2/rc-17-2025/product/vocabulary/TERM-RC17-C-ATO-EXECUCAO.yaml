@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Term
+metadata:
+  id: TERM-RC17-C-ATO-EXECUCAO
+  title: Norma ou medida de execução
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  definition: Norma ou medida necessária à execução da RC 17 adotada pelo BCB, sem determinação de necessidade ou conteúdo.
+  designations:
+    - Norma ou medida de execução
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/C-ATO-EXECUCAO
+    revision: 68ef83008526d670380c155743282383bf5099f4

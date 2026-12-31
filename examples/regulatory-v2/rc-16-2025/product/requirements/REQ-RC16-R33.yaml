@@ -1,0 +1,31 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R33
+  title: Documentar práticas de governança e riscos
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Vincular exposições de risco da contratação a práticas de governança e controles de risco selecionados pela prestadora.
+  acceptance:
+    - Cada exposição avaliada aponta para prática ou decisão documentada
+    - ausência de correspondência requer revisão
+    - não inferir suficiência pela quantidade de controles.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r33
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-7-inc-I
+  attributes:
+    classificationRationale: Vincula exposições a práticas e controles selecionados pela prestadora; nenhuma métrica objetiva de suficiência de governança é postulada.
+    domains: diligencia;governanca
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R33
+  - relation: governed-by
+    target: BR-RC16-art-7-inc-I-base
+  - relation: related-to
+    target: Q-RC16-A11

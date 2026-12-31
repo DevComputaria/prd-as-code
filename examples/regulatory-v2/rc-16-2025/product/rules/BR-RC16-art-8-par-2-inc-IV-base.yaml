@@ -1,0 +1,44 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-8-par-2-inc-IV-base
+  title: RC16-art-8-par-2-inc-IV-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "contrato BaaS: prever compartilhamento dados necessários à responsabilidade das partes no Cap. V"
+  modality: obligation
+  review:
+    status: pending
+    completeness: structured-draft
+    limitations:
+      - Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: contract-inclusion
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-8-par-2-inc-IV-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-8-par-2-inc-IV
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: b6a13adc235f463a418063b47822f0bb9ce69bd75043298d0db22b2f2bc19a8c
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: x
+        conceptRef: TERM-RC16-C-CONTRATO
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-CLAUSULA-COMPARTILHAMENTO
+      bindings:
+        contrato: x
+links:
+  - relation: related-to
+    target: BR-RC16-R42

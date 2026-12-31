@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-ALTERACAO-UNICA
+  title: A alteração do nome empresarial é a única alteração necessária para adequação da instituição.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: A alteração do nome empresarial é a única alteração necessária para adequação da instituição.
+  roles:
+    - name: instituicao
+      conceptRef: TERM-RC17-C-INST
+    - name: alteracao
+      conceptRef: TERM-RC17-C-ALTERACAO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-ALTERACAO-UNICA
+    revision: 68ef83008526d670380c155743282383bf5099f4

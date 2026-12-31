@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-REFERENCIA-CLARA
+  title: O termo estabelece clara referência ao objeto da autorização.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: O termo estabelece clara referência ao objeto da autorização.
+  roles:
+    - name: termo
+      conceptRef: TERM-RC17-C-TERMO
+    - name: autorizacao
+      conceptRef: TERM-RC17-C-AUTORIZACAO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-REFERENCIA-CLARA
+    revision: 68ef83008526d670380c155743282383bf5099f4

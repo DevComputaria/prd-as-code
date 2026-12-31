@@ -1,0 +1,46 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-7-par-4-base
+  title: RC16-art-7-par-4-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "procedimentos da prestadora: ser compatíveis natureza, porte, complexidade, criticidade, relevância, estrutura, risco e modelo da tomadora"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Perfil e compatibilidade exigem avaliação contextual.
+      - "Revisão obrigatória das ambiguidades de origem: RC16-A-11."
+    questionRefs:
+      - Q-RC16-A11
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-7-par-4-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-7-par-4
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 50a4a8e44755b61e5dc86661b0ac2f4c77c9c545335bd21b48e24d3effe497c5
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: x
+        conceptRef: TERM-RC16-C-PROCEDIMENTO
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-PROCEDIMENTOS-COMPATIVEIS
+      bindings:
+        procedimento: x
+links:
+  - relation: related-to
+    target: BR-RC16-R38

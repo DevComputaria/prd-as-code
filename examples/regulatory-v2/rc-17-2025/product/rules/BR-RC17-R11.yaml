@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R11
+  title: Documentar identificação cooperativa na apresentação pública
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E permitido a cooperativa de credito e instituicoes integrantes de sistema cooperativo usar, na apresentacao ao publico, termo que identifique o sistema cooperativo a que pertencem.
+links:
+- relation: related-to
+  target: BR-RC17-R08

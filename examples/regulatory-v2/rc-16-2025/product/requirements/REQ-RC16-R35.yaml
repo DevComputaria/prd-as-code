@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R35
+  title: Versionar procedimentos e verificações
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Preservar versões dos procedimentos do art. 7º e informações das verificações de capacidade, com histórico de atualização da prestadora.
+  acceptance:
+    - Uma revisão registra data, responsável, versão anterior e evidência
+    - registros anteriores permanecem consultáveis
+    - status desatualizado permanece visível, sem frequência inventada.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r35
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-7-par-1
+  attributes:
+    classificationRationale: Define histórico e versionamento de procedimentos e de verificações e sua atualização, sem período adicional inventado.
+    domains: diligencia
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R35
+  - relation: governed-by
+    target: BR-RC16-art-7-par-1-base

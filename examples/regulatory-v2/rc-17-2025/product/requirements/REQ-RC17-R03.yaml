@@ -1,0 +1,32 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R03
+  title: Registrar e encaminhar triagem de nomenclatura
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: No recorte do art. 3º, caput, o produto deve registrar a avaliação preliminar de risco e encaminhar indícios, ambiguidade ou evidência insuficiente para revisão humana; o resultado não autoriza publicação.
+  acceptance:
+    - Indício de atividade não autorizada recebe revisão prioritária.
+    - Semelhança ambígua recebe revisão sem limiar inventado.
+    - Evidência ausente recebe revisão.
+    - Ausência de indício no recorte não equivale a aprovação, inclusive diante das exceções.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-17-r03
+    - system: bacen-navigator
+      identifier: 2025/normativos_52767#art-3-caput
+  attributes:
+    classificationRationale: Registrar avaliação e encaminhar indícios ou insuficiência à revisão é função de triagem; não autorizar publicação é limite desse resultado, não requisito de qualidade separado.
+    domains: nomenclatura
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC17-R03
+  - relation: governed-by
+    target: BR-RC17-art-3-caput-base
+  - relation: related-to
+    target: Q-RC17-A02

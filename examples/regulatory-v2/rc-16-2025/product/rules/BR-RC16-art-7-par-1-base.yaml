@@ -1,0 +1,51 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-7-par-1-base
+  title: RC16-art-7-par-1-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "prestadora: documentar e atualizar procedimentos e informações da verificação"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Não se inventa intervalo periódico para a atualização permanente.
+      - "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: permanentemente."
+    questionRefs: []
+  applicability:
+    conditionText: permanentemente
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-7-par-1-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-7-par-1
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: b9c29930340481f66dae4d560d92c70f247eaa3c18b775ca56ae2dc37fe015ec
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: x
+        conceptRef: TERM-RC16-C-PROCEDIMENTO
+    assertion:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-DOCUMENTADO
+          bindings:
+            procedimento: x
+        - op: fact
+          factRef: FACT-RC16-F-ATUALIZADO-PERMANENTE
+          bindings:
+            procedimento: x
+links:
+  - relation: related-to
+    target: BR-RC16-R35

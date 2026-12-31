@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R10
+  title: Registrar apresentação pelo conglomerado prudencial
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E permitido ao conglomerado prudencial usar, na apresentacao ao publico, termo ou nomenclatura de instituicao autorizada que integre o conglomerado.
+links:
+- relation: related-to
+  target: BR-RC17-R08

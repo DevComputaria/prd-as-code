@@ -1,0 +1,46 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-8-par-2-inc-V-al-a-base
+  title: RC16-art-8-par-2-inc-V-al-a-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "contrato BaaS: prever obrigação tomadora prover informações para KYC, risco, fraude e PLD-FT"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.
+      - "Revisão obrigatória das ambiguidades de origem: RC16-A-09."
+    questionRefs:
+      - Q-RC16-A09
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: contract-inclusion
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-8-par-2-inc-V-al-a-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-8-par-2-inc-V-al-a
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 851dfc5b8b9d3f22fdd41501c1f2c321e3ae8de559496e404532257c5eaf24d2
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: x
+        conceptRef: TERM-RC16-C-CONTRATO
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-CLAUSULA-INSUMOS-KYC
+      bindings:
+        contrato: x
+links:
+  - relation: related-to
+    target: BR-RC16-R43

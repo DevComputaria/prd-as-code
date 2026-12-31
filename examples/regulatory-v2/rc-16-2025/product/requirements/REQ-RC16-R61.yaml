@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R61
+  title: Relacionar política de relacionamento ao BaaS
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: Vincular jornadas BaaS aos critérios da política institucional de relacionamento com clientes e usuários, preservando as versões.
+  acceptance:
+    - O fluxo avaliado referencia política e critério aplicável
+    - divergência ou ausência de política é submetida à revisão
+    - não afirmar aderência só por existir política publicada.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r61
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-14-inc-III
+  attributes:
+    classificationRationale: A jornada de relacionamento fica delimitada pela política institucional aplicável e sua versão, sem presumir aderência pela presença da política.
+    domains: atendimento;governanca
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R61
+  - relation: governed-by
+    target: BR-RC16-art-14-inc-III-base

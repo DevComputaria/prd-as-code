@@ -1,0 +1,56 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC17-A04
+  title: Escopo de canais de apresentação pública
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como delimitar canais físicos, digitais e híbridos de apresentação?
+  blocking: true
+  suggestions:
+    - Inventário de canais e conteúdos por instituição
+    - Revisão de jornadas e peças efetivamente exibidas
+links:
+  - relation: related-to
+    target: BR-RC17-R07
+  - relation: related-to
+    target: BR-RC17-R08
+  - relation: related-to
+    target: BR-RC17-R09
+  - relation: related-to
+    target: BR-RC17-R10
+  - relation: related-to
+    target: BR-RC17-R11
+  - relation: related-to
+    target: BR-RC17-R12
+  - relation: related-to
+    target: BR-RC17-R13
+  - relation: related-to
+    target: BR-RC17-R14
+  - relation: related-to
+    target: BR-RC17-R15
+  - relation: related-to
+    target: BR-RC17-R16
+  - relation: related-to
+    target: BR-RC17-art-4-caput-base
+  - relation: related-to
+    target: BR-RC17-art-5-caput-base
+  - relation: related-to
+    target: BR-RC17-art-5-par-1-base
+  - relation: related-to
+    target: BR-RC17-art-5-par-2-base
+  - relation: related-to
+    target: BR-RC17-art-5-par-3-base
+  - relation: related-to
+    target: BR-RC17-art-6-caput-base
+  - relation: related-to
+    target: BR-RC17-art-6-caput-email
+  - relation: related-to
+    target: BR-RC17-art-6-caput-link
+  - relation: related-to
+    target: BR-RC17-art-7-inc-I-base
+  - relation: related-to
+    target: BR-RC17-art-7-inc-II-base
+  - relation: related-to
+    target: BR-RC17-art-7-inc-III-base

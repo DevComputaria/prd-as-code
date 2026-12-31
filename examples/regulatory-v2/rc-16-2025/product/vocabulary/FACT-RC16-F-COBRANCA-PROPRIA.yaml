@@ -1,0 +1,20 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-COBRANCA-PROPRIA
+  title: tomadora cobra em seu nome tarifa, comissão ou remuneração por serviço ofertado pela prestadora
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: tomadora cobra em seu nome tarifa, comissão ou remuneração por serviço ofertado pela prestadora
+  roles:
+    - name: tomadora
+      conceptRef: TERM-RC16-C-TOMADORA
+    - name: tarifa
+      conceptRef: TERM-RC16-C-TARIFA
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-COBRANCA-PROPRIA
+    revision: 68ef83008526d670380c155743282383bf5099f4

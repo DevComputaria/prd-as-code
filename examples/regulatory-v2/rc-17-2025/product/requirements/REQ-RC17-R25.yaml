@@ -1,0 +1,35 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R25
+  title: Acompanhar apresentação do plano ao BCB
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O produto deve acompanhar a elaboração e apresentação do plano sujeito ao art. 9º, § 2º, II, no prazo de 120 dias contado da vigência, registrando evidência de envio e sua avaliação temporal.
+  acceptance:
+    - O registro distingue elaboração e efetiva apresentação, com evidência da data de envio e marco de vigência.
+    - A avaliação documentada de prazo de até 120 dias registra resultado do recorte; apresentação após o prazo gera alerta.
+    - Sem evidência de envio ou determinação confiável da contagem, o resultado é inconclusivo.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-17-r25
+    - system: bacen-navigator
+      identifier: 2025/normativos_52767#art-9-par-2-inc-II
+  attributes:
+    classificationRationale: Acompanhar elaboração e apresentação com comprovante e avaliação do prazo de 120 dias é função de acompanhamento de reporte, não limite temporal de execução do software.
+    domains: reporte;adequacao;vigencia
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC17-R25
+  - relation: governed-by
+    target: BR-RC17-art-9-par-2-inc-II-base
+  - relation: governed-by
+    target: BR-RC17-art-9-par-2-inc-II-prepare
+  - relation: governed-by
+    target: BR-RC17-art-9-par-2-inc-II-submit
+  - relation: related-to
+    target: Q-RC17-A13

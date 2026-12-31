@@ -1,0 +1,11 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Term
+metadata:
+  id: TERM-RC16-CONTA-ESCOPO
+  title: Conta no escopo do art. 4º, I
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  definition: Conta relacionada aos serviços de abertura, manutenção ou encerramento previstos no art. 4º, I, no contexto de BaaS.
+  designations:
+  - Conta no escopo BaaS

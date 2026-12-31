@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R27
+  title: Verificar exclusividade de contas de poupança
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: Consultar ou documentar contratos vigentes da tomadora com outras prestadoras para abertura, manutenção ou encerramento de contas de poupança e pagamentos por essas contas.
+  acceptance:
+    - Registrar tipo poupança e vigência por prestadora
+    - conflito encontrado é sinalizado salvo avaliação documentada de R31
+    - ausência de dado não significa exclusividade.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r27
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-6-inc-III
+  attributes:
+    classificationRationale: Verifica a restrição relativa à existência de contrato vigente com outra prestadora para poupança, preservando a exceção cumulativa R31.
+    domains: contratacao
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R27
+  - relation: governed-by
+    target: BR-RC16-art-6-inc-III-base

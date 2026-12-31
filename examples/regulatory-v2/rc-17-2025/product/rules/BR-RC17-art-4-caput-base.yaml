@@ -1,0 +1,67 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-art-4-caput-base
+  title: RC17-art-4-caput-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "instituicao autorizada: utilizar termos que esclareçam tipo autorizado na apresentação pública"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - A clareza e a cobertura dos canais não foram operacionalizadas.
+      - "Ambiguidades pendentes: RC17-A-01, RC17-A-04."
+    questionRefs:
+      - Q-RC17-A01
+      - Q-RC17-A04
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17-art-4-caput-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52767#art-4-caput
+    snapshotSha256: c007bc4de5fba5a8153375b018201cb73c1e1ba382357070d9c69257a989cd9d
+    sourceTextSha256: 4bae8cd05f49d643d8744d1b9d3df64137a0a74e6ece79c5d9684e12a110a542
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: i
+        conceptRef: TERM-RC17-C-INST
+      - kind: forall
+        variable: y
+        conceptRef: TERM-RC17-C-TIPO
+      - kind: exists
+        variable: t
+        conceptRef: TERM-RC17-C-TERMO
+    assertion:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC17-F-APRESENTA-TERMO
+          bindings:
+            instituicao: i
+            termo: t
+        - op: fact
+          factRef: FACT-RC17-F-CLAREZA-TIPO
+          bindings:
+            termo: t
+            tipo: y
+    when:
+      op: fact
+      factRef: FACT-RC17-F-TIPO-AUTORIZADO
+      bindings:
+        instituicao: i
+        tipo: y
+links:
+  - relation: related-to
+    target: BR-RC17-R07

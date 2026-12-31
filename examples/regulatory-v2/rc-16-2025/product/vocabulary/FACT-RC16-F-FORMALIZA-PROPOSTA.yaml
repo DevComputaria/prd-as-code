@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-FORMALIZA-PROPOSTA
+  title: prestadora formaliza contrato correspondente à proposta
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: prestadora formaliza contrato correspondente à proposta
+  roles:
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+    - name: proposta
+      conceptRef: TERM-RC16-C-PROPOSTA
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-FORMALIZA-PROPOSTA
+    revision: 68ef83008526d670380c155743282383bf5099f4

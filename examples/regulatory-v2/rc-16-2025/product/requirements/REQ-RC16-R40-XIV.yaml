@@ -1,0 +1,35 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R40-XIV
+  title: Cláusula XIV — Vedação de movimentação em conta própria
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: Registrar cláusula que veda à tomadora realizar transações de pagamento, recebimentos ou depósitos em conta própria de valores ligados aos serviços da prestadora ao cliente.
+  acceptance:
+    - A classificação abrange as três espécies de movimentação; ausência da vedação ou controvérsia de escopo requer revisão.
+    - Cláusula ausente ou inconclusiva fica pendente de revisão.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r40
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-8-inc-XIV
+  parentRef: REQ-RC16-R40
+  attributes:
+    classificationRationale: O conteúdo contratual deve representar a vedação de pagamentos, recebimentos e depósitos em conta própria da tomadora relativos a serviços da prestadora; não comprova ausência de movimentações.
+    domains: contratacao;escopo
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R40
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-XIV-base
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-XIV-payment
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-XIV-receipt
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-XIV-deposit

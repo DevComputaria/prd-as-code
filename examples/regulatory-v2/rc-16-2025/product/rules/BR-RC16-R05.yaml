@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R05
+  title: Definição de tomadora de BaaS
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio caracterizar entidade tomadora de BaaS como pessoa juridica estabelecida no Brasil para cujos clientes os servicos do art. 4o sao disponibilizados.

@@ -1,0 +1,45 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-8-inc-XI-base
+  title: RC16-art-8-inc-XI-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "contrato BaaS: prever vedação cobrança em nome próprio pela tomadora de remuneração por serviços da prestadora"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Predicado sobre conteúdo da cláusula; não afirma execução, suficiência da redação ou conformidade material.
+      - O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: contract-inclusion
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-8-inc-XI-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-8-inc-XI
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: fd6b79d8b32c40a2f2283901f73b4e64b6a9835142edbc200d64ccc1c23142ba
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: x
+        conceptRef: TERM-RC16-C-CONTRATO
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-CLAUSULA-VEDACAO-COBRANCA
+      bindings:
+        contrato: x
+links:
+  - relation: related-to
+    target: BR-RC16-R40

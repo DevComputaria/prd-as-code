@@ -1,0 +1,53 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-8-par-6-inc-I-al-b-item-1-base
+  title: RC16-art-8-par-6-inc-I-al-b-item-1-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "contrato BaaS: prever obrigação tomadora aceitar pedido de extensão por 30 dias"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.
+      - "Revisão obrigatória das ambiguidades de origem: RC16-A-16."
+      - "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: pedido do responsável pelo regime."
+    questionRefs:
+      - Q-RC16-A16
+  applicability:
+    conditionText: pedido do responsável pelo regime
+    conditionRefs: []
+    exceptionRefs: []
+  temporal:
+    - relation: extension
+      amount: P30D
+      event: Pedido eventual de prazo adicional feito pelo responsável pelo regime para interrupção do serviço
+      date: null
+      evidenceFragment: art-8-par-6-inc-I-al-b-item-1
+      note: Extensão de trinta dias condicionada a pedido eventual do responsável.
+  scopeKind: contract-inclusion
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-8-par-6-inc-I-al-b-item-1-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-8-par-6-inc-I-al-b-item-1
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 7a9faa750ab5d32d2354ddf38bddfbf339d7ce62c18a64c507b9ddf8d61ca779
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: x
+        conceptRef: TERM-RC16-C-CONTRATO
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-CLAUSULA-EXTENSAO-REGIME
+      bindings:
+        contrato: x
+links:
+  - relation: related-to
+    target: BR-RC16-R47

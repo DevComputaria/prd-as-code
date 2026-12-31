@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC17-A11
+  title: RC17-A-11
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como interpretar a relação entre incisos I e II do art. 8 caput?
+  blocking: true
+  suggestions:
+    - Avaliar incidência conjunta das duas condições
+    - Avaliar incidência independente de cada condição, sem automatizar até revisão
+links:
+  - relation: related-to
+    target: BR-RC17-art-8-caput-base

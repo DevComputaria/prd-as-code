@@ -1,0 +1,51 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-art-7-caput-base
+  title: RC17-art-7-caput-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "instituicao autorizada: fazer constar informações claras na apresentação pública"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Informações enumeradas nos incisos; condicionadas à autorização ou filiação. Cada classe tem recorte próprio nos incisos sem pressupor existência das quatro classes. Não determina a cobertura dos canais nem a clareza, nem modela integralmente a extensão por correspondentes/parcerias do parágrafo único.
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: governing-context
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17-art-7-caput-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52767#art-7-caput
+    snapshotSha256: c007bc4de5fba5a8153375b018201cb73c1e1ba382357070d9c69257a989cd9d
+    sourceTextSha256: 5749c422d98c6a4ecccb8bcb2bf2e8a6fccb8153fd667c81b02673a42e072df6
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: i
+        conceptRef: TERM-RC17-C-INST
+      - kind: forall
+        variable: x
+        conceptRef: TERM-RC17-C-INFO-DIVULGACAO
+    assertion:
+      op: fact
+      factRef: FACT-RC17-F-DIVULGA-INFO
+      bindings:
+        instituicao: i
+        informacao: x
+    when:
+      op: fact
+      factRef: FACT-RC17-F-INFO-APLICAVEL
+      bindings:
+        instituicao: i
+        informacao: x

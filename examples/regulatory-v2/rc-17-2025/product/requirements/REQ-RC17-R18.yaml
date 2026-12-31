@@ -1,0 +1,31 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R18
+  title: Triar apresentação pública da entidade contratada ou parceira
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O fluxo de análise de contratos de correspondentes e parcerias abrangidas deve registrar se a entidade não sujeita à autorização deixa clara sua condição de contratada ou parceira da instituição autorizada.
+  acceptance:
+    - A evidência identifica entidade, instituição autorizada, canal, conteúdo e objeto do vínculo.
+    - Indício de apresentação que não explicite a condição da entidade gera revisão, considerando § 2º.
+    - Não se presume clareza nem a classificação contratual quando a evidência é insuficiente.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-17-r18
+    - system: bacen-navigator
+      identifier: 2025/normativos_52767#art-8-inc-II
+  attributes:
+    classificationRationale: Registrar condição da entidade contratada ou parceira nas peças públicas e encaminhar dúvidas é função de análise contratual e apresentação.
+    domains: contratacao;apresentacao
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC17-R18
+  - relation: related-to
+    target: Q-RC17-A05
+  - relation: related-to
+    target: Q-RC17-A11

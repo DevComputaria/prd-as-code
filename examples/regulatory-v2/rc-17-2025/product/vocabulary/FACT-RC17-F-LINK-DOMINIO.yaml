@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-LINK-DOMINIO
+  title: O hiperlink utiliza o domínio de internet.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: O hiperlink utiliza o domínio de internet.
+  roles:
+    - name: link
+      conceptRef: TERM-RC17-C-LINK
+    - name: dominio
+      conceptRef: TERM-RC17-C-DOMINIO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-LINK-DOMINIO
+    revision: 68ef83008526d670380c155743282383bf5099f4

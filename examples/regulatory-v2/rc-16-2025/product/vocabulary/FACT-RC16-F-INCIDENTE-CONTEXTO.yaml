@@ -1,0 +1,20 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-INCIDENTE-CONTEXTO
+  title: incidente refere-se a dados e informações dos serviços prestados pela tomadora
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: incidente refere-se a dados e informações dos serviços prestados pela tomadora
+  roles:
+    - name: incidente
+      conceptRef: TERM-RC16-C-INCIDENTE
+    - name: tomadora
+      conceptRef: TERM-RC16-C-TOMADORA
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-INCIDENTE-CONTEXTO
+    revision: 68ef83008526d670380c155743282383bf5099f4

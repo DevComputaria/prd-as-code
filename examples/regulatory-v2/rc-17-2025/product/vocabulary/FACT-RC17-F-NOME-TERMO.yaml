@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-NOME-TERMO
+  title: A instituição usa o termo no nome empresarial.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: A instituição usa o termo no nome empresarial.
+  roles:
+    - name: instituicao
+      conceptRef: TERM-RC17-C-INST
+    - name: termo
+      conceptRef: TERM-RC17-C-TERMO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-NOME-TERMO
+    revision: 68ef83008526d670380c155743282383bf5099f4

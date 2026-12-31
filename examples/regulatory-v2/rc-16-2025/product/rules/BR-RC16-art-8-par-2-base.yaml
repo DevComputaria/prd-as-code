@@ -1,0 +1,30 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-8-par-2-base
+  title: RC16-art-8-par-2-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "contrato BaaS: compreender papéis e responsabilidades do inciso II"
+  modality: obligation
+  review:
+    status: pending
+    completeness: review-required
+    limitations:
+      - Sem formulação lógica tipada aprovada para este candidato; preservar escopo, condições, exceções e sujeito antes da formalização.
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: governing-context
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-8-par-2-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-8-par-2
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 867ef474cbb9652865f5dbe665cfedeb3f3e44a23bb2386ad16cc5585795a079
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98

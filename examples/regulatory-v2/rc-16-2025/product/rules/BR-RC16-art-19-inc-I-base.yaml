@@ -1,0 +1,55 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-19-inc-I-base
+  title: RC16-art-19-inc-I-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "cooperativa de crédito e sociedade arrendamento mercantil: atuar como prestadora de BaaS"
+  modality: prohibition
+  review:
+    status: pending
+    completeness: structured-draft
+    limitations:
+      - Tipo institucional deve estar comprovado; a vedação é restrita ao papel de prestadora neste inciso. Outro tipo não implica elegibilidade.
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-19-inc-I-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-19-inc-I
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 97944afa9dffdcf41a26e3e21fd31abc3ac530bef06fe8537974f58167cc242a
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: prohibition
+    quantifiers:
+      - kind: forall
+        variable: e
+        conceptRef: TERM-RC16-C-INSTITUICAO-CANDIDATA
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-ATUA-PRESTADORA
+      bindings:
+        entidade: e
+    when:
+      op: any
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-TIPO-COOPERATIVA
+          bindings:
+            entidade: e
+        - op: fact
+          factRef: FACT-RC16-F-TIPO-ARRENDAMENTO
+          bindings:
+            entidade: e
+links:
+  - relation: related-to
+    target: BR-RC16-R72

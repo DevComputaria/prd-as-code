@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-CRITERIO-INDICADORES
+  title: indicadores e medidas do art. 18 estão contemplados nos critérios de contratação do art. 5º da prestadora
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: indicadores e medidas do art. 18 estão contemplados nos critérios de contratação do art. 5º da prestadora
+  roles:
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-CRITERIO-INDICADORES
+    revision: 68ef83008526d670380c155743282383bf5099f4

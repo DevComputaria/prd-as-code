@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R58
+  title: Analisar acúmulo de funções
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E permitido que o diretor responsavel desempenhe outras funcoes, desde que sem conflito de interesses.
+links:
+- relation: related-to
+  target: BR-RC16-R57

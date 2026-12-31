@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-ALTERA-INSTRUMENTO
+  title: A instituição altera o estatuto ou contrato social.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: A instituição altera o estatuto ou contrato social.
+  roles:
+    - name: instituicao
+      conceptRef: TERM-RC17-C-INST
+    - name: instrumento
+      conceptRef: TERM-RC17-C-INSTRUMENTO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-ALTERA-INSTRUMENTO
+    revision: 68ef83008526d670380c155743282383bf5099f4

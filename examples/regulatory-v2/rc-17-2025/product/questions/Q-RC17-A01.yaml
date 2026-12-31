@@ -1,0 +1,36 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC17-A01
+  title: Critério de clareza
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como comprovar clareza da referência ao objeto autorizado e tipo institucional?
+  blocking: true
+  suggestions:
+    - Avaliação humana do nome e peças por contexto
+    - Avaliação de compreensão com evidência por canal
+links:
+  - relation: related-to
+    target: BR-RC17-R02
+  - relation: related-to
+    target: BR-RC17-R04
+  - relation: related-to
+    target: BR-RC17-R07
+  - relation: related-to
+    target: BR-RC17-R13
+  - relation: related-to
+    target: BR-RC17-R14
+  - relation: related-to
+    target: BR-RC17-R15
+  - relation: related-to
+    target: BR-RC17-art-2-caput-base
+  - relation: related-to
+    target: BR-RC17-art-4-caput-base
+  - relation: related-to
+    target: BR-RC17-art-7-inc-I-base
+  - relation: related-to
+    target: BR-RC17-art-7-inc-II-base
+  - relation: related-to
+    target: BR-RC17-art-7-inc-III-base

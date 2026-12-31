@@ -1,0 +1,20 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-NOTIFICADO-PREVIAMENTE
+  title: tomadora notifica a prestadora antes da contratação de terceiro
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: tomadora notifica a prestadora antes da contratação de terceiro
+  roles:
+    - name: tomadora
+      conceptRef: TERM-RC16-C-TOMADORA
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+    - name: terceiro
+      conceptRef: TERM-RC16-C-TERCEIRIZACAO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-NOTIFICADO-PREVIAMENTE
+    revision: 68ef83008526d670380c155743282383bf5099f4

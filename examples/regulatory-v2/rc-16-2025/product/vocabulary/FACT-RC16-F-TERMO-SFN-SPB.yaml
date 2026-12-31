@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-TERMO-SFN-SPB
+  title: tomadora emprega termo característico ou expressão similar de instituição do SFN/SPB em sua nomenclatura
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: tomadora emprega termo característico ou expressão similar de instituição do SFN/SPB em sua nomenclatura
+  roles:
+    - name: tomadora
+      conceptRef: TERM-RC16-C-TOMADORA
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-TERMO-SFN-SPB
+    revision: 68ef83008526d670380c155743282383bf5099f4

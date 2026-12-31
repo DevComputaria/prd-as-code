@@ -1,0 +1,44 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-10-inc-I-base
+  title: RC16-art-10-inc-I-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "prestadora: responder por identificação, qualificação e perfil de risco de clientes"
+  modality: obligation
+  review:
+    status: pending
+    completeness: structured-draft
+    limitations:
+      - Responsabilidade da prestadora é distinta da evidência de eficácia do controle.
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-10-inc-I-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-10-inc-I
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: b41ac2b7023f15091148a8c2823cfdbb7718a23a516bdad02441ad1c1f929470
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-RESP-KYC
+      bindings:
+        prestadora: p
+links:
+  - relation: related-to
+    target: BR-RC16-R51

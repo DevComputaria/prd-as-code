@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Term
+metadata:
+  id: TERM-RC17-C-TIPO
+  title: Tipo institucional
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  definition: Tipo de instituição objeto de autorização de funcionamento.
+  designations:
+    - Tipo institucional
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/C-TIPO
+    revision: 68ef83008526d670380c155743282383bf5099f4

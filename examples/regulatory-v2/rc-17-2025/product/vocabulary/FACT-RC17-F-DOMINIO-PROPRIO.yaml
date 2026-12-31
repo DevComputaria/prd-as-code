@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-DOMINIO-PROPRIO
+  title: O domínio de internet é próprio da instituição.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: O domínio de internet é próprio da instituição.
+  roles:
+    - name: instituicao
+      conceptRef: TERM-RC17-C-INST
+    - name: dominio
+      conceptRef: TERM-RC17-C-DOMINIO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-DOMINIO-PROPRIO
+    revision: 68ef83008526d670380c155743282383bf5099f4

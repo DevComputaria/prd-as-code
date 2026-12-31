@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-SUGERE-OBJETO
+  title: O termo sugere atividade ou tipo institucional, literalmente ou por semelhança quando aplicável ao art. 3.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: O termo sugere atividade ou tipo institucional, literalmente ou por semelhança quando aplicável ao art. 3.
+  roles:
+    - name: termo
+      conceptRef: TERM-RC17-C-TERMO
+    - name: objeto
+      conceptRef: TERM-RC17-C-OBJETO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-SUGERE-OBJETO
+    revision: 68ef83008526d670380c155743282383bf5099f4

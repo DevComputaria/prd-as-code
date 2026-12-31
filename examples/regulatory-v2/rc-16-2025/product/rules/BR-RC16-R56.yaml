@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R56
+  title: Mapear requisitos de crédito
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que a prestadora cumpra regulacao de operacoes de credito, incluindo controles internos e gerenciamento de riscos, nos servicos do art. 4o, IV.
+links:
+- relation: related-to
+  target: BR-RC16-R12

@@ -1,0 +1,58 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-24-par-unico-base
+  title: RC16-art-24-par-unico-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "BCB: preceder decisão de manifestação prestadora parte no contrato"
+  modality: obligation
+  review:
+    status: pending
+    completeness: structured-draft
+    limitations:
+      - Representa sequência de manifestação; não valida o mérito da decisão supervisora.
+    questionRefs: []
+  applicability:
+    conditionText: decisão do art. 24
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-24-par-unico-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-24-par-unico
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: e9b8779d52c09fec3f31256bf81637e6e63361eba13f0af5b693418d3bbb15fa
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: d
+        conceptRef: TERM-RC16-C-DETERMINACAO-BCB
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+      - kind: forall
+        variable: c
+        conceptRef: TERM-RC16-C-CONTRATO
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-MANIFESTACAO-PRECEDE
+      bindings:
+        prestadora: p
+        decisao: d
+    when:
+      op: fact
+      factRef: FACT-RC16-F-DECISAO-PARTE-CONTRATO
+      bindings:
+        decisao: d
+        prestadora: p
+        contrato: c
+links:
+  - relation: related-to
+    target: BR-RC16-R80

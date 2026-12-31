@@ -1,0 +1,46 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-7-caput-base
+  title: RC16-art-7-caput-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "prestadora: implementar procedimentos mínimos"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - As dimensões mínimas são detalhadas nos incisos; a ordem temporal depende de evidência.
+      - O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.
+      - "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: antes da contratação e durante prestação."
+    questionRefs: []
+  applicability:
+    conditionText: antes da contratação e durante prestação
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-7-caput-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-7-caput
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 57d85aa875a0f622f42b55c527f1b475084ac34fd6cec9401894b48e2a388c2f
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: x
+        conceptRef: TERM-RC16-C-CONTRATO
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-PROCEDIMENTOS-PRE-DURANTE
+      bindings:
+        contrato: x
+links:
+  - relation: related-to
+    target: BR-RC16-R32

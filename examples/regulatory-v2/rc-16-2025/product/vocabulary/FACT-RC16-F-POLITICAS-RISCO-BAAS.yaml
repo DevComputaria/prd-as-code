@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-POLITICAS-RISCO-BAAS
+  title: políticas, estratégias e estruturas de riscos da instituição contêm regras e critérios de BaaS
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: políticas, estratégias e estruturas de riscos da instituição contêm regras e critérios de BaaS
+  roles:
+    - name: instituicao
+      conceptRef: TERM-RC16-C-INSTITUICAO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-POLITICAS-RISCO-BAAS
+    revision: 68ef83008526d670380c155743282383bf5099f4

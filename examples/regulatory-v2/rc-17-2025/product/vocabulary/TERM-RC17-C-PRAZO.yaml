@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Term
+metadata:
+  id: TERM-RC17-C-PRAZO
+  title: Prazo de adequação
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  definition: Prazo previsto no plano para que a instituição se adeque.
+  designations:
+    - Prazo de adequação
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/C-PRAZO
+    revision: 68ef83008526d670380c155743282383bf5099f4

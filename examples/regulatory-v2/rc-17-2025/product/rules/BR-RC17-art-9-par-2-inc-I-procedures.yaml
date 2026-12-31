@@ -1,0 +1,61 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-art-9-par-2-inc-I-procedures
+  title: RC17-art-9-par-2-inc-I-procedures
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "plano de adequação: compreender procedimentos a adotar"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Recorte de procedimentos; não substitui o conteúdo mínimo completo.
+      - "Ambiguidades pendentes: RC17-A-07."
+    questionRefs:
+      - Q-RC17-A07
+  applicability:
+    conditionText: com base na complexidade da adequação
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: decomposition-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17-art-9-par-2-inc-I-procedures
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52767#art-9-par-2-inc-I
+    snapshotSha256: c007bc4de5fba5a8153375b018201cb73c1e1ba382357070d9c69257a989cd9d
+    sourceTextSha256: 0b775aca590f30a4fe6ceab82c98ca8f4b2d506399209c5ab37a98a8a1bb9a41
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC17-C-PLANO
+      - kind: exists
+        variable: r
+        conceptRef: TERM-RC17-C-PROCEDIMENTO
+      - kind: exists
+        variable: c
+        conceptRef: TERM-RC17-C-COMPLEXIDADE
+    assertion:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC17-F-PLANO-PROCEDIMENTO
+          bindings:
+            plano: p
+            procedimento: r
+        - op: fact
+          factRef: FACT-RC17-F-PROCEDIMENTO-BASE
+          bindings:
+            plano: p
+            procedimento: r
+            complexidade: c
+links:
+  - relation: related-to
+    target: BR-RC17-R24

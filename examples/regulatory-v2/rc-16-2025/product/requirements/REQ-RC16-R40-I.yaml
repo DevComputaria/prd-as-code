@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R40-I
+  title: Cláusula I — Objeto contratual
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Registrar objeto do contrato e sua correspondência com serviços BaaS classificados.
+  acceptance:
+    - O trecho do objeto e o serviço associado são identificados; divergência de escopo exige revisão.
+    - Cláusula ausente ou inconclusiva fica pendente de revisão.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r40
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-8-inc-I
+  parentRef: REQ-RC16-R40
+  attributes:
+    classificationRationale: Define registro do objeto contratual e relacionamento ao escopo classificado, sem concluir elegibilidade do contrato.
+    domains: contratacao;escopo
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R40
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-I-base

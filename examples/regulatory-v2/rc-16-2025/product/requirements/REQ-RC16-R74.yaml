@@ -1,0 +1,37 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R74
+  title: Atualizar cadastro de tomadoras vigentes
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Manter lista atualizada de tomadoras com contratos vigentes e serviços, rastreando disponibilização ao BCB e publicação legível e visível no sítio da prestadora.
+  acceptance:
+    - Registrar identificação, serviços, estado contratual, versão e confirmação de disponibilização
+    - divergências entre cadastro, publicação e informação ao BCB são apontadas
+    - forma de envio segue regulamentação aplicável, não inferida.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r74
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-20-caput
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-20-inc-I
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-20-inc-II
+  attributes:
+    classificationRationale: Define cadastro atualizado de tomadoras vigentes e rastreamento de disponibilização ao BCB e publicação; não inventa formato de reporte.
+    domains: reporte;contratacao
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R74
+  - relation: governed-by
+    target: BR-RC16-art-20-caput-base
+  - relation: governed-by
+    target: BR-RC16-art-20-inc-I-base
+  - relation: governed-by
+    target: BR-RC16-art-20-inc-II-base

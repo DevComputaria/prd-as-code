@@ -1,0 +1,64 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-art-10-par-unico-base
+  title: RC17-art-10-par-unico-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "instituicao autorizada: alterar estatuto ou contrato social"
+  modality: permission
+  review:
+    status: pending
+    completeness: structured-draft
+    limitations:
+      - Permissão restrita à alteração exclusivamente para mudança do nome empresarial para adequação; não implica aprovação de alteração social mais ampla.
+    questionRefs: []
+  applicability:
+    conditionText: exclusivamente mudança de nome para adequação
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17-art-10-par-unico-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52767#art-10-par-unico
+    snapshotSha256: c007bc4de5fba5a8153375b018201cb73c1e1ba382357070d9c69257a989cd9d
+    sourceTextSha256: 90d1b10d30750b57fdfc6109f636720598ea85d250519c1863f549c5c08fde5b
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: permission
+    quantifiers:
+      - kind: forall
+        variable: i
+        conceptRef: TERM-RC17-C-INST
+      - kind: forall
+        variable: s
+        conceptRef: TERM-RC17-C-INSTRUMENTO
+      - kind: forall
+        variable: a
+        conceptRef: TERM-RC17-C-ALTERACAO
+    assertion:
+      op: fact
+      factRef: FACT-RC17-F-ALTERA-INSTRUMENTO
+      bindings:
+        instituicao: i
+        instrumento: s
+    when:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC17-F-INSTRUMENTO-INST
+          bindings:
+            instituicao: i
+            instrumento: s
+        - op: fact
+          factRef: FACT-RC17-F-ALTERACAO-SOCIAL-EXCLUSIVA
+          bindings:
+            instrumento: s
+            alteracao: a
+links:
+  - relation: related-to
+    target: BR-RC17-R32

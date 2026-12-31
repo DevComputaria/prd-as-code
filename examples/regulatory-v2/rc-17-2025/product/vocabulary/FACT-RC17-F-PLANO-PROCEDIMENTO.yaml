@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-PLANO-PROCEDIMENTO
+  title: O plano compreende procedimento a adotar.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: O plano compreende procedimento a adotar.
+  roles:
+    - name: plano
+      conceptRef: TERM-RC17-C-PLANO
+    - name: procedimento
+      conceptRef: TERM-RC17-C-PROCEDIMENTO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-PLANO-PROCEDIMENTO
+    revision: 68ef83008526d670380c155743282383bf5099f4

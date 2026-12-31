@@ -1,0 +1,33 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-23-inc-V-base
+  title: RC16-art-23-inc-V-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "BCB: adequar mecanismos do Cap. VII"
+  modality: permission
+  review:
+    status: pending
+    completeness: review-required
+    limitations:
+      - Sem formulação lógica tipada aprovada para este candidato; preservar escopo, condições, exceções e sujeito antes da formalização.
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-23-inc-V-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-23-inc-V
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: c923b594ae42f86238e6ab706f20c1b2934c850a026ca47d4afa3a53853e1662
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+links:
+  - relation: related-to
+    target: BR-RC16-R77

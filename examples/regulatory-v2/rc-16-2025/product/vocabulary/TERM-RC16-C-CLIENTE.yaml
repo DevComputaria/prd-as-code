@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Term
+metadata:
+  id: TERM-RC16-C-CLIENTE
+  title: cliente de BaaS
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  definition: Pessoa natural ou jurídica com relação contratual com a prestadora quanto a serviços do art. 4º e com a tomadora quanto a outros serviços.
+  designations:
+    - cliente de BaaS
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/C-CLIENTE
+    revision: 68ef83008526d670380c155743282383bf5099f4

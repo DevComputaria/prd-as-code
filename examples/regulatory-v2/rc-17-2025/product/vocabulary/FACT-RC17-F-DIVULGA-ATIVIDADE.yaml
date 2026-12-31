@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-DIVULGA-ATIVIDADE
+  title: A instituição faz constar claramente a atividade na sua apresentação ao público.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: A instituição faz constar claramente a atividade na sua apresentação ao público.
+  roles:
+    - name: instituicao
+      conceptRef: TERM-RC17-C-INST
+    - name: atividade
+      conceptRef: TERM-RC17-C-ATIVIDADE
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-DIVULGA-ATIVIDADE
+    revision: 68ef83008526d670380c155743282383bf5099f4

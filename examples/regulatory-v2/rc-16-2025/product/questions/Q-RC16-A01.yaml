@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC16-A01
+  title: Delimitacao entre BaaS e modelos excluidos no art. 3o, paragrafo unico
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como delimitar os modelos híbridos perante o rol não exaustivo?
+  blocking: true
+  suggestions:
+    - Avaliar o serviço e papel contratual caso a caso
+    - Usar classificação por modelo, com revisão de casos fronteiriços
+links:
+  - relation: related-to
+    target: BR-RC16-R07

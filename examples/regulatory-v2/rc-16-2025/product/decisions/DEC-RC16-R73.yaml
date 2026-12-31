@@ -1,0 +1,67 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-RC16-R73
+  title: 'Triagem: Identificar tipos vedados nos dois papéis'
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+  - name: tipoInstituicao
+    type: string
+    values:
+    - CONFEDERACAO_SERVICO_CENTRAIS_CREDITO
+    - ADMINISTRADORA_CONSORCIO
+    - OUTRO_TIPO_CONFIRMADO
+    - TIPO_INDETERMINADO
+  output:
+    name: resultado
+    type: string
+    values:
+    - VEDACAO_IDENTIFICADA
+    - SEM_VEDACAO_NESTE_RECORTE
+    - REVISAR_EVIDENCIA
+  rules:
+  - id: DROW-RC16-R73-01
+    when:
+      tipoInstituicao: CONFEDERACAO_SERVICO_CENTRAIS_CREDITO
+    then: VEDACAO_IDENTIFICADA
+  - id: DROW-RC16-R73-02
+    when:
+      tipoInstituicao: ADMINISTRADORA_CONSORCIO
+    then: VEDACAO_IDENTIFICADA
+  - id: DROW-RC16-R73-03
+    when:
+      tipoInstituicao: OUTRO_TIPO_CONFIRMADO
+    then: SEM_VEDACAO_NESTE_RECORTE
+  - id: DROW-RC16-R73-04
+    when:
+      tipoInstituicao: TIPO_INDETERMINADO
+    then: REVISAR_EVIDENCIA
+  cases:
+  - id: CASE-RC16-R73-01
+    scenario: SCN-RC16-R73-01
+    input:
+      tipoInstituicao: CONFEDERACAO_SERVICO_CENTRAIS_CREDITO
+    expected: VEDACAO_IDENTIFICADA
+  - id: CASE-RC16-R73-02
+    scenario: SCN-RC16-R73-02
+    input:
+      tipoInstituicao: ADMINISTRADORA_CONSORCIO
+    expected: VEDACAO_IDENTIFICADA
+  - id: CASE-RC16-R73-03
+    scenario: SCN-RC16-R73-03
+    input:
+      tipoInstituicao: OUTRO_TIPO_CONFIRMADO
+    expected: SEM_VEDACAO_NESTE_RECORTE
+  - id: CASE-RC16-R73-04
+    scenario: SCN-RC16-R73-04
+    input:
+      tipoInstituicao: TIPO_INDETERMINADO
+    expected: REVISAR_EVIDENCIA
+links:
+- relation: satisfies
+  target: REQ-RC16-R73
+- relation: governed-by
+  target: BR-RC16-R73

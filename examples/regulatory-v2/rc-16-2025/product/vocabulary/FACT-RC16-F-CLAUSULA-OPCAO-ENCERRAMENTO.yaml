@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-CLAUSULA-OPCAO-ENCERRAMENTO
+  title: contrato prevê opção de o cliente encerrar relacionamento, no que couber, com prestadora ou tomadora
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: contrato prevê opção de o cliente encerrar relacionamento, no que couber, com prestadora ou tomadora
+  roles:
+    - name: contrato
+      conceptRef: TERM-RC16-C-CONTRATO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-CLAUSULA-OPCAO-ENCERRAMENTO
+    revision: 68ef83008526d670380c155743282383bf5099f4

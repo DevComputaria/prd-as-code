@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R07
+  title: Separar modelos excluídos do BaaS
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E proibido classificar como BaaS os modelos listados no paragrafo unico do art. 3o (correspondente, nuvem/processamento, Open Finance, subcredenciador/rede).
+links:
+- relation: related-to
+  target: BR-RC16-R03

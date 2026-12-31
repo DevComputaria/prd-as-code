@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-VINCULO-INST
+  title: O vínculo de correspondente ou parceria foi firmado pela instituição.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: O vínculo de correspondente ou parceria foi firmado pela instituição.
+  roles:
+    - name: instituicao
+      conceptRef: TERM-RC17-C-INST
+    - name: vinculo
+      conceptRef: TERM-RC17-C-VINCULO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-VINCULO-INST
+    revision: 68ef83008526d670380c155743282383bf5099f4

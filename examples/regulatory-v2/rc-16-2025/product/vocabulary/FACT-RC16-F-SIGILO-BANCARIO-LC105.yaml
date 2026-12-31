@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-SIGILO-BANCARIO-LC105
+  title: prestadora observa dever de sigilo bancário da LC 105 ao prover tarefa acessória de crédito
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: prestadora observa dever de sigilo bancário da LC 105 ao prover tarefa acessória de crédito
+  roles:
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+    - name: tarefa
+      conceptRef: TERM-RC16-C-TAREFA-ACESSORIA
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-SIGILO-BANCARIO-LC105
+    revision: 68ef83008526d670380c155743282383bf5099f4

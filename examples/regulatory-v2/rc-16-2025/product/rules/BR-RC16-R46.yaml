@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R46
+  title: Registrar incidentes de segurança e ações
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que comunicacao de limitacoes inclua incidentes de violacao de seguranca de dados/informacoes e medidas de prevencao, mitigacao e solucao.
+links:
+- relation: related-to
+  target: BR-RC16-R40

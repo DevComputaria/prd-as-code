@@ -1,0 +1,54 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-4-par-1-inc-I-al-a-base
+  title: RC16-art-4-par-1-inc-I-al-a-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "prestadora: observar autorização concedida pelo BCB"
+  modality: obligation
+  review:
+    status: pending
+    completeness: structured-draft
+    limitations:
+      - Autorização efetiva depende de evidência regulatória vigente.
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-4-par-1-inc-I-al-a-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-4-par-1-inc-I-al-a
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 527e7dd2acdf800cf036dc74838b19ce13bf2076a28c0a61a502cdbbbe1b2cba
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+      - kind: forall
+        variable: s
+        conceptRef: TERM-RC16-C-SERVICO
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-AUTORIZACAO-SERVICO
+      bindings:
+        prestadora: p
+        servico: s
+    when:
+      op: fact
+      factRef: FACT-RC16-F-SERVICO-PRESTADORA
+      bindings:
+        prestadora: p
+        servico: s
+links:
+  - relation: related-to
+    target: BR-RC16-R14

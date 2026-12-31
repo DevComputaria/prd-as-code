@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-SERVICO-ROL-SEGMENTO
+  title: serviço integra o rol regulatório do segmento da prestadora
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: serviço integra o rol regulatório do segmento da prestadora
+  roles:
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+    - name: servico
+      conceptRef: TERM-RC16-C-SERVICO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-SERVICO-ROL-SEGMENTO
+    revision: 68ef83008526d670380c155743282383bf5099f4

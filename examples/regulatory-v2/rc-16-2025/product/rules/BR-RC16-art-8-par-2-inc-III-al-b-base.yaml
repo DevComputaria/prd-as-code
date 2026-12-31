@@ -1,0 +1,45 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-8-par-2-inc-III-al-b-base
+  title: RC16-art-8-par-2-inc-III-al-b-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "contrato BaaS: prever esclarecimentos procedimentos para portabilidade de crédito"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.
+      - "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: conforme interesse do cliente."
+    questionRefs: []
+  applicability:
+    conditionText: conforme interesse do cliente
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: contract-inclusion
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-8-par-2-inc-III-al-b-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-8-par-2-inc-III-al-b
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 2f464f3fb52d4f2cfb92bdee7899f50c737d91f2a2c7c619587f82b2d7fb6a4e
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: x
+        conceptRef: TERM-RC16-C-CONTRATO
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-CLAUSULA-INFO-PORTABILIDADE
+      bindings:
+        contrato: x
+links:
+  - relation: related-to
+    target: BR-RC16-R42

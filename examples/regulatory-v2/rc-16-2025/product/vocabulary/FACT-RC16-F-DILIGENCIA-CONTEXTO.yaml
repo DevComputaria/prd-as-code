@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-DILIGENCIA-CONTEXTO
+  title: avaliação corresponde à capacidade da tomadora no contrato sob responsabilidade da prestadora
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: avaliação corresponde à capacidade da tomadora no contrato sob responsabilidade da prestadora
+  roles:
+    - name: avaliacao
+      conceptRef: TERM-RC16-C-DILIGENCIA
+    - name: contrato
+      conceptRef: TERM-RC16-C-CONTRATO
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+    - name: tomadora
+      conceptRef: TERM-RC16-C-TOMADORA
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-DILIGENCIA-CONTEXTO
+    revision: 68ef83008526d670380c155743282383bf5099f4

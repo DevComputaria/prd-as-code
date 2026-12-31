@@ -1,0 +1,57 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-RC17-R12
+  title: Triagem de domínio em comunicação eletrônica
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+  - name: resultadoDominio
+    type: string
+    values:
+    - PROPRIO_CONFIRMADO
+    - DOMINIO_DIVERGENTE
+    - INCONCLUSIVO
+  output:
+    name: resultado
+    type: string
+    values:
+    - CONDICAO_DOCUMENTADA
+    - REVISAR_DIVERGENCIA
+    - REVISAR_EVIDENCIA
+  rules:
+  - id: DROW-RC17-R12-01
+    when:
+      resultadoDominio: PROPRIO_CONFIRMADO
+    then: CONDICAO_DOCUMENTADA
+  - id: DROW-RC17-R12-02
+    when:
+      resultadoDominio: DOMINIO_DIVERGENTE
+    then: REVISAR_DIVERGENCIA
+  - id: DROW-RC17-R12-03
+    when:
+      resultadoDominio: INCONCLUSIVO
+    then: REVISAR_EVIDENCIA
+  cases:
+  - id: CASE-RC17-R12-01
+    scenario: SCN-RC17-R12-01
+    input:
+      resultadoDominio: PROPRIO_CONFIRMADO
+    expected: CONDICAO_DOCUMENTADA
+  - id: CASE-RC17-R12-02
+    scenario: SCN-RC17-R12-02
+    input:
+      resultadoDominio: DOMINIO_DIVERGENTE
+    expected: REVISAR_DIVERGENCIA
+  - id: CASE-RC17-R12-03
+    scenario: SCN-RC17-R12-03
+    input:
+      resultadoDominio: INCONCLUSIVO
+    expected: REVISAR_EVIDENCIA
+links:
+- relation: satisfies
+  target: REQ-RC17-R12
+- relation: governed-by
+  target: BR-RC17-R12

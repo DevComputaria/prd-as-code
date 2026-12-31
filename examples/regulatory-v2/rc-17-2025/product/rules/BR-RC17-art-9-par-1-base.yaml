@@ -1,0 +1,56 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-art-9-par-1-base
+  title: RC17-art-9-par-1-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "instituicao autorizada: elaborar plano de adequação"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Exige determinação do desacordo, preserva as exceções §4 sem compor a dispensa de elaboração do plano.
+      - "Exceções a revisar no catálogo: art-9-par-4-inc-I, art-9-par-4-inc-II."
+    questionRefs: []
+  applicability:
+    conditionText: em desacordo com a resolução
+    conditionRefs: []
+    exceptionRefs:
+      - art-9-par-4-inc-I
+      - art-9-par-4-inc-II
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17-art-9-par-1-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52767#art-9-par-1
+    snapshotSha256: c007bc4de5fba5a8153375b018201cb73c1e1ba382357070d9c69257a989cd9d
+    sourceTextSha256: 6399498945e5c28d8f72e47d44508a80b6a75c7ae5d6315819e20daf5f79120f
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: i
+        conceptRef: TERM-RC17-C-INST
+      - kind: exists
+        variable: p
+        conceptRef: TERM-RC17-C-PLANO
+    assertion:
+      op: fact
+      factRef: FACT-RC17-F-ELABORA-PLANO
+      bindings:
+        instituicao: i
+        plano: p
+    when:
+      op: fact
+      factRef: FACT-RC17-F-DESACORDO
+      bindings:
+        instituicao: i
+links:
+  - relation: related-to
+    target: BR-RC17-R23

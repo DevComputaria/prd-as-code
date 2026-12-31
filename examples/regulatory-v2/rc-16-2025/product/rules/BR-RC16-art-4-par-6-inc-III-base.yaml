@@ -1,0 +1,57 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-4-par-6-inc-III-base
+  title: RC16-art-4-par-6-inc-III-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "instituicao: ofertar como BaaS serviços não previstos"
+  modality: prohibition
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - A classificação negativa do serviço deve ser demonstrada; não é ausência de cadastro.
+      - "Revisão obrigatória das ambiguidades de origem: RC16-A-02."
+    questionRefs:
+      - Q-RC16-A02
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-4-par-6-inc-III-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-4-par-6-inc-III
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: fb0dbbade5f7b675b8eed229265cc139ee3a948da74ce4b1eea9fb02573f1f09
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: prohibition
+    quantifiers:
+      - kind: forall
+        variable: i
+        conceptRef: TERM-RC16-C-INSTITUICAO
+      - kind: forall
+        variable: s
+        conceptRef: TERM-RC16-C-SERVICO
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-OFERTA-BAAS
+      bindings:
+        instituicao: i
+        servico: s
+    when:
+      op: not
+      operand:
+        op: fact
+        factRef: FACT-RC16-F-SERVICO-ESPECIFICADO
+        bindings:
+          servico: s
+links:
+  - relation: related-to
+    target: BR-RC16-R21

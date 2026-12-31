@@ -1,0 +1,49 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-13-caput-base
+  title: RC16-art-13-caput-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "instituicao autorizada: designar diretor responsável"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.
+    questionRefs: []
+  applicability:
+    conditionText: prestadora ou tomadora BaaS
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-13-caput-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-13-caput
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 8767b39495e40bdedf7d05c49be132cc627b4e1963da4a7732dfa31a68e849cf
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: i
+        conceptRef: TERM-RC16-C-INSTITUICAO
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-DIRETOR-DESIGNADO
+      bindings:
+        instituicao: i
+    when:
+      op: fact
+      factRef: FACT-RC16-F-INSTITUICAO-PAPEL-BAAS
+      bindings:
+        instituicao: i
+links:
+  - relation: related-to
+    target: BR-RC16-R57

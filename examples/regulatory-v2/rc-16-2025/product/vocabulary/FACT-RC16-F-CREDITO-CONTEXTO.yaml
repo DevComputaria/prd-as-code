@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-CREDITO-CONTEXTO
+  title: operação contratada com a prestadora corresponde ao serviço do cliente
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: operação contratada com a prestadora corresponde ao serviço do cliente
+  roles:
+    - name: operacao
+      conceptRef: TERM-RC16-C-OPERACAO-CREDITO
+    - name: servico
+      conceptRef: TERM-RC16-C-SERVICO
+    - name: cliente
+      conceptRef: TERM-RC16-C-CLIENTE
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-CREDITO-CONTEXTO
+    revision: 68ef83008526d670380c155743282383bf5099f4

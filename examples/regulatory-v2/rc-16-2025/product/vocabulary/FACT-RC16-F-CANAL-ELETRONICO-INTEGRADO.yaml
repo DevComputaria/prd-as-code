@@ -1,0 +1,20 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-CANAL-ELETRONICO-INTEGRADO
+  title: serviço usa canal eletrônico com integração de sistemas, plataformas, interfaces ou processos entre prestadora e tomadora
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: serviço usa canal eletrônico com integração de sistemas, plataformas, interfaces ou processos entre prestadora e tomadora
+  roles:
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+    - name: tomadora
+      conceptRef: TERM-RC16-C-TOMADORA
+    - name: servico
+      conceptRef: TERM-RC16-C-SERVICO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-CANAL-ELETRONICO-INTEGRADO
+    revision: 68ef83008526d670380c155743282383bf5099f4

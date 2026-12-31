@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R14
+  title: Conferir serviços autorizados na apresentação
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio fazer constar, na apresentacao ao publico e de forma clara, os servicos financeiros, de ativos virtuais, de consorcio ou de pagamento autorizados.
+links:
+- relation: related-to
+  target: TERM-RC17-APRESENTACAO

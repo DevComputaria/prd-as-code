@@ -1,0 +1,56 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-9-caput-security
+  title: RC16-art-9-caput-security
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "prestadora: garantir segurança de serviços"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - O predicado descreve a dimensão de responsabilidade; não define métrica ou critério suficiente para demonstrá-la.
+      - "Revisão obrigatória das ambiguidades de origem: RC16-A-12."
+    questionRefs:
+      - Q-RC16-A12
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: decomposition-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-9-caput-security
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-9-caput
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 32eddc58a71bfff2b5ae8d37543ed6880c0304027fd00f1303dbfc6ef61d4d03
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+      - kind: forall
+        variable: s
+        conceptRef: TERM-RC16-C-SERVICO
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-GARANTIA-SEGURANCA
+      bindings:
+        prestadora: p
+        servico: s
+    when:
+      op: fact
+      factRef: FACT-RC16-F-SERVICO-PRESTADORA
+      bindings:
+        prestadora: p
+        servico: s
+links:
+  - relation: related-to
+    target: BR-RC16-R49

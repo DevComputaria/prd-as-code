@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R57
+  title: Registrar diretor responsável
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Registrar designação de diretor responsável pela observância da resolução em cada instituição autorizada que atue como prestadora ou tomadora.
+  acceptance:
+    - Designação associa instituição, papel, diretor, documento e vigência
+    - ausência ou término da designação é apontado
+    - não confundir designação da prestadora com a da tomadora.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r57
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-13-caput
+  attributes:
+    classificationRationale: Define registrar designação, papel, documento e vigência do diretor responsável por instituição, distinguindo registro de validade jurídica.
+    domains: governanca;responsabilidades
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R57
+  - relation: governed-by
+    target: BR-RC16-art-13-caput-base

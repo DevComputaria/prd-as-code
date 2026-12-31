@@ -1,0 +1,73 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-21-inc-I-al-a-base
+  title: RC16-art-21-inc-I-al-a-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "instituicao: reter documentação dos procedimentos art. 7 §1"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Período mínimo e evento são metadados; apuração de data, retenções complementares e manutenção à disposição exigem revisão.
+      - "Revisão obrigatória das ambiguidades de origem: RC16-A-16."
+    questionRefs:
+      - Q-RC16-A16
+  applicability:
+    conditionText: mínimo 5 anos da extinção do contrato
+    conditionRefs: []
+    exceptionRefs: []
+  temporal:
+    - relation: minimum
+      amount: P5Y
+      event: Extinção do contrato associado à documentação de procedimentos do art. 7º §1º
+      date: null
+      evidenceFragment: art-21-inc-I-al-a
+      note: Cinco anos do inciso I; alínea a define o evento inicial.
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-21-inc-I-al-a-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-21-inc-I-al-a
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 4dc6df1ac0ad3c8d9b24eda3d54ce84f544ec14e2e1a58bbd2909389c90c0e6d
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: i
+        conceptRef: TERM-RC16-C-INSTITUICAO
+      - kind: forall
+        variable: d
+        conceptRef: TERM-RC16-C-DOCUMENTACAO-PROCEDIMENTOS
+      - kind: forall
+        variable: c
+        conceptRef: TERM-RC16-C-CONTRATO
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-DOC-RETIDO-5
+      bindings:
+        instituicao: i
+        documentacao: d
+        contrato: c
+    when:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-DOC-PROCEDIMENTOS-CONTRATO
+          bindings:
+            documentacao: d
+            contrato: c
+        - op: fact
+          factRef: FACT-RC16-F-INSTITUICAO-CONTRATO
+          bindings:
+            instituicao: i
+            contrato: c
+links:
+  - relation: related-to
+    target: BR-RC16-R75

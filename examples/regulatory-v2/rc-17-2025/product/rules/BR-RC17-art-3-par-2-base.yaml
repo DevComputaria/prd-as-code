@@ -1,0 +1,64 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-art-3-par-2-base
+  title: RC17-art-3-par-2-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "cooperativa de crédito e demais integrantes do sistema: utilizar termo identificador do sistema cooperativo na nomenclatura"
+  modality: permission
+  review:
+    status: pending
+    completeness: structured-draft
+    limitations:
+      - Filiação e identidade do sistema são condições factuais documentadas, não inferidas pelo nome.
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17-art-3-par-2-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52767#art-3-par-2
+    snapshotSha256: c007bc4de5fba5a8153375b018201cb73c1e1ba382357070d9c69257a989cd9d
+    sourceTextSha256: 67f5ea28df910ed72a9044e46c8361f785adc8885a3316a719ea2bb002bc224f
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: permission
+    quantifiers:
+      - kind: forall
+        variable: i
+        conceptRef: TERM-RC17-C-INST
+      - kind: forall
+        variable: s
+        conceptRef: TERM-RC17-C-SISTEMA
+      - kind: forall
+        variable: t
+        conceptRef: TERM-RC17-C-TERMO
+    assertion:
+      op: fact
+      factRef: FACT-RC17-F-NOMENCLATURA-TERMO
+      bindings:
+        instituicao: i
+        termo: t
+    when:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC17-F-MEMBRO-SISTEMA
+          bindings:
+            instituicao: i
+            sistema: s
+        - op: fact
+          factRef: FACT-RC17-F-TERMO-SISTEMA
+          bindings:
+            termo: t
+            sistema: s
+links:
+  - relation: related-to
+    target: BR-RC17-R06

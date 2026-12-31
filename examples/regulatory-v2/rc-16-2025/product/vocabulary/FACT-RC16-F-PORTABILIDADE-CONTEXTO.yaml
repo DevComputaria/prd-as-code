@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-PORTABILIDADE-CONTEXTO
+  title: pedido concerne operação de crédito originada nos termos do contrato conforme interesse do cliente
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: pedido concerne operação de crédito originada nos termos do contrato conforme interesse do cliente
+  roles:
+    - name: pedido
+      conceptRef: TERM-RC16-C-PORTABILIDADE
+    - name: contrato
+      conceptRef: TERM-RC16-C-CONTRATO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-PORTABILIDADE-CONTEXTO
+    revision: 68ef83008526d670380c155743282383bf5099f4

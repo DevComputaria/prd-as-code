@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R73
+  title: Identificar tipos vedados nos dois papéis
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: Registrar tipo institucional em ambos os papéis e sinalizar confederações de serviço constituídas por cooperativas centrais de crédito e administradoras de consórcio.
+  acceptance:
+    - A vedação é sinalizada seja prestadora ou tomadora
+    - tipo ou papel incerto não confirma elegibilidade
+    - outro tipo continua sujeito às demais condições.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r73
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-19-inc-II
+  attributes:
+    classificationRationale: Representa as vedações por tipo institucional nos papéis de prestadora e tomadora; tipo/papel incerto não confirma elegibilidade.
+    domains: escopo;contratacao
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R73
+  - relation: governed-by
+    target: BR-RC16-art-19-inc-II-base

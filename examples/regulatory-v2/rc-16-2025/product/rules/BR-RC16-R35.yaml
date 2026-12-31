@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R35
+  title: Versionar procedimentos e verificações
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio documentar e manter permanentemente atualizados os procedimentos do art. 7o, inclusive informacoes da verificacao.
+links:
+- relation: related-to
+  target: BR-RC16-R34

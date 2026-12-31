@@ -1,0 +1,31 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R25
+  title: Revisar finalidade de correspondente
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: Analisar o objeto da contratação para verificar se a tomadora atuará em nome da prestadora na forma de correspondente no país.
+  acceptance:
+    - Objeto com finalidade identificada de correspondente é marcado como impedimento a revisar
+    - relação BaaS não autoriza essa finalidade
+    - casos híbridos mantêm evidência e pendência A-04.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r25
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-6-inc-I
+  attributes:
+    classificationRationale: O objeto com finalidade de correspondente em nome da prestadora é impedimento a revisar, preservando a ambiguidade do enquadramento híbrido.
+    domains: contratacao
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R25
+  - relation: governed-by
+    target: BR-RC16-art-6-inc-I-base
+  - relation: related-to
+    target: Q-RC16-A04

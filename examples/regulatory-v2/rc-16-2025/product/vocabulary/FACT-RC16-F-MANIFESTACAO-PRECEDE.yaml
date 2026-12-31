@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-MANIFESTACAO-PRECEDE
+  title: manifestação da prestadora parte no contrato precede a decisão do BCB
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: manifestação da prestadora parte no contrato precede a decisão do BCB
+  roles:
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+    - name: decisao
+      conceptRef: TERM-RC16-C-DETERMINACAO-BCB
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-MANIFESTACAO-PRECEDE
+    revision: 68ef83008526d670380c155743282383bf5099f4

@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R70
+  title: Formalizar controle de qualidade e consequências
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio formalizar contratualmente os mecanismos do art. 18 e prever medidas por irregularidades, incluindo suspensao de servicos e encerramento antecipado em casos graves.
+links:
+- relation: related-to
+  target: BR-RC16-R69

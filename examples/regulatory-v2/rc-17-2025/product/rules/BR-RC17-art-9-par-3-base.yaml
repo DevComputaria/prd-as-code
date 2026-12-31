@@ -1,0 +1,61 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-art-9-par-3-base
+  title: RC17-art-9-par-3-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "prazo do plano: limitar duração máxima de um ano"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Limite expresso de um ano para o prazo previsto no plano, distinto do prazo de 120 dias de apresentação; sem fixar termo inicial não expresso.
+      - "Ambiguidades pendentes: RC17-A-13."
+    questionRefs:
+      - Q-RC17-A13
+  applicability:
+    conditionText: prazo do inciso I §2
+    conditionRefs: []
+    exceptionRefs: []
+  temporal:
+    - relation: maximum
+      amount: P1Y
+      event: Prazo previsto no plano referido no art. 9 §2 I.
+      date: null
+      evidenceFragment: art-9-par-3
+      note: Limite de duração de um ano; o dispositivo não fixa termo inicial específico para a contagem.
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17-art-9-par-3-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52767#art-9-par-3
+    snapshotSha256: c007bc4de5fba5a8153375b018201cb73c1e1ba382357070d9c69257a989cd9d
+    sourceTextSha256: e6785d08ba737351caf09c6337b12e54c6142e1b220a862e9bd3e3a776f17567
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC17-C-PLANO
+      - kind: forall
+        variable: z
+        conceptRef: TERM-RC17-C-PRAZO
+    assertion:
+      op: fact
+      factRef: FACT-RC17-F-PRAZO-ATE-ANO
+      bindings:
+        prazo: z
+    when:
+      op: fact
+      factRef: FACT-RC17-F-PLANO-PRAZO
+      bindings:
+        plano: p
+        prazo: z
+links:
+  - relation: related-to
+    target: BR-RC17-R26

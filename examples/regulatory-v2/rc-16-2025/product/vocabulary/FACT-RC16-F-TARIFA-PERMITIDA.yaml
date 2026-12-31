@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-TARIFA-PERMITIDA
+  title: tarifa aplicada é permitida na regulação vigente para instituições autorizadas no serviço
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: tarifa aplicada é permitida na regulação vigente para instituições autorizadas no serviço
+  roles:
+    - name: tarifa
+      conceptRef: TERM-RC16-C-TARIFA
+    - name: servico
+      conceptRef: TERM-RC16-C-SERVICO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-TARIFA-PERMITIDA
+    revision: 68ef83008526d670380c155743282383bf5099f4

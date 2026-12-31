@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Term
+metadata:
+  id: TERM-RC16-C-TOMADORA
+  title: entidade tomadora de BaaS
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  definition: Pessoa jurídica legalmente estabelecida no Brasil para cujos clientes são disponibilizados serviços do art. 4º nos termos de contrato com prestadora.
+  designations:
+    - entidade tomadora de BaaS
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/C-TOMADORA
+    revision: 68ef83008526d670380c155743282383bf5099f4

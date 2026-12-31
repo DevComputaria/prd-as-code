@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-CLAUSULA-INSUMOS-KYC
+  title: contrato prevê dever de a tomadora prover informações para identificação, qualificação, perfil de risco, fraude e PLD-FT sob responsabilidade da prestadora
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: contrato prevê dever de a tomadora prover informações para identificação, qualificação, perfil de risco, fraude e PLD-FT sob responsabilidade da prestadora
+  roles:
+    - name: contrato
+      conceptRef: TERM-RC16-C-CONTRATO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-CLAUSULA-INSUMOS-KYC
+    revision: 68ef83008526d670380c155743282383bf5099f4

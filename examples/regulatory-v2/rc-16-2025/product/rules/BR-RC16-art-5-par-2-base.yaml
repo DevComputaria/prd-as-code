@@ -1,0 +1,45 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-5-par-2-base
+  title: RC16-art-5-par-2-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "conselho de administração ou diretoria: aprovar políticas, estratégias e estruturas"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Órgão competente e inexistência de conselho são fatos externos; a disjunção é condicional, não escolha livre.
+      - "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: diretoria quando inexistir conselho."
+    questionRefs: []
+  applicability:
+    conditionText: diretoria quando inexistir conselho
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-5-par-2-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-5-par-2
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: ac3c4454e2724632460593ad5e5292779a75dd84371d6dd06b8139c96e09297e
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: x
+        conceptRef: TERM-RC16-C-INSTITUICAO
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-APROVACAO-ORGAO
+      bindings:
+        instituicao: x
+links:
+  - relation: related-to
+    target: BR-RC16-R24

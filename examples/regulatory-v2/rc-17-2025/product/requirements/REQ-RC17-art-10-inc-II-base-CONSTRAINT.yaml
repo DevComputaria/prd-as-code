@@ -1,0 +1,33 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-art-10-inc-II-base-CONSTRAINT
+  title: A alteração de nome empresarial que seja a única adequação necessária deve ser comunicada ao BCB em até 90 dias após sua efetivação.
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: A alteração de nome empresarial que seja a única adequação necessária deve ser comunicada ao BCB em até 90 dias após sua efetivação.
+  acceptance:
+    - Registrar evidência de efetivação e comunicação, revisão de aplicabilidade e avaliação do prazo a partir da efetivação.
+  attributes:
+    classificationRationale: Restrição explícita do serviço ou processo regulado, não prazo de execução do catálogo.
+    domains: reporte
+    projectionVersion: regulatory-v2
+    target: regulated-service-or-process
+  externalRefs:
+    - system: bacen-navigator
+      identifier: 2025/normativos_52767#art-10-inc-II
+    - system: lexflow
+      identifier: bcb-rc-17-r31
+    - system: lexflow-candidate
+      identifier: RC17-art-10-inc-II-base
+links:
+  - relation: governed-by
+    target: BR-RC17-art-10-inc-II-base
+  - relation: related-to
+    target: REQ-RC17-R31
+  - relation: related-to
+    target: Q-RC17-A08
+  - relation: related-to
+    target: Q-RC17-A13

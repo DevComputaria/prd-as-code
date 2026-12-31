@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-CLAUSULA-VEDACAO-VALORES
+  title: contrato prevê vedação à tomadora de pagamentos, recebimentos e depósitos em conta própria de valores relacionados a serviços da prestadora ao cliente
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: contrato prevê vedação à tomadora de pagamentos, recebimentos e depósitos em conta própria de valores relacionados a serviços da prestadora ao cliente
+  roles:
+    - name: contrato
+      conceptRef: TERM-RC16-C-CONTRATO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-CLAUSULA-VEDACAO-VALORES
+    revision: 68ef83008526d670380c155743282383bf5099f4

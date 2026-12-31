@@ -1,0 +1,20 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-CLIENTE-DEVEDOR
+  title: cliente é devedor da operação de crédito contratada com a prestadora
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: cliente é devedor da operação de crédito contratada com a prestadora
+  roles:
+    - name: cliente
+      conceptRef: TERM-RC16-C-CLIENTE
+    - name: operacao
+      conceptRef: TERM-RC16-C-OPERACAO-CREDITO
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-CLIENTE-DEVEDOR
+    revision: 68ef83008526d670380c155743282383bf5099f4

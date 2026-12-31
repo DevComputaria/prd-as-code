@@ -1,0 +1,37 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R12
+  title: Rastrear domínio próprio em e-mails e hiperlinks
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O produto deve inventariar os e-mails e hiperlinks usados na apresentação pública e nas comunicações eletrônicas com clientes e usuários, registrando os domínios observados e evidências de domínio próprio.
+  acceptance:
+    - O inventário abrange e-mails, links e canais eletrônicos ou aplicativos de mensagens conhecidos, com versão e domínio observado.
+    - Domínio em desacordo segundo avaliação documentada gera condição não atendida no recorte.
+    - Redirecionamentos, encurtadores, subdomínios de terceiros, domínio compartilhado ou evidência insuficiente permanecem sob revisão, sem inferir propriedade.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-17-r12
+    - system: bacen-navigator
+      identifier: 2025/normativos_52767#art-6-caput
+  attributes:
+    classificationRationale: Inventariar e-mails, links e domínios e registrar evidências de domínio próprio é comportamento funcional; o texto não exige uma tecnologia específica de domínio.
+    domains: dominio;apresentacao
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC17-R12
+  - relation: governed-by
+    target: BR-RC17-art-6-caput-base
+  - relation: governed-by
+    target: BR-RC17-art-6-caput-email
+  - relation: governed-by
+    target: BR-RC17-art-6-caput-link
+  - relation: related-to
+    target: Q-RC17-A03
+  - relation: related-to
+    target: Q-RC17-A04

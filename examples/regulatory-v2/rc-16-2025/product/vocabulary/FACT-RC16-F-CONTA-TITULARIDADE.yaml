@@ -1,0 +1,20 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-CONTA-TITULARIDADE
+  title: conta é de titularidade do cliente na prestadora
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: conta é de titularidade do cliente na prestadora
+  roles:
+    - name: conta
+      conceptRef: TERM-RC16-C-CONTA
+    - name: cliente
+      conceptRef: TERM-RC16-C-CLIENTE
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-CONTA-TITULARIDADE
+    revision: 68ef83008526d670380c155743282383bf5099f4

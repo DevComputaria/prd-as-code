@@ -1,0 +1,34 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-24-inc-I-base
+  title: RC16-art-24-inc-I-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "BCB: vetar ou restringir contratação e fixar prazo de adequação"
+  modality: permission
+  review:
+    status: pending
+    completeness: review-required
+    limitations:
+      - Sem formulação lógica tipada aprovada para este candidato; preservar escopo, condições, exceções e sujeito antes da formalização.
+    questionRefs:
+      - Q-RC16-A10
+  applicability:
+    conditionText: inobservância da norma e referência textual à limitação da atuação do BCB; composição a revisar
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-24-inc-I-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-24-inc-I
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 97e608548343f11b076dff19841e541a7d3ee81189f61d0005e0eed602884117
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+links:
+  - relation: related-to
+    target: BR-RC16-R79

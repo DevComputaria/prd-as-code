@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R52
+  title: Registrar tarefas acessórias delegadas
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E permitido a prestadora valer-se da tomadora para tarefas acessorias, sem prejuizo das responsabilidades da prestadora.
+links:
+- relation: related-to
+  target: BR-RC16-R51

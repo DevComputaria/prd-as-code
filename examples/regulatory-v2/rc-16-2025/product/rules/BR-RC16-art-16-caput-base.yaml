@@ -1,0 +1,54 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-16-caput-base
+  title: RC16-art-16-caput-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "prestadora: atender demandas de seus clientes"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.
+    questionRefs: []
+  applicability:
+    conditionText: serviços art. 4
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-16-caput-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-16-caput
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 0dc85897d52f725053c373bc5dd895b19b2d4fb915620779bcea5207573d7c4a
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+      - kind: forall
+        variable: d
+        conceptRef: TERM-RC16-C-DEMANDA
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-RESP-DEMANDA
+      bindings:
+        prestadora: p
+        demanda: d
+    when:
+      op: fact
+      factRef: FACT-RC16-F-DEMANDA-CONTEXTO
+      bindings:
+        demanda: d
+        prestadora: p
+links:
+  - relation: related-to
+    target: BR-RC16-R65

@@ -1,0 +1,66 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-art-2-caput-base
+  title: RC17-art-2-caput-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "instituicao autorizada: utilizar termos no nome empresarial com referência clara ao objeto da autorização"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - A clareza e a correspondência com o objeto da autorização exigem interpretação; não define medida ou algoritmo.
+      - "Ambiguidades pendentes: RC17-A-01."
+    questionRefs:
+      - Q-RC17-A01
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17-art-2-caput-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52767#art-2-caput
+    snapshotSha256: c007bc4de5fba5a8153375b018201cb73c1e1ba382357070d9c69257a989cd9d
+    sourceTextSha256: 47e59fe5ed87359e7423d0c2d98a123e59f6e2ae47804e4e8f1e44f2ddd7d567
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: i
+        conceptRef: TERM-RC17-C-INST
+      - kind: forall
+        variable: a
+        conceptRef: TERM-RC17-C-AUTORIZACAO
+      - kind: exists
+        variable: t
+        conceptRef: TERM-RC17-C-TERMO
+    assertion:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC17-F-NOME-TERMO
+          bindings:
+            instituicao: i
+            termo: t
+        - op: fact
+          factRef: FACT-RC17-F-REFERENCIA-CLARA
+          bindings:
+            termo: t
+            autorizacao: a
+    when:
+      op: fact
+      factRef: FACT-RC17-F-CONCEDIDA
+      bindings:
+        instituicao: i
+        autorizacao: a
+links:
+  - relation: related-to
+    target: BR-RC17-R02

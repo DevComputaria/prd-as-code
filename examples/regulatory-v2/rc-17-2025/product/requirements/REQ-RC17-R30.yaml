@@ -1,0 +1,31 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R30
+  title: Acompanhar mudança exclusiva de nome no prazo
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O produto deve acompanhar a efetivação da mudança do nome empresarial quando ela for a única adequação necessária, com prazo de um ano contado da data de entrada em vigor.
+  acceptance:
+    - O registro documenta o enquadramento em alteração exclusiva e o marco de vigência.
+    - A mudança efetivada tem evidência e data próprias, distintas da abertura do processo.
+    - Prazo avaliado como vencido sem efetivação gera alerta; ausência de evidência mantém pendência.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-17-r30
+    - system: bacen-navigator
+      identifier: 2025/normativos_52767#art-10-inc-I
+  attributes:
+    classificationRationale: Acompanhar a efetivação da mudança exclusiva de nome e a avaliação do prazo anual é função de gestão de adequação.
+    domains: adequacao;nomenclatura;vigencia
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC17-R30
+  - relation: governed-by
+    target: BR-RC17-art-10-inc-I-base
+  - relation: related-to
+    target: Q-RC17-A13

@@ -1,0 +1,62 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-21-inc-I-al-b-base
+  title: RC16-art-21-inc-I-al-b-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "instituicao: reter contratos art. 8"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Período mínimo a partir da extinção; não autoriza descarte automático.
+      - "Revisão obrigatória das ambiguidades de origem: RC16-A-16."
+    questionRefs:
+      - Q-RC16-A16
+  applicability:
+    conditionText: mínimo 5 anos da extinção do contrato
+    conditionRefs: []
+    exceptionRefs: []
+  temporal:
+    - relation: minimum
+      amount: P5Y
+      event: Extinção do contrato do art. 8º
+      date: null
+      evidenceFragment: art-21-inc-I-al-b
+      note: Cinco anos do inciso I; alínea b define o evento inicial.
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-21-inc-I-al-b-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-21-inc-I-al-b
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: addcaa02452de81a35683c2571430498bb098b57aabee8b7b6f5e85f246af6ac
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: i
+        conceptRef: TERM-RC16-C-INSTITUICAO
+      - kind: forall
+        variable: c
+        conceptRef: TERM-RC16-C-CONTRATO
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-CONTRATO-RETIDO-5
+      bindings:
+        instituicao: i
+        contrato: c
+    when:
+      op: fact
+      factRef: FACT-RC16-F-INSTITUICAO-CONTRATO
+      bindings:
+        instituicao: i
+        contrato: c
+links:
+  - relation: related-to
+    target: BR-RC16-R75

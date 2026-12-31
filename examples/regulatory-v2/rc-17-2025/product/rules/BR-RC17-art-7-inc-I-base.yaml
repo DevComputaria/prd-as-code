@@ -1,0 +1,57 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-art-7-inc-I-base
+  title: RC17-art-7-inc-I-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "instituicao autorizada: informar atividades específicas autorizadas"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Herda a exigência de clareza e a extensão a correspondentes/parcerias no parágrafo único; cobertura não comprovada.
+      - "Ambiguidades pendentes: RC17-A-01, RC17-A-04."
+    questionRefs:
+      - Q-RC17-A01
+      - Q-RC17-A04
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17-art-7-inc-I-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52767#art-7-inc-I
+    snapshotSha256: c007bc4de5fba5a8153375b018201cb73c1e1ba382357070d9c69257a989cd9d
+    sourceTextSha256: 5bdc522114ee4630d376fea6ce14cccfbccf245acb20a0b64ec1e92aec5c860b
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: i
+        conceptRef: TERM-RC17-C-INST
+      - kind: forall
+        variable: a
+        conceptRef: TERM-RC17-C-ATIVIDADE
+    assertion:
+      op: fact
+      factRef: FACT-RC17-F-DIVULGA-ATIVIDADE
+      bindings:
+        instituicao: i
+        atividade: a
+    when:
+      op: fact
+      factRef: FACT-RC17-F-ATIVIDADE-AUTORIZADA
+      bindings:
+        instituicao: i
+        atividade: a
+links:
+  - relation: related-to
+    target: BR-RC17-R13

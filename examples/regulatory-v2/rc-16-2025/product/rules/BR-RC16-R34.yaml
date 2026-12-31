@@ -1,0 +1,14 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R34
+  title: Avaliar capacidade da tomadora
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio verificar capacidade da tomadora para assegurar conformidade contratual, transparencia de transferencia de dados, seguranca da informacao, aderencia a certificacoes, acesso a relatorios independentes, recursos de monitoramento, controles de dados pessoais e capacidade financeira/tecnica.
+links:
+- relation: related-to
+  target: BR-RC16-R39
+- relation: related-to
+  target: BR-RC16-R77

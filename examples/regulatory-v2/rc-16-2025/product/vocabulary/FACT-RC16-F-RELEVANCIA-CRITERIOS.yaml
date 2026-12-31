@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-RELEVANCIA-CRITERIOS
+  title: parâmetros de relevância de terceirização são contemplados nos critérios de contratação do art. 5º
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: parâmetros de relevância de terceirização são contemplados nos critérios de contratação do art. 5º
+  roles:
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-RELEVANCIA-CRITERIOS
+    revision: 68ef83008526d670380c155743282383bf5099f4

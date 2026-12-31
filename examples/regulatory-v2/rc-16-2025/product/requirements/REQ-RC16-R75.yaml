@@ -1,0 +1,47 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R75
+  title: Controlar retenção de documentação e registros
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: Classificar evidências de procedimentos e contratos para retenção mínima de cinco anos a partir da extinção; classificar registros dos mecanismos do Capítulo VII para mínimo de dez anos a partir de cada aplicação.
+  acceptance:
+    - Guardar classe do documento e evento inicial comprovável em cada registro
+    - impedir conclusão prematura de expiração se data/extinção/aplicação estiver ausente
+    - distinguir prazo mínimo de autorização automática de exclusão e respeitar retenções adicionais.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r75
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-21-caput
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-21-inc-I
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-21-inc-I-al-a
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-21-inc-I-al-b
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-21-inc-II
+  attributes:
+    classificationRationale: Preserva os mínimos distintos de cinco e dez anos e seus eventos iniciais, sem converter vencimento mínimo em autorização de descarte.
+    domains: retencao;auditoria
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R75
+  - relation: governed-by
+    target: BR-RC16-art-21-caput-base
+  - relation: governed-by
+    target: BR-RC16-art-21-inc-I-base
+  - relation: governed-by
+    target: BR-RC16-art-21-inc-I-al-a-base
+  - relation: governed-by
+    target: BR-RC16-art-21-inc-I-al-b-base
+  - relation: governed-by
+    target: BR-RC16-art-21-inc-II-base
+  - relation: related-to
+    target: Q-RC16-A16

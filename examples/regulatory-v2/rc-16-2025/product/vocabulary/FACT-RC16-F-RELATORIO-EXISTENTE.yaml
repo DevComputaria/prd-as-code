@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-RELATORIO-EXISTENTE
+  title: existem relatórios independentes relativos a procedimentos e controles da tomadora
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: existem relatórios independentes relativos a procedimentos e controles da tomadora
+  roles:
+    - name: tomadora
+      conceptRef: TERM-RC16-C-TOMADORA
+    - name: avaliacao
+      conceptRef: TERM-RC16-C-DILIGENCIA
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-RELATORIO-EXISTENTE
+    revision: 68ef83008526d670380c155743282383bf5099f4

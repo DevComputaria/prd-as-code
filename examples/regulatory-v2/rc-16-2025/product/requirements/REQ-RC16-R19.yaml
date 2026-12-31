@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R19
+  title: Verificar devedor de crédito
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: Relacionar a operação de crédito contratada com a prestadora ao cliente devedor e preservar a evidência desse vínculo.
+  acceptance:
+    - Cliente confirmado como devedor registra a condição analisada
+    - divergência é apontada
+    - identidade ou relação contratual não comprovada requer revisão.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r19
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-4-par-5
+  attributes:
+    classificationRationale: A identidade do cliente devedor é condição da operação de crédito nesse recorte, não um critério suficiente de elegibilidade de crédito.
+    domains: escopo;credito;identidade
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R19
+  - relation: governed-by
+    target: BR-RC16-art-4-par-5-base

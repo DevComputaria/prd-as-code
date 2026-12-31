@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-BAIXA-OU-ADOTA-ATO
+  title: O BCB baixa norma ou adota medida necessária à execução da RC 17.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: O BCB baixa norma ou adota medida necessária à execução da RC 17.
+  roles:
+    - name: autoridade
+      conceptRef: TERM-RC17-C-BCB
+    - name: ato
+      conceptRef: TERM-RC17-C-ATO-EXECUCAO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-BAIXA-OU-ADOTA-ATO
+    revision: 68ef83008526d670380c155743282383bf5099f4

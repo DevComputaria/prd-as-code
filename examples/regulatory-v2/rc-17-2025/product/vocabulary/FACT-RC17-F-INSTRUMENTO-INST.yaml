@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-INSTRUMENTO-INST
+  title: O estatuto ou contrato social é o instrumento da instituição.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: O estatuto ou contrato social é o instrumento da instituição.
+  roles:
+    - name: instituicao
+      conceptRef: TERM-RC17-C-INST
+    - name: instrumento
+      conceptRef: TERM-RC17-C-INSTRUMENTO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-INSTRUMENTO-INST
+    revision: 68ef83008526d670380c155743282383bf5099f4

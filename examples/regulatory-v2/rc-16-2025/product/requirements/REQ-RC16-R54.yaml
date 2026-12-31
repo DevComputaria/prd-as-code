@@ -1,0 +1,35 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R54
+  title: Proibir acesso ou fornecimento de dados SCR
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: No contexto de tarefas acessórias de crédito, controlar e registrar a ausência de acesso da tomadora ao SCR e de fornecimento de informações provenientes do SCR, observando sigilo bancário.
+  acceptance:
+    - Acesso ou fornecimento identificados são sinalizados como vedação no recorte
+    - evidência suficiente de ausência registra somente a condição analisada
+    - origem dos dados ou permissões incertas exigem revisão.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r54
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-10-par-3
+  attributes:
+    classificationRationale: Conserva a vedação específica de acesso ou fornecimento de informações do SCR à tomadora no contexto acessório de crédito, sem presumir ausência pela falta de evidência.
+    domains: seguranca;credito;privacidade
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R54
+  - relation: governed-by
+    target: BR-RC16-art-10-par-3-base
+  - relation: governed-by
+    target: BR-RC16-art-10-par-3-secrecy
+  - relation: governed-by
+    target: BR-RC16-art-10-par-3-scr-access
+  - relation: governed-by
+    target: BR-RC16-art-10-par-3-scr-data

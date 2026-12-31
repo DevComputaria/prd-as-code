@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-TAREFA-CREDITO
+  title: tarefa acessória se refere à oferta, contratação, administração ou cobrança de operações de crédito do art. 4º, IV
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: tarefa acessória se refere à oferta, contratação, administração ou cobrança de operações de crédito do art. 4º, IV
+  roles:
+    - name: tarefa
+      conceptRef: TERM-RC16-C-TAREFA-ACESSORIA
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-TAREFA-CREDITO
+    revision: 68ef83008526d670380c155743282383bf5099f4

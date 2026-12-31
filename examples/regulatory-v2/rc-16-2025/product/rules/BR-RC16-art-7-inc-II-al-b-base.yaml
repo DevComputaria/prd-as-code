@@ -1,0 +1,65 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-7-inc-II-al-b-base
+  title: RC16-art-7-inc-II-al-b-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "prestadora: verificar capacidade acesso a informações sobre efetividade da transferência de dados"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Profundidade, evidência e suficiência da verificação são critérios externos e pendentes; não presume que a capacidade foi demonstrada.
+      - "Revisão obrigatória das ambiguidades de origem: RC16-A-06."
+    questionRefs:
+      - Q-RC16-A06
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-7-inc-II-al-b-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-7-inc-II-al-b
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 860432ace04a7ec33540bd56c2ab8663035762784339e5483b1030e48f8f78e5
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: a
+        conceptRef: TERM-RC16-C-DILIGENCIA
+      - kind: forall
+        variable: c
+        conceptRef: TERM-RC16-C-CONTRATO
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+      - kind: forall
+        variable: t
+        conceptRef: TERM-RC16-C-TOMADORA
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-DIL-TRANSFERENCIA-DADOS
+      bindings:
+        prestadora: p
+        tomadora: t
+        avaliacao: a
+    when:
+      op: fact
+      factRef: FACT-RC16-F-DILIGENCIA-CONTEXTO
+      bindings:
+        avaliacao: a
+        contrato: c
+        prestadora: p
+        tomadora: t
+links:
+  - relation: related-to
+    target: BR-RC16-R34

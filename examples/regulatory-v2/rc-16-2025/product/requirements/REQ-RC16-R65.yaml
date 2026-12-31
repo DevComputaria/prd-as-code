@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R65
+  title: Acompanhar demandas do cliente
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Vincular demandas relativas aos serviços do art. 4º à prestadora responsável, com histórico de atendimento e resolução.
+  acceptance:
+    - Demanda registra cliente, serviço, responsável e andamento
+    - encaminhamento à tomadora não elimina a responsabilidade da prestadora
+    - fechamento requer registro do resultado.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r65
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-16-caput
+  attributes:
+    classificationRationale: Define acompanhamento da demanda do cliente, prestadora responsável, histórico e resolução, preservando responsabilidade diante de encaminhamento.
+    domains: atendimento;responsabilidades
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R65
+  - relation: governed-by
+    target: BR-RC16-art-16-caput-base

@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R55
+  title: Registrar mecanismos de cooperação
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Mapear mecanismos que suportam cooperação da tomadora nos procedimentos e controles da prestadora previstos no art. 10.
+  acceptance:
+    - Relacionar mecanismo a política e controle
+    - registrar exercício ou falha de cooperação
+    - não presumir aderência a partir de cláusula genérica.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r55
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-11-caput
+  attributes:
+    classificationRationale: Define mapear mecanismos e registros de exercício da cooperação da tomadora, sem supor aderência por cláusula genérica.
+    domains: responsabilidades
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R55
+  - relation: governed-by
+    target: BR-RC16-art-11-caput-base

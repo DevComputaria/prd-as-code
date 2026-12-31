@@ -1,0 +1,259 @@
+{
+  "REQ-RC17-R02": {
+    "category": "functional",
+    "rationale": "Relacionar nome empresarial e autorização e registrar avaliação de clareza é comportamento observável do produto; clareza normativa não foi convertida em métrica de qualidade.",
+    "domains": [
+      "nomenclatura"
+    ]
+  },
+  "REQ-RC17-R03": {
+    "category": "functional",
+    "rationale": "Registrar avaliação e encaminhar indícios ou insuficiência à revisão é função de triagem; não autorizar publicação é limite desse resultado, não requisito de qualidade separado.",
+    "domains": [
+      "nomenclatura"
+    ]
+  },
+  "REQ-RC17-R04": {
+    "category": "functional",
+    "rationale": "Cadastrar evidência de filiação e avaliação do tipo institucional apresentado ao cliente é função de revisão de nomenclatura contextualizada.",
+    "domains": [
+      "nomenclatura",
+      "apresentacao"
+    ]
+  },
+  "REQ-RC17-R05": {
+    "category": "functional",
+    "rationale": "Cruzar termos, composição do conglomerado e evidências de autorização descreve função de análise; não altera o caráter proibitivo da regra de origem.",
+    "domains": [
+      "nomenclatura"
+    ]
+  },
+  "REQ-RC17-R06": {
+    "category": "functional",
+    "rationale": "Registrar termo identificador e comprovação de filiação ao sistema cooperativo é funcionalidade de documentação da hipótese de permissão, não obrigação de usar o termo.",
+    "domains": [
+      "nomenclatura"
+    ]
+  },
+  "REQ-RC17-R07": {
+    "category": "functional",
+    "rationale": "Inventariar peças públicas, vincular identificação ao tipo autorizado e registrar revisão humana são operações do produto; não definem limiar técnico de clareza.",
+    "domains": [
+      "apresentacao"
+    ]
+  },
+  "REQ-RC17-R08": {
+    "category": "functional",
+    "rationale": "Preservar material de apresentação e encaminhar termos sugestivos para análise com exceções é fluxo de triagem, não proibição técnica automática de publicação.",
+    "domains": [
+      "apresentacao"
+    ]
+  },
+  "REQ-RC17-R09": {
+    "category": "functional",
+    "rationale": "Documentar uso público e vincular instituição referida, autorização e composição do conglomerado é funcionalidade de registro de hipótese de permissão.",
+    "domains": [
+      "apresentacao"
+    ]
+  },
+  "REQ-RC17-R10": {
+    "category": "functional",
+    "rationale": "Identificar o conglomerado como agente da apresentação e relacionar termos às instituições integrantes é função de documentação, não obrigação de apresentação.",
+    "domains": [
+      "apresentacao"
+    ]
+  },
+  "REQ-RC17-R11": {
+    "category": "functional",
+    "rationale": "Registrar termo de identificação do sistema cooperativo na apresentação e evidências de filiação é função de registro e revisão de aplicabilidade.",
+    "domains": [
+      "apresentacao"
+    ]
+  },
+  "REQ-RC17-R12": {
+    "category": "functional",
+    "rationale": "Inventariar e-mails, links e domínios e registrar evidências de domínio próprio é comportamento funcional; o texto não exige uma tecnologia específica de domínio.",
+    "domains": [
+      "dominio",
+      "apresentacao"
+    ]
+  },
+  "REQ-RC17-R13": {
+    "category": "functional",
+    "rationale": "Comparar atividades autorizadas com divulgação, apontar lacunas e registrar revisão de clareza são funções verificáveis do produto.",
+    "domains": [
+      "apresentacao"
+    ]
+  },
+  "REQ-RC17-R14": {
+    "category": "functional",
+    "rationale": "Relacionar serviços autorizados a conteúdos publicados e identificar divergências é função de comparação de divulgação.",
+    "domains": [
+      "apresentacao"
+    ]
+  },
+  "REQ-RC17-R15": {
+    "category": "functional",
+    "rationale": "Determinar aplicabilidade da filiação com evidência e conferir sua divulgação é função de avaliação contextual.",
+    "domains": [
+      "apresentacao"
+    ]
+  },
+  "REQ-RC17-R16": {
+    "category": "functional",
+    "rationale": "Associar conteúdo público de terceiros ao contrato e aos incisos aplicáveis é rastreamento funcional de cobertura.",
+    "domains": [
+      "apresentacao",
+      "contratacao"
+    ]
+  },
+  "REQ-RC17-R17": {
+    "category": "functional",
+    "rationale": "Identificar entidade abrangida e encaminhar indício em sua nomenclatura à revisão é função de análise contratual, sem concluir incidência automaticamente.",
+    "domains": [
+      "contratacao",
+      "nomenclatura"
+    ]
+  },
+  "REQ-RC17-R18": {
+    "category": "functional",
+    "rationale": "Registrar condição da entidade contratada ou parceira nas peças públicas e encaminhar dúvidas é função de análise contratual e apresentação.",
+    "domains": [
+      "contratacao",
+      "apresentacao"
+    ]
+  },
+  "REQ-RC17-R19": {
+    "category": "functional",
+    "rationale": "Identificar vínculos anteriores, acompanhar medidas e alertar prazo documentado são funções de fluxo contratual; um ano é janela normativa acompanhada, não latência de software.",
+    "domains": [
+      "contratacao",
+      "adequacao",
+      "vigencia"
+    ]
+  },
+  "REQ-RC17-R20": {
+    "category": "functional",
+    "rationale": "Registrar análise da hipótese de exceção, entidade e fundamento legal é função de documentação, não imposição de contrato ou confirmação automática da exceção.",
+    "domains": [
+      "contratacao"
+    ]
+  },
+  "REQ-RC17-R21": {
+    "category": "functional",
+    "rationale": "Documentar objeto e função do serviço acessório para avaliação de exceção é função de classificação assistida, sem tornar rol exemplificativo exaustivo.",
+    "domains": [
+      "contratacao"
+    ]
+  },
+  "REQ-RC17-R22": {
+    "category": "functional",
+    "rationale": "Relacionar dispositivos, aplicabilidade, evidências e resultado de avaliação de aderência é função de governança do produto, sem certificação automática.",
+    "domains": [
+      "adequacao"
+    ]
+  },
+  "REQ-RC17-R23": {
+    "category": "functional",
+    "rationale": "Abrir ou vincular plano após desacordo documentado e registrar eventual exceção constitui transição de fluxo observável.",
+    "domains": [
+      "adequacao"
+    ]
+  },
+  "REQ-RC17-R24": {
+    "category": "functional",
+    "rationale": "Permitir registro de procedimentos, etapas e prazo justificado constitui função de gestão do plano; não define métrica de qualidade ou complexidade.",
+    "domains": [
+      "adequacao"
+    ]
+  },
+  "REQ-RC17-R25": {
+    "category": "functional",
+    "rationale": "Acompanhar elaboração e apresentação com comprovante e avaliação do prazo de 120 dias é função de acompanhamento de reporte, não limite temporal de execução do software.",
+    "domains": [
+      "reporte",
+      "adequacao",
+      "vigencia"
+    ]
+  },
+  "REQ-RC17-R26": {
+    "category": "functional",
+    "rationale": "Registrar prazo do plano e sinalizar avaliação acima de um ano é função de monitoramento; o máximo legal é parâmetro de negócio, não restrição de implementação.",
+    "domains": [
+      "adequacao"
+    ]
+  },
+  "REQ-RC17-R27": {
+    "category": "functional",
+    "rationale": "Registrar e revisar a hipótese de dispensa do plano para alteração exclusiva de nome é função de fluxo e documentação, sem dispensar outras verificações.",
+    "domains": [
+      "adequacao",
+      "nomenclatura"
+    ]
+  },
+  "REQ-RC17-R28": {
+    "category": "functional",
+    "rationale": "Documentar tratamento separado e vincular acompanhamento de contratos é função de fluxo de adequação; não extingue demais lacunas.",
+    "domains": [
+      "adequacao",
+      "contratacao"
+    ]
+  },
+  "REQ-RC17-R29": {
+    "category": "functional",
+    "rationale": "Acompanhar a comunicação da condição ao BCB com marco de vigência e evidência é função de reporte; 90 dias pertence à obrigação regulatória, não a desempenho do software.",
+    "domains": [
+      "reporte",
+      "adequacao",
+      "vigencia",
+      "nomenclatura"
+    ]
+  },
+  "REQ-RC17-R30": {
+    "category": "functional",
+    "rationale": "Acompanhar a efetivação da mudança exclusiva de nome e a avaliação do prazo anual é função de gestão de adequação.",
+    "domains": [
+      "adequacao",
+      "nomenclatura",
+      "vigencia"
+    ]
+  },
+  "REQ-RC17-R31": {
+    "category": "functional",
+    "rationale": "Associar efetivação e comunicação ao BCB, preservar marcos diferentes e registrar evidência é função de acompanhamento de reporte; o prazo não é latência do sistema.",
+    "domains": [
+      "reporte",
+      "nomenclatura",
+      "adequacao"
+    ]
+  },
+  "REQ-RC17-R32": {
+    "category": "functional",
+    "rationale": "Registrar análise de alteração do instrumento social, comparação e versões é função de documentação; não obriga alteração do instrumento.",
+    "domains": [
+      "adequacao",
+      "nomenclatura"
+    ]
+  },
+  "REQ-RC17-R33": {
+    "category": "functional",
+    "rationale": "Identificar pedidos já protocolizados e vincular análise de aplicabilidade dos capítulos é função de gestão de escopo, não determinação automática de marco processual.",
+    "domains": [
+      "escopo"
+    ]
+  },
+  "REQ-RC17-R35": {
+    "category": "functional",
+    "rationale": "Cadastrar revogação pontual e encaminhar dependências para revisão de impacto é função de governança do catálogo, não revogação automática da norma inteira.",
+    "domains": [
+      "revogacao"
+    ]
+  },
+  "REQ-RC17-R36": {
+    "category": "functional",
+    "rationale": "Registrar publicação e vigência com fonte versionada e associar o marco aos acompanhamentos é função do catálogo; não fixa prazo de desempenho do produto.",
+    "domains": [
+      "vigencia"
+    ]
+  }
+}

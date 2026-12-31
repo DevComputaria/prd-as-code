@@ -1,0 +1,33 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-art-6-caput-link-CONSTRAINT
+  title: Os hiperlinks abrangidos pelo art. 6º devem utilizar domínio de internet próprio da instituição.
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: Os hiperlinks abrangidos pelo art. 6º devem utilizar domínio de internet próprio da instituição.
+  acceptance:
+    - Registrar avaliação de domínio próprio para todos os hiperlinks utilizados nas situações do art. 6º; não presumir exceções.
+  attributes:
+    classificationRationale: Restrição explícita do serviço ou processo regulado, não prazo de execução do catálogo.
+    domains: dominio
+    projectionVersion: regulatory-v2
+    target: regulated-service-or-process
+  externalRefs:
+    - system: bacen-navigator
+      identifier: 2025/normativos_52767#art-6-caput
+    - system: lexflow
+      identifier: bcb-rc-17-r12
+    - system: lexflow-candidate
+      identifier: RC17-art-6-caput-link
+links:
+  - relation: governed-by
+    target: BR-RC17-art-6-caput-link
+  - relation: related-to
+    target: REQ-RC17-R12
+  - relation: related-to
+    target: Q-RC17-A03
+  - relation: related-to
+    target: Q-RC17-A04

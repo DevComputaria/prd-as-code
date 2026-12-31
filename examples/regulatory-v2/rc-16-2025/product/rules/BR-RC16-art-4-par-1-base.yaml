@@ -1,0 +1,30 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-4-par-1-base
+  title: RC16-art-4-par-1-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "prestadora: restringir condições de prestação dos serviços"
+  modality: obligation
+  review:
+    status: pending
+    completeness: review-required
+    limitations:
+      - Sem formulação lógica tipada aprovada para este candidato; preservar escopo, condições, exceções e sujeito antes da formalização.
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: governing-context
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-4-par-1-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-4-par-1
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: afb5a5bd6b2ce666d6aefc16e3f06afad3d1243696d3d52a4c0975ff935fb51f
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98

@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R03
+  title: Proibição de nomenclatura que sugira atividade não autorizada
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: O art. 3º, caput, veda termo que sugira atividade ou tipo de instituição sem autorização específica; a avaliação de semelhança e as exceções dos §§ 1º e 2º dependem de interpretação e revisão.

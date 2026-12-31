@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R62
+  title: Registrar apresentação pela tomadora
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E permitido que a tomadora apresente informacoes quando atuar com mais de uma prestadora e se identifique de forma acessivel e visivel ao cliente.
+links:
+- relation: related-to
+  target: BR-RC16-R59

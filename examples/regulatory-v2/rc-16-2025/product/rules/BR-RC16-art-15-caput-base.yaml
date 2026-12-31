@@ -1,0 +1,59 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-15-caput-base
+  title: RC16-art-15-caput-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "prestadora: aplicar tarifas permitidas na regulação às instituições autorizadas"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Tabela regulatória vigente de tarifas precisa de resolução externa.
+      - O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.
+    questionRefs: []
+  applicability:
+    conditionText: serviços art. 4 em BaaS
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-15-caput-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-15-caput
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 04f2126193696937cbfebf48585bbc8ec313d390d1d0952a8aebf29b3dab3262
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+      - kind: forall
+        variable: s
+        conceptRef: TERM-RC16-C-SERVICO
+      - kind: forall
+        variable: v
+        conceptRef: TERM-RC16-C-TARIFA
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-TARIFA-PERMITIDA
+      bindings:
+        tarifa: v
+        servico: s
+    when:
+      op: fact
+      factRef: FACT-RC16-F-TARIFA-CONTEXTO
+      bindings:
+        tarifa: v
+        prestadora: p
+        servico: s
+links:
+  - relation: related-to
+    target: BR-RC16-R63

@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC17-A02
+  title: Critério de semelhança e revisão de exceções
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como aferir semelhança morfológica ou fonética sem limiar normativo explícito?
+  blocking: true
+  suggestions:
+    - Triagem linguística com revisão de casos
+    - Avaliação contextual dos termos por especialistas
+links:
+  - relation: related-to
+    target: BR-RC17-R03
+  - relation: related-to
+    target: BR-RC17-art-3-caput-base

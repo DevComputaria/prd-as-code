@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-TIPO-AUTORIZADO
+  title: O tipo institucional é objeto de autorização da instituição.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: O tipo institucional é objeto de autorização da instituição.
+  roles:
+    - name: instituicao
+      conceptRef: TERM-RC17-C-INST
+    - name: tipo
+      conceptRef: TERM-RC17-C-TIPO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-TIPO-AUTORIZADO
+    revision: 68ef83008526d670380c155743282383bf5099f4

@@ -1,0 +1,73 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-7-inc-II-al-d-base
+  title: RC16-art-7-inc-II-al-d-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "prestadora: verificar capacidade aderência a certificações"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Profundidade, evidência e suficiência da verificação são critérios externos e pendentes; não presume que a capacidade foi demonstrada.
+      - "Revisão obrigatória das ambiguidades de origem: RC16-A-06."
+    questionRefs:
+      - Q-RC16-A06
+  applicability:
+    conditionText: quando exigidas pela prestadora; art. 23 III
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-7-inc-II-al-d-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-7-inc-II-al-d
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 8668bb97be03d6386e0bdca0e306f564091fd59b5c26e4387f3a06496a00d6b6
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: a
+        conceptRef: TERM-RC16-C-DILIGENCIA
+      - kind: forall
+        variable: c
+        conceptRef: TERM-RC16-C-CONTRATO
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+      - kind: forall
+        variable: t
+        conceptRef: TERM-RC16-C-TOMADORA
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-DIL-CERTIFICACAO
+      bindings:
+        prestadora: p
+        tomadora: t
+        avaliacao: a
+    when:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-DILIGENCIA-CONTEXTO
+          bindings:
+            avaliacao: a
+            contrato: c
+            prestadora: p
+            tomadora: t
+        - op: fact
+          factRef: FACT-RC16-F-EXIGE-CERTIFICACAO
+          bindings:
+            prestadora: p
+            tomadora: t
+            avaliacao: a
+links:
+  - relation: related-to
+    target: BR-RC16-R34

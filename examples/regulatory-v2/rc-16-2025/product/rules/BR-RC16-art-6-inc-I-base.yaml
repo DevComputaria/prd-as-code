@@ -1,0 +1,66 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-6-inc-I-base
+  title: RC16-art-6-inc-I-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "instituicao: formalizar contrato tomadora atuar em nome da prestadora como correspondente"
+  modality: prohibition
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - A caracterização de atuação em nome da prestadora é matéria da regulamentação de correspondentes.
+      - "Revisão obrigatória das ambiguidades de origem: RC16-A-04."
+    questionRefs:
+      - Q-RC16-A04
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-6-inc-I-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-6-inc-I
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 3b57ab75266062c598859d4534f01d7814c5cb7c94f77206215c707577811451
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: prohibition
+    quantifiers:
+      - kind: forall
+        variable: c
+        conceptRef: TERM-RC16-C-PROPOSTA
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+      - kind: forall
+        variable: t
+        conceptRef: TERM-RC16-C-TOMADORA
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-FORMALIZA-PROPOSTA
+      bindings:
+        prestadora: p
+        proposta: c
+    when:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-PARTES-PROPOSTA
+          bindings:
+            proposta: c
+            prestadora: p
+            tomadora: t
+        - op: fact
+          factRef: FACT-RC16-F-FINALIDADE-CORRESPONDENTE
+          bindings:
+            proposta: c
+links:
+  - relation: related-to
+    target: BR-RC16-R25

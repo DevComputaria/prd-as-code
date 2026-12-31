@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-PLANO-PRAZO
+  title: O plano compreende prazo para adequação.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: O plano compreende prazo para adequação.
+  roles:
+    - name: plano
+      conceptRef: TERM-RC17-C-PLANO
+    - name: prazo
+      conceptRef: TERM-RC17-C-PRAZO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-PLANO-PRAZO
+    revision: 68ef83008526d670380c155743282383bf5099f4

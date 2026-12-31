@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-DEFICIENCIA-CORRIGIDA
+  title: instituição corrige deficiência relativa ao mecanismo
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: instituição corrige deficiência relativa ao mecanismo
+  roles:
+    - name: instituicao
+      conceptRef: TERM-RC16-C-INSTITUICAO
+    - name: deficiencia
+      conceptRef: TERM-RC16-C-DEFICIENCIA
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-DEFICIENCIA-CORRIGIDA
+    revision: 68ef83008526d670380c155743282383bf5099f4

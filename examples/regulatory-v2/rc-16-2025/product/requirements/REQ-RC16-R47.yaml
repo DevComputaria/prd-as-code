@@ -1,0 +1,46 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R47
+  title: Prever acesso e comunicação em regime de resolução
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: Manter cláusulas de acesso integral do responsável pelo regime e da notificação de intenção de interrupção, incluindo 30 dias prévios, eventual extensão solicitada de 30 dias e inadimplemento.
+  acceptance:
+    - Registrar evidência de acesso, datas previstas e de notificação
+    - a possibilidade de extensão consta da cláusula
+    - descumprimento de remuneração não dispensa a notificação
+    - avaliação de contagem ou caso concreto permanece revisável.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r47
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-8-par-6-inc-I
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-8-par-6-inc-I-al-a
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-8-par-6-inc-I-al-b
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-8-par-6-inc-I-al-b-item-1
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-8-par-6-inc-I-al-b-item-2
+  attributes:
+    classificationRationale: Representa restrições e condições contratuais expressas de acesso e aviso prévio de 30 dias, inclusive eventual extensão e inadimplemento; não afirma contagem ou execução de caso real.
+    domains: contratacao;supervisao
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R47
+  - relation: governed-by
+    target: BR-RC16-art-8-par-6-inc-I-al-a-base
+  - relation: governed-by
+    target: BR-RC16-art-8-par-6-inc-I-al-b-base
+  - relation: governed-by
+    target: BR-RC16-art-8-par-6-inc-I-al-b-item-1-base
+  - relation: governed-by
+    target: BR-RC16-art-8-par-6-inc-I-al-b-item-2-base
+  - relation: related-to
+    target: Q-RC16-A16

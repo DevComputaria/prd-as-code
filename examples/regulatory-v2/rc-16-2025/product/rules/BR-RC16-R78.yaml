@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R78
+  title: Diretrizes de detalhamento pelo BCB
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que, ao detalhar servicos do art. 4o, o BCB observe diretrizes de necessidade/adequacao e eficiencia de integracao entre prestadora e tomadora.
+links:
+- relation: related-to
+  target: BR-RC16-R77

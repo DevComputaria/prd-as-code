@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-MEMBRO-CONGLOMERADO
+  title: A instituição integra o conglomerado prudencial.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: A instituição integra o conglomerado prudencial.
+  roles:
+    - name: instituicao
+      conceptRef: TERM-RC17-C-INST
+    - name: conglomerado
+      conceptRef: TERM-RC17-C-CONGLOMERADO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-MEMBRO-CONGLOMERADO
+    revision: 68ef83008526d670380c155743282383bf5099f4

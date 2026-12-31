@@ -1,0 +1,34 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC16-A15
+  title: RC16-A-15
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como definir adequação de métricas e gravidade de irregularidades para medidas contratuais?
+  blocking: true
+  suggestions:
+    - Adotar critérios e padrões pactuados revisados e versionados
+    - Avaliar gravidade caso a caso com evidência, sem limiar inventado
+links:
+  - relation: related-to
+    target: BR-RC16-art-17-inc-II-base
+  - relation: related-to
+    target: BR-RC16-art-17-inc-III-base
+  - relation: related-to
+    target: BR-RC16-art-17-inc-III-detect
+  - relation: related-to
+    target: BR-RC16-art-17-inc-III-correct
+  - relation: related-to
+    target: BR-RC16-art-18-caput-base
+  - relation: related-to
+    target: BR-RC16-art-18-inc-I-base
+  - relation: related-to
+    target: BR-RC16-art-18-inc-II-base
+  - relation: related-to
+    target: BR-RC16-art-18-par-1-base
+  - relation: related-to
+    target: BR-RC16-art-18-par-1-formalize
+  - relation: related-to
+    target: BR-RC16-art-18-par-1-measures

@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-CLAUSULA-INFO-NAO-EM-NOME
+  title: contrato prevê deveres de ambas as partes informarem ao cliente que tomadora não atua em nome da prestadora para os serviços do art. 4º
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: contrato prevê deveres de ambas as partes informarem ao cliente que tomadora não atua em nome da prestadora para os serviços do art. 4º
+  roles:
+    - name: contrato
+      conceptRef: TERM-RC16-C-CONTRATO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-CLAUSULA-INFO-NAO-EM-NOME
+    revision: 68ef83008526d670380c155743282383bf5099f4

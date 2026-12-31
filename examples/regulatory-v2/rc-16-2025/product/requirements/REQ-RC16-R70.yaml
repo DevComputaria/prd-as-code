@@ -1,0 +1,35 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R70
+  title: Formalizar controle de qualidade e consequências
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: Relacionar mecanismos do art. 18 ao contrato e registrar medidas previstas para irregularidades, incluindo suspensão e encerramento antecipado em casos graves.
+  acceptance:
+    - Cada medida tem cláusula, condição e alçada de análise
+    - irregularidade tem evidência e tratamento
+    - não executar suspensão ou encerramento sem autorização e avaliação de gravidade.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r70
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-18-par-1
+  attributes:
+    classificationRationale: Limita a formalização do mecanismo e as consequências a cláusulas e condições de irregularidade avaliadas; não autoriza suspensão/encerramento automático.
+    domains: qualidade;contratacao
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R70
+  - relation: governed-by
+    target: BR-RC16-art-18-par-1-base
+  - relation: governed-by
+    target: BR-RC16-art-18-par-1-formalize
+  - relation: governed-by
+    target: BR-RC16-art-18-par-1-measures
+  - relation: related-to
+    target: Q-RC16-A15

@@ -1,0 +1,78 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-6-inc-VI-base
+  title: RC16-art-6-inc-VI-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "instituicao: formalizar contrato tomadora com termos característicos SFN/SPB ou similares"
+  modality: prohibition
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Não define termos característicos nem limiar de similaridade; a exceção depende cumulativamente de autorização e da regulamentação específica.
+      - "Revisão obrigatória das ambiguidades de origem: RC16-A-05."
+    questionRefs:
+      - Q-RC16-A05
+  applicability:
+    conditionText: exceto tomadora autorizada e regulamentação específica
+    conditionRefs: []
+    exceptionRefs:
+      - art-6-inc-VI
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-6-inc-VI-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-6-inc-VI
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 933cf203fdabda7221e9627a065a65a582bc335c1d05a338bf3bd9a6035c4a47
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: prohibition
+    quantifiers:
+      - kind: forall
+        variable: c
+        conceptRef: TERM-RC16-C-PROPOSTA
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+      - kind: forall
+        variable: t
+        conceptRef: TERM-RC16-C-TOMADORA
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-FORMALIZA-PROPOSTA
+      bindings:
+        prestadora: p
+        proposta: c
+    when:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-PARTES-PROPOSTA
+          bindings:
+            proposta: c
+            prestadora: p
+            tomadora: t
+        - op: fact
+          factRef: FACT-RC16-F-TERMO-SFN-SPB
+          bindings:
+            tomadora: t
+    unless:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-REGULADA-TOMADORA
+          bindings:
+            tomadora: t
+        - op: fact
+          factRef: FACT-RC16-F-NOMENCLATURA-REGRA-ESPECIFICA
+          bindings:
+            tomadora: t
+links:
+  - relation: related-to
+    target: BR-RC16-R30

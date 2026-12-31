@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-art-8-par-1-base-CONSTRAINT
+  title: Adequar contratos e parcerias anteriores à vigência abrangidos pelo art. 8º, § 1º, em um ano contado da entrada em vigor, observadas as condições e exceções aplicáveis.
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: Adequar contratos e parcerias anteriores à vigência abrangidos pelo art. 8º, § 1º, em um ano contado da entrada em vigor, observadas as condições e exceções aplicáveis.
+  acceptance:
+    - Registrar evidência de adequação e revisão do marco inicial, prazo e hipóteses aplicáveis.
+  attributes:
+    classificationRationale: Restrição explícita do serviço ou processo regulado, não prazo de execução do catálogo.
+    domains: contratacao
+    projectionVersion: regulatory-v2
+    target: regulated-service-or-process
+  externalRefs:
+    - system: bacen-navigator
+      identifier: 2025/normativos_52767#art-8-par-1
+    - system: lexflow
+      identifier: bcb-rc-17-r19
+    - system: lexflow-candidate
+      identifier: RC17-art-8-par-1-base
+links:
+  - relation: governed-by
+    target: BR-RC17-art-8-par-1-base
+  - relation: related-to
+    target: REQ-RC17-R19

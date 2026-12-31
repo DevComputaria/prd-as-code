@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-SEM-CONFLITO
+  title: acúmulo de funções do diretor não configura conflito de interesses
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: acúmulo de funções do diretor não configura conflito de interesses
+  roles:
+    - name: diretor
+      conceptRef: TERM-RC16-C-DIRETOR
+    - name: instituicao
+      conceptRef: TERM-RC16-C-INSTITUICAO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-SEM-CONFLITO
+    revision: 68ef83008526d670380c155743282383bf5099f4

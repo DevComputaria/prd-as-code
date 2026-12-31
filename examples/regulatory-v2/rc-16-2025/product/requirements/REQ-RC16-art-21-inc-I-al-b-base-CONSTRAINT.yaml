@@ -1,0 +1,31 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-art-21-inc-I-al-b-base-CONSTRAINT
+  title: Manter os contratos do art. 8º à disposição do BCB por no mínimo cinco anos desde sua extinção.
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: Manter os contratos do art. 8º à disposição do BCB por no mínimo cinco anos desde sua extinção.
+  acceptance:
+    - Evidenciar retenção de cada contrato por cinco anos ou mais após sua extinção.
+  attributes:
+    classificationRationale: Restrição explícita do serviço ou processo regulado, não prazo de execução do catálogo.
+    domains: retencao
+    projectionVersion: regulatory-v2
+    target: regulated-service-or-process
+  externalRefs:
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-21-inc-I-al-b
+    - system: lexflow
+      identifier: bcb-rc-16-r75
+    - system: lexflow-candidate
+      identifier: RC16-art-21-inc-I-al-b-base
+links:
+  - relation: governed-by
+    target: BR-RC16-art-21-inc-I-al-b-base
+  - relation: related-to
+    target: REQ-RC16-R75
+  - relation: related-to
+    target: Q-RC16-A16

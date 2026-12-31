@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-LEGISLACAO-SERVICO-OBSERVADA
+  title: prestadora observa legislação e regulamentação vigentes para o desempenho do serviço
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: prestadora observa legislação e regulamentação vigentes para o desempenho do serviço
+  roles:
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+    - name: servico
+      conceptRef: TERM-RC16-C-SERVICO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-LEGISLACAO-SERVICO-OBSERVADA
+    revision: 68ef83008526d670380c155743282383bf5099f4

@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC16-A03
+  title: Parametros de "compatibilidade" com regras de arranjos de pagamento
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como evidenciar compatibilidade de pagamento com a norma do arranjo?
+  blocking: true
+  suggestions:
+    - Matriz de normas por arranjo e serviço
+    - Parecer especializado e evidência de interoperabilidade por arranjo
+links:
+  - relation: related-to
+    target: BR-RC16-R17
+  - relation: related-to
+    target: BR-RC16-art-4-par-3-base

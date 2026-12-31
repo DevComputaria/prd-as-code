@@ -1,0 +1,28 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC17-A13
+  title: RC17-A-13
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como comprovar os eventos e contagem dos prazos de plano, adequação e comunicação?
+  blocking: true
+  suggestions:
+    - Eventos separados com cálculo revisado
+    - Linha do tempo auditável e revisão de casos controversos
+links:
+  - relation: related-to
+    target: BR-RC17-art-9-par-2-inc-II-base
+  - relation: related-to
+    target: BR-RC17-art-9-par-2-inc-II-prepare
+  - relation: related-to
+    target: BR-RC17-art-9-par-2-inc-II-submit
+  - relation: related-to
+    target: BR-RC17-art-9-par-3-base
+  - relation: related-to
+    target: BR-RC17-art-9-par-5-base
+  - relation: related-to
+    target: BR-RC17-art-10-inc-I-base
+  - relation: related-to
+    target: BR-RC17-art-10-inc-II-base

@@ -1,0 +1,67 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-art-5-par-2-base
+  title: RC17-art-5-par-2-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "conglomerado prudencial: utilizar termo ou nomenclatura de instituição autorizada integrante"
+  modality: permission
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Não equipara a apresentação do conglomerado à de instituição integrante; escopo da apresentação e prova de identidade pendentes.
+      - "Ambiguidades pendentes: RC17-A-04, RC17-A-12."
+    questionRefs:
+      - Q-RC17-A04
+      - Q-RC17-A12
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17-art-5-par-2-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52767#art-5-par-2
+    snapshotSha256: c007bc4de5fba5a8153375b018201cb73c1e1ba382357070d9c69257a989cd9d
+    sourceTextSha256: 94e899d42055b031d2839770381da94644338c357654e257580f24e882f79cea
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: permission
+    quantifiers:
+      - kind: forall
+        variable: j
+        conceptRef: TERM-RC17-C-INST
+      - kind: forall
+        variable: g
+        conceptRef: TERM-RC17-C-CONGLOMERADO
+      - kind: forall
+        variable: t
+        conceptRef: TERM-RC17-C-TERMO
+    assertion:
+      op: fact
+      factRef: FACT-RC17-F-APRESENTACAO-CONGLOMERADO
+      bindings:
+        conglomerado: g
+        termo: t
+    when:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC17-F-MEMBRO-CONGLOMERADO
+          bindings:
+            instituicao: j
+            conglomerado: g
+        - op: fact
+          factRef: FACT-RC17-F-TERMO-OU-NOME-INST
+          bindings:
+            termo: t
+            referida: j
+links:
+  - relation: related-to
+    target: BR-RC17-R10

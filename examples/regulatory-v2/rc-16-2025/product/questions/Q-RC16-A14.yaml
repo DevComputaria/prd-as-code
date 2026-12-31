@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC16-A14
+  title: RC16-A-14
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como demonstrar identificação acessível, visibilidade, qualidade e tempestividade em cada canal/fluxo?
+  blocking: true
+  suggestions:
+    - Inventariar canais e fluxos com evidências de cada dimensão
+    - Avaliar amostras de acesso e entrega, com revisão explícita de suficiência
+links:
+  - relation: related-to
+    target: BR-RC16-art-14-inc-I-base
+  - relation: related-to
+    target: BR-RC16-art-14-inc-II-base

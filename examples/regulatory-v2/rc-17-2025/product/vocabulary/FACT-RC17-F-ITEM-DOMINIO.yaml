@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-ITEM-DOMINIO
+  title: O item eletrônico utiliza o domínio de internet.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: O item eletrônico utiliza o domínio de internet.
+  roles:
+    - name: item
+      conceptRef: TERM-RC17-C-ITEM-ELETRONICO
+    - name: dominio
+      conceptRef: TERM-RC17-C-DOMINIO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-ITEM-DOMINIO
+    revision: 68ef83008526d670380c155743282383bf5099f4

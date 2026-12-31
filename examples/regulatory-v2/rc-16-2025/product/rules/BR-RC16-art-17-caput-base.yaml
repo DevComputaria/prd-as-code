@@ -1,0 +1,50 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-17-caput-base
+  title: RC16-art-17-caput-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "instituicao autorizada: instituir mecanismos de acompanhamento e controle"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Mecanismos devem abranger os incisos; a existência não demonstra efetividade.
+      - O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.
+    questionRefs: []
+  applicability:
+    conditionText: como prestadora ou tomadora
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-17-caput-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-17-caput
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 4d85ad3b87d46225a0ce5110d8cf9471b4d1b82dd136b72fe5a9d541aa3c16cd
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: i
+        conceptRef: TERM-RC16-C-INSTITUICAO
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-MECANISMOS-INSTITUIDOS
+      bindings:
+        instituicao: i
+    when:
+      op: fact
+      factRef: FACT-RC16-F-INSTITUICAO-PAPEL-BAAS
+      bindings:
+        instituicao: i
+links:
+  - relation: related-to
+    target: BR-RC16-R67

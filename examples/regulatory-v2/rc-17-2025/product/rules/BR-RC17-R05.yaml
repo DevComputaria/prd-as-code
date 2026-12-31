@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R05
+  title: Verificar tipos institucionais no nome do conglomerado
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E proibido usar nome de conglomerado que contenha termo de tipo institucional sujeito a autorizacao do BCB que nao integre o conglomerado.
+links:
+- relation: related-to
+  target: BR-RC17-R03

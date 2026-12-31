@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-TERMO-SISTEMA
+  title: O termo identifica o sistema cooperativo.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: O termo identifica o sistema cooperativo.
+  roles:
+    - name: termo
+      conceptRef: TERM-RC17-C-TERMO
+    - name: sistema
+      conceptRef: TERM-RC17-C-SISTEMA
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-TERMO-SISTEMA
+    revision: 68ef83008526d670380c155743282383bf5099f4

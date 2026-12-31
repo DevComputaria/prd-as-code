@@ -1,0 +1,31 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-art-21-inc-II-base-CONSTRAINT
+  title: Manter dados, registros e informações dos mecanismos do Capítulo VII à disposição do BCB por no mínimo dez anos desde cada aplicação.
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: Manter dados, registros e informações dos mecanismos do Capítulo VII à disposição do BCB por no mínimo dez anos desde cada aplicação.
+  acceptance:
+    - Evidenciar retenção mínima de dez anos contados de cada aplicação, não do encerramento do contrato.
+  attributes:
+    classificationRationale: Restrição explícita do serviço ou processo regulado, não prazo de execução do catálogo.
+    domains: retencao
+    projectionVersion: regulatory-v2
+    target: regulated-service-or-process
+  externalRefs:
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-21-inc-II
+    - system: lexflow
+      identifier: bcb-rc-16-r75
+    - system: lexflow-candidate
+      identifier: RC16-art-21-inc-II-base
+links:
+  - relation: governed-by
+    target: BR-RC16-art-21-inc-II-base
+  - relation: related-to
+    target: REQ-RC16-R75
+  - relation: related-to
+    target: Q-RC16-A16

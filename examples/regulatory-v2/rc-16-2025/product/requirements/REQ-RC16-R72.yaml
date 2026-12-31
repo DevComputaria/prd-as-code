@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R72
+  title: Identificar tipos vedados como prestadora
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: Registrar tipo institucional da prestadora proposta e sinalizar cooperativas de crédito e sociedades de arrendamento mercantil para a vedação do art. 19, I.
+  acceptance:
+    - Tipos listados não atendem ao recorte de elegibilidade como prestadora
+    - tipo desconhecido exige revisão
+    - outro tipo não recebe aprovação automática perante as demais regras.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r72
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-19-inc-I
+  attributes:
+    classificationRationale: Representa as vedações por tipo institucional no papel de prestadora; outro tipo não é automaticamente elegível.
+    domains: escopo;contratacao
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R72
+  - relation: governed-by
+    target: BR-RC16-art-19-inc-I-base

@@ -1,0 +1,45 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-8-par-6-inc-II-al-a-base
+  title: RC16-art-8-par-6-inc-II-al-a-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "contrato BaaS: prever continuidade ou não dos serviços ao cliente"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.
+      - "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: encerramento."
+    questionRefs: []
+  applicability:
+    conditionText: encerramento
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: contract-inclusion
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-8-par-6-inc-II-al-a-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-8-par-6-inc-II-al-a
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: cf0ef9894f2b48e24f93b164727312fc8c33792939995f7d03dfedcff37148ca
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: x
+        conceptRef: TERM-RC16-C-CONTRATO
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-CLAUSULA-CONTINUIDADE-ENCERRAMENTO
+      bindings:
+        contrato: x
+links:
+  - relation: related-to
+    target: BR-RC16-R48

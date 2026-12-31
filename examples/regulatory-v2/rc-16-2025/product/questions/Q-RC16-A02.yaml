@@ -1,0 +1,34 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC16-A02
+  title: Escopo exclusivo do art. 4o e classificacao de servicos inovadores
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como enquadrar novos serviços e comprovar a inclusão pelo BCB?
+  blocking: true
+  suggestions:
+    - Tratar como pendente até ato específico de inclusão
+    - Registrar manifestação regulatória aplicável e revisão do enquadramento
+links:
+  - relation: related-to
+    target: BR-RC16-R08
+  - relation: related-to
+    target: BR-RC16-R09
+  - relation: related-to
+    target: BR-RC16-R10
+  - relation: related-to
+    target: BR-RC16-R11
+  - relation: related-to
+    target: BR-RC16-R12
+  - relation: related-to
+    target: BR-RC16-R13
+  - relation: related-to
+    target: BR-RC16-R20
+  - relation: related-to
+    target: BR-RC16-R21
+  - relation: related-to
+    target: BR-RC16-art-4-caput-base
+  - relation: related-to
+    target: BR-RC16-art-4-par-6-inc-III-base

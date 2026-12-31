@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Term
+metadata:
+  id: TERM-RC16-C-TRANSACAO
+  title: transação de pagamento
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  definition: Transação referente à prestação dos serviços de pagamento tratados no art. 4º, II.
+  designations:
+    - transação de pagamento
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/C-TRANSACAO
+    revision: 68ef83008526d670380c155743282383bf5099f4

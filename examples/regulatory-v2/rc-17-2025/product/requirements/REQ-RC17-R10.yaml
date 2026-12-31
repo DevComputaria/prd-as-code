@@ -1,0 +1,33 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R10
+  title: Registrar apresentação pelo conglomerado prudencial
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O produto deve documentar a apresentação realizada pelo próprio conglomerado e o vínculo dos termos ou nomenclatura utilizados com instituição autorizada integrante.
+  acceptance:
+    - O agente da apresentação é identificado como conglomerado, distinto de uma instituição integrante.
+    - O registro vincula o termo ou nomenclatura à instituição referida, à autorização e à composição do conglomerado.
+    - A inexistência de comprovação impede confirmação da hipótese do § 2º.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-17-r10
+    - system: bacen-navigator
+      identifier: 2025/normativos_52767#art-5-par-2
+  attributes:
+    classificationRationale: Identificar o conglomerado como agente da apresentação e relacionar termos às instituições integrantes é função de documentação, não obrigação de apresentação.
+    domains: apresentacao
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC17-R10
+  - relation: governed-by
+    target: BR-RC17-art-5-par-2-base
+  - relation: related-to
+    target: Q-RC17-A04
+  - relation: related-to
+    target: Q-RC17-A12

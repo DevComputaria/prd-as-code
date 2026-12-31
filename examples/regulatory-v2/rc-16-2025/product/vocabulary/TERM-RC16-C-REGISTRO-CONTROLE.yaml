@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Term
+metadata:
+  id: TERM-RC16-C-REGISTRO-CONTROLE
+  title: registro de aplicação de mecanismo
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  definition: Dado, registro ou informação referente à aplicação dos mecanismos do Capítulo VII.
+  designations:
+    - registro de aplicação de mecanismo
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/C-REGISTRO-CONTROLE
+    revision: 68ef83008526d670380c155743282383bf5099f4

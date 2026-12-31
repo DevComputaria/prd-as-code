@@ -1,0 +1,696 @@
+{
+  "REQ-RC16-R07": {
+    "category": "constraint",
+    "rationale": "Restringe a classificação BaaS aos modelos abrangidos e rejeita conclusão por ausência da lista de exclusões, preservando a revisão dos híbridos.",
+    "domains": [
+      "definicoes",
+      "escopo",
+      "contratacao"
+    ]
+  },
+  "REQ-RC16-R08": {
+    "category": "constraint",
+    "rationale": "Limita o conteúdo do contrato a um ou mais serviços enquadrados no art. 4º; o catálogo é o mecanismo de verificação, não uma aprovação automática.",
+    "domains": [
+      "escopo",
+      "contratacao"
+    ]
+  },
+  "REQ-RC16-R09": {
+    "category": "functional",
+    "rationale": "Permite cadastrar modalidades e operações de contas efetivamente contempladas; não obriga o produto a oferecer todas as modalidades permitidas.",
+    "domains": [
+      "escopo"
+    ]
+  },
+  "REQ-RC16-R10": {
+    "category": "functional",
+    "rationale": "Estabelece o relacionamento registral entre cada serviço de pagamento e as contas do inciso I, sem decidir legalidade da operação.",
+    "domains": [
+      "escopo"
+    ]
+  },
+  "REQ-RC16-R11": {
+    "category": "functional",
+    "rationale": "Define o registro da atividade de credenciamento e de seu arranjo, distinguindo classificação de autorização.",
+    "domains": [
+      "escopo"
+    ]
+  },
+  "REQ-RC16-R12": {
+    "category": "functional",
+    "rationale": "Permite catalogar fases de crédito efetivamente contratadas; preservar a completude de um registro não equivale a exigir oferta de todas as fases.",
+    "domains": [
+      "escopo",
+      "credito"
+    ]
+  },
+  "REQ-RC16-R13": {
+    "category": "constraint",
+    "rationale": "Condiciona ampliação do catálogo a fundamento e vigência em ato específico do BCB, sem promoção automática.",
+    "domains": [
+      "escopo",
+      "governanca"
+    ]
+  },
+  "REQ-RC16-R14": {
+    "category": "constraint",
+    "rationale": "Conserva a condição de autorização institucional e o rol regulatório quando aplicável: evidência ausente ou divergente impede conclusão da verificação.",
+    "domains": [
+      "escopo",
+      "contratacao"
+    ]
+  },
+  "REQ-RC16-R15": {
+    "category": "functional",
+    "rationale": "A função associa serviço, canal eletrônico, interfaces e procedimento contratual; não prescreve arquitetura de integração específica nem SLO.",
+    "domains": [
+      "escopo",
+      "contratacao"
+    ]
+  },
+  "REQ-RC16-R16": {
+    "category": "constraint",
+    "rationale": "A titularidade do cliente na prestadora é condição substantiva do recorte; a verificação isolada não aprova BaaS e ausência de evidência conduz à revisão.",
+    "domains": [
+      "escopo",
+      "identidade"
+    ]
+  },
+  "REQ-RC16-R17": {
+    "category": "constraint",
+    "rationale": "A compatibilidade com normas do arranjo e serviço é restrição externa de aplicação, sem critério universal de compatibilidade.",
+    "domains": [
+      "escopo",
+      "contratacao"
+    ]
+  },
+  "REQ-RC16-R18": {
+    "category": "constraint",
+    "rationale": "O vínculo de origem ou destino à conta do cliente na prestadora delimita a condição de pagamento do inciso II; situação incerta não confirma atendimento.",
+    "domains": [
+      "escopo",
+      "identidade"
+    ]
+  },
+  "REQ-RC16-R19": {
+    "category": "constraint",
+    "rationale": "A identidade do cliente devedor é condição da operação de crédito nesse recorte, não um critério suficiente de elegibilidade de crédito.",
+    "domains": [
+      "escopo",
+      "credito",
+      "identidade"
+    ]
+  },
+  "REQ-RC16-R20": {
+    "category": "constraint",
+    "rationale": "Determina a fronteira do rótulo/escopo BaaS para contratos fora da lista aplicável, exigindo revisão se o enquadramento não for conclusivo.",
+    "domains": [
+      "escopo",
+      "contratacao"
+    ]
+  },
+  "REQ-RC16-R21": {
+    "category": "constraint",
+    "rationale": "Sinaliza o uso do rótulo BaaS em oferta fora do escopo antes da publicação, sem inferir autorização pelo rótulo.",
+    "domains": [
+      "escopo",
+      "contratacao"
+    ]
+  },
+  "REQ-RC16-R22": {
+    "category": "functional",
+    "rationale": "Define a manutenção de registro versionado de políticas, estratégias e estruturas de riscos com critérios BaaS; não prova efetividade dos controles.",
+    "domains": [
+      "governanca"
+    ]
+  },
+  "REQ-RC16-R23": {
+    "category": "functional",
+    "rationale": "A função mantém avaliações de cada parte separadas e condicionadas à autorização; não equipara avaliação à aprovação regulatória.",
+    "domains": [
+      "governanca",
+      "responsabilidades"
+    ]
+  },
+  "REQ-RC16-R24": {
+    "category": "constraint",
+    "rationale": "Exige o órgão competente como condição da aprovação registrada: conselho de administração ou diretoria quando aquele não existe.",
+    "domains": [
+      "governanca"
+    ]
+  },
+  "REQ-RC16-R25": {
+    "category": "constraint",
+    "rationale": "O objeto com finalidade de correspondente em nome da prestadora é impedimento a revisar, preservando a ambiguidade do enquadramento híbrido.",
+    "domains": [
+      "contratacao"
+    ]
+  },
+  "REQ-RC16-R26": {
+    "category": "constraint",
+    "rationale": "Verifica a restrição relativa à existência de contrato vigente com outra prestadora para contas à vista, com revisão da exceção aplicável em R31.",
+    "domains": [
+      "contratacao"
+    ]
+  },
+  "REQ-RC16-R27": {
+    "category": "constraint",
+    "rationale": "Verifica a restrição relativa à existência de contrato vigente com outra prestadora para poupança, preservando a exceção cumulativa R31.",
+    "domains": [
+      "contratacao"
+    ]
+  },
+  "REQ-RC16-R28": {
+    "category": "constraint",
+    "rationale": "Verifica a restrição relativa à existência de contrato vigente com outra prestadora para contas pré-pagas, preservando a exceção R31.",
+    "domains": [
+      "contratacao"
+    ]
+  },
+  "REQ-RC16-R29": {
+    "category": "constraint",
+    "rationale": "Verifica a restrição relativa à existência de contrato vigente com outra prestadora para contas pós-pagas, preservando a exceção R31.",
+    "domains": [
+      "contratacao"
+    ]
+  },
+  "REQ-RC16-R30": {
+    "category": "constraint",
+    "rationale": "A nomenclatura é condição restritiva da contratação; a exceção requer autorização e regulamentação específica, sem limiar de similaridade inventado.",
+    "domains": [
+      "identidade",
+      "contratacao"
+    ]
+  },
+  "REQ-RC16-R31": {
+    "category": "constraint",
+    "rationale": "Limita eventual afastamento das vedações aos incisos II a V e ao vínculo institucional/conglomerado comprovado; não é permissão geral de contratar.",
+    "domains": [
+      "contratacao",
+      "governanca"
+    ]
+  },
+  "REQ-RC16-R32": {
+    "category": "functional",
+    "rationale": "Estabelece o acompanhamento documentado dos procedimentos antes e durante a prestação, sem inferir efetividade a partir da mera execução prévia.",
+    "domains": [
+      "diligencia"
+    ]
+  },
+  "REQ-RC16-R33": {
+    "category": "functional",
+    "rationale": "Vincula exposições a práticas e controles selecionados pela prestadora; nenhuma métrica objetiva de suficiência de governança é postulada.",
+    "domains": [
+      "diligencia",
+      "governanca"
+    ]
+  },
+  "REQ-RC16-R34": {
+    "category": "functional",
+    "rationale": "O requisito é manter um dossiê de verificação das oito dimensões e respectivas condições; não estabelece por si só níveis técnicos de segurança ou capacidade.",
+    "domains": [
+      "diligencia",
+      "auditoria",
+      "monitoramento",
+      "privacidade",
+      "seguranca"
+    ]
+  },
+  "REQ-RC16-R35": {
+    "category": "functional",
+    "rationale": "Define histórico e versionamento de procedimentos e de verificações e sua atualização, sem período adicional inventado.",
+    "domains": [
+      "diligencia"
+    ]
+  },
+  "REQ-RC16-R36": {
+    "category": "functional",
+    "rationale": "A capacidade requerida é o acesso da prestadora aos dados de disponibilidade via sistema da tomadora, não uma disponibilidade mínima do produto.",
+    "domains": [
+      "monitoramento"
+    ]
+  },
+  "REQ-RC16-R37": {
+    "category": "functional",
+    "rationale": "Define o registro de recursos e competências de gestão por contrato; possuir a ferramenta não demonstra a suficiência da competência.",
+    "domains": [
+      "diligencia",
+      "monitoramento"
+    ]
+  },
+  "REQ-RC16-R38": {
+    "category": "functional",
+    "rationale": "Exige documentar avaliação dos fatores do perfil da tomadora utilizados na definição dos procedimentos, sem inventar métricas de compatibilidade.",
+    "domains": [
+      "diligencia",
+      "governanca"
+    ]
+  },
+  "REQ-RC16-R39": {
+    "category": "functional",
+    "rationale": "Permite registrar a opção por certificação ou auditoria e vincular suas evidências; a faculdade escolhida não equivale a suficiência integral.",
+    "domains": [
+      "diligencia",
+      "auditoria"
+    ]
+  },
+  "REQ-RC16-R40": {
+    "category": "functional",
+    "rationale": "A matriz de revisão é uma capacidade documental que localiza cada inciso; cláusulas restritivas são discriminadas nos subrequisitos, e existência não prova cumprimento.",
+    "domains": [
+      "contratacao",
+      "atendimento",
+      "monitoramento",
+      "reporte",
+      "seguranca",
+      "tarifas"
+    ]
+  },
+  "REQ-RC16-R40-I": {
+    "category": "functional",
+    "rationale": "Define registro do objeto contratual e relacionamento ao escopo classificado, sem concluir elegibilidade do contrato.",
+    "domains": [
+      "contratacao",
+      "escopo"
+    ]
+  },
+  "REQ-RC16-R40-II": {
+    "category": "functional",
+    "rationale": "Define registro de papéis e responsabilidades das partes e de suas referências contratuais.",
+    "domains": [
+      "contratacao",
+      "responsabilidades"
+    ]
+  },
+  "REQ-RC16-R40-III": {
+    "category": "functional",
+    "rationale": "Define o registro da remuneração pactuada entre as partes, distinto de tarifas cobradas ao cliente.",
+    "domains": [
+      "tarifas",
+      "contratacao"
+    ]
+  },
+  "REQ-RC16-R40-IV": {
+    "category": "functional",
+    "rationale": "O requisito é registrar a cláusula de medidas de segurança na recepção e armazenamento; não fixa métrica de segurança nem demonstra proteção efetiva.",
+    "domains": [
+      "seguranca",
+      "privacidade",
+      "contratacao"
+    ]
+  },
+  "REQ-RC16-R40-V": {
+    "category": "functional",
+    "rationale": "A capacidade documental localiza cláusulas de acesso a informações, certificações, relatórios e monitoramento segundo as condições de aplicabilidade.",
+    "domains": [
+      "contratacao",
+      "monitoramento",
+      "seguranca"
+    ]
+  },
+  "REQ-RC16-R40-VI": {
+    "category": "constraint",
+    "rationale": "A cláusula deve preservar a precedência da notificação de contratação de terceiro para dados considerados relevantes; não presume que a notificação ocorreu.",
+    "domains": [
+      "contratacao",
+      "privacidade"
+    ]
+  },
+  "REQ-RC16-R40-VII": {
+    "category": "functional",
+    "rationale": "O requisito é registrar a cláusula que prevê permissão de acesso ao BCB; não é ordem de conceder acesso real nem de armazenar credenciais.",
+    "domains": [
+      "reporte",
+      "contratacao",
+      "supervisao"
+    ]
+  },
+  "REQ-RC16-R40-VIII": {
+    "category": "functional",
+    "rationale": "Define registrar a previsão de medidas por determinação do BCB, sem presumir determinação ou executar medida.",
+    "domains": [
+      "contratacao",
+      "supervisao"
+    ]
+  },
+  "REQ-RC16-R40-IX": {
+    "category": "functional",
+    "rationale": "Define registro do dever contratual de comunicar limitações continuamente, sem inventar frequência de comunicação ou inferir execução.",
+    "domains": [
+      "contratacao",
+      "monitoramento"
+    ]
+  },
+  "REQ-RC16-R40-X": {
+    "category": "functional",
+    "rationale": "Define localizar procedimento de tratamento de demandas e seus responsáveis, preservando responsabilidade da prestadora.",
+    "domains": [
+      "atendimento",
+      "contratacao"
+    ]
+  },
+  "REQ-RC16-R40-XI": {
+    "category": "constraint",
+    "rationale": "O conteúdo contratual deve representar a vedação de cobrança própria da tomadora no escopo descrito; registrar a cláusula não comprova comportamento financeiro.",
+    "domains": [
+      "tarifas",
+      "contratacao"
+    ]
+  },
+  "REQ-RC16-R40-XII": {
+    "category": "functional",
+    "rationale": "Define registro da declaração de ciência e das referências legais; não decide responsabilidade penal ou nova condição de sanção.",
+    "domains": [
+      "contratacao"
+    ]
+  },
+  "REQ-RC16-R40-XIII": {
+    "category": "functional",
+    "rationale": "Define localizar causas e consequências de encerramento antecipado, sem executar encerramento automaticamente.",
+    "domains": [
+      "contratacao"
+    ]
+  },
+  "REQ-RC16-R40-XIV": {
+    "category": "constraint",
+    "rationale": "O conteúdo contratual deve representar a vedação de pagamentos, recebimentos e depósitos em conta própria da tomadora relativos a serviços da prestadora; não comprova ausência de movimentações.",
+    "domains": [
+      "contratacao",
+      "escopo"
+    ]
+  },
+  "REQ-RC16-R40-XV": {
+    "category": "constraint",
+    "rationale": "O conteúdo contratual deve representar a vedação de subcontratação dos serviços do art. 4º pela tomadora, distinta da contratação de processamento/armazenamento.",
+    "domains": [
+      "contratacao",
+      "escopo"
+    ]
+  },
+  "REQ-RC16-R41": {
+    "category": "constraint",
+    "rationale": "Representa a proibição de objeto contratual que inclua atendimento em nome da prestadora como correspondente; a classificação continua sujeita a revisão A-04.",
+    "domains": [
+      "contratacao"
+    ]
+  },
+  "REQ-RC16-R42": {
+    "category": "functional",
+    "rationale": "Define documentar deveres e responsáveis por esclarecimentos, portabilidade, cessão e compartilhamento necessário de dados, sem estender o compartilhamento além do necessário.",
+    "domains": [
+      "contratacao",
+      "credito",
+      "atendimento",
+      "responsabilidades",
+      "privacidade"
+    ]
+  },
+  "REQ-RC16-R43": {
+    "category": "functional",
+    "rationale": "Define insumos e responsabilidades de identificação, perfil de risco, fraude e PLD-FT, bem como evidência da comunicação tarifária; não demonstra eficácia ou clareza.",
+    "domains": [
+      "contratacao",
+      "kyc",
+      "fraude",
+      "pld-ft",
+      "tarifas"
+    ]
+  },
+  "REQ-RC16-R44": {
+    "category": "constraint",
+    "rationale": "Preserva a vedação de barreira indevida à portabilidade no escopo; a identificação de obstáculos exige revisão e não define prazo próprio.",
+    "domains": [
+      "credito",
+      "atendimento"
+    ]
+  },
+  "REQ-RC16-R45": {
+    "category": "functional",
+    "rationale": "Define registrar critérios de relevância e classificação existente de serviços terceirizados quando aplicável, sem impor limiar regulatório ausente.",
+    "domains": [
+      "contratacao",
+      "governanca"
+    ]
+  },
+  "REQ-RC16-R46": {
+    "category": "functional",
+    "rationale": "Define relacionar incidentes, comunicações e medidas de prevenção, mitigação e solução; não especifica prazo ou taxonomia adicional.",
+    "domains": [
+      "seguranca",
+      "monitoramento"
+    ]
+  },
+  "REQ-RC16-R47": {
+    "category": "constraint",
+    "rationale": "Representa restrições e condições contratuais expressas de acesso e aviso prévio de 30 dias, inclusive eventual extensão e inadimplemento; não afirma contagem ou execução de caso real.",
+    "domains": [
+      "contratacao",
+      "supervisao"
+    ]
+  },
+  "REQ-RC16-R48": {
+    "category": "functional",
+    "rationale": "Define registrar continuidade ou não, esclarecimentos e opção de encerramento no contrato e fluxo, preservando a escolha do cliente.",
+    "domains": [
+      "contratacao",
+      "atendimento",
+      "responsabilidades"
+    ]
+  },
+  "REQ-RC16-R49": {
+    "category": "quality",
+    "rationale": "As dimensões de confiabilidade, integridade, disponibilidade, segurança e sigilo fundamentam uma exigência de qualidade a evidenciar separadamente; não há SLO ou garantia comprovada pela matriz.",
+    "domains": [
+      "seguranca",
+      "qualidade",
+      "responsabilidades"
+    ]
+  },
+  "REQ-RC16-R50": {
+    "category": "functional",
+    "rationale": "Define mapear e justificar as responsabilidades aplicáveis à tomadora autorizada; não presume transferência de todas as dimensões de qualidade.",
+    "domains": [
+      "seguranca",
+      "responsabilidades"
+    ]
+  },
+  "REQ-RC16-R51": {
+    "category": "functional",
+    "rationale": "Define o registro dos controles e responsáveis de KYC, fraude e PLD-FT, distinguindo tarefas delegadas da responsabilidade da prestadora.",
+    "domains": [
+      "fraude",
+      "kyc",
+      "pld-ft",
+      "responsabilidades"
+    ]
+  },
+  "REQ-RC16-R52": {
+    "category": "functional",
+    "rationale": "Define inventário das tarefas acessórias e vínculo dos controles sob responsabilidade da prestadora; delegar é faculdade, não nova obrigação.",
+    "domains": [
+      "responsabilidades"
+    ]
+  },
+  "REQ-RC16-R53": {
+    "category": "functional",
+    "rationale": "Define associação entre tarefa acessória e ferramentas, procedimentos e mecanismos fornecidos; a entrega não prova uso ou eficácia.",
+    "domains": [
+      "responsabilidades"
+    ]
+  },
+  "REQ-RC16-R54": {
+    "category": "constraint",
+    "rationale": "Conserva a vedação específica de acesso ou fornecimento de informações do SCR à tomadora no contexto acessório de crédito, sem presumir ausência pela falta de evidência.",
+    "domains": [
+      "seguranca",
+      "credito",
+      "privacidade"
+    ]
+  },
+  "REQ-RC16-R55": {
+    "category": "functional",
+    "rationale": "Define mapear mecanismos e registros de exercício da cooperação da tomadora, sem supor aderência por cláusula genérica.",
+    "domains": [
+      "responsabilidades"
+    ]
+  },
+  "REQ-RC16-R56": {
+    "category": "functional",
+    "rationale": "Define relacionar operações de crédito a fontes e controles internos/riscos, sem traduzir externamente todos os requisitos de crédito.",
+    "domains": [
+      "credito",
+      "governanca"
+    ]
+  },
+  "REQ-RC16-R57": {
+    "category": "functional",
+    "rationale": "Define registrar designação, papel, documento e vigência do diretor responsável por instituição, distinguindo registro de validade jurídica.",
+    "domains": [
+      "governanca",
+      "responsabilidades"
+    ]
+  },
+  "REQ-RC16-R58": {
+    "category": "constraint",
+    "rationale": "O acúmulo de funções fica condicionado à ausência de conflito de interesses comprovada na análise; não proíbe automaticamente todo acúmulo.",
+    "domains": [
+      "governanca"
+    ]
+  },
+  "REQ-RC16-R59": {
+    "category": "quality",
+    "rationale": "Visibilidade e acessibilidade da identificação da prestadora são atributos qualitativos das superfícies do cliente; não se acrescenta padrão ou limiar de acessibilidade.",
+    "domains": [
+      "identidade",
+      "qualidade",
+      "atendimento"
+    ]
+  },
+  "REQ-RC16-R60": {
+    "category": "quality",
+    "rationale": "Qualidade e tempestividade dos dados são atributos expressos a avaliar; nenhum prazo ou métrica é inventado, e ausência de evidência é inconclusiva.",
+    "domains": [
+      "qualidade",
+      "monitoramento"
+    ]
+  },
+  "REQ-RC16-R61": {
+    "category": "constraint",
+    "rationale": "A jornada de relacionamento fica delimitada pela política institucional aplicável e sua versão, sem presumir aderência pela presença da política.",
+    "domains": [
+      "atendimento",
+      "governanca"
+    ]
+  },
+  "REQ-RC16-R62": {
+    "category": "functional",
+    "rationale": "Define registrar separadamente duas faculdades de apresentação e identificação pela tomadora; seu não exercício não é descumprimento.",
+    "domains": [
+      "atendimento",
+      "identidade"
+    ]
+  },
+  "REQ-RC16-R63": {
+    "category": "constraint",
+    "rationale": "A tarifa requer fundamento na regulamentação vigente aplicável; a existência em contrato BaaS não valida a cobrança por si só.",
+    "domains": [
+      "tarifas",
+      "escopo"
+    ]
+  },
+  "REQ-RC16-R64": {
+    "category": "quality",
+    "rationale": "Atualização, clareza e precisão da informação de tarifas são características qualitativas a evidenciar; nenhuma métrica de clareza é criada.",
+    "domains": [
+      "tarifas",
+      "qualidade"
+    ]
+  },
+  "REQ-RC16-R65": {
+    "category": "functional",
+    "rationale": "Define acompanhamento da demanda do cliente, prestadora responsável, histórico e resolução, preservando responsabilidade diante de encaminhamento.",
+    "domains": [
+      "atendimento",
+      "responsabilidades"
+    ]
+  },
+  "REQ-RC16-R66": {
+    "category": "functional",
+    "rationale": "Permite registrar atendimento delegado sem substituir a prestadora responsável; delegação continua facultativa.",
+    "domains": [
+      "atendimento",
+      "responsabilidades"
+    ]
+  },
+  "REQ-RC16-R67": {
+    "category": "functional",
+    "rationale": "Define o registro de mecanismos, trilhas, testes, indicadores e ações de tratamento, sem falsamente apresentar testes executados.",
+    "domains": [
+      "auditoria",
+      "monitoramento",
+      "qualidade"
+    ]
+  },
+  "REQ-RC16-R68": {
+    "category": "constraint",
+    "rationale": "A frequência mínima anual de testes pela auditoria interna é condição temporal expressa; não se presume calendário de corte adicional.",
+    "domains": [
+      "auditoria",
+      "monitoramento"
+    ]
+  },
+  "REQ-RC16-R69": {
+    "category": "quality",
+    "rationale": "Qualidade do atendimento e níveis de serviço são dimensões explícitas de qualidade avaliadas por indicadores e parâmetros contratuais, não níveis inventados nem prova de cumprimento.",
+    "domains": [
+      "monitoramento",
+      "qualidade",
+      "atendimento"
+    ]
+  },
+  "REQ-RC16-R70": {
+    "category": "constraint",
+    "rationale": "Limita a formalização do mecanismo e as consequências a cláusulas e condições de irregularidade avaliadas; não autoriza suspensão/encerramento automático.",
+    "domains": [
+      "qualidade",
+      "contratacao"
+    ]
+  },
+  "REQ-RC16-R71": {
+    "category": "functional",
+    "rationale": "Define associação rastreável de indicadores, parâmetros e medidas aos critérios de contratação vigentes, sem presumir suficiência por existir o vínculo.",
+    "domains": [
+      "qualidade",
+      "governanca"
+    ]
+  },
+  "REQ-RC16-R72": {
+    "category": "constraint",
+    "rationale": "Representa as vedações por tipo institucional no papel de prestadora; outro tipo não é automaticamente elegível.",
+    "domains": [
+      "escopo",
+      "contratacao"
+    ]
+  },
+  "REQ-RC16-R73": {
+    "category": "constraint",
+    "rationale": "Representa as vedações por tipo institucional nos papéis de prestadora e tomadora; tipo/papel incerto não confirma elegibilidade.",
+    "domains": [
+      "escopo",
+      "contratacao"
+    ]
+  },
+  "REQ-RC16-R74": {
+    "category": "functional",
+    "rationale": "Define cadastro atualizado de tomadoras vigentes e rastreamento de disponibilização ao BCB e publicação; não inventa formato de reporte.",
+    "domains": [
+      "reporte",
+      "contratacao"
+    ]
+  },
+  "REQ-RC16-R75": {
+    "category": "constraint",
+    "rationale": "Preserva os mínimos distintos de cinco e dez anos e seus eventos iniciais, sem converter vencimento mínimo em autorização de descarte.",
+    "domains": [
+      "retencao",
+      "auditoria"
+    ]
+  },
+  "REQ-RC16-R76": {
+    "category": "constraint",
+    "rationale": "Delimita contratos abrangidos vigentes na entrada em vigor e o prazo expresso de adequação de 31/12/2026, sem provar adequação material.",
+    "domains": [
+      "transicao",
+      "vigencia"
+    ]
+  },
+  "REQ-RC16-R80": {
+    "category": "functional",
+    "rationale": "Define registrar manifestação da prestadora e sua cronologia em relação à decisão quando houver; não julga validade ou mérito da medida supervisora.",
+    "domains": [
+      "supervisao",
+      "contratacao"
+    ]
+  }
+}

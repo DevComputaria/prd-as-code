@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-POLITICA-RELACIONAMENTO
+  title: prestadora assegura aderência dos serviços BaaS à política institucional de relacionamento com clientes e usuários conforme regulação
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: prestadora assegura aderência dos serviços BaaS à política institucional de relacionamento com clientes e usuários conforme regulação
+  roles:
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-POLITICA-RELACIONAMENTO
+    revision: 68ef83008526d670380c155743282383bf5099f4

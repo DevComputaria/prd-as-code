@@ -1,0 +1,33 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R11
+  title: Documentar identificação cooperativa na apresentação pública
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O produto deve registrar o termo de identificação do sistema cooperativo usado na apresentação pública e a filiação da instituição que o utiliza.
+  acceptance:
+    - O registro distingue apresentação ao público de nomenclatura e aponta a peça ou canal.
+    - O sistema cooperativo, o termo e a evidência de filiação ficam vinculados.
+    - Filiação ou correspondência do termo não comprovada gera pendência.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-17-r11
+    - system: bacen-navigator
+      identifier: 2025/normativos_52767#art-5-par-3
+  attributes:
+    classificationRationale: Registrar termo de identificação do sistema cooperativo na apresentação e evidências de filiação é função de registro e revisão de aplicabilidade.
+    domains: apresentacao
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC17-R11
+  - relation: governed-by
+    target: BR-RC17-art-5-par-3-base
+  - relation: related-to
+    target: Q-RC17-A04
+  - relation: related-to
+    target: Q-RC17-A12
