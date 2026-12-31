@@ -95,6 +95,94 @@
           "additionalProperties": false
         }
       ]
+    },
+    "typedExpression": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "fact"
+            },
+            "factRef": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9]*-[A-Za-z0-9][A-Za-z0-9-]*$"
+            },
+            "bindings": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "op",
+            "factRef",
+            "bindings"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "enum": [
+                "all",
+                "any"
+              ]
+            },
+            "operands": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/typedExpression"
+              },
+              "minItems": 2
+            }
+          },
+          "required": [
+            "op",
+            "operands"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "not"
+            },
+            "operand": {
+              "$ref": "#/$defs/typedExpression"
+            }
+          },
+          "required": [
+            "op",
+            "operand"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "implies"
+            },
+            "antecedent": {
+              "$ref": "#/$defs/typedExpression"
+            },
+            "consequent": {
+              "$ref": "#/$defs/typedExpression"
+            }
+          },
+          "required": [
+            "op",
+            "antecedent",
+            "consequent"
+          ],
+          "additionalProperties": false
+        }
+      ]
     }
   },
   "oneOf": [
@@ -510,29 +598,81 @@
           "additionalProperties": false
         },
         "spec": {
-          "type": "object",
-          "properties": {
-            "profile": {
-              "const": "sbvr-core/v1"
-            },
-            "definition": {
-              "type": "string",
-              "minLength": 1
-            },
-            "designations": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "profile": {
+                  "const": "sbvr-core/v1"
+                },
+                "definition": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "designations": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                }
               },
-              "minItems": 1
+              "required": [
+                "profile",
+                "definition"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "profile": {
+                  "const": "sbvr-typed/v2"
+                },
+                "definition": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "designations": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                },
+                "sourceIdentity": {
+                  "type": "object",
+                  "properties": {
+                    "system": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "identifier": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "revision": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{40}$"
+                    }
+                  },
+                  "required": [
+                    "system",
+                    "identifier",
+                    "revision"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "profile",
+                "definition"
+              ],
+              "additionalProperties": false
             }
-          },
-          "required": [
-            "profile",
-            "definition"
-          ],
-          "additionalProperties": false
+          ]
         },
         "links": {
           "type": "array",
@@ -612,44 +752,111 @@
           "additionalProperties": false
         },
         "spec": {
-          "type": "object",
-          "properties": {
-            "profile": {
-              "const": "sbvr-core/v1"
-            },
-            "reading": {
-              "type": "string",
-              "minLength": 1
-            },
-            "roles": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "conceptRef": {
-                    "type": "string",
-                    "pattern": "^[A-Z][A-Z0-9]*-[A-Za-z0-9][A-Za-z0-9-]*$"
-                  }
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "profile": {
+                  "const": "sbvr-core/v1"
                 },
-                "required": [
-                  "name",
-                  "conceptRef"
-                ],
-                "additionalProperties": false
+                "reading": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "roles": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "conceptRef": {
+                        "type": "string",
+                        "pattern": "^[A-Z][A-Z0-9]*-[A-Za-z0-9][A-Za-z0-9-]*$"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "conceptRef"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1
+                }
               },
-              "minItems": 1
+              "required": [
+                "profile",
+                "reading",
+                "roles"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "profile": {
+                  "const": "sbvr-typed/v2"
+                },
+                "reading": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "roles": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "conceptRef": {
+                        "type": "string",
+                        "pattern": "^[A-Z][A-Z0-9]*-[A-Za-z0-9][A-Za-z0-9-]*$"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "conceptRef"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1
+                },
+                "sourceIdentity": {
+                  "type": "object",
+                  "properties": {
+                    "system": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "identifier": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "revision": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{40}$"
+                    }
+                  },
+                  "required": [
+                    "system",
+                    "identifier",
+                    "revision"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "profile",
+                "reading",
+                "roles"
+              ],
+              "additionalProperties": false
             }
-          },
-          "required": [
-            "profile",
-            "reading",
-            "roles"
-          ],
-          "additionalProperties": false
+          ]
         },
         "links": {
           "type": "array",
@@ -729,18 +936,306 @@
           "additionalProperties": false
         },
         "spec": {
-          "type": "object",
-          "properties": {
-            "profile": {
-              "const": "sbvr-core/v1"
-            },
-            "statement": {
-              "type": "string",
-              "minLength": 1
-            },
-            "formulation": {
+          "oneOf": [
+            {
               "type": "object",
               "properties": {
+                "profile": {
+                  "const": "sbvr-core/v1"
+                },
+                "statement": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "formulation": {
+                  "type": "object",
+                  "properties": {
+                    "modality": {
+                      "enum": [
+                        "necessity",
+                        "obligation",
+                        "prohibition",
+                        "permission"
+                      ]
+                    },
+                    "forEach": {
+                      "type": "object",
+                      "properties": {
+                        "variable": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "conceptRef": {
+                          "type": "string",
+                          "pattern": "^[A-Z][A-Z0-9]*-[A-Za-z0-9][A-Za-z0-9-]*$"
+                        }
+                      },
+                      "required": [
+                        "variable",
+                        "conceptRef"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "assertion": {
+                      "$ref": "#/$defs/expression"
+                    }
+                  },
+                  "required": [
+                    "modality",
+                    "forEach",
+                    "assertion"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "profile",
+                "statement"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "profile": {
+                  "const": "sbvr-typed/v2"
+                },
+                "statement": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "formulation": {
+                  "type": "object",
+                  "properties": {
+                    "modality": {
+                      "enum": [
+                        "necessity",
+                        "obligation",
+                        "prohibition",
+                        "permission"
+                      ]
+                    },
+                    "quantifiers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "enum": [
+                              "forall",
+                              "exists"
+                            ]
+                          },
+                          "variable": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                          },
+                          "conceptRef": {
+                            "type": "string",
+                            "pattern": "^[A-Z][A-Z0-9]*-[A-Za-z0-9][A-Za-z0-9-]*$"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "variable",
+                          "conceptRef"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 1
+                    },
+                    "assertion": {
+                      "$ref": "#/$defs/typedExpression"
+                    },
+                    "when": {
+                      "$ref": "#/$defs/typedExpression"
+                    },
+                    "unless": {
+                      "$ref": "#/$defs/typedExpression"
+                    }
+                  },
+                  "required": [
+                    "modality",
+                    "quantifiers",
+                    "assertion"
+                  ],
+                  "additionalProperties": false
+                },
+                "review": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "pending",
+                        "reviewed"
+                      ]
+                    },
+                    "completeness": {
+                      "enum": [
+                        "structured-draft",
+                        "partial",
+                        "review-required"
+                      ]
+                    },
+                    "limitations": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 0
+                    },
+                    "questionRefs": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Z][A-Z0-9]*-[A-Za-z0-9][A-Za-z0-9-]*$"
+                      },
+                      "minItems": 0
+                    },
+                    "reviewedBy": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "completeness",
+                    "limitations",
+                    "questionRefs"
+                  ],
+                  "additionalProperties": false
+                },
+                "applicability": {
+                  "type": "object",
+                  "properties": {
+                    "conditionText": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "conditionRefs": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 0
+                    },
+                    "exceptionRefs": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 0
+                    }
+                  },
+                  "required": [
+                    "conditionText",
+                    "conditionRefs",
+                    "exceptionRefs"
+                  ],
+                  "additionalProperties": false
+                },
+                "temporal": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "relation": {
+                        "enum": [
+                          "minimum",
+                          "maximum",
+                          "deadline",
+                          "periodicity",
+                          "extension",
+                          "effective"
+                        ]
+                      },
+                      "amount": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "pattern": "^P(?=\\d)(?:\\d+Y)?(?:\\d+M)?(?:\\d+D)?$"
+                      },
+                      "event": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "date": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      },
+                      "evidenceFragment": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "note": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "relation",
+                      "amount",
+                      "event",
+                      "date",
+                      "evidenceFragment",
+                      "note"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 0
+                },
+                "sourceIdentity": {
+                  "type": "object",
+                  "properties": {
+                    "system": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "identifier": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "revision": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{40}$"
+                    },
+                    "sourceLocator": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "snapshotSha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "sourceTextSha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "navigatorRevision": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{40}$"
+                    }
+                  },
+                  "required": [
+                    "system",
+                    "identifier",
+                    "revision"
+                  ],
+                  "additionalProperties": false
+                },
+                "scopeKind": {
+                  "type": "string",
+                  "minLength": 1
+                },
                 "modality": {
                   "enum": [
                     "necessity",
@@ -748,42 +1243,19 @@
                     "prohibition",
                     "permission"
                   ]
-                },
-                "forEach": {
-                  "type": "object",
-                  "properties": {
-                    "variable": {
-                      "type": "string",
-                      "minLength": 1
-                    },
-                    "conceptRef": {
-                      "type": "string",
-                      "pattern": "^[A-Z][A-Z0-9]*-[A-Za-z0-9][A-Za-z0-9-]*$"
-                    }
-                  },
-                  "required": [
-                    "variable",
-                    "conceptRef"
-                  ],
-                  "additionalProperties": false
-                },
-                "assertion": {
-                  "$ref": "#/$defs/expression"
                 }
               },
               "required": [
-                "modality",
-                "forEach",
-                "assertion"
+                "profile",
+                "statement",
+                "review",
+                "applicability",
+                "temporal",
+                "modality"
               ],
               "additionalProperties": false
             }
-          },
-          "required": [
-            "profile",
-            "statement"
-          ],
-          "additionalProperties": false
+          ]
         },
         "links": {
           "type": "array",

@@ -15,6 +15,26 @@ specs={k:plain for k in ['Actor','Journey','UseCase','BoundedContext']}
 specs['Term']=obj({'profile':const('sbvr-core/v1'),'definition':s,'designations':arr(s,1)},['profile','definition'])
 specs['FactType']=obj({'profile':const('sbvr-core/v1'),'reading':s,'roles':arr(obj({'name':s,'conceptRef':ident}),1)})
 specs['BusinessRule']=obj({'profile':const('sbvr-core/v1'),'statement':s,'formulation':obj({'modality':{'enum':['necessity','obligation','prohibition','permission']},'forEach':obj({'variable':s,'conceptRef':ident}),'assertion':{'$ref':'#/$defs/expression'}})},['profile','statement'])
+# Additive versioned subset, with a separate recursive expression grammar.
+typed_expr_ref={'$ref':'#/$defs/typedExpression'}
+typed_expr={'oneOf':[
+ obj({'op':const('fact'),'factRef':ident,'bindings':{'type':'object','additionalProperties':s}}),
+ obj({'op':{'enum':['all','any']},'operands':arr(typed_expr_ref,2)}),
+ obj({'op':const('not'),'operand':typed_expr_ref}),
+ obj({'op':const('implies'),'antecedent':typed_expr_ref,'consequent':typed_expr_ref})
+]}
+sha={'type':'string','pattern':'^[a-f0-9]{64}$'}
+commit={'type':'string','pattern':'^[a-f0-9]{40}$'}
+concept_identity=obj({'system':s,'identifier':s,'revision':commit})
+rule_identity=obj({'system':s,'identifier':s,'revision':commit,'sourceLocator':s,'snapshotSha256':sha,'sourceTextSha256':sha,'navigatorRevision':commit},['system','identifier','revision'])
+specs['Term']={'oneOf':[specs['Term'],obj({'profile':const('sbvr-typed/v2'),'definition':s,'designations':arr(s,1),'sourceIdentity':concept_identity},['profile','definition'])]}
+specs['FactType']={'oneOf':[specs['FactType'],obj({'profile':const('sbvr-typed/v2'),'reading':s,'roles':arr(obj({'name':s,'conceptRef':ident}),1),'sourceIdentity':concept_identity},['profile','reading','roles'])]}
+quantifier=obj({'kind':{'enum':['forall','exists']},'variable':{'type':'string','pattern':'^[A-Za-z][A-Za-z0-9_]*$'},'conceptRef':ident})
+typed_formulation=obj({'modality':{'enum':['necessity','obligation','prohibition','permission']},'quantifiers':arr(quantifier,1),'assertion':typed_expr_ref,'when':typed_expr_ref,'unless':typed_expr_ref},['modality','quantifiers','assertion'])
+review=obj({'status':{'enum':['pending','reviewed']},'completeness':{'enum':['structured-draft','partial','review-required']},'limitations':arr(s),'questionRefs':arr(ident),'reviewedBy':s},['status','completeness','limitations','questionRefs'])
+temporal=obj({'relation':{'enum':['minimum','maximum','deadline','periodicity','extension','effective']},'amount':{'type':['string','null'],'pattern':r'^P(?=\d)(?:\d+Y)?(?:\d+M)?(?:\d+D)?$'},'event':s,'date':{'type':['string','null'],'pattern':r'^\d{4}-\d{2}-\d{2}$'},'evidenceFragment':s,'note':s})
+applicability=obj({'conditionText':{'type':['string','null']},'conditionRefs':arr(s),'exceptionRefs':arr(s)},['conditionText','conditionRefs','exceptionRefs'])
+specs['BusinessRule']={'oneOf':[specs['BusinessRule'],obj({'profile':const('sbvr-typed/v2'),'statement':s,'formulation':typed_formulation,'review':review,'applicability':applicability,'temporal':arr(temporal),'sourceIdentity':rule_identity,'scopeKind':s,'modality':{'enum':['necessity','obligation','prohibition','permission']}},['profile','statement','review','applicability','temporal','modality'])]}
 specs['Requirement']=obj({'profile':const('reqif-core/v1'),'category':{'enum':['functional','quality','constraint']},'statement':s,'acceptance':arr(s,1),'parentRef':ident,'attributes':scalar_map,'externalRefs':arr(obj({'system':s,'identifier':s}))},['profile','category','statement','acceptance'])
 specs['Decision']=obj({'profile':const('dmn-table/v1'),'hitPolicy':const('UNIQUE'),'inputs':arr(variable,1),'output':variable,'rules':arr(obj({'id':s,'when':scalar_map,'then':scalar}),1),'cases':arr(obj({'id':s,'scenario':ident,'input':scalar_map,'expected':scalar},['id','input','expected']))})
 node=obj({'id':s,'type':{'enum':['startEvent','endEvent','task','businessRuleTask','exclusiveGateway']},'title':s,'decisionRef':ident},['id','type'])
@@ -24,11 +44,11 @@ specs['Evidence']=obj({'profile':const('evidence/v1'),'subjectRef':ident,'subjec
 specs['OpenQuestion']=obj({'profile':const('product-core/v1'),'question':s,'blocking':{'type':'boolean'},'suggestions':arr(s)},['profile','question','blocking'])
 meta=obj({'id':ident,'title':s,'status':{'enum':['draft','active','deprecated']}})
 def artifact(kind,spec):return obj({'apiVersion':const('prd.devcomputaria/v1alpha1'),'kind':const(kind),'metadata':meta,'spec':spec,'links':arr(link)},['apiVersion','kind','metadata','spec'])
-umbrella={'$schema':'http://json-schema.org/draft-07/schema#','$id':'https://prd.devcomputaria/schemas/artifact','$defs':{'expression':expr},'oneOf':[artifact(k,v) for k,v in specs.items()]}
+umbrella={'$schema':'http://json-schema.org/draft-07/schema#','$id':'https://prd.devcomputaria/schemas/artifact','$defs':{'expression':expr,'typedExpression':typed_expr},'oneOf':[artifact(k,v) for k,v in specs.items()]}
 # IDs are identifiers, not remotely fetched schemas; validation always loads local files.
 (r/'artifact.schema.json').write_text(json.dumps(umbrella,ensure_ascii=False,indent=2)+'\n')
 for k,v in specs.items():
- schema={'$schema':'http://json-schema.org/draft-07/schema#','$defs':{'expression':expr},**artifact(k,v)}
+ schema={'$schema':'http://json-schema.org/draft-07/schema#','$defs':{'expression':expr,**({'typedExpression':typed_expr} if k=='BusinessRule' else {})},**artifact(k,v)}
  (r/(k+'.schema.json')).write_text(json.dumps(schema,ensure_ascii=False,indent=2)+'\n')
 config=obj({'apiVersion':const('prd.devcomputaria/v1alpha1'),'name':s,'language':{'enum':['pt','en']},'product':s,'policies':obj({'requireCitations':{'type':'boolean'}})})
 (r/'config.schema.json').write_text(json.dumps(config,indent=2)+'\n')
