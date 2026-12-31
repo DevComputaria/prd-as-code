@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R06
+  title: Definição de cliente no BaaS
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio caracterizar cliente como pessoa natural ou juridica com relacao contratual com a prestadora (servicos do art. 4o) e com a tomadora (outros servicos).

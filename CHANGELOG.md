@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Expandida a cobertura regulatória das RC 16/2025 e RC 17/2025 para todos os 117 recortes LexFlow e 39 artigos de primeiro nível e 220 unidades estruturais, 120 requisitos em rascunho, 9 decisões, 30 casos/Gherkin e 19 questões bloqueantes, com verificação de fontes e testes de rastreabilidade.
+
 - Adicionados exemplos regulatórios separados RC 16/2025 e RC 17/2025, catálogo com 117 referências fixadas, dois recortes em rascunho, testes e verificação de fonte.
 
 - Renomeada a ferramenta para PRD as a Code, com pacote `@devcomputaria/prd-as-code` e executável `prd`.

@@ -1,0 +1,26 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R40
+  title: Verificar cláusulas contratuais mínimas
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que contrato de BaaS preveja, no minimo, os elementos dos incisos I a XV do art. 8o.
+links:
+- relation: related-to
+  target: BR-RC16-R41
+- relation: related-to
+  target: BR-RC16-R42
+- relation: related-to
+  target: BR-RC16-R43
+- relation: related-to
+  target: BR-RC16-R44
+- relation: related-to
+  target: BR-RC16-R45
+- relation: related-to
+  target: BR-RC16-R46
+- relation: related-to
+  target: BR-RC16-R47
+- relation: related-to
+  target: BR-RC16-R48

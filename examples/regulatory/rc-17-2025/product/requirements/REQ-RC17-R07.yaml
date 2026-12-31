@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R07
+  title: Avaliar identificação pública do tipo autorizado
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O produto deve inventariar as apresentações ao público e vincular seus termos de identificação ao tipo institucional objeto da autorização, com revisão humana de clareza.
+  acceptance:
+  - Cada peça ou canal analisado informa versão, tipo institucional divulgado e autorização de referência.
+  - O avaliador registra se os termos permitem reconhecer o tipo autorizado e sua justificativa.
+  - Canal não avaliado ou clareza indefinida permanece pendente, sem conclusão automática.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-17-r07
+  - system: bacen-navigator
+    identifier: 2025/normativos_52767#art-4-caput
+links:
+- relation: governed-by
+  target: BR-RC17-R07

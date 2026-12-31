@@ -1,0 +1,24 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R32
+  title: Acompanhar procedimentos antes e durante a prestação
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que a prestadora implemente, antes da contratacao e durante a prestacao, procedimentos minimos do art. 7o.
+links:
+- relation: related-to
+  target: BR-RC16-R33
+- relation: related-to
+  target: BR-RC16-R34
+- relation: related-to
+  target: BR-RC16-R35
+- relation: related-to
+  target: BR-RC16-R36
+- relation: related-to
+  target: BR-RC16-R37
+- relation: related-to
+  target: BR-RC16-R38
+- relation: related-to
+  target: BR-RC16-R39

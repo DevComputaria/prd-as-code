@@ -1,0 +1,14 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R14
+  title: Verificar autorização e conformidade da prestadora
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que os servicos do art. 4o sejam prestados apenas por instituicoes do art. 1o, observada autorizacao, rol regulatorio aplicavel e legislacao/regulamentacao vigente.
+links:
+- relation: related-to
+  target: BR-RC16-R01
+- relation: related-to
+  target: BR-RC16-R08

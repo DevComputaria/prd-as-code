@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R49
+  title: Evidenciar propriedades de segurança da prestadora
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Mapear serviços BaaS aos controles e evidências de confiabilidade, integridade, disponibilidade, segurança, sigilo e regulamentação aplicável sob responsabilidade da prestadora.
+  acceptance:
+  - Cada dimensão tem responsável e evidência ou lacuna
+  - teste de disponibilidade não demonstra sigilo ou integridade
+  - avaliação global exige revisão.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r49
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-9-caput
+links:
+- relation: governed-by
+  target: BR-RC16-R49

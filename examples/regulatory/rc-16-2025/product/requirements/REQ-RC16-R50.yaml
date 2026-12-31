@@ -1,0 +1,21 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R50
+  title: Mapear responsabilidade da tomadora regulada
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Registrar se a tomadora é autorizada pelo BCB e quais responsabilidades de confiabilidade, integridade, disponibilidade, segurança e sigilo do art. 9º lhe cabem.
+  acceptance:
+  - A autorização possui evidência e as responsabilidades aplicáveis são identificadas com justificativa
+  - não replicar automaticamente todas as responsabilidades nem excluir por falta de dados.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r50
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-9-par-unico
+links:
+- relation: governed-by
+  target: BR-RC16-R50

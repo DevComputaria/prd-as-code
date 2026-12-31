@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R09
+  title: Registrar apresentação de instituição integrante do conglomerado
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E permitido a instituicao integrante de conglomerado prudencial usar, na apresentacao ao publico, termo que sugira atividade, tipo de instituicao autorizada ou nomenclatura de instituicao autorizada integrante do conglomerado.
+links:
+- relation: related-to
+  target: BR-RC17-R08

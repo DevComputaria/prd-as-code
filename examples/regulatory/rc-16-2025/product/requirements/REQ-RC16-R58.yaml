@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R58
+  title: Analisar acúmulo de funções
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Registrar funções acumuladas pelo diretor responsável e a avaliação de potenciais conflitos de interesse.
+  acceptance:
+  - Quando houver acúmulo, manter relação de funções e justificativa da análise
+  - conflito identificado ou não avaliado fica pendente
+  - não proibir automaticamente acúmulo sem conflito.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r58
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-13-par-unico
+links:
+- relation: governed-by
+  target: BR-RC16-R58

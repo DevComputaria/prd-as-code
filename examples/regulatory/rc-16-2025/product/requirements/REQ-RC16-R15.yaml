@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R15
+  title: Registrar canal e integração contratual
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Associar cada serviço BaaS aos canais eletrônicos e interfaces entre prestadora e tomadora previstos no contrato, incluindo responsáveis e procedimentos.
+  acceptance:
+  - Cada canal e integração tem referência ao procedimento contratual
+  - diferenças entre integração prevista e observada são registradas para revisão
+  - preservar versão e evidência, sem impor arquitetura específica.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r15
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-4-par-1-inc-II
+links:
+- relation: governed-by
+  target: BR-RC16-R15

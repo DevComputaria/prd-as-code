@@ -1,0 +1,275 @@
+{
+  "scope": "Article identity coverage against pinned LexFlow structured JSON; not exhaustive independent legal interpretation.",
+  "articles": [
+    {
+      "chapter": "I",
+      "article": 1,
+      "ruleIds": [
+        "bcb-rc-16-r01"
+      ],
+      "status": "mapped"
+    },
+    {
+      "chapter": "II",
+      "article": 2,
+      "ruleIds": [
+        "bcb-rc-16-r02"
+      ],
+      "status": "mapped"
+    },
+    {
+      "chapter": "II",
+      "article": 3,
+      "ruleIds": [
+        "bcb-rc-16-r03",
+        "bcb-rc-16-r04",
+        "bcb-rc-16-r05",
+        "bcb-rc-16-r06",
+        "bcb-rc-16-r07"
+      ],
+      "status": "mapped"
+    },
+    {
+      "chapter": "III",
+      "article": 4,
+      "ruleIds": [
+        "bcb-rc-16-r08",
+        "bcb-rc-16-r09",
+        "bcb-rc-16-r10",
+        "bcb-rc-16-r11",
+        "bcb-rc-16-r12",
+        "bcb-rc-16-r13",
+        "bcb-rc-16-r14",
+        "bcb-rc-16-r15",
+        "bcb-rc-16-r16",
+        "bcb-rc-16-r17",
+        "bcb-rc-16-r18",
+        "bcb-rc-16-r19",
+        "bcb-rc-16-r20",
+        "bcb-rc-16-r21"
+      ],
+      "status": "mapped"
+    },
+    {
+      "chapter": "IV",
+      "article": 5,
+      "ruleIds": [
+        "bcb-rc-16-r22",
+        "bcb-rc-16-r23",
+        "bcb-rc-16-r24"
+      ],
+      "status": "mapped"
+    },
+    {
+      "chapter": "IV",
+      "article": 6,
+      "ruleIds": [
+        "bcb-rc-16-r25",
+        "bcb-rc-16-r26",
+        "bcb-rc-16-r27",
+        "bcb-rc-16-r28",
+        "bcb-rc-16-r29",
+        "bcb-rc-16-r30",
+        "bcb-rc-16-r31"
+      ],
+      "status": "mapped"
+    },
+    {
+      "chapter": "IV",
+      "article": 7,
+      "ruleIds": [
+        "bcb-rc-16-r32",
+        "bcb-rc-16-r33",
+        "bcb-rc-16-r34",
+        "bcb-rc-16-r35",
+        "bcb-rc-16-r36",
+        "bcb-rc-16-r37",
+        "bcb-rc-16-r38",
+        "bcb-rc-16-r39"
+      ],
+      "status": "mapped"
+    },
+    {
+      "chapter": "IV",
+      "article": 8,
+      "ruleIds": [
+        "bcb-rc-16-r40",
+        "bcb-rc-16-r41",
+        "bcb-rc-16-r42",
+        "bcb-rc-16-r43",
+        "bcb-rc-16-r44",
+        "bcb-rc-16-r45",
+        "bcb-rc-16-r46",
+        "bcb-rc-16-r47",
+        "bcb-rc-16-r48"
+      ],
+      "status": "mapped"
+    },
+    {
+      "chapter": "V",
+      "article": 9,
+      "ruleIds": [
+        "bcb-rc-16-r49",
+        "bcb-rc-16-r50"
+      ],
+      "status": "mapped"
+    },
+    {
+      "chapter": "V",
+      "article": 10,
+      "ruleIds": [
+        "bcb-rc-16-r51",
+        "bcb-rc-16-r52",
+        "bcb-rc-16-r53",
+        "bcb-rc-16-r54"
+      ],
+      "status": "mapped"
+    },
+    {
+      "chapter": "V",
+      "article": 11,
+      "ruleIds": [
+        "bcb-rc-16-r55"
+      ],
+      "status": "mapped"
+    },
+    {
+      "chapter": "V",
+      "article": 12,
+      "ruleIds": [
+        "bcb-rc-16-r56"
+      ],
+      "status": "mapped"
+    },
+    {
+      "chapter": "V",
+      "article": 13,
+      "ruleIds": [
+        "bcb-rc-16-r57",
+        "bcb-rc-16-r58"
+      ],
+      "status": "mapped"
+    },
+    {
+      "chapter": "VI",
+      "article": 14,
+      "ruleIds": [
+        "bcb-rc-16-r59",
+        "bcb-rc-16-r60",
+        "bcb-rc-16-r61",
+        "bcb-rc-16-r62"
+      ],
+      "status": "mapped"
+    },
+    {
+      "chapter": "VI",
+      "article": 15,
+      "ruleIds": [
+        "bcb-rc-16-r63",
+        "bcb-rc-16-r64"
+      ],
+      "status": "mapped"
+    },
+    {
+      "chapter": "VI",
+      "article": 16,
+      "ruleIds": [
+        "bcb-rc-16-r65",
+        "bcb-rc-16-r66"
+      ],
+      "status": "mapped"
+    },
+    {
+      "chapter": "VII",
+      "article": 17,
+      "ruleIds": [
+        "bcb-rc-16-r67",
+        "bcb-rc-16-r68"
+      ],
+      "status": "mapped"
+    },
+    {
+      "chapter": "VII",
+      "article": 18,
+      "ruleIds": [
+        "bcb-rc-16-r69",
+        "bcb-rc-16-r70",
+        "bcb-rc-16-r71"
+      ],
+      "status": "mapped"
+    },
+    {
+      "chapter": "VIII",
+      "article": 19,
+      "ruleIds": [
+        "bcb-rc-16-r72",
+        "bcb-rc-16-r73"
+      ],
+      "status": "mapped"
+    },
+    {
+      "chapter": "VIII",
+      "article": 20,
+      "ruleIds": [
+        "bcb-rc-16-r74"
+      ],
+      "status": "mapped"
+    },
+    {
+      "chapter": "VIII",
+      "article": 21,
+      "ruleIds": [
+        "bcb-rc-16-r75"
+      ],
+      "status": "mapped"
+    },
+    {
+      "chapter": "VIII",
+      "article": 22,
+      "ruleIds": [
+        "bcb-rc-16-r76"
+      ],
+      "status": "mapped"
+    },
+    {
+      "chapter": "VIII",
+      "article": 23,
+      "ruleIds": [
+        "bcb-rc-16-r77",
+        "bcb-rc-16-r78"
+      ],
+      "status": "mapped"
+    },
+    {
+      "chapter": "VIII",
+      "article": 24,
+      "ruleIds": [
+        "bcb-rc-16-r79",
+        "bcb-rc-16-r80"
+      ],
+      "status": "mapped"
+    },
+    {
+      "chapter": "VIII",
+      "article": 25,
+      "ruleIds": [
+        "bcb-rc-16-r81"
+      ],
+      "status": "mapped"
+    }
+  ],
+  "unmappedArticles": [],
+  "sourceTextDiscrepancies": [
+    {
+      "article": 25,
+      "detail": "LexFlow structured caput includes footer, exposition/DOU metadata and caveat after vigência; Navigator snapshot has vigência and signatory. Do not derive obligations from the appended metadata.",
+      "reviewStatus": "pending"
+    }
+  ],
+  "notes": [
+    "Art. 8º caput grouped as R40 in LexFlow; PRD expands the 15 incisos as separate draft requirements.",
+    "Art. 7º II, alíneas a-h grouped as R34; PRD acceptance criteria preserve all eight dimensions.",
+    "Art. 23 incisos I-VII grouped in R77 (regulatory authority, not seven product obligations).",
+    "Text claims remain scoped to pinned source; article identity coverage is not proof of equality of each caput, inciso, alínea, exception, or of current legal text."
+  ]
+}

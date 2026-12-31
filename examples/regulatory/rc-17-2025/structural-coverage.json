@@ -1,0 +1,427 @@
+{
+  "schemaVersion": "regulatory-coverage/v1",
+  "status": "draft",
+  "scope": "Estrutura LexFlow fixada; não é prova de completude jurídica nem comparação textual integral.",
+  "structuredSource": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "2d7e1653f7ae5f72e8032458ecdb4546731d791e",
+    "path": "bcb-rc-17-28-11-2025/rc17-estrutura-detalhada.json",
+    "sha256": "63650fe8603275364bd2b75d9189e733c3fd0e059df1545ba1b91fa87f9af60a"
+  },
+  "articleCount": 14,
+  "fragmentCount": 47,
+  "fragments": [
+    {
+      "fragment": "art-1-caput",
+      "sha256": "28502059635a5425315d054b778d924d800bf872da62db8135e919f0b44aa576",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r01"
+      ]
+    },
+    {
+      "fragment": "art-1-par-unico",
+      "sha256": "4bb378c5ad8d3f45a1ba838be446290f0b3c74b0e769e5371101a9794c3ef653",
+      "coverage": "context-for-fragments",
+      "childFragments": [
+        "art-1-par-unico-inc-I",
+        "art-1-par-unico-inc-II",
+        "art-1-par-unico-inc-III"
+      ]
+    },
+    {
+      "fragment": "art-1-par-unico-inc-I",
+      "sha256": "7c4aad67605aec8d21f02a12bf13b3d0b3786587bfaec28d1d787135240a022b",
+      "coverage": "term",
+      "prdIds": [
+        "TERM-RC17-NOMENCLATURA"
+      ]
+    },
+    {
+      "fragment": "art-1-par-unico-inc-II",
+      "sha256": "c6fd58a59530e10048647042197dec01cdc04e9eee5a320a0a5c570692fa6d2a",
+      "coverage": "term",
+      "prdIds": [
+        "TERM-RC17-TERMO"
+      ]
+    },
+    {
+      "fragment": "art-1-par-unico-inc-III",
+      "sha256": "530c8e9858f0b4fb4c22e777e36048ebdd3fc7250f22d181e7dcf1f03c158cc8",
+      "coverage": "term",
+      "prdIds": [
+        "TERM-RC17-APRESENTACAO"
+      ]
+    },
+    {
+      "fragment": "art-2-caput",
+      "sha256": "5280ee8f136a2c39f8d08df3f3f37b21177743dd1eef75021c9f3a442770c275",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r02"
+      ]
+    },
+    {
+      "fragment": "art-3-caput",
+      "sha256": "ef8f58ffcf954b275f65e2b8ea05a0eb9fc5f487f0fdb73234d1f7302be3e240",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r03"
+      ]
+    },
+    {
+      "fragment": "art-3-par-1",
+      "sha256": "f5982e9a6f29809e8197d3654b3db5be8a1a2d8f11d8c690eb94e78e0b9a6dc0",
+      "coverage": "context-for-fragments",
+      "childFragments": [
+        "art-3-par-1-inc-I",
+        "art-3-par-1-inc-II"
+      ]
+    },
+    {
+      "fragment": "art-3-par-1-inc-I",
+      "sha256": "aee450c1f96f6c172001822d33fdc7edd701eb15f2e2db5b91c2a08008d76c0a",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r04"
+      ]
+    },
+    {
+      "fragment": "art-3-par-1-inc-II",
+      "sha256": "1eb9e43fbc96006c74b34ade72487f9c913cc50384de36e1e949ac46d81bbb86",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r05"
+      ]
+    },
+    {
+      "fragment": "art-3-par-2",
+      "sha256": "8df2ece3be31a17db329936df4c69535e47a14ff76ac57b93f46a6046cea85df",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r06"
+      ]
+    },
+    {
+      "fragment": "art-4-caput",
+      "sha256": "c1c240434b3d6ab9b624a66c1444953e2818aee5fa975ebcc6535181a96b3ef2",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r07"
+      ]
+    },
+    {
+      "fragment": "art-5-caput",
+      "sha256": "c703678f72fb4adc27e6c23933eae8c0b39306b13f234ea8f5d1cfa1fb053603",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r08"
+      ]
+    },
+    {
+      "fragment": "art-5-par-1",
+      "sha256": "5dd84420256a6933dd723bbced5a8b216c8c7f4de2c97f7c4ba2c745707dc648",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r09"
+      ]
+    },
+    {
+      "fragment": "art-5-par-2",
+      "sha256": "a1cb4e19c2e17d33565dd08fb9b3dc472c8026c79b1bd647873fd0a4c81cd0df",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r10"
+      ]
+    },
+    {
+      "fragment": "art-5-par-3",
+      "sha256": "cc7081fbbdc4726d5d20a1d278a10d705178e43449ec480741e434fa162fc837",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r11"
+      ]
+    },
+    {
+      "fragment": "art-6-caput",
+      "sha256": "aeb20eeaa5a8e15e0c9869a87c14cfbd971285c354fb9473cb3435c44a4f6af7",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r12"
+      ]
+    },
+    {
+      "fragment": "art-7-caput",
+      "sha256": "915765886fc9c228029545e725b65894bd4b4eee8f34bf0e972443887f1a5da3",
+      "coverage": "context-for-fragments",
+      "childFragments": [
+        "art-7-inc-I",
+        "art-7-inc-II",
+        "art-7-inc-III"
+      ]
+    },
+    {
+      "fragment": "art-7-inc-I",
+      "sha256": "c181079086a213b72afe8aa9b5b411edf397598d2f7ee0b92fece04baacf111d",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r13"
+      ]
+    },
+    {
+      "fragment": "art-7-inc-II",
+      "sha256": "bb94c5f852a7a613d7497c2b2a735b93403e9c843d6c60a368442533aed10c6c",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r14"
+      ]
+    },
+    {
+      "fragment": "art-7-inc-III",
+      "sha256": "5467fad76f090e482c29ffb8212b19c86e5052f975f05c11140ba272663a55a8",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r15"
+      ]
+    },
+    {
+      "fragment": "art-7-par-unico",
+      "sha256": "85d0303403c81d45a7e087eeb9308a90bfca52da4975969d11a52b01180ffe77",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r16"
+      ]
+    },
+    {
+      "fragment": "art-8-caput",
+      "sha256": "641e7c66c0ad8a262b64bf672a2cfe69b078f38041519bdd1081af1154e476bc",
+      "coverage": "context-for-fragments",
+      "childFragments": [
+        "art-8-inc-I",
+        "art-8-inc-II"
+      ]
+    },
+    {
+      "fragment": "art-8-inc-I",
+      "sha256": "dcbedd33485a21d7206cd239a8c740bd2be29566ae1b68cf3eae20bd6f69fe82",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r17"
+      ]
+    },
+    {
+      "fragment": "art-8-inc-II",
+      "sha256": "c43c7b7ec466e1228bef6e3d75caecb7b1ef9cfa1e98cb98a0c438a4145fe385",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r18"
+      ]
+    },
+    {
+      "fragment": "art-8-par-1",
+      "sha256": "87d478d51df6b17502f8cddf3eacb5e3c39e1da047aeeb4e483f1da96618aa95",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r19"
+      ]
+    },
+    {
+      "fragment": "art-8-par-2",
+      "sha256": "5bac659cf613e5c3837054b5a97ed4b1187aba49a9a3480b495fe9ab93b68679",
+      "coverage": "context-for-fragments",
+      "childFragments": [
+        "art-8-par-2-inc-I",
+        "art-8-par-2-inc-II"
+      ]
+    },
+    {
+      "fragment": "art-8-par-2-inc-I",
+      "sha256": "c737f53d179e67bdcace125df86acc262ebcf5964e74f8cd937152d157ade893",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r20"
+      ]
+    },
+    {
+      "fragment": "art-8-par-2-inc-II",
+      "sha256": "e02e24f4e3db8683af67b7e3cc69c5b8185b8053bcbf382025749924259741b5",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r21"
+      ]
+    },
+    {
+      "fragment": "art-9-caput",
+      "sha256": "5474d36f96773e7088a1f2fad8c12f690f8c2821a5c50c2cfabc6f15a8edde75",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r22"
+      ]
+    },
+    {
+      "fragment": "art-9-par-1",
+      "sha256": "9bc30f3217358b74ba7333a9bd59185c90551cd6a700e37d4c36a5f77350a1b1",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r23"
+      ]
+    },
+    {
+      "fragment": "art-9-par-2",
+      "sha256": "a9716e8b8dcb47c149a2a5b992e3fb576d08f2fdf5b1fe392a4d885113c25f2f",
+      "coverage": "context-for-fragments",
+      "childFragments": [
+        "art-9-par-2-inc-I",
+        "art-9-par-2-inc-II"
+      ]
+    },
+    {
+      "fragment": "art-9-par-2-inc-I",
+      "sha256": "0342ee11bf0ad7c8664350f3f28fd5c14af6f85117a58261c2fabcedbb9666ba",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r24"
+      ]
+    },
+    {
+      "fragment": "art-9-par-2-inc-II",
+      "sha256": "2c658dc0648361942d4e3ca15569c0c2ec4779a8784c6bca88e36c96ac11d053",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r25"
+      ]
+    },
+    {
+      "fragment": "art-9-par-3",
+      "sha256": "57f0d998e8228577c596212654db32ae0415a45f39b27b3c9c3c2dedb944829c",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r26"
+      ]
+    },
+    {
+      "fragment": "art-9-par-4",
+      "sha256": "21ab151feb1ec9e4ef2cf2c781ddf370ff7fe6adb6618d694d7b81e738cd5304",
+      "coverage": "context-for-fragments",
+      "childFragments": [
+        "art-9-par-4-inc-I",
+        "art-9-par-4-inc-II"
+      ]
+    },
+    {
+      "fragment": "art-9-par-4-inc-I",
+      "sha256": "84253515d92edf6560e3997e8529ea6a81fef289f08eb0ebc0761d291abc24df",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r27"
+      ]
+    },
+    {
+      "fragment": "art-9-par-4-inc-II",
+      "sha256": "7fc7e70094db89cc7d8bdddf79e482c339012aff1e289e2e5e2988c57ddcd215",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r28"
+      ]
+    },
+    {
+      "fragment": "art-9-par-5",
+      "sha256": "d164b23e3b4167bc22c623027f80c974e4c2412044e4c552688af4351868859e",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r29"
+      ]
+    },
+    {
+      "fragment": "art-10-caput",
+      "sha256": "cf484a23659f82527cb79e33fe0c7905a86a724c2a5cce62f9466e922e7255d8",
+      "coverage": "context-for-fragments",
+      "childFragments": [
+        "art-10-inc-I",
+        "art-10-inc-II"
+      ]
+    },
+    {
+      "fragment": "art-10-inc-I",
+      "sha256": "d521e9f01d0099af606d3c0cdd2f7519b197c017492d201c910506bbeafa4950",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r30"
+      ]
+    },
+    {
+      "fragment": "art-10-inc-II",
+      "sha256": "7581bccfbf76ab6c1f2b0b20495db67e5ee21a3bfcc9d64e225c84dafe6230f4",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r31"
+      ]
+    },
+    {
+      "fragment": "art-10-par-unico",
+      "sha256": "91a30c199d0b2589d0ba23470538875b918d7606df57115fbc6b517ae4c5939c",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r32"
+      ]
+    },
+    {
+      "fragment": "art-11-caput",
+      "sha256": "cb78c1979e9f3c77f1d45341109ac14b1f5ba87064268fe3a83e57bc4ae8e129",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r33"
+      ]
+    },
+    {
+      "fragment": "art-12-caput",
+      "sha256": "7bd885387b0b66273fa246bcbd0deafbf47c4461f02c7ffa20fd52c0b86d911f",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r34"
+      ]
+    },
+    {
+      "fragment": "art-13-caput",
+      "sha256": "5c70a85bff11c0444c4f3e651a72e9ae9f74be1c1892aa92770102127f09bb08",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r35"
+      ]
+    },
+    {
+      "fragment": "art-14-caput",
+      "sha256": "d03ca00fc2978b4319db8bc927ac0b4943b51430a15a330a42ba3a16de5fa1cc",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-17-r36"
+      ]
+    }
+  ],
+  "navigatorArticleCrosscheck": {
+    "articleHeaderIds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "caputSubstringMatches": 13,
+    "discrepancies": [
+      {
+        "fragment": "art-13-caput",
+        "detail": "LexFlow usa \"no\" e o snapshot Navigator usa \"nº\" na referência à Resolução CMN nº 4.935/2021; divergência identificada na comparação textual, não alteração substancial comprovada."
+      }
+    ],
+    "scope": "Checagem de cabeçalhos e comparação textual normalizada dos caputs; não prova de equivalência de todos os fragmentos."
+  }
+}

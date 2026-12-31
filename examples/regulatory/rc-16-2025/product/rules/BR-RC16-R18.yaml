@@ -1,0 +1,14 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R18
+  title: Controlar origem ou destino da transação
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que transacoes de pagamento do inciso II tenham origem ou destino exclusivamente em contas do cliente na prestadora.
+links:
+- relation: related-to
+  target: BR-RC16-R10
+- relation: related-to
+  target: BR-RC16-R16

@@ -1,0 +1,21 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R46
+  title: Registrar incidentes de segurança e ações
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Relacionar comunicações de limitações a incidentes de segurança de dados ou informações e às medidas de prevenção, mitigação e solução adotadas pela tomadora.
+  acceptance:
+  - Cada incidente comunicado tem identificação, impacto, medidas vinculadas e histórico de comunicação à prestadora
+  - lacuna de informação não encerra o registro de incidente.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r46
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-par-5
+links:
+- relation: governed-by
+  target: BR-RC16-R46

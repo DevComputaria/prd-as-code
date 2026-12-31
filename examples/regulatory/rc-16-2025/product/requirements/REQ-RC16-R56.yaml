@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R56
+  title: Mapear requisitos de crédito
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Vincular operações de crédito BaaS às regras de crédito aplicáveis, controles internos e gerenciamento de risco da prestadora.
+  acceptance:
+  - Registrar a fonte normativa e controles pertinentes por serviço de crédito
+  - regras não verificadas ficam pendentes
+  - a classificação BaaS não dispensa os controles de crédito.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r56
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-12-caput
+links:
+- relation: governed-by
+  target: BR-RC16-R56

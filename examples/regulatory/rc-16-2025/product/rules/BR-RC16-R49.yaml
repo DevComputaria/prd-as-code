@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R49
+  title: Evidenciar propriedades de segurança da prestadora
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que a prestadora garanta confiabilidade, integridade, disponibilidade, seguranca e sigilo dos servicos BaaS e o cumprimento da regulacao aplicavel.

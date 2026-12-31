@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC17-A06
+  title: Serviços acessórios ou operacionais
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como sustentar enquadramento na exceção de serviços acessórios ou operacionais em face do rol exemplificativo aberto?
+  blocking: true
+  suggestions:
+  - Documentar a função de cada serviço no modelo de negócio e validar a interpretação com responsável regulatório.
+links:
+- relation: related-to
+  target: BR-RC17-R21

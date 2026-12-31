@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R74
+  title: Atualizar cadastro de tomadoras vigentes
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio manter atualizadas informacoes de tomadoras com contratos vigentes perante o BCB e no sitio eletronico da prestadora em local visivel e formato legivel, com identificacao e servicos prestados.

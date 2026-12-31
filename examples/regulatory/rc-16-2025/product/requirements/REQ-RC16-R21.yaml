@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R21
+  title: Evitar oferta indevidamente rotulada como BaaS
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Vincular cada oferta apresentada ao cliente a um contrato e escopo classificados, sinalizando produtos fora dos incisos I a V que sejam apresentados como BaaS.
+  acceptance:
+  - A oferta fora do escopo é sinalizada antes da publicação
+  - rótulo BaaS sem classificação fica em revisão
+  - revisão de enquadramento é registrada, não substituída por rótulo de marketing.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r21
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-4-par-6-inc-III
+links:
+- relation: governed-by
+  target: BR-RC16-R21

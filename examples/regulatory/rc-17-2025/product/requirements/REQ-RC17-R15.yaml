@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R15
+  title: Conferir divulgação da filiação institucional aplicável
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O produto deve identificar quando a instituição integra conglomerado prudencial ou sistema cooperativo e verificar a presença dessa informação na apresentação ao público.
+  acceptance:
+  - A aplicabilidade é registrada com evidência da filiação ou justificativa de não aplicabilidade.
+  - Quando aplicável, o conteúdo divulgado e sua correspondência com o conglomerado ou sistema são avaliados.
+  - Filiação não determinada ou informação omitida gera pendência, sem assumir não aplicabilidade.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-17-r15
+  - system: bacen-navigator
+    identifier: 2025/normativos_52767#art-7-inc-III
+links:
+- relation: governed-by
+  target: BR-RC17-R15

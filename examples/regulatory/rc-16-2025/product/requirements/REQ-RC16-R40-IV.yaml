@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R40-IV
+  title: Cláusula IV — Segurança de recepção e armazenamento
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Registrar cláusula de medidas de segurança para dados sobre serviços ofertados e dados fornecidos pelos clientes, recebidos e armazenados pela tomadora.
+  acceptance:
+  - Ambas as classes de dados e as medidas previstas de recepção e armazenamento têm localização contratual.
+  - Cláusula ausente ou inconclusiva fica pendente de revisão.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r40
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-inc-IV
+  parentRef: REQ-RC16-R40
+links:
+- relation: governed-by
+  target: BR-RC16-R40

@@ -1,0 +1,14 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R43
+  title: Registrar insumos KYC e comunicação de tarifas
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que a tomadora proveja informacoes para KYC/perfil de risco/fraudes/PLD-FT e preste informacoes claras e precisas sobre tarifas da prestadora.
+links:
+- relation: related-to
+  target: BR-RC16-R51
+- relation: related-to
+  target: BR-RC16-R64

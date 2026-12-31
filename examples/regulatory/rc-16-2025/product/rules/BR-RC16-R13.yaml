@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R13
+  title: Gerir ampliação regulatória do escopo
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E permitido incluir no escopo outros servicos que venham a ser incluidos pelo BCB nos termos do art. 23.
+links:
+- relation: related-to
+  target: BR-RC16-R77

@@ -1,0 +1,17 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC16-A09
+  title: Nivel de detalhe de informacoes "claras e precisas" ao cliente
+  status: draft
+spec:
+  profile: product-core/v1
+  question: falta metrica objetiva de clareza e precisao em todos os canais. Qual critério de interpretação e evidência revisado será adotado para este recorte, sem presumir limiar ou aprovação?
+  blocking: true
+  suggestions:
+  - Registrar interpretação, condições de aplicabilidade, fonte e responsável pela revisão antes da promoção das regras afetadas.
+links:
+- relation: related-to
+  target: BR-RC16-R43
+- relation: related-to
+  target: BR-RC16-R64

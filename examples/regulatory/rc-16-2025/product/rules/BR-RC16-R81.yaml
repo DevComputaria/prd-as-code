@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R81
+  title: Data de entrada em vigor
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio considerar a resolucao vigente na data de sua publicacao.

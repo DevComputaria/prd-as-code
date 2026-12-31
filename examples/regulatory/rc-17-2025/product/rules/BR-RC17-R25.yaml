@@ -1,0 +1,14 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R25
+  title: Acompanhar apresentação do plano ao BCB
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio elaborar e apresentar o plano de adequacao ao BCB no prazo de 120 dias da entrada em vigor.
+links:
+- relation: related-to
+  target: BR-RC17-R23
+- relation: related-to
+  target: BR-RC17-R36

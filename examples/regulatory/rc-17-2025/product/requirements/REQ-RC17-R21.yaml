@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R21
+  title: Registrar hipótese de exceção para serviços acessórios
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O produto deve permitir documentar o objeto e a função de contrato de serviço acessório ou operacional que viabilize a oferta de produtos e serviços financeiros e de pagamento para avaliação da exceção do art. 8º, § 2º, II.
+  acceptance:
+  - O contrato registra serviço prestado e vínculo operacional com a oferta.
+  - A fundamentação explica a classificação, incluindo evidência de natureza acessória ou operacional.
+  - A lista exemplificativa não vira lista fechada nem exceção automática; caso duvidoso vai à revisão.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-17-r21
+  - system: bacen-navigator
+    identifier: 2025/normativos_52767#art-8-par-2-inc-II
+links:
+- relation: governed-by
+  target: BR-RC17-R21

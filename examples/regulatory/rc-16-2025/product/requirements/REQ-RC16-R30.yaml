@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R30
+  title: Revisar nomenclatura da tomadora
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Registrar a nomenclatura da tomadora e a análise de termos ou expressões similares de instituições SFN/SPB, preservando a evidência de autorização e da regulamentação específica quando invocada a exceção.
+  acceptance:
+  - Indício de termo característico é submetido à revisão
+  - exceção exige comprovação de autorização e regra específica
+  - não estabelecer lista ou limiar fictício de similaridade.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r30
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-6-inc-VI
+links:
+- relation: governed-by
+  target: BR-RC16-R30

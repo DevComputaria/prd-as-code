@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC16-A07
+  title: Parametros para definir relevancia de servico a ser notificado
+  status: draft
+spec:
+  profile: product-core/v1
+  question: criterios de relevancia podem divergir entre instituicoes por apetite de risco e modelo de negocio. Qual critério de interpretação e evidência revisado será adotado para este recorte, sem presumir limiar ou aprovação?
+  blocking: true
+  suggestions:
+  - Registrar interpretação, condições de aplicabilidade, fonte e responsável pela revisão antes da promoção das regras afetadas.
+links:
+- relation: related-to
+  target: BR-RC16-R45

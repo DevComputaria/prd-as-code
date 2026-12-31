@@ -1,0 +1,24 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R75
+  title: Controlar retenção de documentação e registros
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio manter a disposicao do BCB por, no minimo, 5 anos (documentacao do art. 7o e contratos do art. 8o, contados da extincao do contrato) e por, no minimo, 10 anos (dados/registros/informacoes dos mecanismos do Capitulo VII, contados de cada aplicacao).
+links:
+- relation: related-to
+  target: BR-RC16-R35
+- relation: related-to
+  target: BR-RC16-R40
+- relation: related-to
+  target: BR-RC16-R67
+- relation: related-to
+  target: BR-RC16-R68
+- relation: related-to
+  target: BR-RC16-R69
+- relation: related-to
+  target: BR-RC16-R70
+- relation: related-to
+  target: BR-RC16-R71

@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R22
+  title: Registrar critérios de gestão de riscos BaaS
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Manter um registro versionado das políticas, estratégias e estruturas de riscos que contenham critérios e regras de prestação de BaaS.
+  acceptance:
+  - Indicar política, versão, vigência e os critérios específicos de BaaS
+  - lacuna em qualquer grupo é visível à revisão
+  - o registro não comprova efetividade por si só.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r22
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-5-caput
+links:
+- relation: governed-by
+  target: BR-RC16-R22

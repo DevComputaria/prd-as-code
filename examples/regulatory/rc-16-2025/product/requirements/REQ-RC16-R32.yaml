@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R32
+  title: Acompanhar procedimentos antes e durante a prestação
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Manter a execução planejada e registrada dos procedimentos mínimos do art. 7º nos momentos de pré-contratação e durante a relação contratual.
+  acceptance:
+  - Distinguir avaliações prévias e durante a prestação
+  - registrar responsável, data, resultado e evidência
+  - execução prévia isolada não encerra o acompanhamento.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r32
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-7-caput
+links:
+- relation: governed-by
+  target: BR-RC16-R32

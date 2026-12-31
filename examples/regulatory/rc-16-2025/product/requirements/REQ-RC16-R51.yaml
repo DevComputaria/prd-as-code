@@ -1,0 +1,28 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R51
+  title: Mapear controles de identificação, fraude e PLD-FT
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Registrar controles e responsáveis da prestadora para identificação, qualificação, perfil de risco, prevenção de fraude e PLD-FT dos clientes BaaS.
+  acceptance:
+  - Identificar versão de política e controles de cada domínio
+  - tarefas acessórias delegadas não eliminam o responsável prestadora
+  - lacunas de evidência não resultam em conformidade.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r51
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-10-caput
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-10-inc-I
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-10-inc-II
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-10-inc-III
+links:
+- relation: governed-by
+  target: BR-RC16-R51

@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R18
+  title: Triar apresentação pública da entidade contratada ou parceira
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E proibido firmar contrato de correspondente no pais ou parceria com entidade nao autorizada que use, na apresentacao ao publico, termos que nao deixem clara sua condicao de contratada ou parceira.
+links:
+- relation: related-to
+  target: BR-RC17-R17

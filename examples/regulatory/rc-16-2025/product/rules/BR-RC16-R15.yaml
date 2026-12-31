@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R15
+  title: Registrar canal e integração contratual
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que os servicos do art. 4o sejam prestados por canal eletronico com integracao entre prestadora e tomadora, conforme procedimentos contratuais e regulacao vigente.

@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R24
+  title: Documentar aprovação pelo órgão competente
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio aprovar politicas, estrategias e estruturas no conselho de administracao ou, na inexistencia, na diretoria.
+links:
+- relation: related-to
+  target: BR-RC16-R22

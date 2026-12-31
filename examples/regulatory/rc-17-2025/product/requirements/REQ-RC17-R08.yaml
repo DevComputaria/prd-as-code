@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R08
+  title: Identificar atividade não autorizada na apresentação pública
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O produto deve preservar a apresentação ao público analisada e encaminhar para avaliação termos que sugiram atividade ou tipo institucional sem autorização específica, considerando as hipóteses dos §§ 1º a 3º do art. 5º.
+  acceptance:
+  - O termo e o contexto da apresentação estão associados à evidência das autorizações aplicáveis.
+  - Indício de atividade ou tipo não autorizado gera triagem, com exame separado de possível exceção.
+  - Escopo de canal, autorização ou exceção não comprovados não geram liberação automática.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-17-r08
+  - system: bacen-navigator
+    identifier: 2025/normativos_52767#art-5-caput
+links:
+- relation: governed-by
+  target: BR-RC17-R08

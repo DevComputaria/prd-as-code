@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R38
+  title: Individualizar procedimentos segundo perfil da tomadora
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Documentar, para cada tomadora, avaliações de natureza, porte, complexidade, criticidade, relevância, estrutura, risco e modelo de negócio utilizadas para definir procedimentos.
+  acceptance:
+  - Cada fator recebe avaliação documentada ou justificativa
+  - alterações de perfil são registradas para revisão dos procedimentos
+  - não criar limiares regulatórios ausentes.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r38
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-7-par-4
+links:
+- relation: governed-by
+  target: BR-RC16-R38

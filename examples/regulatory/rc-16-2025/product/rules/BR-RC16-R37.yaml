@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R37
+  title: Registrar recursos e competências de gestão
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que a prestadora possua recursos e competencias para adequada gestao do contrato, incluindo analise de informacoes e uso dos recursos de monitoramento.
+links:
+- relation: related-to
+  target: BR-RC16-R34

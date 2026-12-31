@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R42
+  title: Revisar papéis, esclarecimentos e compartilhamento
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que papeis e responsabilidades contratuais contemplem os deveres e obrigacoes do art. 8o, paragrafo 2o, incluindo informacao de nao atuacao em nome da prestadora e de nao autorizacao pelo BCB, esclarecimentos ao cliente e compartilhamento de dados/informacoes necessarios.
+links:
+- relation: related-to
+  target: BR-RC16-R48
+- relation: related-to
+  target: BR-RC16-R44
+- relation: related-to
+  target: BR-RC16-R49
+- relation: related-to
+  target: BR-RC16-R51

@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R40-VIII
+  title: Cláusula VIII — Medidas por determinação do BCB
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Registrar previsão de adoção de medidas pela prestadora por determinação do BCB.
+  acceptance:
+  - A possibilidade está identificada no contrato; o sistema não presume uma determinação efetiva ou executa medida automática.
+  - Cláusula ausente ou inconclusiva fica pendente de revisão.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r40
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-inc-VIII
+  parentRef: REQ-RC16-R40
+links:
+- relation: governed-by
+  target: BR-RC16-R40

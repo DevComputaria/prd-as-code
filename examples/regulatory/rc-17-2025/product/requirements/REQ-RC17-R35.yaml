@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R35
+  title: Preservar revisão e revogação normativa
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O catálogo regulatório deve registrar a revogação expressa do art. 8º da Resolução CMN 4.935/2021 e encaminhar regras ou requisitos que dependam desse dispositivo para análise de impacto.
+  acceptance:
+  - O ato revogado é identificado por tipo, número, data e artigo, com referência à RC 17.
+  - A revogação do artigo não é propagada como revogação de toda a Resolução CMN 4.935/2021.
+  - Dependências históricas permanecem rastreáveis e não são alteradas sem revisão.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-17-r35
+  - system: bacen-navigator
+    identifier: 2025/normativos_52767#art-13-caput
+links:
+- relation: governed-by
+  target: BR-RC17-R35

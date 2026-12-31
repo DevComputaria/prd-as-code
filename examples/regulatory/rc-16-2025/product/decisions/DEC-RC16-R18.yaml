@@ -1,0 +1,57 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-RC16-R18
+  title: 'Triagem: Controlar origem ou destino da transação'
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+  - name: extremosPagamento
+    type: string
+    values:
+    - CONTA_CLIENTE_PRESTADORA_CONFIRMADA
+    - AMBOS_EXTREMOS_DIVERGENTES
+    - VINCULO_INCONCLUSIVO
+  output:
+    name: resultado
+    type: string
+    values:
+    - CONDICAO_ATENDIDA_NO_RECORTE
+    - CONDICAO_NAO_ATENDIDA
+    - REVISAR_EVIDENCIA
+  rules:
+  - id: DROW-RC16-R18-01
+    when:
+      extremosPagamento: CONTA_CLIENTE_PRESTADORA_CONFIRMADA
+    then: CONDICAO_ATENDIDA_NO_RECORTE
+  - id: DROW-RC16-R18-02
+    when:
+      extremosPagamento: AMBOS_EXTREMOS_DIVERGENTES
+    then: CONDICAO_NAO_ATENDIDA
+  - id: DROW-RC16-R18-03
+    when:
+      extremosPagamento: VINCULO_INCONCLUSIVO
+    then: REVISAR_EVIDENCIA
+  cases:
+  - id: CASE-RC16-R18-01
+    scenario: SCN-RC16-R18-01
+    input:
+      extremosPagamento: CONTA_CLIENTE_PRESTADORA_CONFIRMADA
+    expected: CONDICAO_ATENDIDA_NO_RECORTE
+  - id: CASE-RC16-R18-02
+    scenario: SCN-RC16-R18-02
+    input:
+      extremosPagamento: AMBOS_EXTREMOS_DIVERGENTES
+    expected: CONDICAO_NAO_ATENDIDA
+  - id: CASE-RC16-R18-03
+    scenario: SCN-RC16-R18-03
+    input:
+      extremosPagamento: VINCULO_INCONCLUSIVO
+    expected: REVISAR_EVIDENCIA
+links:
+- relation: satisfies
+  target: REQ-RC16-R18
+- relation: governed-by
+  target: BR-RC16-R18

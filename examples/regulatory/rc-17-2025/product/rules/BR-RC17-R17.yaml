@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R17
+  title: Triar nomenclatura de entidade não sujeita à autorização
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E proibido firmar contrato de correspondente no pais ou parceria com entidade nao autorizada que use, na nomenclatura, termo que identifique ou caracterize tipo de instituicao sujeita a autorizacao pelo BCB.

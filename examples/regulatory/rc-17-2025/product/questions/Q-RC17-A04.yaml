@@ -1,0 +1,33 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC17-A04
+  title: Escopo de canais de apresentação pública
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como delimitar a lista de canais físicos, digitais e híbridos e comprovar sua cobertura, já que a fonte não fornece lista taxativa?
+  blocking: true
+  suggestions:
+  - Registrar inventário versionado e lacunas de canais; revisar inclusão de canais novos e de terceiros.
+links:
+- relation: related-to
+  target: BR-RC17-R07
+- relation: related-to
+  target: BR-RC17-R08
+- relation: related-to
+  target: BR-RC17-R09
+- relation: related-to
+  target: BR-RC17-R10
+- relation: related-to
+  target: BR-RC17-R11
+- relation: related-to
+  target: BR-RC17-R12
+- relation: related-to
+  target: BR-RC17-R13
+- relation: related-to
+  target: BR-RC17-R14
+- relation: related-to
+  target: BR-RC17-R15
+- relation: related-to
+  target: BR-RC17-R16

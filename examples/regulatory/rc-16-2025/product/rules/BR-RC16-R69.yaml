@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R69
+  title: Monitorar qualidade da atuação da tomadora
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que prestadoras instituam mecanismos de controle de qualidade da atuacao da tomadora com indicadores de atendimento e parametros de nivel de servico.

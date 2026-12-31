@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R17
+  title: Verificar compatibilidade com arranjo de pagamento
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que servicos de pagamento do inciso II sejam compativeis com normas do arranjo de pagamento e dos servicos da transacao.
+links:
+- relation: related-to
+  target: BR-RC16-R10

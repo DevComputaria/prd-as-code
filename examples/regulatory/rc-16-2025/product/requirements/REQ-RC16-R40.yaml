@@ -1,0 +1,58 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R40
+  title: Verificar cláusulas contratuais mínimas
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Manter matriz de revisão de minutas por inciso I a XV do art. 8º, com localização e evidência de cada cláusula específica.
+  acceptance:
+  - Cada inciso tem referência à cláusula e resultado distinto
+  - ausência, redação divergente ou interpretação pendente não é aprovação
+  - conferir também os subrequisitos individuais I a XV.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r40
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-caput
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-inc-I
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-inc-II
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-inc-III
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-inc-IV
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-inc-V
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-inc-V-al-a
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-inc-V-al-b
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-inc-V-al-c
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-inc-VI
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-inc-VII
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-inc-VIII
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-inc-IX
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-inc-X
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-inc-XI
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-inc-XII
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-inc-XIII
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-inc-XIV
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-inc-XV
+links:
+- relation: governed-by
+  target: BR-RC16-R40

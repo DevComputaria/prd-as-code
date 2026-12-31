@@ -1,0 +1,24 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R20
+  title: Separar contratos fora do escopo
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Registrar a classificação de contratos de serviços financeiros ou de pagamento não abrangidos pelos incisos I a V separadamente dos contratos BaaS.
+  acceptance:
+  - Contrato comprovadamente fora da lista não é rotulado como BaaS
+  - serviços inovadores ou categoria incerta não recebem enquadramento conclusivo
+  - manter histórico do fundamento aplicado.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r20
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-4-par-6-inc-I
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-4-par-6-inc-II
+links:
+- relation: governed-by
+  target: BR-RC16-R20

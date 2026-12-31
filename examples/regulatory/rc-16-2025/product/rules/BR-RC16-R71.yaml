@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R71
+  title: Vincular indicadores aos critérios de contratação
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio contemplar indicadores e medidas do art. 18 nos criterios de contratacao definidos nos termos do art. 5o.
+links:
+- relation: related-to
+  target: BR-RC16-R22
+- relation: related-to
+  target: BR-RC16-R69
+- relation: related-to
+  target: BR-RC16-R70

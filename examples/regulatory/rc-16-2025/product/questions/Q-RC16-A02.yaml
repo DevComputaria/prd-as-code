@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC16-A02
+  title: Escopo exclusivo do art. 4o e classificacao de servicos inovadores
+  status: draft
+spec:
+  profile: product-core/v1
+  question: enquadramento de servicos novos pode variar ate detalhamento adicional do BCB. Qual critério de interpretação e evidência revisado será adotado para este recorte, sem presumir limiar ou aprovação?
+  blocking: true
+  suggestions:
+  - Registrar interpretação, condições de aplicabilidade, fonte e responsável pela revisão antes da promoção das regras afetadas.
+links:
+- relation: related-to
+  target: BR-RC16-R08
+- relation: related-to
+  target: BR-RC16-R09
+- relation: related-to
+  target: BR-RC16-R10
+- relation: related-to
+  target: BR-RC16-R11
+- relation: related-to
+  target: BR-RC16-R12
+- relation: related-to
+  target: BR-RC16-R13
+- relation: related-to
+  target: BR-RC16-R20
+- relation: related-to
+  target: BR-RC16-R21

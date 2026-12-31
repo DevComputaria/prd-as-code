@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R09
+  title: Registrar apresentação de instituição integrante do conglomerado
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O produto deve documentar eventual uso público de termo que sugira atividade, tipo ou nomenclatura de outra instituição autorizada integrante do mesmo conglomerado.
+  acceptance:
+  - O registro identifica a instituição que apresenta e a instituição autorizada referida.
+  - A autorização específica e a integração de ambas ao conglomerado têm evidências recuperáveis.
+  - Falta de evidência mantém a hipótese do § 1º sob revisão.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-17-r09
+  - system: bacen-navigator
+    identifier: 2025/normativos_52767#art-5-par-1
+links:
+- relation: governed-by
+  target: BR-RC17-R09

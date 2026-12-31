@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R22
+  title: Registrar avaliação de aderência da instituição
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O produto deve suportar uma avaliação da aderência por instituição, relacionando o universo de dispositivos, sua aplicabilidade, evidências e conclusão de revisão.
+  acceptance:
+  - Cada dispositivo avaliado possui estado e justificativa de aplicabilidade com referência de origem.
+  - Lacuna, evidência insuficiente e desacordo são distinguíveis de resultado documentado da avaliação.
+  - A avaliação possui versão, data, responsável e trilha das pendências, sem certificado automático.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-17-r22
+  - system: bacen-navigator
+    identifier: 2025/normativos_52767#art-9-caput
+links:
+- relation: governed-by
+  target: BR-RC17-R22

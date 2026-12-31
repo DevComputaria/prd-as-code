@@ -1,0 +1,25 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC17-A01
+  title: Critério de clareza
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como comprovar referência clara ou deixar claro o tipo institucional, atividades, serviços e filiação na apresentação ou no nome sem estabelecer métrica não prevista?
+  blocking: true
+  suggestions:
+  - Definir evidência de compreensão e critérios de revisão com responsável regulatório; registrar situações incertas.
+links:
+- relation: related-to
+  target: BR-RC17-R02
+- relation: related-to
+  target: BR-RC17-R04
+- relation: related-to
+  target: BR-RC17-R07
+- relation: related-to
+  target: BR-RC17-R13
+- relation: related-to
+  target: BR-RC17-R14
+- relation: related-to
+  target: BR-RC17-R15

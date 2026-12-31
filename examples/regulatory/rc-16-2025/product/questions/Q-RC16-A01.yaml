@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC16-A01
+  title: Delimitacao entre BaaS e modelos excluidos no art. 3o, paragrafo unico
+  status: draft
+spec:
+  profile: product-core/v1
+  question: o rol e "nao exaustivo", podendo haver fronteira interpretativa com modelos hibridos. Qual critério de interpretação e evidência revisado será adotado para este recorte, sem presumir limiar ou aprovação?
+  blocking: true
+  suggestions:
+  - Registrar interpretação, condições de aplicabilidade, fonte e responsável pela revisão antes da promoção das regras afetadas.
+links:
+- relation: related-to
+  target: BR-RC16-R07

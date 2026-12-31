@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R03
+  title: Definição de prestação de BaaS
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio caracterizar prestacao de BaaS como contratacao entre prestadora e tomadora para disponibilizar ao cliente os servicos do art. 4o.

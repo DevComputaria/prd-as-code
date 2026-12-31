@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R80
+  title: Registrar manifestação da prestadora
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Registrar a manifestação da prestadora que é parte no contrato, sua data e referência à decisão supervisora do art. 24 quando houver.
+  acceptance:
+  - Preservar documento e cronologia da manifestação perante decisão
+  - ausência de evidência é registrada para análise da autoridade competente
+  - não inferir validade ou invalidade da medida pelo sistema.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r80
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-24-par-unico
+links:
+- relation: governed-by
+  target: BR-RC16-R80

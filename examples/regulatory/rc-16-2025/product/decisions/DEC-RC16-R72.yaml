@@ -1,0 +1,67 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-RC16-R72
+  title: 'Triagem: Identificar tipos vedados como prestadora'
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+  - name: tipoPrestadora
+    type: string
+    values:
+    - COOPERATIVA_CREDITO
+    - SOCIEDADE_ARRENDAMENTO
+    - OUTRO_TIPO_CONFIRMADO
+    - TIPO_INDETERMINADO
+  output:
+    name: resultado
+    type: string
+    values:
+    - VEDACAO_IDENTIFICADA
+    - SEM_VEDACAO_NESTE_RECORTE
+    - REVISAR_EVIDENCIA
+  rules:
+  - id: DROW-RC16-R72-01
+    when:
+      tipoPrestadora: COOPERATIVA_CREDITO
+    then: VEDACAO_IDENTIFICADA
+  - id: DROW-RC16-R72-02
+    when:
+      tipoPrestadora: SOCIEDADE_ARRENDAMENTO
+    then: VEDACAO_IDENTIFICADA
+  - id: DROW-RC16-R72-03
+    when:
+      tipoPrestadora: OUTRO_TIPO_CONFIRMADO
+    then: SEM_VEDACAO_NESTE_RECORTE
+  - id: DROW-RC16-R72-04
+    when:
+      tipoPrestadora: TIPO_INDETERMINADO
+    then: REVISAR_EVIDENCIA
+  cases:
+  - id: CASE-RC16-R72-01
+    scenario: SCN-RC16-R72-01
+    input:
+      tipoPrestadora: COOPERATIVA_CREDITO
+    expected: VEDACAO_IDENTIFICADA
+  - id: CASE-RC16-R72-02
+    scenario: SCN-RC16-R72-02
+    input:
+      tipoPrestadora: SOCIEDADE_ARRENDAMENTO
+    expected: VEDACAO_IDENTIFICADA
+  - id: CASE-RC16-R72-03
+    scenario: SCN-RC16-R72-03
+    input:
+      tipoPrestadora: OUTRO_TIPO_CONFIRMADO
+    expected: SEM_VEDACAO_NESTE_RECORTE
+  - id: CASE-RC16-R72-04
+    scenario: SCN-RC16-R72-04
+    input:
+      tipoPrestadora: TIPO_INDETERMINADO
+    expected: REVISAR_EVIDENCIA
+links:
+- relation: satisfies
+  target: REQ-RC16-R72
+- relation: governed-by
+  target: BR-RC16-R72

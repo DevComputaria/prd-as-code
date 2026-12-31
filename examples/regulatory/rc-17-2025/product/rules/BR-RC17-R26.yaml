@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R26
+  title: Controlar duração máxima do plano
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que o prazo definido no plano de adequacao seja, no maximo, de um ano.
+links:
+- relation: related-to
+  target: BR-RC17-R24

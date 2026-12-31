@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R41
+  title: Controlar objeto de atendimento contratual
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E proibido incluir, no objeto contratual, atendimento a clientes pela tomadora em nome da prestadora na forma de correspondente no pais.

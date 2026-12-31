@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R59
+  title: Identificar prestadora nos canais e documentos
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Vincular interfaces, canais, contratos, documentos e instrumentos de pagamento usados nos serviços do art. 4º à identificação visível e acessível da prestadora.
+  acceptance:
+  - Inventariar cada superfície e prova de identificação
+  - ausência ou dificuldade observada é registrada
+  - não inventar tamanho, contraste ou norma de acessibilidade específica do ato.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r59
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-14-inc-I
+links:
+- relation: governed-by
+  target: BR-RC16-R59

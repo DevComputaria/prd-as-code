@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R14
+  title: Conferir serviços autorizados na apresentação
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O produto deve relacionar os serviços financeiros, de ativos virtuais, de consórcio ou de pagamento autorizados à informação publicada em cada apresentação abrangida.
+  acceptance:
+  - Cada serviço divulgado referencia sua categoria e a evidência de autorização.
+  - A comparação registra serviço autorizado ausente e informação divergente.
+  - Categoria ou alcance incerto e revisão de clareza pendente impedem conclusão de cobertura.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-17-r14
+  - system: bacen-navigator
+    identifier: 2025/normativos_52767#art-7-inc-II
+links:
+- relation: governed-by
+  target: BR-RC17-R14

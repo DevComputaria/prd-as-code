@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R23
+  title: Controlar responsabilidades quando ambas são reguladas
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Quando prestadora e tomadora forem instituições autorizadas, manter avaliações independentes dos critérios do art. 5º para cada uma.
+  acceptance:
+  - A condição de autorização de cada parte é documentada
+  - as duas instituições têm registros próprios não intercambiáveis
+  - autorização incerta não permite dispensar a avaliação.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r23
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-5-par-1
+links:
+- relation: governed-by
+  target: BR-RC16-R23

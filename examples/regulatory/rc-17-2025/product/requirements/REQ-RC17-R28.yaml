@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R28
+  title: Registrar tratamento separado de contratos e parcerias
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O produto deve permitir documentar a hipótese de adequação de contratos ou parcerias tratada no art. 9º, § 4º, II, ligando-a ao acompanhamento do art. 8º, § 1º.
+  acceptance:
+  - Cada contrato afetado e o fundamento do encaminhamento específico estão identificados.
+  - O registro mantém o prazo e as medidas de adequação contratual no fluxo do art. 8º.
+  - A hipótese não apaga outras lacunas da instituição que exijam plano de adequação.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-17-r28
+  - system: bacen-navigator
+    identifier: 2025/normativos_52767#art-9-par-4-inc-II
+links:
+- relation: governed-by
+  target: BR-RC17-R28

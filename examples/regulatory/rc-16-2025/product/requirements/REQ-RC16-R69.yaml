@@ -1,0 +1,27 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R69
+  title: Monitorar qualidade da atuação da tomadora
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Registrar indicadores de atendimento e parâmetros de níveis de serviço utilizados pela prestadora para controle da qualidade da tomadora.
+  acceptance:
+  - Cada indicador e parâmetro tem definição, serviço, período e observação
+  - dado indisponível não é sucesso
+  - critérios e níveis adotados dependem de revisão e contrato.
+  - A avaliação de qualidade de atendimento inclui demandas e reclamações registradas quando pertinentes ao indicador.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r69
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-18-caput
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-18-inc-I
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-18-inc-II
+links:
+- relation: governed-by
+  target: BR-RC16-R69
