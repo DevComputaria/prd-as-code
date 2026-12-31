@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R27
+  title: Registrar exceção de alteração exclusiva de nome empresarial
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E permitido nao elaborar plano de adequacao quando a adequacao envolver apenas alteracao do nome empresarial.
+links:
+- relation: related-to
+  target: BR-RC17-R23
+- relation: related-to
+  target: BR-RC17-R29
+- relation: related-to
+  target: BR-RC17-R30
+- relation: related-to
+  target: BR-RC17-R31

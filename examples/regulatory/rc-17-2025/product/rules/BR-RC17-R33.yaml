@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R33
+  title: Incluir pedidos de autorização anteriormente protocolizados
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio aplicar os Capitulos I, II, III e IV tambem aos pedidos de autorizacao ja protocolizados no BCB.
+links:
+- relation: related-to
+  target: BR-RC17-R01

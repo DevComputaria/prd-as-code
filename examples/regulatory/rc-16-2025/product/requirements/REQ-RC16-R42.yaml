@@ -1,0 +1,37 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R42
+  title: Revisar papéis, esclarecimentos e compartilhamento
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Documentar deveres de informação e esclarecimento ao cliente, inclusive encerramento, portabilidade e cessão do crédito, e compartilhamento de dados necessários às atribuições do Capítulo V.
+  acceptance:
+  - Prestadora e tomadora têm deveres documentados de informar ao cliente que a tomadora não atua em nome da prestadora nos serviços do art. 4º.
+  - Quando for o caso, a obrigação da tomadora comunicar que não é instituição autorizada pelo BCB é registrada.
+  - O responsável pelos esclarecimentos sobre os serviços e seu eventual encerramento é identificável.
+  - O responsável e o procedimento para portabilidade de crédito conforme o interesse do cliente são aferíveis.
+  - Em cessão de crédito, registrar responsabilidades de esclarecer condições de exercício de direitos, identidade e contato do cessionário e relação remanescente da prestadora, inclusive cobrança ou renegociação quando aplicáveis.
+  - O compartilhamento de informações necessárias sobre clientes e serviços para o Capítulo V tem responsáveis e escopo definidos.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r42
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-par-2-inc-I
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-par-2-inc-II
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-par-2-inc-III
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-par-2-inc-III-al-a
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-par-2-inc-III-al-b
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-par-2-inc-III-al-c
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-par-2-inc-IV
+links:
+- relation: governed-by
+  target: BR-RC16-R42

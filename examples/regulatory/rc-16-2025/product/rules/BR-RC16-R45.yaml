@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R45
+  title: Documentar relevância de terceirizações
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que parametros de relevancia para notificacao de terceirizacao estejam nos criterios de contratacao e considerem classificacao de relevancia de servicos de nuvem/processamento quando existente.
+links:
+- relation: related-to
+  target: BR-RC16-R22

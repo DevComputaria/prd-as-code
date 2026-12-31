@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R35
+  title: Preservar revisão e revogação normativa
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E proibido aplicar o Art. 8o da Resolucao CMN no 4.935/2021 apos a vigencia desta resolucao, em razao de revogacao expressa.
+links:
+- relation: related-to
+  target: BR-RC17-R36

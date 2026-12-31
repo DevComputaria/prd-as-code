@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "regulatory-example/v1",
+  "schemaVersion": "regulatory-module/v2",
   "status": "draft",
   "act": {
     "issuer": "BCB/CMN",
@@ -29,8 +29,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r01.yaml",
       "sha256": "8641a37314e59681829753edc2a5018c4426224431ac8e5710f81ec57c9a2cf5",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R01"
+      ],
+      "mappingKind": "scope-definition",
+      "reviewStatus": "pending",
+      "noRequirementReason": "O dispositivo estabelece o objeto e o âmbito do ato; não descreve comportamento de software autônomo."
     },
     {
       "ruleId": "bcb-rc-16-r02",
@@ -39,8 +44,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r02.yaml",
       "sha256": "9eaa8201d762ca1eedcdfaa8a5539230cc29f06d305ba2c3a77d44d267895855",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R02"
+      ],
+      "mappingKind": "scope-definition",
+      "reviewStatus": "pending",
+      "noRequirementReason": "Obrigação geral de observar a resolução, sem condição específica de software além das regras materiais subsequentes."
     },
     {
       "ruleId": "bcb-rc-16-r03",
@@ -49,8 +59,14 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r03.yaml",
       "sha256": "8075f26ce8a171c2dd84a7e74c0a088192e0f866314f92798e854d0294d0066b",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R03",
+        "TERM-RC16-BAAS"
+      ],
+      "mappingKind": "scope-definition",
+      "reviewStatus": "pending",
+      "noRequirementReason": "Definição de relação contratual, não controle isolado."
     },
     {
       "ruleId": "bcb-rc-16-r04",
@@ -59,8 +75,14 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r04.yaml",
       "sha256": "5a49653d041497e8968cf394af6af581c5081e3a7616dd79b893787fd33e9578",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R04",
+        "TERM-RC16-PRESTADORA"
+      ],
+      "mappingKind": "scope-definition",
+      "reviewStatus": "pending",
+      "noRequirementReason": "Definição do papel regulado, não autorização autônoma."
     },
     {
       "ruleId": "bcb-rc-16-r05",
@@ -69,8 +91,14 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r05.yaml",
       "sha256": "e1544cfaf76a7ca7b8197c1ad12d4d8c2019c1fc4a4ca82b4e2fc387c78a55d4",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R05",
+        "TERM-RC16-TOMADORA"
+      ],
+      "mappingKind": "scope-definition",
+      "reviewStatus": "pending",
+      "noRequirementReason": "Definição do papel regulado e localização, não autorização autônoma."
     },
     {
       "ruleId": "bcb-rc-16-r06",
@@ -79,8 +107,14 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r06.yaml",
       "sha256": "e04687008a9c5d45d036b2d29bc2e8451d92cbf80ea457c1651bdf1aa1e82f1d",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R06",
+        "TERM-RC16-CLIENTE"
+      ],
+      "mappingKind": "scope-definition",
+      "reviewStatus": "pending",
+      "noRequirementReason": "Conceito de relação contratual com prestadora e tomadora; requisitos específicos decorrem dos dispositivos operacionais."
     },
     {
       "ruleId": "bcb-rc-16-r07",
@@ -91,8 +125,14 @@
       "ambiguityIds": [
         "A-01"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R07",
+        "REQ-RC16-R07",
+        "Q-RC16-A01"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r08",
@@ -103,8 +143,14 @@
       "ambiguityIds": [
         "A-02"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R08",
+        "REQ-RC16-R08",
+        "Q-RC16-A02"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r09",
@@ -115,8 +161,14 @@
       "ambiguityIds": [
         "A-02"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R09",
+        "REQ-RC16-R09",
+        "Q-RC16-A02"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r10",
@@ -127,8 +179,14 @@
       "ambiguityIds": [
         "A-02"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R10",
+        "REQ-RC16-R10",
+        "Q-RC16-A02"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r11",
@@ -139,8 +197,14 @@
       "ambiguityIds": [
         "A-02"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R11",
+        "REQ-RC16-R11",
+        "Q-RC16-A02"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r12",
@@ -151,8 +215,14 @@
       "ambiguityIds": [
         "A-02"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R12",
+        "REQ-RC16-R12",
+        "Q-RC16-A02"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r13",
@@ -163,8 +233,14 @@
       "ambiguityIds": [
         "A-02"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R13",
+        "REQ-RC16-R13",
+        "Q-RC16-A02"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r14",
@@ -173,8 +249,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r14.yaml",
       "sha256": "03f3984d97bdc50e284eca34928d84a07ea7db026babb3e0fd58844183066a89",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R14",
+        "REQ-RC16-R14"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r15",
@@ -183,8 +264,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r15.yaml",
       "sha256": "e1ebba933bdab1787e5b43e90cacdfbaba40a491c0ad0a4b1b00a293c6202a43",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R15",
+        "REQ-RC16-R15"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r16",
@@ -193,12 +279,16 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r16.yaml",
       "sha256": "187dd257268f5a9c4f1f73ed2c925c04dbea95fc66e431b3e6707db1fd0be9ad",
       "ambiguityIds": [],
-      "status": "draft-example",
+      "status": "draft-modeled",
       "prdIds": [
         "BR-RC16-R16",
         "REQ-RC16-R16",
-        "DEC-RC16-R16"
-      ]
+        "DEC-RC16-R16",
+        "TERM-RC16-CONTA-ESCOPO",
+        "FACT-RC16-TITULARIDADE"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r17",
@@ -209,8 +299,14 @@
       "ambiguityIds": [
         "A-03"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R17",
+        "REQ-RC16-R17",
+        "Q-RC16-A03"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r18",
@@ -219,8 +315,14 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r18.yaml",
       "sha256": "63dfba8bfe213bc18bb3b9e4f439c2080977a402398453e4396b021a6a200d2e",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R18",
+        "REQ-RC16-R18",
+        "DEC-RC16-R18"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r19",
@@ -229,8 +331,14 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r19.yaml",
       "sha256": "867872d35870f0ded742b1606abd57ffb0af76ec079f97101a101c152196fcb3",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R19",
+        "REQ-RC16-R19",
+        "DEC-RC16-R19"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r20",
@@ -241,8 +349,14 @@
       "ambiguityIds": [
         "A-02"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R20",
+        "REQ-RC16-R20",
+        "Q-RC16-A02"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r21",
@@ -253,8 +367,14 @@
       "ambiguityIds": [
         "A-02"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R21",
+        "REQ-RC16-R21",
+        "Q-RC16-A02"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r22",
@@ -263,8 +383,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r22.yaml",
       "sha256": "4f4a34df4f6c04e57439762136a033680b821e0894f9a5eb3e293f7814ccc83f",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R22",
+        "REQ-RC16-R22"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r23",
@@ -273,8 +398,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r23.yaml",
       "sha256": "039ea675454c7d66cdcc5d2c516f5a910ad7207d0e3eca28489bbca6028ae7bf",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R23",
+        "REQ-RC16-R23"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r24",
@@ -283,8 +413,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r24.yaml",
       "sha256": "d3c4fd99561fcbcd85f705b2500b98357d1ea884721a345e1f31dcaefd98ef1e",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R24",
+        "REQ-RC16-R24"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r25",
@@ -295,8 +430,14 @@
       "ambiguityIds": [
         "A-04"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R25",
+        "REQ-RC16-R25",
+        "Q-RC16-A04"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r26",
@@ -305,8 +446,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r26.yaml",
       "sha256": "161d99b78294347abc9b481f76e017838bc978f9a16d797d4ce2c372e8fcdf3d",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R26",
+        "REQ-RC16-R26"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r27",
@@ -315,8 +461,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r27.yaml",
       "sha256": "e90ec126c9680efcaf6333eba6967545df92f8db975730f02404fa09ac1c88be",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R27",
+        "REQ-RC16-R27"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r28",
@@ -325,8 +476,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r28.yaml",
       "sha256": "748c45118f3a91a5dbc74ed0ac063be157287c30b30f6a830c7a59dc65d46dd4",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R28",
+        "REQ-RC16-R28"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r29",
@@ -335,8 +491,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r29.yaml",
       "sha256": "9b487ed70e28e2f7f058513c9ed1e2f261889009eefa1dd68314e22b2ccf33c1",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R29",
+        "REQ-RC16-R29"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r30",
@@ -347,8 +508,14 @@
       "ambiguityIds": [
         "A-05"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R30",
+        "REQ-RC16-R30",
+        "Q-RC16-A05"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r31",
@@ -357,8 +524,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r31.yaml",
       "sha256": "08038cd96688482262db27ae3f6c4df446274e845def097bade64af6bfbe567f",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R31",
+        "REQ-RC16-R31"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r32",
@@ -367,8 +539,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r32.yaml",
       "sha256": "899bc3435a13c5092febe311af46f7f9a574f120378469e51b82e39d63020f3f",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R32",
+        "REQ-RC16-R32"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r33",
@@ -377,8 +554,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r33.yaml",
       "sha256": "f00442bae12e241ab8d3b3dde04c6546c1b115a29482be348870e3892d21048e",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R33",
+        "REQ-RC16-R33"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r34",
@@ -389,8 +571,14 @@
       "ambiguityIds": [
         "A-06"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R34",
+        "REQ-RC16-R34",
+        "Q-RC16-A06"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r35",
@@ -399,8 +587,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r35.yaml",
       "sha256": "4cb22109a6042021448355b6ca6ff39043c1c6e3341f532ebba1cb0de3e7d005",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R35",
+        "REQ-RC16-R35"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r36",
@@ -409,8 +602,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r36.yaml",
       "sha256": "317b9c63accbecf0b8178dfadbbbf31c8245ce15abea911eca89d4d49bf26252",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R36",
+        "REQ-RC16-R36"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r37",
@@ -419,8 +617,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r37.yaml",
       "sha256": "d6a0690303b8e21685ef07d23a5ea09a1b7341573bf4e7e8993d2c6f0e46befc",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R37",
+        "REQ-RC16-R37"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r38",
@@ -429,8 +632,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r38.yaml",
       "sha256": "7cb41af49d83db9e2380129d7c93be6010c7f270f56594ad28ab19c91e66d0a9",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R38",
+        "REQ-RC16-R38"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r39",
@@ -441,8 +649,14 @@
       "ambiguityIds": [
         "A-06"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R39",
+        "REQ-RC16-R39",
+        "Q-RC16-A06"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r40",
@@ -451,8 +665,28 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r40.yaml",
       "sha256": "672904fc40042632324100f2719df4d264cca73f6ccefab74570c45147b97da7",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R40",
+        "REQ-RC16-R40",
+        "REQ-RC16-R40-I",
+        "REQ-RC16-R40-II",
+        "REQ-RC16-R40-III",
+        "REQ-RC16-R40-IV",
+        "REQ-RC16-R40-V",
+        "REQ-RC16-R40-VI",
+        "REQ-RC16-R40-VII",
+        "REQ-RC16-R40-VIII",
+        "REQ-RC16-R40-IX",
+        "REQ-RC16-R40-X",
+        "REQ-RC16-R40-XI",
+        "REQ-RC16-R40-XII",
+        "REQ-RC16-R40-XIII",
+        "REQ-RC16-R40-XIV",
+        "REQ-RC16-R40-XV"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r41",
@@ -463,8 +697,14 @@
       "ambiguityIds": [
         "A-04"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R41",
+        "REQ-RC16-R41",
+        "Q-RC16-A04"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r42",
@@ -473,8 +713,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r42.yaml",
       "sha256": "4bb14facabaa25890642707f72b9b24e6c72783bb353eea80eb26436ed0fd6b9",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R42",
+        "REQ-RC16-R42"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r43",
@@ -485,8 +730,14 @@
       "ambiguityIds": [
         "A-09"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R43",
+        "REQ-RC16-R43",
+        "Q-RC16-A09"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r44",
@@ -497,8 +748,14 @@
       "ambiguityIds": [
         "A-08"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R44",
+        "REQ-RC16-R44",
+        "Q-RC16-A08"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r45",
@@ -509,8 +766,14 @@
       "ambiguityIds": [
         "A-07"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R45",
+        "REQ-RC16-R45",
+        "Q-RC16-A07"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r46",
@@ -519,8 +782,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r46.yaml",
       "sha256": "0fbeb69f660e4a6817aac7537f311851727fa02d5e14655affeff92fd24a0b9b",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R46",
+        "REQ-RC16-R46"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r47",
@@ -529,8 +797,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r47.yaml",
       "sha256": "72c6c536f63496d3388a085d56045af53045f82e036b35d8f9c9ba4cdd92dcaa",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R47",
+        "REQ-RC16-R47"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r48",
@@ -539,8 +812,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r48.yaml",
       "sha256": "a9a08a905d32e84c705dcd61fa1f9ec325fd8529dfac946fe0b256ac6da4f883",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R48",
+        "REQ-RC16-R48"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r49",
@@ -549,8 +827,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r49.yaml",
       "sha256": "b50fef0ac545c4be2463a3a136d154cbec1692bde9e7db24b4224ffc4d0620c8",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R49",
+        "REQ-RC16-R49"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r50",
@@ -559,8 +842,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r50.yaml",
       "sha256": "cb55e35d69bf1a4710bf8f9c35173a0a99ea4c79521a51fb8366746a2a16a536",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R50",
+        "REQ-RC16-R50"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r51",
@@ -569,8 +857,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r51.yaml",
       "sha256": "ce84536411d5f51cac6edc15a49a4ae39b40864f0923c28154c8cc1a0ae37c48",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R51",
+        "REQ-RC16-R51"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r52",
@@ -579,8 +872,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r52.yaml",
       "sha256": "dbe4f4a8ee1683c2db6f6382213f11cc92926b2e101bae63f9b7e181edf520f8",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R52",
+        "REQ-RC16-R52"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r53",
@@ -589,8 +887,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r53.yaml",
       "sha256": "9a38b3f391532e5de26de9623ff72ae5dd3e0f586bccc621ce3b9ce912e3395d",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R53",
+        "REQ-RC16-R53"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r54",
@@ -599,8 +902,14 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r54.yaml",
       "sha256": "0cf8384c5293fde279aa2341c4344af67dfde26837d288367734c6de6dd00474",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R54",
+        "REQ-RC16-R54",
+        "DEC-RC16-R54"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r55",
@@ -609,8 +918,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r55.yaml",
       "sha256": "0b538b16552e81eb2b1dd88c99251dd890968c36fb58251b44a8cc5683c37e1d",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R55",
+        "REQ-RC16-R55"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r56",
@@ -619,8 +933,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r56.yaml",
       "sha256": "a9d54825916a3ea6e3d48e787357e531b463cb796169cdbe0c50f439ce788266",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R56",
+        "REQ-RC16-R56"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r57",
@@ -629,8 +948,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r57.yaml",
       "sha256": "c08ebcc67a5d93a33df00b20d50632b9544bef1c0febfe3dde5890e913e817d2",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R57",
+        "REQ-RC16-R57"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r58",
@@ -639,8 +963,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r58.yaml",
       "sha256": "962159fcce73beebcf1c1901187d5f0db4f3dcaa3e844d8568c25936074be5b8",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R58",
+        "REQ-RC16-R58"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r59",
@@ -649,8 +978,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r59.yaml",
       "sha256": "5415032fa2dd9db2ef9c1e913b4384c911ac1edd73ff14b211b8dc712194bb13",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R59",
+        "REQ-RC16-R59"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r60",
@@ -659,8 +993,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r60.yaml",
       "sha256": "6f5ac26137e11cf123d42be86d594dc4fc09c2bdda41e64834fb1bd1ff06e1e8",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R60",
+        "REQ-RC16-R60"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r61",
@@ -669,8 +1008,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r61.yaml",
       "sha256": "999844bf60bf8212f73ba0311a9f5d3fedf5fd933519b1fd04b381089ccf6f21",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R61",
+        "REQ-RC16-R61"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r62",
@@ -679,8 +1023,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r62.yaml",
       "sha256": "6aa01cb3e78cc886ce9ad6600054a451f298f8617924c74a0f6c88ff3a509b7f",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R62",
+        "REQ-RC16-R62"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r63",
@@ -689,8 +1038,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r63.yaml",
       "sha256": "7cbed3705294a9a207c19bd969f36e485de4b9c3d48cc90f33cbf0d48954b51b",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R63",
+        "REQ-RC16-R63"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r64",
@@ -701,8 +1055,14 @@
       "ambiguityIds": [
         "A-09"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R64",
+        "REQ-RC16-R64",
+        "Q-RC16-A09"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r65",
@@ -711,8 +1071,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r65.yaml",
       "sha256": "13a531fc606620be9fbc7842be98cae16ae21c68465446b1da050e4f1ff1e1cb",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R65",
+        "REQ-RC16-R65"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r66",
@@ -721,8 +1086,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r66.yaml",
       "sha256": "1b306e324a9f30d05d9dfd081d645cb5bb5fc9b6edad59dec3fff9f462649bb8",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R66",
+        "REQ-RC16-R66"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r67",
@@ -731,8 +1101,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r67.yaml",
       "sha256": "1d211cb7bdfa39b3ac31a6dec97e78e454c0c57b8b4f02bc66559c7250dc9366",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R67",
+        "REQ-RC16-R67"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r68",
@@ -741,8 +1116,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r68.yaml",
       "sha256": "ea6f5e1a1cd82d85f382c3140d2f502bc8c33b2f7473857de5272242275d67a5",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R68",
+        "REQ-RC16-R68"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r69",
@@ -751,8 +1131,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r69.yaml",
       "sha256": "7c1ca9e95f926914f0e83d1d63b24740a6de1a47ce6bb5449b430509cd20e859",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R69",
+        "REQ-RC16-R69"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r70",
@@ -761,8 +1146,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r70.yaml",
       "sha256": "9b91dae71cd60a6be4e350e1328776e56b35a3c7dfea80695dbf246eaafe8cc2",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R70",
+        "REQ-RC16-R70"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r71",
@@ -771,8 +1161,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r71.yaml",
       "sha256": "4e5849a1a1af35d9dc0465b5b0789a34e29662fd915fadb9d29cd13d478ed83b",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R71",
+        "REQ-RC16-R71"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r72",
@@ -781,8 +1176,14 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r72.yaml",
       "sha256": "f4d541e2e70d6238de8d3c1bfd8ac26d79df2c5c3c0ff6cfb51ee160c17aaf23",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R72",
+        "REQ-RC16-R72",
+        "DEC-RC16-R72"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r73",
@@ -791,8 +1192,14 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r73.yaml",
       "sha256": "8ca1f72fb592e30498c887497c16d19d970f1617909ee75aea3ee06e739dff84",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R73",
+        "REQ-RC16-R73",
+        "DEC-RC16-R73"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r74",
@@ -801,8 +1208,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r74.yaml",
       "sha256": "47fbf702e17e4d84cf99cfed37f57284fb6d7627d248519f804b28701b2619e9",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R74",
+        "REQ-RC16-R74"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r75",
@@ -811,8 +1223,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r75.yaml",
       "sha256": "6a7cba35040efad3977b92894f132bb23e0287fec36f4ccf1f6d818f998f3d1a",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R75",
+        "REQ-RC16-R75"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r76",
@@ -821,8 +1238,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r76.yaml",
       "sha256": "d9409250c637fbc4d9ae5e76e24dfd5c546aeaf22a15075c784f674f8800295d",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R76",
+        "REQ-RC16-R76"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r77",
@@ -831,8 +1253,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r77.yaml",
       "sha256": "19a7126ee170f24cb70bec26ddbc38da2b8a142a7b35ea7290de177d8c2f731f",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R77"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending",
+      "noRequirementReason": "Faculdade do regulador disciplinar os sete aspectos do art. 23; não é comando de produto nem prova de edição de ato complementar."
     },
     {
       "ruleId": "bcb-rc-16-r78",
@@ -841,8 +1268,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r78.yaml",
       "sha256": "931503a764c348585d320f38ce36b5231fbf4439762fc49c989ccb0ebef0bce6",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R78"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending",
+      "noRequirementReason": "Dever do BCB ao editar regulamentação complementar; não é requisito diretamente executável pela instituição."
     },
     {
       "ruleId": "bcb-rc-16-r79",
@@ -853,8 +1285,14 @@
       "ambiguityIds": [
         "A-10"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R79",
+        "Q-RC16-A10"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending",
+      "noRequirementReason": "Medida discricionária fundamentada do BCB; não transformar higidez ou segurança em decisão automática do produto."
     },
     {
       "ruleId": "bcb-rc-16-r80",
@@ -863,8 +1301,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r80.yaml",
       "sha256": "3cb1dd189d16ef7c9a7ffc8b4a100e114b65b32414664e96d952e2dc17e75ff9",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R80",
+        "REQ-RC16-R80"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending"
     },
     {
       "ruleId": "bcb-rc-16-r81",
@@ -873,8 +1316,13 @@
       "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r81.yaml",
       "sha256": "2b36df7ab9f4d77a8e36ae5d4742f5bcaad817267e32c3f340f3748b224b7c8f",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC16-R81"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending",
+      "noRequirementReason": "Dispositivo de vigência, parâmetro temporal do catálogo, sem requisito de sistema autônomo; não confundir com avaliação de vigência atual."
     }
   ]
 }

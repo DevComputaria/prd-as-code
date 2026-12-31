@@ -1,0 +1,30 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R75
+  title: Controlar retenção de documentação e registros
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Classificar evidências de procedimentos e contratos para retenção mínima de cinco anos a partir da extinção; classificar registros dos mecanismos do Capítulo VII para mínimo de dez anos a partir de cada aplicação.
+  acceptance:
+  - Guardar classe do documento e evento inicial comprovável em cada registro
+  - impedir conclusão prematura de expiração se data/extinção/aplicação estiver ausente
+  - distinguir prazo mínimo de autorização automática de exclusão e respeitar retenções adicionais.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r75
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-21-caput
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-21-inc-I
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-21-inc-I-al-a
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-21-inc-I-al-b
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-21-inc-II
+links:
+- relation: governed-by
+  target: BR-RC16-R75

@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R05
+  title: Verificar tipos institucionais no nome do conglomerado
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Na análise de nomenclatura de conglomerado, o produto deve relacionar os tipos institucionais caracterizados no nome às instituições integrantes e às evidências de autorização.
+  acceptance:
+  - Os termos identificados e a composição do conglomerado são registrados com respectivas fontes.
+  - Um termo associado a tipo sujeito à autorização que não integra o conglomerado gera alerta de revisão prioritária.
+  - Sem comprovação da composição ou do significado do termo, a análise permanece inconclusiva.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-17-r05
+  - system: bacen-navigator
+    identifier: 2025/normativos_52767#art-3-par-1-inc-II
+links:
+- relation: governed-by
+  target: BR-RC17-R05

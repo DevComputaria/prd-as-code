@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R73
+  title: Identificar tipos vedados nos dois papéis
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E proibido que confederacoes de servico de cooperativas centrais e administradoras de consorcio atuem como prestadoras ou tomadoras de BaaS.

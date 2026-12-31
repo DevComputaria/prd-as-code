@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R48
+  title: Prever continuidade e encerramento
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que contrato preveja, no encerramento da relacao, regra de continuidade ou nao dos servicos, transparencia ao cliente e opcao de encerramento de relacionamento.
+links:
+- relation: related-to
+  target: BR-RC16-R40

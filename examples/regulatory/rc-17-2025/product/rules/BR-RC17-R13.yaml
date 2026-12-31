@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R13
+  title: Conferir atividades específicas na apresentação
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio fazer constar, na apresentacao ao publico e de forma clara, as atividades especificas objeto de autorizacao pelo BCB.
+links:
+- relation: related-to
+  target: TERM-RC17-APRESENTACAO

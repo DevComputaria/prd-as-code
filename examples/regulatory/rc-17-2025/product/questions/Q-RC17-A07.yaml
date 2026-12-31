@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC17-A07
+  title: Complexidade da adequação
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como documentar a complexidade que justifica procedimentos, etapas e prazo do plano de adequação, sem criar escala normativa inexistente?
+  blocking: true
+  suggestions:
+  - Definir metodologia interna revisada e registrar justificativa caso a caso.
+links:
+- relation: related-to
+  target: BR-RC17-R24

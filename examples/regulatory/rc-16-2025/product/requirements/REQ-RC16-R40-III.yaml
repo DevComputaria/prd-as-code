@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R40-III
+  title: Cláusula III — Remuneração entre partes
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Registrar cláusula de remuneração pactuada entre prestadora e tomadora.
+  acceptance:
+  - A cláusula é identificável e o tipo de remuneração contratual é registrado; não confundir com tarifas cobradas do cliente.
+  - Cláusula ausente ou inconclusiva fica pendente de revisão.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r40
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-inc-III
+  parentRef: REQ-RC16-R40
+links:
+- relation: governed-by
+  target: BR-RC16-R40

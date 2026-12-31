@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R53
+  title: Vincular ferramentas a tarefas acessórias
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Associar cada tarefa acessória da tomadora aos procedimentos, mecanismos e ferramentas fornecidos pela prestadora.
+  acceptance:
+  - Registrar disponibilização e versão do procedimento e ferramenta
+  - tarefa sem mecanismo identificado é sinalizada
+  - evidência de entrega não comprova uso ou efetividade.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r53
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-10-par-2
+links:
+- relation: governed-by
+  target: BR-RC16-R53

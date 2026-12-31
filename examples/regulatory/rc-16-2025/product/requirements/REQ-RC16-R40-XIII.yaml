@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R40-XIII
+  title: Cláusula XIII — Encerramento antecipado
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Registrar cláusulas das causas e consequências do encerramento antecipado da relação.
+  acceptance:
+  - Causas e consequências são localizadas e revisadas separadamente; a ocorrência de uma hipótese não dispara encerramento automático.
+  - Cláusula ausente ou inconclusiva fica pendente de revisão.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r40
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-inc-XIII
+  parentRef: REQ-RC16-R40
+links:
+- relation: governed-by
+  target: BR-RC16-R40

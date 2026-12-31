@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC16-A03
+  title: Parametros de "compatibilidade" com regras de arranjos de pagamento
+  status: draft
+spec:
+  profile: product-core/v1
+  question: nao ha criterio unico de prova de compatibilidade para todos os arranjos. Qual critério de interpretação e evidência revisado será adotado para este recorte, sem presumir limiar ou aprovação?
+  blocking: true
+  suggestions:
+  - Registrar interpretação, condições de aplicabilidade, fonte e responsável pela revisão antes da promoção das regras afetadas.
+links:
+- relation: related-to
+  target: BR-RC16-R17

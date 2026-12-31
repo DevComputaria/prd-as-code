@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R63
+  title: Confrontar tarifas permitidas
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio aplicar aos servicos do art. 4o, no ambito de BaaS, as mesmas tarifas permitidas pela regulacao vigente para instituicoes autorizadas.

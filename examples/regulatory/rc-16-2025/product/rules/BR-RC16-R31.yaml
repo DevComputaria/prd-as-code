@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R31
+  title: Documentar exceção de conglomerado prudencial
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E permitido afastar as vedacoes dos incisos II a V do art. 6o quando a tomadora for instituicao do art. 1o do mesmo conglomerado prudencial da prestadora.
+links:
+- relation: related-to
+  target: BR-RC16-R26
+- relation: related-to
+  target: BR-RC16-R27
+- relation: related-to
+  target: BR-RC16-R28
+- relation: related-to
+  target: BR-RC16-R29

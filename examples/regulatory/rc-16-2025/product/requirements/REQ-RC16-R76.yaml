@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R76
+  title: Acompanhar adequação de contratos vigentes na entrada em vigor
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Identificar contratos abrangidos vigentes na data de entrada em vigor da resolução e registrar plano e evidência de adequação até 31/12/2026.
+  acceptance:
+  - Registrar vigência contratual na data de referência, escopo e status de adequação com evidência
+  - contrato novo não é automaticamente classificado na transição
+  - data de adequação não comprova conteúdo adequado.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r76
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-22-caput
+links:
+- relation: governed-by
+  target: BR-RC16-R76

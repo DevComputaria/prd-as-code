@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R10
+  title: Classificar pagamentos por contas
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Relacionar cada serviço de pagamento de BaaS às contas do inciso I por meio das quais é realizado.
+  acceptance:
+  - Serviço de pagamento identifica a modalidade de conta associada
+  - vínculo ausente fica pendente
+  - o enquadramento não substitui a avaliação do arranjo.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r10
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-4-inc-II
+links:
+- relation: governed-by
+  target: BR-RC16-R10

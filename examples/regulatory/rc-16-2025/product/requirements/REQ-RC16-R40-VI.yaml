@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R40-VI
+  title: Cláusula VI — Notificação prévia de terceirização relevante
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Registrar cláusula de notificação prévia da tomadora à prestadora para contratação de terceiro que processe ou armazene dados considerados relevantes.
+  acceptance:
+  - A obrigação de notificação prévia e o critério de relevância adotado têm referência documental; decisão sobre relevância segue R45.
+  - Cláusula ausente ou inconclusiva fica pendente de revisão.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r40
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-inc-VI
+  parentRef: REQ-RC16-R40
+links:
+- relation: governed-by
+  target: BR-RC16-R40

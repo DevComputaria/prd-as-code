@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R51
+  title: Mapear controles de identificação, fraude e PLD-FT
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que a prestadora responda por politica, procedimentos e controles de identificacao/qualificacao de clientes e perfil de risco, prevencao de fraudes e PLD-FT.

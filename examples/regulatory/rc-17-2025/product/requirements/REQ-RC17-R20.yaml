@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R20
+  title: Registrar hipótese de exceção para microcrédito e economia solidária
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O produto deve permitir registrar a análise da exceção do art. 8º, § 2º, I, vinculando o contrato às entidades promotoras de microcrédito e ao fundamento legal aplicável.
+  acceptance:
+  - A entidade, o contrato e os fundamentos legais aplicáveis são identificados.
+  - O responsável registra as evidências e justificativa de enquadramento nesta exceção específica ao caput.
+  - A hipótese não é confirmada por simples autodeclaração; dúvida implica revisão, e não dispensa de outras normas.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-17-r20
+  - system: bacen-navigator
+    identifier: 2025/normativos_52767#art-8-par-2-inc-I
+links:
+- relation: governed-by
+  target: BR-RC17-R20

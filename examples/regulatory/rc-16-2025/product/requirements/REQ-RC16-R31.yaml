@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R31
+  title: Documentar exceção de conglomerado prudencial
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Registrar eventual exceção às exclusividades dos incisos II a V quando tomadora autorizada e prestadora integrarem o mesmo conglomerado prudencial.
+  acceptance:
+  - Comprovar condição institucional e vínculo de conglomerado
+  - aplicar a avaliação apenas aos incisos II a V
+  - incerteza não afasta as vedações automaticamente.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r31
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-6-par-unico
+links:
+- relation: governed-by
+  target: BR-RC16-R31

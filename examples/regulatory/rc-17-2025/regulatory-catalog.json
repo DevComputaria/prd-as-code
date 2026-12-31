@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "regulatory-example/v1",
+  "schemaVersion": "regulatory-module/v2",
   "status": "draft",
   "act": {
     "issuer": "BCB/CMN",
@@ -29,8 +29,17 @@
       "sourcePath": "bcb-rc-17-28-11-2025/sbvr/bcb-rc-17-r01.yaml",
       "sha256": "3ab7197adfa79f5e9feac855e39f7a9315b7552adda3539a6f1e196ad3780aad",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R01",
+        "TERM-RC17-NOMENCLATURA",
+        "TERM-RC17-TERMO",
+        "TERM-RC17-APRESENTACAO"
+      ],
+      "mappingKind": "scope-definition",
+      "reviewStatus": "pending",
+      "fragment": "art-1-caput",
+      "noRequirementReason": "Dispositivo de escopo e definições, não impõe funcionalidade autônoma; modelado como regra de escopo e vocabulário."
     },
     {
       "ruleId": "bcb-rc-17-r02",
@@ -41,8 +50,15 @@
       "ambiguityIds": [
         "A-01"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R02",
+        "REQ-RC17-R02",
+        "Q-RC17-A01"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending",
+      "fragment": "art-2-caput"
     },
     {
       "ruleId": "bcb-rc-17-r03",
@@ -53,12 +69,16 @@
       "ambiguityIds": [
         "A-02"
       ],
-      "status": "draft-example",
+      "status": "draft-modeled",
       "prdIds": [
         "BR-RC17-R03",
         "REQ-RC17-R03",
-        "DEC-RC17-R03"
-      ]
+        "DEC-RC17-R03",
+        "Q-RC17-A02"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending",
+      "fragment": "art-3-caput"
     },
     {
       "ruleId": "bcb-rc-17-r04",
@@ -69,8 +89,15 @@
       "ambiguityIds": [
         "A-01"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R04",
+        "REQ-RC17-R04",
+        "Q-RC17-A01"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending",
+      "fragment": "art-3-par-1-inc-I"
     },
     {
       "ruleId": "bcb-rc-17-r05",
@@ -79,8 +106,14 @@
       "sourcePath": "bcb-rc-17-28-11-2025/sbvr/bcb-rc-17-r05.yaml",
       "sha256": "df18dc6ad5b6b57228f0cb1a9f020af20c4cfbbe878a370bcbf65466f52427a2",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R05",
+        "REQ-RC17-R05"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending",
+      "fragment": "art-3-par-1-inc-II"
     },
     {
       "ruleId": "bcb-rc-17-r06",
@@ -89,8 +122,14 @@
       "sourcePath": "bcb-rc-17-28-11-2025/sbvr/bcb-rc-17-r06.yaml",
       "sha256": "28e1d5185e6ee8c45575b9bf90ef22441997e0e9f71e919d601b94a1d722bfa9",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R06",
+        "REQ-RC17-R06"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending",
+      "fragment": "art-3-par-2"
     },
     {
       "ruleId": "bcb-rc-17-r07",
@@ -102,8 +141,16 @@
         "A-01",
         "A-04"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R07",
+        "REQ-RC17-R07",
+        "Q-RC17-A01",
+        "Q-RC17-A04"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending",
+      "fragment": "art-4-caput"
     },
     {
       "ruleId": "bcb-rc-17-r08",
@@ -114,8 +161,15 @@
       "ambiguityIds": [
         "A-04"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R08",
+        "REQ-RC17-R08",
+        "Q-RC17-A04"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending",
+      "fragment": "art-5-caput"
     },
     {
       "ruleId": "bcb-rc-17-r09",
@@ -126,8 +180,15 @@
       "ambiguityIds": [
         "A-04"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R09",
+        "REQ-RC17-R09",
+        "Q-RC17-A04"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending",
+      "fragment": "art-5-par-1"
     },
     {
       "ruleId": "bcb-rc-17-r10",
@@ -138,8 +199,15 @@
       "ambiguityIds": [
         "A-04"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R10",
+        "REQ-RC17-R10",
+        "Q-RC17-A04"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending",
+      "fragment": "art-5-par-2"
     },
     {
       "ruleId": "bcb-rc-17-r11",
@@ -150,8 +218,15 @@
       "ambiguityIds": [
         "A-04"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R11",
+        "REQ-RC17-R11",
+        "Q-RC17-A04"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending",
+      "fragment": "art-5-par-3"
     },
     {
       "ruleId": "bcb-rc-17-r12",
@@ -163,8 +238,17 @@
         "A-03",
         "A-04"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R12",
+        "REQ-RC17-R12",
+        "DEC-RC17-R12",
+        "Q-RC17-A04",
+        "Q-RC17-A03"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending",
+      "fragment": "art-6-caput"
     },
     {
       "ruleId": "bcb-rc-17-r13",
@@ -176,8 +260,16 @@
         "A-01",
         "A-04"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R13",
+        "REQ-RC17-R13",
+        "Q-RC17-A01",
+        "Q-RC17-A04"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending",
+      "fragment": "art-7-inc-I"
     },
     {
       "ruleId": "bcb-rc-17-r14",
@@ -189,8 +281,16 @@
         "A-01",
         "A-04"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R14",
+        "REQ-RC17-R14",
+        "Q-RC17-A01",
+        "Q-RC17-A04"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending",
+      "fragment": "art-7-inc-II"
     },
     {
       "ruleId": "bcb-rc-17-r15",
@@ -202,8 +302,16 @@
         "A-01",
         "A-04"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R15",
+        "REQ-RC17-R15",
+        "Q-RC17-A01",
+        "Q-RC17-A04"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending",
+      "fragment": "art-7-inc-III"
     },
     {
       "ruleId": "bcb-rc-17-r16",
@@ -214,8 +322,15 @@
       "ambiguityIds": [
         "A-04"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R16",
+        "REQ-RC17-R16",
+        "Q-RC17-A04"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending",
+      "fragment": "art-7-par-unico"
     },
     {
       "ruleId": "bcb-rc-17-r17",
@@ -226,8 +341,15 @@
       "ambiguityIds": [
         "A-05"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R17",
+        "REQ-RC17-R17",
+        "Q-RC17-A05"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending",
+      "fragment": "art-8-inc-I"
     },
     {
       "ruleId": "bcb-rc-17-r18",
@@ -238,8 +360,15 @@
       "ambiguityIds": [
         "A-05"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R18",
+        "REQ-RC17-R18",
+        "Q-RC17-A05"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending",
+      "fragment": "art-8-inc-II"
     },
     {
       "ruleId": "bcb-rc-17-r19",
@@ -248,8 +377,14 @@
       "sourcePath": "bcb-rc-17-28-11-2025/sbvr/bcb-rc-17-r19.yaml",
       "sha256": "c91b80d16817a36933b92e3e5d144987fe3d0f8e6ed637692231a23797b10990",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R19",
+        "REQ-RC17-R19"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending",
+      "fragment": "art-8-par-1"
     },
     {
       "ruleId": "bcb-rc-17-r20",
@@ -258,8 +393,14 @@
       "sourcePath": "bcb-rc-17-28-11-2025/sbvr/bcb-rc-17-r20.yaml",
       "sha256": "f14064e6d4e961a8ac9e134e0fd6c4205ab35dbc12fc4017e74d22d4c52f02cb",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R20",
+        "REQ-RC17-R20"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending",
+      "fragment": "art-8-par-2-inc-I"
     },
     {
       "ruleId": "bcb-rc-17-r21",
@@ -270,8 +411,15 @@
       "ambiguityIds": [
         "A-06"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R21",
+        "REQ-RC17-R21",
+        "Q-RC17-A06"
+      ],
+      "mappingKind": "normative-control",
+      "reviewStatus": "pending",
+      "fragment": "art-8-par-2-inc-II"
     },
     {
       "ruleId": "bcb-rc-17-r22",
@@ -280,8 +428,14 @@
       "sourcePath": "bcb-rc-17-28-11-2025/sbvr/bcb-rc-17-r22.yaml",
       "sha256": "d655d8a2946c8234b1772843a395a466682152b91c8a76a46fc81d729775f005",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R22",
+        "REQ-RC17-R22"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending",
+      "fragment": "art-9-caput"
     },
     {
       "ruleId": "bcb-rc-17-r23",
@@ -290,8 +444,14 @@
       "sourcePath": "bcb-rc-17-28-11-2025/sbvr/bcb-rc-17-r23.yaml",
       "sha256": "03d68bd5850c1f6ec60bad1626fad9d344db806cc770730650badab41c7d32b9",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R23",
+        "REQ-RC17-R23"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending",
+      "fragment": "art-9-par-1"
     },
     {
       "ruleId": "bcb-rc-17-r24",
@@ -302,8 +462,15 @@
       "ambiguityIds": [
         "A-07"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R24",
+        "REQ-RC17-R24",
+        "Q-RC17-A07"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending",
+      "fragment": "art-9-par-2-inc-I"
     },
     {
       "ruleId": "bcb-rc-17-r25",
@@ -312,8 +479,15 @@
       "sourcePath": "bcb-rc-17-28-11-2025/sbvr/bcb-rc-17-r25.yaml",
       "sha256": "1c81bbd220ecaf37c2879208ea57526cbfcd400ed47aca938da876a755d76c1b",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R25",
+        "REQ-RC17-R25",
+        "DEC-RC17-R25"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending",
+      "fragment": "art-9-par-2-inc-II"
     },
     {
       "ruleId": "bcb-rc-17-r26",
@@ -322,8 +496,14 @@
       "sourcePath": "bcb-rc-17-28-11-2025/sbvr/bcb-rc-17-r26.yaml",
       "sha256": "8097274fe4c143fbeaeb6c917d488c65a0c81fe6dfb89c7c01109ced7538f81f",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R26",
+        "REQ-RC17-R26"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending",
+      "fragment": "art-9-par-3"
     },
     {
       "ruleId": "bcb-rc-17-r27",
@@ -332,8 +512,14 @@
       "sourcePath": "bcb-rc-17-28-11-2025/sbvr/bcb-rc-17-r27.yaml",
       "sha256": "ae3241f4f25c36879f8ae484e8f597b16c4884937da45b95453e296da163b635",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R27",
+        "REQ-RC17-R27"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending",
+      "fragment": "art-9-par-4-inc-I"
     },
     {
       "ruleId": "bcb-rc-17-r28",
@@ -342,8 +528,14 @@
       "sourcePath": "bcb-rc-17-28-11-2025/sbvr/bcb-rc-17-r28.yaml",
       "sha256": "7bcedea6bbd067a0b1532eebfa9e11548e713ed6b74952cc6b85389d208b488e",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R28",
+        "REQ-RC17-R28"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending",
+      "fragment": "art-9-par-4-inc-II"
     },
     {
       "ruleId": "bcb-rc-17-r29",
@@ -354,8 +546,15 @@
       "ambiguityIds": [
         "A-08"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R29",
+        "REQ-RC17-R29",
+        "Q-RC17-A08"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending",
+      "fragment": "art-9-par-5"
     },
     {
       "ruleId": "bcb-rc-17-r30",
@@ -364,8 +563,14 @@
       "sourcePath": "bcb-rc-17-28-11-2025/sbvr/bcb-rc-17-r30.yaml",
       "sha256": "bcee1d984543305426f876033776f11c0f0c9738540b315ef259ddcbe3942b46",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R30",
+        "REQ-RC17-R30"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending",
+      "fragment": "art-10-inc-I"
     },
     {
       "ruleId": "bcb-rc-17-r31",
@@ -376,8 +581,15 @@
       "ambiguityIds": [
         "A-08"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R31",
+        "REQ-RC17-R31",
+        "Q-RC17-A08"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending",
+      "fragment": "art-10-inc-II"
     },
     {
       "ruleId": "bcb-rc-17-r32",
@@ -386,8 +598,14 @@
       "sourcePath": "bcb-rc-17-28-11-2025/sbvr/bcb-rc-17-r32.yaml",
       "sha256": "324ea4e5d52da8f83c6608b966a12c053be9c4336124dc1629eda52759968e7b",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R32",
+        "REQ-RC17-R32"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending",
+      "fragment": "art-10-par-unico"
     },
     {
       "ruleId": "bcb-rc-17-r33",
@@ -398,8 +616,15 @@
       "ambiguityIds": [
         "A-09"
       ],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R33",
+        "REQ-RC17-R33",
+        "Q-RC17-A09"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending",
+      "fragment": "art-11-caput"
     },
     {
       "ruleId": "bcb-rc-17-r34",
@@ -408,8 +633,14 @@
       "sourcePath": "bcb-rc-17-28-11-2025/sbvr/bcb-rc-17-r34.yaml",
       "sha256": "f4151a85860941d879ced89d26d1ef8351f88de27882ec8f787872a2866db620",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R34"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending",
+      "fragment": "art-12-caput",
+      "noRequirementReason": "Competência do BCB para editar normas e adotar medidas; não representa obrigação funcional da instituição. Monitoramento de novas normas é uma etapa distinta."
     },
     {
       "ruleId": "bcb-rc-17-r35",
@@ -418,8 +649,14 @@
       "sourcePath": "bcb-rc-17-28-11-2025/sbvr/bcb-rc-17-r35.yaml",
       "sha256": "702601e4d6cdb1c60048b336b5698c3817747e2cc6be4117ae5af525d126456a",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R35",
+        "REQ-RC17-R35"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending",
+      "fragment": "art-13-caput"
     },
     {
       "ruleId": "bcb-rc-17-r36",
@@ -428,8 +665,14 @@
       "sourcePath": "bcb-rc-17-28-11-2025/sbvr/bcb-rc-17-r36.yaml",
       "sha256": "90ed0d3c70c40a7af3221daa90119216bb3363484b56b162917939daebff0ca9",
       "ambiguityIds": [],
-      "status": "not-modeled",
-      "prdIds": []
+      "status": "draft-modeled",
+      "prdIds": [
+        "BR-RC17-R36",
+        "REQ-RC17-R36"
+      ],
+      "mappingKind": "governance-transition",
+      "reviewStatus": "pending",
+      "fragment": "art-14-caput"
     }
   ]
 }

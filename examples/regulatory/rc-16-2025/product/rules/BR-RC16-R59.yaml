@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R59
+  title: Identificar prestadora nos canais e documentos
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que a prestadora assegure identificacao acessivel e visivel como prestadora dos servicos do art. 4o nos canais/interfaces, contratos, documentos e instrumentos de pagamento.

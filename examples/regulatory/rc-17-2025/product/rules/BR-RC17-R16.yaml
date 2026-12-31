@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R16
+  title: Estender divulgação aos canais de correspondentes e parceiros
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio aplicar as obrigacoes do Art. 7o, caput, inclusive quando a apresentacao ao publico ocorrer por contratos de correspondentes no pais ou por parcerias.
+links:
+- relation: related-to
+  target: BR-RC17-R13
+- relation: related-to
+  target: BR-RC17-R14
+- relation: related-to
+  target: BR-RC17-R15

@@ -1,0 +1,1484 @@
+{
+  "schemaVersion": "regulatory-coverage/v1",
+  "status": "draft",
+  "scope": "Estrutura LexFlow fixada; não é prova de completude jurídica nem comparação textual integral. Mapeamentos agrupados foram definidos a partir de locators e escopo explícito das regras, não fallback por artigo.",
+  "structuredSource": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "2d7e1653f7ae5f72e8032458ecdb4546731d791e",
+    "path": "bcb-rc-16-28-11-2025/rc16-estrutura-detalhada.json",
+    "sha256": "f6c3cddb8dd32db218a68a97d0e9512089ae8808d4c8abf1ae599e1222b9855b"
+  },
+  "articleCount": 25,
+  "fragmentCount": 173,
+  "fragments": [
+    {
+      "fragment": "art-1-caput",
+      "sha256": "dcc641ddda40bfd5571f825851056097afc3ab44e37a365eae602685349af08f",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r01"
+      ]
+    },
+    {
+      "fragment": "art-2-caput",
+      "sha256": "e6adb31f364753a8d538826c04e030e59f6f52795285c3de09444f0e1de300b1",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r02"
+      ]
+    },
+    {
+      "fragment": "art-3-caput",
+      "sha256": "1a1829a2153566ce3092ba8f87c4b2ffd09a47069cdc7ab55e508470995483e1",
+      "coverage": "context-for-fragments",
+      "childFragments": [
+        "art-3-inc-I",
+        "art-3-inc-II",
+        "art-3-inc-III",
+        "art-3-inc-IV",
+        "art-3-par-unico"
+      ],
+      "reason": "Introduz as definições dos incisos seguintes."
+    },
+    {
+      "fragment": "art-3-inc-I",
+      "sha256": "c156f822fce8e0fe31105336db1b3234aeb38c5e19352a08d9fcf3783f8d9f93",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r03"
+      ]
+    },
+    {
+      "fragment": "art-3-inc-II",
+      "sha256": "0ad71b369a4df57701c6d7a49c60bfaf460abb93743ba37792417747efcbf5ec",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r04"
+      ]
+    },
+    {
+      "fragment": "art-3-inc-III",
+      "sha256": "f822e385f35a945412a0ddd1acdaa358628963f9e5983a88e9c6ed77f938c068",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r05"
+      ]
+    },
+    {
+      "fragment": "art-3-inc-IV",
+      "sha256": "8f737735a63afef1b60c550b585af9a4d4e50e489f830cd7442058023a7c6e8d",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r06"
+      ]
+    },
+    {
+      "fragment": "art-3-inc-IV-al-a",
+      "sha256": "7e7e0b87dc94816d227244a9653d44cafcb37728c561c760db63b6da286f6148",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r06"
+      ]
+    },
+    {
+      "fragment": "art-3-inc-IV-al-b",
+      "sha256": "51d3ae46cc7cfc093203e1e62b38ccdac36776e82a68130cf288f5aff088c17c",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r06"
+      ]
+    },
+    {
+      "fragment": "art-3-par-unico",
+      "sha256": "0e17107f5ae2307de77576989c6899672a4ad5b0b9a0bc2f11e18e567ef63088",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r07"
+      ]
+    },
+    {
+      "fragment": "art-3-par-unico-inc-I",
+      "sha256": "2dbbd3b38d9c4ef7c8474a846c9dd9227121a842f47a8964d118c3f5159cc7d1",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r07"
+      ]
+    },
+    {
+      "fragment": "art-3-par-unico-inc-II",
+      "sha256": "f49af962188a3532e71d782e4ff441d740d9a39604f82aff98e872dcb516b95d",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r07"
+      ]
+    },
+    {
+      "fragment": "art-3-par-unico-inc-III",
+      "sha256": "a5b6b824179a6a69bed7b0e401ae75b4459bb2474e7068b4df8edee2c0fc8620",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r07"
+      ]
+    },
+    {
+      "fragment": "art-3-par-unico-inc-IV",
+      "sha256": "14d0ee6787a483a7e117680afca32180f0338c0ae11c74c9cad465b0c92c0c1a",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r07"
+      ]
+    },
+    {
+      "fragment": "art-4-caput",
+      "sha256": "d423d723168a05eff6de2bcbe0a8364008dd3fb7eabd5a88681592016c2272a6",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r08"
+      ]
+    },
+    {
+      "fragment": "art-4-inc-I",
+      "sha256": "b4a8ca3973dd5d4335e928519dc23764f8c9b4c70d1b97d6dbc24a1ea1b63305",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r09"
+      ]
+    },
+    {
+      "fragment": "art-4-inc-I-al-a",
+      "sha256": "1809c16f1646e4f8a0ec32a7a37994098e6cfc464306c4b06622d2b4301f873d",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r09"
+      ]
+    },
+    {
+      "fragment": "art-4-inc-I-al-b",
+      "sha256": "9195fdd58e1247ca633382493661ee4c34f60aa4aa0a816927e0164049cb04aa",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r09"
+      ]
+    },
+    {
+      "fragment": "art-4-inc-I-al-c",
+      "sha256": "c68d5f6f7d734008472d197983fe0a4728739d6b62d18bcd67312a81c206c3db",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r09"
+      ]
+    },
+    {
+      "fragment": "art-4-inc-I-al-d",
+      "sha256": "28e7555e1e414e4e14cd60213ebc755fc5031182ac2244d3bda5ef36965cd352",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r09"
+      ]
+    },
+    {
+      "fragment": "art-4-inc-II",
+      "sha256": "14386f2a3ff3525c3cce91de730c934d38c35f14ff90bc78bc86711bd5be39de",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r10"
+      ]
+    },
+    {
+      "fragment": "art-4-inc-III",
+      "sha256": "5e62cdaf0aba09f8b80eb577251b2135eb806649ad4ce1f61d917031cd1cd9e3",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r11"
+      ]
+    },
+    {
+      "fragment": "art-4-inc-IV",
+      "sha256": "562f5208c9c79591326fde26856a791b8f05f1701502be32561cfd7719006a0b",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r12"
+      ]
+    },
+    {
+      "fragment": "art-4-inc-V",
+      "sha256": "fa18149eac51e276823b252683f1e760a78a9bc06a5e701f8fbd7657f45b7bdb",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r13"
+      ]
+    },
+    {
+      "fragment": "art-4-par-1",
+      "sha256": "afb5a5bd6b2ce666d6aefc16e3f06afad3d1243696d3d52a4c0975ff935fb51f",
+      "coverage": "context-for-fragments",
+      "childFragments": [
+        "art-4-par-1-inc-I",
+        "art-4-par-1-inc-II"
+      ],
+      "reason": "Introduz as condições das instituições prestadoras e dos canais eletrônicos."
+    },
+    {
+      "fragment": "art-4-par-1-inc-I",
+      "sha256": "cdbbaae8a96a44992d68dd87d39f44aea498db6245390839cf42037ec051fd24",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r14"
+      ]
+    },
+    {
+      "fragment": "art-4-par-1-inc-I-al-a",
+      "sha256": "527e7dd2acdf800cf036dc74838b19ce13bf2076a28c0a61a502cdbbbe1b2cba",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r14"
+      ]
+    },
+    {
+      "fragment": "art-4-par-1-inc-I-al-b",
+      "sha256": "40a3784e4b68ebb83435cd2693ab8250c9a170fbb48892d63ea1457c720585a2",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r14"
+      ]
+    },
+    {
+      "fragment": "art-4-par-1-inc-I-al-c",
+      "sha256": "cafa07dad8339d0f63b32dc1fe3a1d545b33389b44740889d0a62776d6abfd24",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r14"
+      ]
+    },
+    {
+      "fragment": "art-4-par-1-inc-II",
+      "sha256": "9119ec9460fc6a5b2949debbdbdf5652d65fdf477ff61f78e61772bd292cfefc",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r15"
+      ]
+    },
+    {
+      "fragment": "art-4-par-2",
+      "sha256": "8ed053c486942e5bcfab14344b6ed5377ca7c600ce880cbd89b8d56d7f7d681f",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r16"
+      ]
+    },
+    {
+      "fragment": "art-4-par-3",
+      "sha256": "731a427320f4dff70a5d3c1bdf51c34f310e68f6dda662f5f7424e116861c6e8",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r17"
+      ]
+    },
+    {
+      "fragment": "art-4-par-4",
+      "sha256": "e5190c5eb0d05ef3e770e7a51d31b8b4a0e1fba53c3d7ab77285620840e008ec",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r18"
+      ]
+    },
+    {
+      "fragment": "art-4-par-5",
+      "sha256": "9109d81a503f4eba0cd11f258d7504d438c8d1dfbc03835c9d375f0ef1bf75f1",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r19"
+      ]
+    },
+    {
+      "fragment": "art-4-par-6",
+      "sha256": "2478b712e9cff18b3ab4b457326330362dd11c35f323fea1269b587dc4302a41",
+      "coverage": "context-for-fragments",
+      "childFragments": [
+        "art-4-par-6-inc-I",
+        "art-4-par-6-inc-II",
+        "art-4-par-6-inc-III"
+      ],
+      "reason": "Introduz as consequências de contratos fora do escopo."
+    },
+    {
+      "fragment": "art-4-par-6-inc-I",
+      "sha256": "535e7dc7ad730fb9762a6ea73d23c3c97166a10b3129df3975a47331ce3d0441",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r20"
+      ]
+    },
+    {
+      "fragment": "art-4-par-6-inc-II",
+      "sha256": "36397c70c45fc7229d83964e3084cbf3ec1184fae591b85412fee13341d8c4e1",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r20"
+      ]
+    },
+    {
+      "fragment": "art-4-par-6-inc-III",
+      "sha256": "fb0dbbade5f7b675b8eed229265cc139ee3a948da74ce4b1eea9fb02573f1f09",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r21"
+      ]
+    },
+    {
+      "fragment": "art-5-caput",
+      "sha256": "b0df0544a0288a161e30213feeccf9e65b39141464da2c883abd804f65eabef3",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r22"
+      ]
+    },
+    {
+      "fragment": "art-5-par-1",
+      "sha256": "40d9347fdc68598b3cb32d9bbe6126e1e4826c8d259b4a44a79fdb1c7d0c08db",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r23"
+      ]
+    },
+    {
+      "fragment": "art-5-par-2",
+      "sha256": "ac3c4454e2724632460593ad5e5292779a75dd84371d6dd06b8139c96e09297e",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r24"
+      ]
+    },
+    {
+      "fragment": "art-6-caput",
+      "sha256": "cd290ac578838b11ad37b40deae5615750eff886b9935061bce913e9a04da368",
+      "coverage": "context-for-fragments",
+      "childFragments": [
+        "art-6-inc-I",
+        "art-6-inc-II",
+        "art-6-inc-III",
+        "art-6-inc-IV",
+        "art-6-inc-V",
+        "art-6-inc-VI",
+        "art-6-par-unico"
+      ],
+      "reason": "Introduz as vedações de formalização nos incisos."
+    },
+    {
+      "fragment": "art-6-inc-I",
+      "sha256": "3b57ab75266062c598859d4534f01d7814c5cb7c94f77206215c707577811451",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r25"
+      ]
+    },
+    {
+      "fragment": "art-6-inc-II",
+      "sha256": "f282f33a2760a4448c749344d8ebf51a0d997effb3ea1d977097729a2cfb68f2",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r26"
+      ]
+    },
+    {
+      "fragment": "art-6-inc-III",
+      "sha256": "f4ea1a46c500534d6df12243a8483de1033120dafce0f9e6a27d97145c0a160a",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r27"
+      ]
+    },
+    {
+      "fragment": "art-6-inc-IV",
+      "sha256": "89c128cb8a559d6dd9f5ef3356cc199188589d914b5400998d85abfec46f99cc",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r28"
+      ]
+    },
+    {
+      "fragment": "art-6-inc-V",
+      "sha256": "acbcbb9e6ead8593222a3977384aae3c1d7b1ac00afb4fc3c48bc36d68cc8620",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r29"
+      ]
+    },
+    {
+      "fragment": "art-6-inc-VI",
+      "sha256": "933cf203fdabda7221e9627a065a65a582bc335c1d05a338bf3bd9a6035c4a47",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r30"
+      ]
+    },
+    {
+      "fragment": "art-6-par-unico",
+      "sha256": "15b3b1e8a036cea6f4433dac95a02e654d2244eaacc4d71214ecc0437662351e",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r31"
+      ]
+    },
+    {
+      "fragment": "art-7-caput",
+      "sha256": "57d85aa875a0f622f42b55c527f1b475084ac34fd6cec9401894b48e2a388c2f",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r32"
+      ]
+    },
+    {
+      "fragment": "art-7-inc-I",
+      "sha256": "c1a523c9692c6984a3ba99a3d25f4227a9a54b00a244d98afd68a3a6acfce8eb",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r33"
+      ]
+    },
+    {
+      "fragment": "art-7-inc-II",
+      "sha256": "4068766c184714fd8ebead3228db49ecb79ca499e81189dbbc0c403eeeb2a707",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r34"
+      ]
+    },
+    {
+      "fragment": "art-7-inc-II-al-a",
+      "sha256": "4660453878c1d13f4da2df9d7ff5eb364cecd28ef116a5399f99ced15779f836",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r34"
+      ]
+    },
+    {
+      "fragment": "art-7-inc-II-al-b",
+      "sha256": "860432ace04a7ec33540bd56c2ab8663035762784339e5483b1030e48f8f78e5",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r34"
+      ]
+    },
+    {
+      "fragment": "art-7-inc-II-al-c",
+      "sha256": "5fc6ace25a92f407edd284def0b85d9cfd123cc08129ac9661ec8f76b2c5eb29",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r34"
+      ]
+    },
+    {
+      "fragment": "art-7-inc-II-al-d",
+      "sha256": "8668bb97be03d6386e0bdca0e306f564091fd59b5c26e4387f3a06496a00d6b6",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r34"
+      ]
+    },
+    {
+      "fragment": "art-7-inc-II-al-e",
+      "sha256": "16e8c63a82a1b49102975051bb63c150c8cca5e377c3258c6985d841912615db",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r34"
+      ]
+    },
+    {
+      "fragment": "art-7-inc-II-al-f",
+      "sha256": "9350c84797ccca8d466ed9382a0c48c11d60a6871c330f9c169d9db8c1c5b062",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r34"
+      ]
+    },
+    {
+      "fragment": "art-7-inc-II-al-g",
+      "sha256": "3fb75b881d630d784a037cdff97b0ad30c52132581582d04d996b48723330a02",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r34"
+      ]
+    },
+    {
+      "fragment": "art-7-inc-II-al-h",
+      "sha256": "98175b045cfa07811c06ade57ef3285ef45ab6d3414a96fd4a8d02740e53c48f",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r34"
+      ]
+    },
+    {
+      "fragment": "art-7-par-1",
+      "sha256": "b9c29930340481f66dae4d560d92c70f247eaa3c18b775ca56ae2dc37fe015ec",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r35"
+      ]
+    },
+    {
+      "fragment": "art-7-par-2",
+      "sha256": "2b34f93171cf0fb8251043ef1121401aa2fa35125c2d9aeecf40e3a1552c544a",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r36"
+      ]
+    },
+    {
+      "fragment": "art-7-par-3",
+      "sha256": "e26894e4930c822d1a8ae85eff1bb657a408ae4a0b15e1f515bbd44aaf3465dc",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r37"
+      ]
+    },
+    {
+      "fragment": "art-7-par-4",
+      "sha256": "50a4a8e44755b61e5dc86661b0ac2f4c77c9c545335bd21b48e24d3effe497c5",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r38"
+      ]
+    },
+    {
+      "fragment": "art-7-par-5",
+      "sha256": "e9d21cbe90cb5848dc09ecb38813206734566b9e4ae41f83fe5d6950d94f7d13",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r39"
+      ]
+    },
+    {
+      "fragment": "art-8-caput",
+      "sha256": "f1e406948279d53af5cd06f6feea8a75afbaed7387445bee656fe24591ff61bf",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r40"
+      ]
+    },
+    {
+      "fragment": "art-8-inc-I",
+      "sha256": "fc571d624b8cadba94013bf739ef572936a286992268cbacef697187681d7c0c",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r40"
+      ],
+      "prdIds": [
+        "REQ-RC16-R40-I"
+      ]
+    },
+    {
+      "fragment": "art-8-inc-II",
+      "sha256": "de6ea8d5acfb8cee79b2fe2bc8331e890af59cced09a0fbab7c72f2153b0a923",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r40"
+      ],
+      "prdIds": [
+        "REQ-RC16-R40-II"
+      ]
+    },
+    {
+      "fragment": "art-8-inc-III",
+      "sha256": "9e3304a9d8fe5c484dc49e405aa01ee0f15b67cb3614f4868562fa2268f2e6d2",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r40"
+      ],
+      "prdIds": [
+        "REQ-RC16-R40-III"
+      ]
+    },
+    {
+      "fragment": "art-8-inc-IV",
+      "sha256": "6e01ce1bc1d11144cf7765d55d63065effb85f70d90730d2b5c9145b9a3c3883",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r40"
+      ],
+      "prdIds": [
+        "REQ-RC16-R40-IV"
+      ]
+    },
+    {
+      "fragment": "art-8-inc-V",
+      "sha256": "d8dffedcb041ac7e038838e1d996a04d2fd7a680ad6ed5e185c02d9d0a065c42",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r40"
+      ],
+      "prdIds": [
+        "REQ-RC16-R40-V"
+      ]
+    },
+    {
+      "fragment": "art-8-inc-V-al-a",
+      "sha256": "5a89908c970e4fa91f6f1ba9aee89e9480a795d19f97558cfbc8ca5c42f607d3",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r40"
+      ],
+      "prdIds": [
+        "REQ-RC16-R40-V"
+      ]
+    },
+    {
+      "fragment": "art-8-inc-V-al-b",
+      "sha256": "32cc3c085efe23430879b792a7ef567f57cb45f7bd525475967494b958213828",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r40"
+      ],
+      "prdIds": [
+        "REQ-RC16-R40-V"
+      ]
+    },
+    {
+      "fragment": "art-8-inc-V-al-c",
+      "sha256": "19fb1bc465077f4e46eab8d0db0f4744a0eb7e97a8011f2f833ffa6982abf907",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r40"
+      ],
+      "prdIds": [
+        "REQ-RC16-R40-V"
+      ]
+    },
+    {
+      "fragment": "art-8-inc-VI",
+      "sha256": "ddb8dcf4d0dfb79f14d1d596f1e9473460931feb7d1c589f79325476cbf25b09",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r40"
+      ],
+      "prdIds": [
+        "REQ-RC16-R40-VI"
+      ]
+    },
+    {
+      "fragment": "art-8-inc-VII",
+      "sha256": "1b274b3cd94bf0b0b2eecbaf3a54cd4aec11dff4c313267472edadfd5b733ee8",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r40"
+      ],
+      "prdIds": [
+        "REQ-RC16-R40-VII"
+      ]
+    },
+    {
+      "fragment": "art-8-inc-VIII",
+      "sha256": "adcab70ea097853e7ffcf7cf5037a697305644ab14c6cb26f3f6b3915aac8766",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r40"
+      ],
+      "prdIds": [
+        "REQ-RC16-R40-VIII"
+      ]
+    },
+    {
+      "fragment": "art-8-inc-IX",
+      "sha256": "7dea1c38e5f0186bc8ccea078e626cc6f3b9dc2ac9c6cd014ef856b9b6cb7a4a",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r40"
+      ],
+      "prdIds": [
+        "REQ-RC16-R40-IX"
+      ]
+    },
+    {
+      "fragment": "art-8-inc-X",
+      "sha256": "7afcfe171aa402b684fe485d4cdbba6753d804c57fa7d5a600cd0f69c87f65de",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r40"
+      ],
+      "prdIds": [
+        "REQ-RC16-R40-X"
+      ]
+    },
+    {
+      "fragment": "art-8-inc-XI",
+      "sha256": "fd6b79d8b32c40a2f2283901f73b4e64b6a9835142edbc200d64ccc1c23142ba",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r40"
+      ],
+      "prdIds": [
+        "REQ-RC16-R40-XI"
+      ]
+    },
+    {
+      "fragment": "art-8-inc-XII",
+      "sha256": "2a9451824d1b33bb76bbbccbc3457f5387aa9e1d2fbb7b53aee750c9a913cf8f",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r40"
+      ],
+      "prdIds": [
+        "REQ-RC16-R40-XII"
+      ]
+    },
+    {
+      "fragment": "art-8-inc-XIII",
+      "sha256": "0a1c285b87203136dafcf950880d3d82523fe333116415f15363fdd66b29dfca",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r40"
+      ],
+      "prdIds": [
+        "REQ-RC16-R40-XIII"
+      ]
+    },
+    {
+      "fragment": "art-8-inc-XIV",
+      "sha256": "68153ed75b41b65e5beb79e8b6db95e508255bd5c84451151301f010a3d29aa6",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r40"
+      ],
+      "prdIds": [
+        "REQ-RC16-R40-XIV"
+      ]
+    },
+    {
+      "fragment": "art-8-inc-XV",
+      "sha256": "5b14a105440b3489c056b484b3970f92c43957a472669e6345eb2966b1f036c4",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r40"
+      ],
+      "prdIds": [
+        "REQ-RC16-R40-XV"
+      ]
+    },
+    {
+      "fragment": "art-8-par-1",
+      "sha256": "46733ca4210c3d0ffbb0ecff3fc9badaa97482837d5b0d063ce119575a9b81f4",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r41"
+      ]
+    },
+    {
+      "fragment": "art-8-par-2",
+      "sha256": "867ef474cbb9652865f5dbe665cfedeb3f3e44a23bb2386ad16cc5585795a079",
+      "coverage": "context-for-fragments",
+      "childFragments": [
+        "art-8-par-2-inc-I",
+        "art-8-par-2-inc-II",
+        "art-8-par-2-inc-III",
+        "art-8-par-2-inc-IV",
+        "art-8-par-2-inc-V"
+      ],
+      "reason": "Introduz o detalhamento de papéis e responsabilidades."
+    },
+    {
+      "fragment": "art-8-par-2-inc-I",
+      "sha256": "7103a50e2ce1992d60a21ba7febbaa7358db535fa6ccbe723418e6f9b18f010b",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r42"
+      ]
+    },
+    {
+      "fragment": "art-8-par-2-inc-II",
+      "sha256": "dd0125c9ed5bb6c1678bf4f5e784f83ee702bc42504f51e55f245dac782a8eba",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r42"
+      ]
+    },
+    {
+      "fragment": "art-8-par-2-inc-III",
+      "sha256": "940290db3e23067cad5a3e5ee129b8904fc2886f92fadfdbdd6cd8cb9c3f93c0",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r42"
+      ]
+    },
+    {
+      "fragment": "art-8-par-2-inc-III-al-a",
+      "sha256": "fe0f0ec683ed606c85227ed6f554ffe947b093520e83ae203b40751934307e2e",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r42"
+      ]
+    },
+    {
+      "fragment": "art-8-par-2-inc-III-al-b",
+      "sha256": "2f464f3fb52d4f2cfb92bdee7899f50c737d91f2a2c7c619587f82b2d7fb6a4e",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r42"
+      ]
+    },
+    {
+      "fragment": "art-8-par-2-inc-III-al-c",
+      "sha256": "2723dd4f3c35248c8293c6ddd4c19804680f3100346692ee9763f22566876463",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r42"
+      ]
+    },
+    {
+      "fragment": "art-8-par-2-inc-IV",
+      "sha256": "b6a13adc235f463a418063b47822f0bb9ce69bd75043298d0db22b2f2bc19a8c",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r42"
+      ]
+    },
+    {
+      "fragment": "art-8-par-2-inc-V",
+      "sha256": "806ae81d203014cd1f05f368a6da9e45306a5ab3b872885a9ad7d40a3ed4176f",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r43"
+      ]
+    },
+    {
+      "fragment": "art-8-par-2-inc-V-al-a",
+      "sha256": "851dfc5b8b9d3f22fdd41501c1f2c321e3ae8de559496e404532257c5eaf24d2",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r43"
+      ]
+    },
+    {
+      "fragment": "art-8-par-2-inc-V-al-b",
+      "sha256": "cb95f0ead1b5302ddb134668b320314fd43839b08881629f3b78ce351dd21004",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r43"
+      ]
+    },
+    {
+      "fragment": "art-8-par-3",
+      "sha256": "7cdb0ad883f231482b2e6af158d8385e7e8546ff28b98147679be2e36e93ffd5",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r44"
+      ]
+    },
+    {
+      "fragment": "art-8-par-4",
+      "sha256": "241569ef3759790604ee7259ed94f6c03e8f8234183a63fa67b4de0daa266136",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r45"
+      ]
+    },
+    {
+      "fragment": "art-8-par-4-inc-I",
+      "sha256": "c2bee1a87560ada2205d2f71bcd6e022f40a60b9d9d753a892524d218ee34363",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r45"
+      ]
+    },
+    {
+      "fragment": "art-8-par-4-inc-II",
+      "sha256": "4f16e49630f307ed76d1d2985ab146415127c63fea2eec4628345da750f825bc",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r45"
+      ]
+    },
+    {
+      "fragment": "art-8-par-5",
+      "sha256": "cda45dc9ef7f554d2289a30e8b4c4b5ace4d3182ef5c1069d41354a6051bfc71",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r46"
+      ]
+    },
+    {
+      "fragment": "art-8-par-6",
+      "sha256": "1e66cb8fba203eb6b96ab15b3b20a55e902532b59e0bc337c95c99fb26f4f51e",
+      "coverage": "context-for-fragments",
+      "childFragments": [
+        "art-8-par-6-inc-I",
+        "art-8-par-6-inc-II"
+      ],
+      "reason": "Introduz as duas contingências contratuais."
+    },
+    {
+      "fragment": "art-8-par-6-inc-I",
+      "sha256": "b43ae49d38446bc357973885f778bdd4d8a1f8cfad5eefa30696b50c23483688",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r47"
+      ]
+    },
+    {
+      "fragment": "art-8-par-6-inc-I-al-a",
+      "sha256": "5b7f91c5706ad3521caea35dd10370306e229dd50ab86151f013aab382bfbe52",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r47"
+      ]
+    },
+    {
+      "fragment": "art-8-par-6-inc-I-al-b",
+      "sha256": "02440286192f471cafd8d871e099dbe3d210715874309ccdb2e1e94c15428f83",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r47"
+      ]
+    },
+    {
+      "fragment": "art-8-par-6-inc-I-al-b-item-1",
+      "sha256": "7a9faa750ab5d32d2354ddf38bddfbf339d7ce62c18a64c507b9ddf8d61ca779",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r47"
+      ]
+    },
+    {
+      "fragment": "art-8-par-6-inc-I-al-b-item-2",
+      "sha256": "6050dc740e79927d71f2861c1baf94834efae92b56356cad1dfaa45c0612655a",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r47"
+      ]
+    },
+    {
+      "fragment": "art-8-par-6-inc-II",
+      "sha256": "b85f05bc4164c44fb092a2272e9f95557d27e796976858cb484793a5bade043d",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r48"
+      ]
+    },
+    {
+      "fragment": "art-8-par-6-inc-II-al-a",
+      "sha256": "cf0ef9894f2b48e24f93b164727312fc8c33792939995f7d03dfedcff37148ca",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r48"
+      ]
+    },
+    {
+      "fragment": "art-8-par-6-inc-II-al-b",
+      "sha256": "537afcbb0fadef89cbede4e10eea53e7e7fab39c5fc22f1e76a1fcf0f77b0a62",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r48"
+      ]
+    },
+    {
+      "fragment": "art-8-par-6-inc-II-al-c",
+      "sha256": "4965938444cebed9229e289351ee8dc7ebbf815d4f9ba8950dd284118528f55f",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r48"
+      ]
+    },
+    {
+      "fragment": "art-9-caput",
+      "sha256": "32eddc58a71bfff2b5ae8d37543ed6880c0304027fd00f1303dbfc6ef61d4d03",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r49"
+      ]
+    },
+    {
+      "fragment": "art-9-par-unico",
+      "sha256": "ee4aa1a152adbe64850f443fb17d4227737727736a779aca3b0a7dca0f773f40",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r50"
+      ]
+    },
+    {
+      "fragment": "art-10-caput",
+      "sha256": "6e0fb625b7b6b67857ae35b76a47af1a98f9df3e4631673b1280316e40557bd8",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r51"
+      ]
+    },
+    {
+      "fragment": "art-10-inc-I",
+      "sha256": "b41ac2b7023f15091148a8c2823cfdbb7718a23a516bdad02441ad1c1f929470",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r51"
+      ]
+    },
+    {
+      "fragment": "art-10-inc-II",
+      "sha256": "9f3791ee4e2636ffceca55752d867cf082d33943ac4e267bbc65ec662372400e",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r51"
+      ]
+    },
+    {
+      "fragment": "art-10-inc-III",
+      "sha256": "90d843f29a995a6089fe07d3a9fd84b4c4b51dbe7a1562041b322418e113f624",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r51"
+      ]
+    },
+    {
+      "fragment": "art-10-par-1",
+      "sha256": "a8fd29a9587c379001f8b5ef6cc2fa35927940cfca400c97f6bb0f6d85f9a399",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r52"
+      ]
+    },
+    {
+      "fragment": "art-10-par-2",
+      "sha256": "e5f0852ed24030de7490f561caca4eb6c036c665400e6f8059c7966fc847c117",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r53"
+      ]
+    },
+    {
+      "fragment": "art-10-par-3",
+      "sha256": "1dd984df52361195e4fd99708ffb2a7f2c9e10ff41d292854671b16cf8903d13",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r54"
+      ]
+    },
+    {
+      "fragment": "art-11-caput",
+      "sha256": "22caeba72a2cc7f7066cf0e5f104795c38952dd7c3fcab47023c6314063362a0",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r55"
+      ]
+    },
+    {
+      "fragment": "art-12-caput",
+      "sha256": "46e5e642ee6089ae1105a6b1458fdc3158842b60daa479609c3af84cc83fd4d3",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r56"
+      ]
+    },
+    {
+      "fragment": "art-13-caput",
+      "sha256": "8767b39495e40bdedf7d05c49be132cc627b4e1963da4a7732dfa31a68e849cf",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r57"
+      ]
+    },
+    {
+      "fragment": "art-13-par-unico",
+      "sha256": "529b59cf57c9de8ce97fdd0c682f7121507e56fd3e120c1c0dc87a32954d6fe5",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r58"
+      ]
+    },
+    {
+      "fragment": "art-14-caput",
+      "sha256": "df7ce095d84ad990e9a64f85737002a0b2ecfeedc59b1e2644a782a5110d3553",
+      "coverage": "context-for-fragments",
+      "childFragments": [
+        "art-14-inc-I",
+        "art-14-inc-II",
+        "art-14-inc-III",
+        "art-14-par-unico"
+      ],
+      "reason": "Introduz os deveres da prestadora nos incisos I a III."
+    },
+    {
+      "fragment": "art-14-inc-I",
+      "sha256": "270620fca7b3db54ee77951c40b7d0a0891253a3ce356dc5464343098dfbc8d5",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r59"
+      ]
+    },
+    {
+      "fragment": "art-14-inc-II",
+      "sha256": "bf595152fcc483ad616c0c15a0dbfaef9069eb8d48e248e5d6ccdf7f7d871beb",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r60"
+      ]
+    },
+    {
+      "fragment": "art-14-inc-III",
+      "sha256": "8295dba1b1804936abfac534d1f344a5ce59a684537b275f1d96285fa7d80f66",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r61"
+      ]
+    },
+    {
+      "fragment": "art-14-par-unico",
+      "sha256": "68da0eab7b5ab1a18f9f7d5dd6fa2311c03eb7b03139710c86433233175dbce5",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r62"
+      ]
+    },
+    {
+      "fragment": "art-14-par-unico-inc-I",
+      "sha256": "22fb6d8266ca9f3a51adc63be2b3fd067264cd7024036306ed279ef091ee204b",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r62"
+      ]
+    },
+    {
+      "fragment": "art-14-par-unico-inc-II",
+      "sha256": "a2e316f7c0713b1e55e72b2e3d18514d4ca8f26f07fd280e852bc0c49c56ef6c",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r62"
+      ]
+    },
+    {
+      "fragment": "art-15-caput",
+      "sha256": "04f2126193696937cbfebf48585bbc8ec313d390d1d0952a8aebf29b3dab3262",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r63"
+      ]
+    },
+    {
+      "fragment": "art-15-par-unico",
+      "sha256": "af24ddbf93639fa18c0e34008ebdfd0101bf74232157c28d5181eaa6db0483ef",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r64"
+      ]
+    },
+    {
+      "fragment": "art-16-caput",
+      "sha256": "0dc85897d52f725053c373bc5dd895b19b2d4fb915620779bcea5207573d7c4a",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r65"
+      ]
+    },
+    {
+      "fragment": "art-16-par-unico",
+      "sha256": "02315e7b4d2f1845a8122718f1e32bf7a05dabfa953c341595d362abcc2fc67a",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r66"
+      ]
+    },
+    {
+      "fragment": "art-17-caput",
+      "sha256": "eedc92c6048b900e2842009a4e7c1f633dea06a5b3d501dadb5ffedabf6a8c56",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r67"
+      ]
+    },
+    {
+      "fragment": "art-17-inc-I",
+      "sha256": "3da216d3858e4b2ad779edf62a08b4b70f668276553a64c924856fccd9c0126d",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r67"
+      ]
+    },
+    {
+      "fragment": "art-17-inc-II",
+      "sha256": "4bcb8d138f8cd9bbc3a97bfb4c9ac9ff46bf4002814a52859214907dbc82277d",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r67"
+      ]
+    },
+    {
+      "fragment": "art-17-inc-III",
+      "sha256": "7a6d45374dcdcf8a0e8ed06aec2685b04df2efc283fc8312e6e6db5f05707793",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r67"
+      ]
+    },
+    {
+      "fragment": "art-17-par-unico",
+      "sha256": "0e7628bac509aba698b6a949151fbe27686efd81b096adceda094e3360cdd79a",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r68"
+      ]
+    },
+    {
+      "fragment": "art-18-caput",
+      "sha256": "b5028c63c8ee60dca93ac7406e92133a2728c3b036f9f0ae59dfe398d59cf1d3",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r69"
+      ]
+    },
+    {
+      "fragment": "art-18-inc-I",
+      "sha256": "40d38a5e21567591101a8c16564615c2f78d7c42da62d6699d1aa0a443576193",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r69"
+      ]
+    },
+    {
+      "fragment": "art-18-inc-II",
+      "sha256": "21a072d927eaf12c580d4dee634f0d952321d77db65f9d664820551aa6fea296",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r69"
+      ]
+    },
+    {
+      "fragment": "art-18-par-1",
+      "sha256": "a314aa89ebf91347f7464eeeac0e5f0e29fa0afa774485e63e8f3b832ba96056",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r70"
+      ]
+    },
+    {
+      "fragment": "art-18-par-2",
+      "sha256": "107590ba73500f527ed6036b8714fcb158f494f8f8754735eb9596ec37a9e46b",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r71"
+      ]
+    },
+    {
+      "fragment": "art-19-caput",
+      "sha256": "e8666c83e2f83ba41e92f0f2be547341a51ae04f3c88ecef3f0f40954d236698",
+      "coverage": "context-for-fragments",
+      "childFragments": [
+        "art-19-inc-I",
+        "art-19-inc-II"
+      ],
+      "reason": "Introduz as vedações por tipo institucional."
+    },
+    {
+      "fragment": "art-19-inc-I",
+      "sha256": "97944afa9dffdcf41a26e3e21fd31abc3ac530bef06fe8537974f58167cc242a",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r72"
+      ]
+    },
+    {
+      "fragment": "art-19-inc-II",
+      "sha256": "cb1b0f501b18d006143893c6a129be60e8f501ce51d6d52843f2b185fde50349",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r73"
+      ]
+    },
+    {
+      "fragment": "art-20-caput",
+      "sha256": "86b8536e1764121011b76d7f2be94253de1047be80b15c9f6fb4c6b20780c091",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r74"
+      ]
+    },
+    {
+      "fragment": "art-20-inc-I",
+      "sha256": "47c9ea9eb694eb55bf1b16589a0f96de4042e72ba8e63d6e5e7b1d429fd2a563",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r74"
+      ]
+    },
+    {
+      "fragment": "art-20-inc-II",
+      "sha256": "f51b62e36027130cf0b5e9935fccdc34af2922ab472a854e97125ee1ab4fb6e0",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r74"
+      ]
+    },
+    {
+      "fragment": "art-21-caput",
+      "sha256": "500097e1430db5c888dba42e993569e85de1e0443f4cf3c23487e1514365f6ac",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r75"
+      ]
+    },
+    {
+      "fragment": "art-21-inc-I",
+      "sha256": "34b4eb480ad437de8620c22cc7115c65f0b65dcba8b3c699a620acf07e28304e",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r75"
+      ]
+    },
+    {
+      "fragment": "art-21-inc-I-al-a",
+      "sha256": "4dc6df1ac0ad3c8d9b24eda3d54ce84f544ec14e2e1a58bbd2909389c90c0e6d",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r75"
+      ]
+    },
+    {
+      "fragment": "art-21-inc-I-al-b",
+      "sha256": "addcaa02452de81a35683c2571430498bb098b57aabee8b7b6f5e85f246af6ac",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r75"
+      ]
+    },
+    {
+      "fragment": "art-21-inc-II",
+      "sha256": "d71f095a36c422e86accdd3e20f87a2ada167efb10f79de21032047654659e09",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r75"
+      ]
+    },
+    {
+      "fragment": "art-22-caput",
+      "sha256": "82529ed0d1bb367cb7fcb19c2fc4997fd602cea84a12622fcf64836737a37e22",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r76"
+      ]
+    },
+    {
+      "fragment": "art-23-caput",
+      "sha256": "88538383831f9be62a796a5f12e982d736fc10c6c6e12aade104d42859f67bc1",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r77"
+      ]
+    },
+    {
+      "fragment": "art-23-inc-I",
+      "sha256": "eb14b1b378fa5f15ed324dc29c8fc38fcbe705ee592097991227814f61fef103",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r77"
+      ]
+    },
+    {
+      "fragment": "art-23-inc-II",
+      "sha256": "5feebea1c641716328abe9aac8ea69695caa500aa3ee57480e68fab6ea5baca7",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r77"
+      ]
+    },
+    {
+      "fragment": "art-23-inc-III",
+      "sha256": "db2bb9b7ef8d7753409f98532691ff9219fdfb5501a679bcb5175458016d53ae",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r77"
+      ]
+    },
+    {
+      "fragment": "art-23-inc-IV",
+      "sha256": "e1a0d651c94db89712234109787212cd9fd8eafc66841a863f741956858fb539",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r77"
+      ]
+    },
+    {
+      "fragment": "art-23-inc-V",
+      "sha256": "c923b594ae42f86238e6ab706f20c1b2934c850a026ca47d4afa3a53853e1662",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r77"
+      ]
+    },
+    {
+      "fragment": "art-23-inc-VI",
+      "sha256": "9e19bb1e86545f5365d0229a650e2b4e0f9325884489d03c2200155ee544eedb",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r77"
+      ]
+    },
+    {
+      "fragment": "art-23-inc-VII",
+      "sha256": "e660d310ec1188caf334f396900f96e9fcaf856667624e2e63e23a04c77450e7",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r77"
+      ]
+    },
+    {
+      "fragment": "art-23-par-unico",
+      "sha256": "d671dabc2dc389f33c2b638590f52b8ee671a12c1adc4c812804892493630a15",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r78"
+      ]
+    },
+    {
+      "fragment": "art-23-par-unico-inc-I",
+      "sha256": "1d6f360aa3e684f33bcba3d220fbdf934627d47c936dfdcb63a91fabe6d7446e",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r78"
+      ]
+    },
+    {
+      "fragment": "art-23-par-unico-inc-II",
+      "sha256": "18b712b5263e328b8905f3e7788d4ab60b8226305c00f165aceeae5da34c8d3f",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r78"
+      ]
+    },
+    {
+      "fragment": "art-24-caput",
+      "sha256": "def853485cb399c967504dc8a4c8a8d6a6ea4b9a94570e58c6b8b4c45e0c8f5e",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r79"
+      ]
+    },
+    {
+      "fragment": "art-24-inc-I",
+      "sha256": "97e608548343f11b076dff19841e541a7d3ee81189f61d0005e0eed602884117",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r79"
+      ]
+    },
+    {
+      "fragment": "art-24-inc-II",
+      "sha256": "c1c51e1f82cd1dd8d0636eeaccb6ba3952056bff06f1174e46df4f8f28c24a35",
+      "coverage": "lexflow-grouped",
+      "ruleIds": [
+        "bcb-rc-16-r79"
+      ]
+    },
+    {
+      "fragment": "art-24-par-unico",
+      "sha256": "e9b8779d52c09fec3f31256bf81637e6e63361eba13f0af5b693418d3bbb15fa",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r80"
+      ]
+    },
+    {
+      "fragment": "art-25-caput",
+      "sha256": "8bce6b3286b991d0bad0b9d5b8ca1eb16a4bf80c8868ad46afdf2f7ec11562bc",
+      "coverage": "lexflow-rule",
+      "ruleIds": [
+        "bcb-rc-16-r81"
+      ],
+      "note": "A estrutura LexFlow contém texto pós-vigência (rodapé/metadados); não atribuir obrigações ao material agregado."
+    }
+  ]
+}

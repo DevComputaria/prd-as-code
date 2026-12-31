@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R12
+  title: Rastrear domínio próprio em e-mails e hiperlinks
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio usar dominio de internet proprio em todos os e-mails e hiperlinks usados na apresentacao ao publico e em comunicacoes com clientes e usuarios por sistemas eletronicos ou aplicativos de mensagens.
+links:
+- relation: related-to
+  target: TERM-RC17-APRESENTACAO

@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R60
+  title: Avaliar qualidade e tempestividade de informação
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que a prestadora assegure qualidade e tempestividade dos dados/informacoes repassados pela tomadora a prestadora e clientes, no ambito do art. 4o.

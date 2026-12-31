@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC16-A08
+  title: Limites da "barreira" para portabilidade de credito
+  status: draft
+spec:
+  profile: product-core/v1
+  question: nao detalha exaustivamente quais praticas operacionais caracterizam barreira indevida. Qual critério de interpretação e evidência revisado será adotado para este recorte, sem presumir limiar ou aprovação?
+  blocking: true
+  suggestions:
+  - Registrar interpretação, condições de aplicabilidade, fonte e responsável pela revisão antes da promoção das regras afetadas.
+links:
+- relation: related-to
+  target: BR-RC16-R44

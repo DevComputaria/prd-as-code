@@ -1,0 +1,17 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC17-A08
+  title: Coordenação de comunicações
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como coordenar e evidenciar a comunicação da condição de aderência ou mudança exclusiva de nome e a comunicação da efetivação dessa mudança, sem confundir seus marcos de 90 dias?
+  blocking: true
+  suggestions:
+  - Manter eventos e comprovantes separados e avaliar eventual sobreposição conforme a regulamentação específica.
+links:
+- relation: related-to
+  target: BR-RC17-R29
+- relation: related-to
+  target: BR-RC17-R31

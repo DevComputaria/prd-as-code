@@ -1,0 +1,26 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R62
+  title: Registrar apresentação pela tomadora
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Registrar separadamente as faculdades de apresentação de informações pela tomadora quando esta atua com mais de uma prestadora e de identificação acessível e visível da própria tomadora, sem restringir o dever da prestadora no inciso I.
+  acceptance:
+  - Se a tomadora apresentar informações em contexto de múltiplas prestadoras, registrar qual prestadora está identificada em cada serviço.
+  - Se a tomadora optar por sua própria identificação, registrar evidência de acessibilidade e visibilidade.
+  - As duas faculdades são distintas; o não exercício de uma não configura descumprimento por si só nem elimina a obrigação de identificação da prestadora.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r62
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-14-par-unico
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-14-par-unico-inc-I
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-14-par-unico-inc-II
+links:
+- relation: governed-by
+  target: BR-RC16-R62

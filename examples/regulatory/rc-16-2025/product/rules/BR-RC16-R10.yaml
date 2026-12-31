@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R10
+  title: Classificar pagamentos por contas
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E permitido incluir no escopo servicos de pagamento realizados por meio das contas do inciso I.

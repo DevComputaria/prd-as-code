@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R41
+  title: Controlar objeto de atendimento contratual
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Verificar no objeto contratual se há atendimento a clientes pela tomadora em nome da prestadora como correspondente no país.
+  acceptance:
+  - Registrar trecho do objeto e classificação
+  - finalidade identificada é sinalizada para revisão
+  - dúvida sobre atuação em nome é preservada em A-04.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r41
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-par-1
+links:
+- relation: governed-by
+  target: BR-RC16-R41

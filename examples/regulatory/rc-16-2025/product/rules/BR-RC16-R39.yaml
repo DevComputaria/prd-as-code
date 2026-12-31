@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R39
+  title: Registrar opção por certificação ou auditoria
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E permitido verificar capacidade da tomadora por aderencia comprovada a certificacoes ou por auditoria independente, a criterio da prestadora.
+links:
+- relation: related-to
+  target: BR-RC16-R34

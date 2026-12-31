@@ -1,0 +1,26 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R45
+  title: Documentar relevância de terceirizações
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Manter os parâmetros de relevância de serviços de terceiros nos critérios de contratação, com referência à classificação existente de nuvem e processamento quando aplicável.
+  acceptance:
+  - Registrar versão do critério e classificação utilizada
+  - inexistência de classificação prévia é registrada, não presumida equivalente
+  - pendência sobre relevância exige revisão antes de dispensar notificação.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r45
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-par-4
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-par-4-inc-I
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-par-4-inc-II
+links:
+- relation: governed-by
+  target: BR-RC16-R45

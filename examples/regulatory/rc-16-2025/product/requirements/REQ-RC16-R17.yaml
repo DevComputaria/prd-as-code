@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R17
+  title: Verificar compatibilidade com arranjo de pagamento
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Para cada serviço de pagamento, registrar o arranjo, as normas aplicáveis tanto ao arranjo quanto ao serviço e a revisão da compatibilidade da transação.
+  acceptance:
+  - Uma avaliação aponta para a versão das normas e evidências
+  - regras ausentes ou critérios não resolvidos produzem pendência
+  - não impor uma prova universal de compatibilidade.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r17
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-4-par-3
+links:
+- relation: governed-by
+  target: BR-RC16-R17

@@ -1,0 +1,24 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R08
+  title: Validar escopo contratual exclusivo
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que o contrato de BaaS tenha escopo exclusivamente de um ou mais servicos do art. 4o, caput.
+links:
+- relation: related-to
+  target: BR-RC16-R09
+- relation: related-to
+  target: BR-RC16-R10
+- relation: related-to
+  target: BR-RC16-R11
+- relation: related-to
+  target: BR-RC16-R12
+- relation: related-to
+  target: BR-RC16-R13
+- relation: related-to
+  target: BR-RC16-R20
+- relation: related-to
+  target: BR-RC16-R21

@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R44
+  title: Preservar possibilidade de portabilidade do crédito
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E proibido que a relacao de BaaS sirva como barreira para portabilidade da operacao de credito conforme interesse do cliente.

@@ -1,0 +1,21 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R11
+  title: Classificar serviços de credenciamento
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Registrar no catálogo a atividade de credenciamento para aceitação de instrumentos de pagamento e o arranjo correspondente.
+  acceptance:
+  - Identificar serviço e arranjo em cada registro
+  - serviço de natureza distinta não é automaticamente classificado como credenciamento BaaS.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r11
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-4-inc-III
+links:
+- relation: governed-by
+  target: BR-RC16-R11

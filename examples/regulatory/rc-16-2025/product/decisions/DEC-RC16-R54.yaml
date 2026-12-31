@@ -1,0 +1,57 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-RC16-R54
+  title: 'Triagem: Proibir acesso ou fornecimento de dados SCR'
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+  - name: acessoOuFornecimentoSCR
+    type: string
+    values:
+    - IDENTIFICADO
+    - AUSENCIA_COMPROVADA
+    - EVIDENCIA_INSUFICIENTE
+  output:
+    name: resultado
+    type: string
+    values:
+    - VEDACAO_IDENTIFICADA
+    - CONDICAO_ATENDIDA_NO_RECORTE
+    - REVISAR_EVIDENCIA
+  rules:
+  - id: DROW-RC16-R54-01
+    when:
+      acessoOuFornecimentoSCR: IDENTIFICADO
+    then: VEDACAO_IDENTIFICADA
+  - id: DROW-RC16-R54-02
+    when:
+      acessoOuFornecimentoSCR: AUSENCIA_COMPROVADA
+    then: CONDICAO_ATENDIDA_NO_RECORTE
+  - id: DROW-RC16-R54-03
+    when:
+      acessoOuFornecimentoSCR: EVIDENCIA_INSUFICIENTE
+    then: REVISAR_EVIDENCIA
+  cases:
+  - id: CASE-RC16-R54-01
+    scenario: SCN-RC16-R54-01
+    input:
+      acessoOuFornecimentoSCR: IDENTIFICADO
+    expected: VEDACAO_IDENTIFICADA
+  - id: CASE-RC16-R54-02
+    scenario: SCN-RC16-R54-02
+    input:
+      acessoOuFornecimentoSCR: AUSENCIA_COMPROVADA
+    expected: CONDICAO_ATENDIDA_NO_RECORTE
+  - id: CASE-RC16-R54-03
+    scenario: SCN-RC16-R54-03
+    input:
+      acessoOuFornecimentoSCR: EVIDENCIA_INSUFICIENTE
+    expected: REVISAR_EVIDENCIA
+links:
+- relation: satisfies
+  target: REQ-RC16-R54
+- relation: governed-by
+  target: BR-RC16-R54

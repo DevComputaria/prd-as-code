@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC17-A09
+  title: Pedidos já protocolizados
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como tratar pedidos de autorização em andamento, considerando a incidência dos capítulos I a IV sem marco processual detalhado para exigência complementar?
+  blocking: true
+  suggestions:
+  - Registrar protocolo e fase do processo e revisar exigências e providências com responsável regulatório.
+links:
+- relation: related-to
+  target: BR-RC17-R33

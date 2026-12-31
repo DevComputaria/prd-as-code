@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R60
+  title: Avaliar qualidade e tempestividade de informação
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Registrar fluxos de informação da tomadora para prestadora e clientes e sua avaliação de qualidade e tempestividade no contexto dos serviços BaaS.
+  acceptance:
+  - Cada fluxo tem fonte, destino, registros de entrega e critério adotado
+  - atrasos e falhas de qualidade são visíveis
+  - sem métrica aprovada a avaliação permanece inconclusiva.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r60
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-14-inc-II
+links:
+- relation: governed-by
+  target: BR-RC16-R60

@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R30
+  title: Revisar nomenclatura da tomadora
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E proibido formalizar contrato de BaaS com tomadora que use em sua nomenclatura termos caracteristicos de instituicoes do SFN/SPB, salvo quando a tomadora for instituicao autorizada pelo BCB e observada regulamentacao especifica.

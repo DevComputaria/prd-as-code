@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R40-XV
+  title: Cláusula XV — Vedação de subcontratação de serviços do art. 4º
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Registrar cláusula de vedação de subcontratação dos serviços do art. 4º pela tomadora.
+  acceptance:
+  - A vedação consta do contrato; não confundir a subcontratação desses serviços com contratação de processamento/armazenamento de dados tratada no inciso VI.
+  - Cláusula ausente ou inconclusiva fica pendente de revisão.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r40
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-inc-XV
+  parentRef: REQ-RC16-R40
+links:
+- relation: governed-by
+  target: BR-RC16-R40

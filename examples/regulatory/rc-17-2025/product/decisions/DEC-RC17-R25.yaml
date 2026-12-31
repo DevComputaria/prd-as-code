@@ -1,0 +1,57 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-RC17-R25
+  title: Triagem da apresentação do plano em 120 dias
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+  - name: resultadoPrazo
+    type: string
+    values:
+    - APRESENTACAO_NO_PRAZO
+    - APRESENTACAO_FORA_PRAZO
+    - INCONCLUSIVO
+  output:
+    name: resultado
+    type: string
+    values:
+    - CONDICAO_DOCUMENTADA
+    - REVISAR_ATRASO
+    - REVISAR_EVIDENCIA
+  rules:
+  - id: DROW-RC17-R25-01
+    when:
+      resultadoPrazo: APRESENTACAO_NO_PRAZO
+    then: CONDICAO_DOCUMENTADA
+  - id: DROW-RC17-R25-02
+    when:
+      resultadoPrazo: APRESENTACAO_FORA_PRAZO
+    then: REVISAR_ATRASO
+  - id: DROW-RC17-R25-03
+    when:
+      resultadoPrazo: INCONCLUSIVO
+    then: REVISAR_EVIDENCIA
+  cases:
+  - id: CASE-RC17-R25-01
+    scenario: SCN-RC17-R25-01
+    input:
+      resultadoPrazo: APRESENTACAO_NO_PRAZO
+    expected: CONDICAO_DOCUMENTADA
+  - id: CASE-RC17-R25-02
+    scenario: SCN-RC17-R25-02
+    input:
+      resultadoPrazo: APRESENTACAO_FORA_PRAZO
+    expected: REVISAR_ATRASO
+  - id: CASE-RC17-R25-03
+    scenario: SCN-RC17-R25-03
+    input:
+      resultadoPrazo: INCONCLUSIVO
+    expected: REVISAR_EVIDENCIA
+links:
+- relation: satisfies
+  target: REQ-RC17-R25
+- relation: governed-by
+  target: BR-RC17-R25

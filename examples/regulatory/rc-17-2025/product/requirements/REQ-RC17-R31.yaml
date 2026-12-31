@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R31
+  title: Acompanhar comunicação da alteração efetivada
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O produto deve acompanhar a comunicação ao BCB da mudança exclusiva do nome empresarial em até 90 dias após sua efetivação.
+  acceptance:
+  - O registro vincula a evidência e data da efetivação ao comprovante e data da comunicação.
+  - A avaliação do prazo usa a data de efetivação, não a data de vigência.
+  - Evidência ausente ou sobreposição com a comunicação do art. 9º, § 5º, continua sob revisão; uma comunicação não quita automaticamente outra.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-17-r31
+  - system: bacen-navigator
+    identifier: 2025/normativos_52767#art-10-inc-II
+links:
+- relation: governed-by
+  target: BR-RC17-R31

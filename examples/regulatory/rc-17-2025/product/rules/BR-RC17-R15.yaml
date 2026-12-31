@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R15
+  title: Conferir divulgação da filiação institucional aplicável
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio fazer constar, na apresentacao ao publico e de forma clara, o conglomerado prudencial ou sistema cooperativo a que a instituicao pertence, quando aplicavel.
+links:
+- relation: related-to
+  target: TERM-RC17-APRESENTACAO

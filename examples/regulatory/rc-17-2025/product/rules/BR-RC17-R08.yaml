@@ -1,0 +1,14 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R08
+  title: Identificar atividade não autorizada na apresentação pública
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E proibido usar, na apresentacao ao publico, termos que sugiram atividade ou tipo de instituicao para a qual nao exista autorizacao de funcionamento especifica.
+links:
+- relation: related-to
+  target: BR-RC17-R07
+- relation: related-to
+  target: TERM-RC17-APRESENTACAO

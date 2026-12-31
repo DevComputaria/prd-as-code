@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R29
+  title: Acompanhar comunicação da condição de aderência
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O produto deve acompanhar a comunicação ao BCB, no prazo de 90 dias da vigência e na forma de regulamentação específica, da condição de aderência ou de necessidade exclusiva de mudança do nome empresarial.
+  acceptance:
+  - O registro distingue condição de aderência e alteração exclusiva de nome, com evidência da classificação.
+  - A comunicação tem marco de prazo, procedimento aplicável, comprovante e data de apresentação.
+  - A comunicação inicial não é confundida com a comunicação posterior à efetivação do nome; possível sobreposição é revisada.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-17-r29
+  - system: bacen-navigator
+    identifier: 2025/normativos_52767#art-9-par-5
+links:
+- relation: governed-by
+  target: BR-RC17-R29

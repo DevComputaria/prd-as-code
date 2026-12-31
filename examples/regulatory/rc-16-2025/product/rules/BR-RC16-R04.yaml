@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R04
+  title: Definição de prestadora de BaaS
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio caracterizar instituicao prestadora de BaaS como instituicao do art. 1o que firma contrato com tomadora para prestar servicos do art. 4o ao cliente.

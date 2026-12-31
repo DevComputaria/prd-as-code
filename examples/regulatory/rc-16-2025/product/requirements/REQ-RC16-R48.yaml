@@ -1,0 +1,28 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R48
+  title: Prever continuidade e encerramento
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Registrar no contrato e fluxo de encerramento a continuidade ou não da prestação ao cliente, os esclarecimentos e a opção de encerrar relacionamento quando couber.
+  acceptance:
+  - Cada alternativa documenta continuidade, impactos e comunicação ao cliente
+  - opção de encerramento é registrada quando aplicável
+  - não presumir continuidade nem decisão do cliente.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r48
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-par-6-inc-II
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-par-6-inc-II-al-a
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-par-6-inc-II-al-b
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-par-6-inc-II-al-c
+links:
+- relation: governed-by
+  target: BR-RC16-R48

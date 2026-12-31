@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R36
+  title: Registrar vigência e marco dos prazos
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O catálogo regulatório deve registrar a data de publicação como marco de entrada em vigor da RC 17, com fonte versionada para os acompanhamentos de prazo que dela dependam.
+  acceptance:
+  - Data e referência de publicação e vigência são registradas separadamente, mesmo que coincidam.
+  - Os controles de prazo que dependem da vigência referenciam o mesmo marco, sem misturá-lo com eventos posteriores.
+  - Divergência na fonte ou alteração normativa requer nova revisão, preservando o histórico.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-17-r36
+  - system: bacen-navigator
+    identifier: 2025/normativos_52767#art-14-caput
+links:
+- relation: governed-by
+  target: BR-RC17-R36

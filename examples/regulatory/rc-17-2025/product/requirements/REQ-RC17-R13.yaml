@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R13
+  title: Conferir atividades específicas na apresentação
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O produto deve comparar o conjunto de atividades específicas objeto de autorização pelo BCB com o conteúdo divulgado na apresentação ao público, registrando lacunas e revisão de clareza.
+  acceptance:
+  - O registro contém inventário de atividades autorizadas com fonte e versão de divulgação.
+  - Atividade autorizada omitida ou divergente é apontada para revisão.
+  - O responsável registra avaliação de clareza e canais não avaliados; falta de evidência permanece pendente.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-17-r13
+  - system: bacen-navigator
+    identifier: 2025/normativos_52767#art-7-inc-I
+links:
+- relation: governed-by
+  target: BR-RC17-R13

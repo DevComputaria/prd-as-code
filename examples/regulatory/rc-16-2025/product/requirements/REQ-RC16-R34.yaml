@@ -1,0 +1,44 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R34
+  title: Avaliar capacidade da tomadora
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Manter dossiê de verificação das oito dimensões de capacidade do art. 7º, II, com justificativa para condições dependentes de certificações exigidas ou relatórios existentes.
+  acceptance:
+  - A conformidade contratual com legislação e regulamentação vigentes possui avaliação documentada.
+  - Registrar evidência de acesso da prestadora a informações sobre a efetividade da transferência de dados dos serviços.
+  - Avaliar confidencialidade, integridade, disponibilidade e recuperação dos dados e informações dos serviços prestados.
+  - Quando a prestadora exigir certificação, registrar a comprovação de aderência e seu escopo, conforme art. 23, III.
+  - Quando existirem relatórios de empresa especializada independente, registrar o acesso da prestadora a esses relatórios, observado art. 23, IV.
+  - Registrar informações e recursos de gestão utilizados para monitoramento dos serviços prestados.
+  - Avaliar a qualidade dos controles de acesso para proteção de dados pessoais e informações sobre serviços prestados, observada a legislação específica.
+  - Documentar evidência de capacidade financeira e técnica da tomadora para execução dos serviços contratuais.
+  - Cada dimensão conserva a evidência, avaliação, condição de aplicabilidade e lacuna de revisão; não declarar equivalência entre certificação e verificação integral.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r34
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-7-inc-II
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-7-inc-II-al-a
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-7-inc-II-al-b
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-7-inc-II-al-c
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-7-inc-II-al-d
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-7-inc-II-al-e
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-7-inc-II-al-f
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-7-inc-II-al-g
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-7-inc-II-al-h
+links:
+- relation: governed-by
+  target: BR-RC16-R34

@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R02
+  title: Público regulado
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que as instituicoes do art. 1o observem a resolucao ao prestar servicos de BaaS.

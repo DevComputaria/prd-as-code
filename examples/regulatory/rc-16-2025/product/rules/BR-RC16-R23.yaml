@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R23
+  title: Controlar responsabilidades quando ambas são reguladas
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio aplicar o art. 5o, caput, tanto a prestadora quanto a tomadora quando ambas forem autorizadas pelo BCB.
+links:
+- relation: related-to
+  target: BR-RC16-R22

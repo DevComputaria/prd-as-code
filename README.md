@@ -170,11 +170,13 @@ npm run demo
 
 ## Exemplos regulatórios (BACEN Navigator + LexFlow)
 
-[RC 16/2025 e RC 17/2025](examples/regulatory/README.md) são dois produtos de exemplo
-independentes, com catálogo fixado de 117 referências LexFlow, dois recortes
-modelados em PRD e testes de decisão. São rascunhos: RC 17 preserva a ambiguidade
-A-02 e não passa no gate estrito enquanto a revisão estiver pendente. Nenhuma
-conformidade jurídica ou execução da aplicação é afirmada.
+[RC 16/2025 e RC 17/2025](examples/regulatory/README.md) são módulos independentes
+com todos os 117 recortes LexFlow mapeados em rascunho, 39 artigos de primeiro
+nível e 220 unidades estruturais rastreadas, 120 requisitos propostos, decisões de triagem, cenários e questões
+bloqueantes. O gate estrito permanece bloqueado enquanto houver regras narrativas
+e questões pendentes. Nenhuma conformidade jurídica ou execução da aplicação é
+afirmada. Execute `node examples/regulatory/verify-model.mjs` para verificar a
+cobertura após o build.
 
 ## Copilot
 

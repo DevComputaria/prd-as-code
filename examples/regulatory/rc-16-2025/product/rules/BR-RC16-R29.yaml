@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R29
+  title: Verificar exclusividade de contas pós-pagas
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E proibido formalizar contrato de BaaS com tomadora que mantenha contrato vigente com outra prestadora para contas de pagamento pos-pagas (incluindo pagamentos nessas contas).
+links:
+- relation: related-to
+  target: BR-RC16-R31

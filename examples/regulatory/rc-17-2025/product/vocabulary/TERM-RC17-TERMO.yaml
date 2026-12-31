@@ -1,0 +1,14 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Term
+metadata:
+  id: TERM-RC17-TERMO
+  title: Termo
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  definition: Palavra, fragmento de palavra, expressão ou frase, em português ou língua estrangeira, utilizado na nomenclatura de instituição autorizada a funcionar pelo Banco Central do Brasil.
+  designations:
+  - Termo
+links:
+- relation: derived-from
+  target: BR-RC17-R01

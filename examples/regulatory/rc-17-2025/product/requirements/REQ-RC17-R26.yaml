@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R26
+  title: Controlar duração máxima do plano
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O produto deve registrar o prazo previsto no plano de adequação do inciso I do § 2º e sinalizar prazo avaliado como superior a um ano.
+  acceptance:
+  - O plano indica início, prazo, marcos finais e fundamento da contagem.
+  - Prazo superior ao limite de um ano segundo avaliação documentada é assinalado como divergente.
+  - Prazo ausente ou cálculo não confirmado gera pendência; não confundir com o prazo de apresentação do plano.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-17-r26
+  - system: bacen-navigator
+    identifier: 2025/normativos_52767#art-9-par-3
+links:
+- relation: governed-by
+  target: BR-RC17-R26

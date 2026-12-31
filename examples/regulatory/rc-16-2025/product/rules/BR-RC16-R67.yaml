@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R67
+  title: Acompanhar controles da resolução
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio instituir mecanismos de acompanhamento e controle para efetividade da resolucao, incluindo processos/testes/trilhas, metricas/indicadores e identificacao/correcao de deficiencias.

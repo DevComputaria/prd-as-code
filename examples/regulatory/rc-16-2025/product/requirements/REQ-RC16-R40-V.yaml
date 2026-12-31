@@ -1,0 +1,28 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R40-V
+  title: Cláusula V — Acesso da prestadora a informações
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Registrar cláusulas de acesso a informações de cumprimento do inciso IV e art. 6º, certificações e relatórios do art. 7º, II, d/e, e recursos de monitoramento.
+  acceptance:
+  - As alíneas a, b e c são avaliadas separadamente; exigibilidade de certificação e existência de relatório seguem as condições respectivas.
+  - Cláusula ausente ou inconclusiva fica pendente de revisão.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r40
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-inc-V
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-inc-V-al-a
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-inc-V-al-b
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-8-inc-V-al-c
+  parentRef: REQ-RC16-R40
+links:
+- relation: governed-by
+  target: BR-RC16-R40

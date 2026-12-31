@@ -1,0 +1,17 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC17-A05
+  title: Fronteira das atividades de oferta
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como distinguir atividades relacionadas à oferta de atividades acessórias, conforme o modelo de negócio, para delimitar a incidência do art. 8º?
+  blocking: true
+  suggestions:
+  - Analisar objeto e execução do contrato, com justificativa documentada e revisão do enquadramento.
+links:
+- relation: related-to
+  target: BR-RC17-R17
+- relation: related-to
+  target: BR-RC17-R18

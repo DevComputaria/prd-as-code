@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC17-A03
+  title: Escopo de domínio próprio
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Quais evidências permitem qualificar domínio próprio quando houver subdomínio de terceiro, links encurtados, redirecionamentos ou domínios compartilhados?
+  blocking: true
+  suggestions:
+  - Inventariar domínios e redirecionamentos; submeter casos de propriedade, uso e controle a revisão.
+links:
+- relation: related-to
+  target: BR-RC17-R12

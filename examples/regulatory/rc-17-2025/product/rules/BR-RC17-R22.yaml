@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R22
+  title: Registrar avaliação de aderência da instituição
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio avaliar a aderencia da instituicao ao disposto na resolucao.

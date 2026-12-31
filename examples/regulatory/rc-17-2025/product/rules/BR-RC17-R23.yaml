@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R23
+  title: Abrir plano de adequação diante de desacordo
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio elaborar plano de adequacao quando a instituicao estiver em desacordo com a resolucao.
+links:
+- relation: related-to
+  target: BR-RC17-R22
+- relation: related-to
+  target: BR-RC17-R27
+- relation: related-to
+  target: BR-RC17-R28
