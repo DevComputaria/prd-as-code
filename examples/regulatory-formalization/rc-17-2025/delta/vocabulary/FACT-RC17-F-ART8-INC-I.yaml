@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-ART8-INC-I
+  title: A entidade utiliza em sua nomenclatura termo que identifica ou caracteriza tipo institucional sujeito à autorização pelo BCB.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: A entidade utiliza em sua nomenclatura termo que identifica ou caracteriza tipo institucional sujeito à autorização pelo BCB.
+  roles:
+    - name: entidade
+      conceptRef: TERM-RC17-C-ART8-ENTIDADE
+    - name: termo
+      conceptRef: TERM-RC17-C-TERMO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-ART8-INC-I
+    revision: 8129ac2fece8fe04e83133f8525bfbf56719f734

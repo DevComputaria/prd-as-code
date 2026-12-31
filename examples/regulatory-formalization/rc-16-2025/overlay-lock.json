@@ -1,0 +1,417 @@
+{
+  "schemaVersion": "regulatory-formalization-overlay/v1",
+  "resolution": 16,
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "8129ac2fece8fe04e83133f8525bfbf56719f734",
+    "lockPath": "semantic/reg11/revision-lock.json",
+    "lockSha256": "ce7776a9ffc1d566c524cae711764260daf6c46b8355af72f8af54ff5c5bb180"
+  },
+  "sourceResolution": {
+    "resolution": 16,
+    "baselineCommit": "68ef83008526d670380c155743282383bf5099f4",
+    "baselinePath": "semantic/catalogs/rc16-sbvr.yaml",
+    "baselineSha256": "44bc5c31acf09a923bfe6ea9037880c7ab208571f39ad818149db013f0a988af",
+    "deltaPath": "semantic/reg11/rc16-delta.yaml",
+    "deltaSha256": "19b536ef5766d47928d57ef622f10324292108f9ee36b1045757814ad7493e67",
+    "auditPath": "semantic/reg11/rc16-audit.json",
+    "auditSha256": "948af5f3f725e65f1505c123a5e11119302965ccb680c7503310fc8169d5d481",
+    "catalogPath": "semantic/catalogs/reg11/rc16-sbvr.yaml",
+    "catalogSha256": "e9b36f64e8340bff103d83d31f5fcad48cb8f726504d562afada8363c8a00d6a",
+    "baselineWithoutFormula": 27,
+    "newPartialFormulas": 24,
+    "remainingWithoutFormula": 3,
+    "counts": {
+      "clauses": 173,
+      "legacyRules": 81,
+      "candidates": 165,
+      "typedFormulations": 162,
+      "structuredDraft": 36,
+      "partial": 126,
+      "reviewRequired": 3,
+      "ambiguities": 16,
+      "temporalRecords": 10
+    },
+    "reviewStatus": "pending",
+    "promotion": "blocked"
+  },
+  "baseProjectionSha256": "61cc2970e906ee298f895487d3cbfbeb4e2a45def34bff80fef278504c5f33f3",
+  "sourceLock": {
+    "lexflow": {
+      "commit": "68ef83008526d670380c155743282383bf5099f4",
+      "semanticPath": "semantic/catalogs/rc16-sbvr.yaml",
+      "semanticSha256": "44bc5c31acf09a923bfe6ea9037880c7ab208571f39ad818149db013f0a988af",
+      "normativePath": "normative/catalogs/rc16-normative-catalog.yaml",
+      "normativeSha256": "9a107d719200009cc99ce90b58f57126f787d8b42e25646f174e0f5686ab4a57"
+    },
+    "navigator": {
+      "commit": "d90a70467029428b11d4e0d101d40e6b4a8b9c98",
+      "manifestPath": "docs/provenance/v1/2025/normativos_52766/c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77.manifest.json",
+      "manifestSha256": "bc540936243de55bf867f93edd949613199bfcabe485956f0303c02f42c311c4",
+      "snapshotPath": "docs/provenance/v1/2025/normativos_52766/c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77.snapshot.json",
+      "snapshotSha256": "c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77",
+      "gitBlobSha1": "79446b9ac5b211556adf146ca3c94c7377a8209d",
+      "act": {
+        "id": "br/bcb-cmn/resolucao-conjunta/2025/16/2025-11-28",
+        "jurisdiction": "BR",
+        "issuers": [
+          "BCB",
+          "CMN"
+        ],
+        "type": "Resolução Conjunta",
+        "number": 16,
+        "actYear": 2025,
+        "actDate": "2025-11-28",
+        "bcbId": 52766
+      },
+      "documentKey": "2025/normativos_52766"
+    }
+  },
+  "reviewStatus": "pending",
+  "artifacts": 614,
+  "typedRules": 165,
+  "typedFormulas": 162,
+  "questions": 16,
+  "modelCases": 20,
+  "reviewRecords": 0,
+  "strict": "blocked",
+  "operationalEvidence": "not-collected",
+  "changes": [
+    {
+      "id": "BR-RC16-art-14-caput-base",
+      "path": "product/rules/BR-RC16-art-14-caput-base.yaml",
+      "oldDigest": "sha256:e66a4b832f6fdcefa70b1601afcf09e9508431e2bdff842a84d954291432fb08",
+      "newDigest": "sha256:b75e49c0af490710de98bb027d642e17bf10e4976de9c327abe8696f42836469",
+      "sha256": "13846975b7dab7f6041ab91c5135091bbb672bfe0ff03c2b753e2e160fb25f05"
+    },
+    {
+      "id": "BR-RC16-art-19-caput-base",
+      "path": "product/rules/BR-RC16-art-19-caput-base.yaml",
+      "oldDigest": "sha256:27f10fe40f9d4cf09b511efba0fa6b9119efb36c0b02ad1960fa965bc2b7c306",
+      "newDigest": "sha256:79c492b5d222d03b7eb1317a3601839d0ce3889667f25ceaef45df85da8bd1b9",
+      "sha256": "cd19eed136b5aa082b5845ea800ac587e34f3c862b800483c93aef63221a665b"
+    },
+    {
+      "id": "BR-RC16-art-2-caput-base",
+      "path": "product/rules/BR-RC16-art-2-caput-base.yaml",
+      "oldDigest": "sha256:d9d6fb3cd767940187a53ddbd4c49f446ed461702bb97e4aae11aef42a252b24",
+      "newDigest": "sha256:ac3e7894e698a8072c0cf42a5c61ddb37e245ee23e9effae26e296f52e3ffbc8",
+      "sha256": "fc4fd70bc503efdcc7757c93901963719f60390ce8ac19dfcc6d9cbd7f8dc000"
+    },
+    {
+      "id": "BR-RC16-art-21-caput-base",
+      "path": "product/rules/BR-RC16-art-21-caput-base.yaml",
+      "oldDigest": "sha256:79cf1fac4517e66e6b9e43693bf11a29681ef6b8fe19f365e0f5dd9ec7fb5a07",
+      "newDigest": "sha256:f79da4833b72da9d3d475171f059a1155d9a3e2789f14b99e4b8d2642888aca7",
+      "sha256": "b7052791e8e1667f2cc35fb04e6c328740889203abeef5c57d28c5efdba15941"
+    },
+    {
+      "id": "BR-RC16-art-21-inc-I-base",
+      "path": "product/rules/BR-RC16-art-21-inc-I-base.yaml",
+      "oldDigest": "sha256:92cd1f6af5b755598561a8edbc66b4f9a1115068a350367285dc28ab08d6a994",
+      "newDigest": "sha256:7edab230d193805453211ea2561f1fe64391c0b0ca43421d1c6075e336c5eb28",
+      "sha256": "62535687e5ced492e97b33aaa954334470f9a4c9ea0e7f19be7e268996ce34b9"
+    },
+    {
+      "id": "BR-RC16-art-23-caput-base",
+      "path": "product/rules/BR-RC16-art-23-caput-base.yaml",
+      "oldDigest": "sha256:b6032bb283deaee34e78f76636baf0ed3979b95f0f79700f215c6c2ee90a7eda",
+      "newDigest": "sha256:0a7d5db7df6838cc517ff14f2373a8fcb8453dbc7c9661d8bd3e8f7663cb6b41",
+      "sha256": "91625a202dd64971d1e3f0354d126efd8d32c03e4fdb09e159c50a720f876337"
+    },
+    {
+      "id": "BR-RC16-art-23-inc-I-base",
+      "path": "product/rules/BR-RC16-art-23-inc-I-base.yaml",
+      "oldDigest": "sha256:527c903b50981ea4d72e03279dc9dce1f8c826cf5801633dc745754841a69a30",
+      "newDigest": "sha256:b5157966c7431af333688957a49513c13f6c5b275228ee41b03ff381b91340bb",
+      "sha256": "8f131bdecf84ee4861d9031758d3268622cf25815109858ee19d4891fba02f1c"
+    },
+    {
+      "id": "BR-RC16-art-23-inc-II-base",
+      "path": "product/rules/BR-RC16-art-23-inc-II-base.yaml",
+      "oldDigest": "sha256:2fb8056dbe049f77cd11832c89ffa15145420e52af140c4b86c352bb5e4ccc19",
+      "newDigest": "sha256:678fec44d3ae017e4b895e3c52b1f71b2fa660a286292451c14da860b0867c9d",
+      "sha256": "fcbffa8e2bf3106fbfc4771dc75197c0b257c9d8398b95260d541e78f810bb10"
+    },
+    {
+      "id": "BR-RC16-art-23-inc-III-base",
+      "path": "product/rules/BR-RC16-art-23-inc-III-base.yaml",
+      "oldDigest": "sha256:4d40733efeb407fca832fe30afe45f3c9b57a4775a7ba5ad1a467b43f11dad27",
+      "newDigest": "sha256:0c77176cade380f58f6275e5bcd6d339a764ad1f76f09a00243c63a8fdb5d0fc",
+      "sha256": "012308675d2c9675190afec1805a719cadf07e706a45498dfb289ed3baba0360"
+    },
+    {
+      "id": "BR-RC16-art-23-inc-IV-base",
+      "path": "product/rules/BR-RC16-art-23-inc-IV-base.yaml",
+      "oldDigest": "sha256:b92c62c88723632198dbb6d509a47b18824e74cc3c5bfbcb3a6e0828e2890f97",
+      "newDigest": "sha256:8bb5fbee94364031b97a4b49deb2ddfefe60e1be481cd4bb7449ceaabcc956f8",
+      "sha256": "8e9180f4cd59b6116fe8289995e3691aa7a70409a5f5f73e6c37115a9c37d283"
+    },
+    {
+      "id": "BR-RC16-art-23-inc-V-base",
+      "path": "product/rules/BR-RC16-art-23-inc-V-base.yaml",
+      "oldDigest": "sha256:3e2372aa5cb416f0489ee1a4eae262264b3b4d9f08d38d4ab26fc07f0fa878ee",
+      "newDigest": "sha256:ddcb061ca84fde2c953db744581f8a6e7187bff88f33adbeabbca33ae6f2d8d2",
+      "sha256": "48ba8734fc9bfbf9f618e5c4cdfc8deeb93fdfdfdac631cdd0efb88019f13063"
+    },
+    {
+      "id": "BR-RC16-art-23-inc-VI-base",
+      "path": "product/rules/BR-RC16-art-23-inc-VI-base.yaml",
+      "oldDigest": "sha256:a5b6e2a13c39605e47c6c5d6452d8e17fa630dcb2e6db949c89ab8eb93cb2e01",
+      "newDigest": "sha256:1fd95255f97b1aed800a4b61511f7907d0eb5a6eeb578e0053f6f7c222e15eb5",
+      "sha256": "a1c1f3f11e2d6b74a3357dd198e2eda92dd769cce9902d28d8c8f4a395cafa54"
+    },
+    {
+      "id": "BR-RC16-art-23-inc-VII-base",
+      "path": "product/rules/BR-RC16-art-23-inc-VII-base.yaml",
+      "oldDigest": "sha256:f4300a2b63496f27edc344e3ef27cc0068abb82c9f70353eb6691fb104dd2981",
+      "newDigest": "sha256:5108fb8308eedc83fc30ebba221d41c2201da67a17eb1759e4dcc0353ace1d20",
+      "sha256": "33956038c99aee4dc128e40829506a7a70e8ebbd1f9d5532065b18b6de1f7704"
+    },
+    {
+      "id": "BR-RC16-art-23-par-unico-base",
+      "path": "product/rules/BR-RC16-art-23-par-unico-base.yaml",
+      "oldDigest": "sha256:43a36b78c2689e80b79d8c16ccb464430f502ae927515567f714447238ab4381",
+      "newDigest": "sha256:d5ab28bfe83c51a4db0cf6f5ad3b2d86c4faa8b49485c4fc02c2dc2b99e96f3e",
+      "sha256": "578e9f9d573ab185ac988b16b82257cbd50cb02e86c8a1cb212485bf8b863b7d"
+    },
+    {
+      "id": "BR-RC16-art-23-par-unico-inc-I-base",
+      "path": "product/rules/BR-RC16-art-23-par-unico-inc-I-base.yaml",
+      "oldDigest": "sha256:fb905f46a626247a0a486bcb9ecc31832c71d436c7dcc3edf323a45d5d0a76f6",
+      "newDigest": "sha256:48b45194cbfe79fd266f7a80eda50dd62048d5f1227436e66bb8ef0fcef8a022",
+      "sha256": "4c6108910cc14682cdea0e53060c945d9a10d1e6461a61367f67340b3e9958de"
+    },
+    {
+      "id": "BR-RC16-art-23-par-unico-inc-II-base",
+      "path": "product/rules/BR-RC16-art-23-par-unico-inc-II-base.yaml",
+      "oldDigest": "sha256:d154dd3dbac4760a7220ca6d58e5a9a3feff5cdd7f3366e2c5f7ffd277abc6d6",
+      "newDigest": "sha256:3fb5c07bb875ed3a271cd22592d32099e577207450a096070b42507bcd3ca070",
+      "sha256": "1fdfd1d7986750e19c1589c5e391a810532831e55068ed5357a372e3afa076b9"
+    },
+    {
+      "id": "BR-RC16-art-24-caput-base",
+      "path": "product/rules/BR-RC16-art-24-caput-base.yaml",
+      "oldDigest": "sha256:147470327a19b4796cdd3a19abe6cdcc83131c84a4cf8a91484dcece4d1243c5",
+      "newDigest": "sha256:1bd17a87b403d6577b4e7c4cc5693b3a19a6b5facb692f55da231634e9008cda",
+      "sha256": "c3f34587f31e10c042112046f05abaeca959724625c7e6d84f8c9b5eb9406035"
+    },
+    {
+      "id": "BR-RC16-art-24-inc-I-base",
+      "path": "product/rules/BR-RC16-art-24-inc-I-base.yaml",
+      "oldDigest": "sha256:73cad79a79151746182a226eef86ca7e103fe90318300e647c359abec905a289",
+      "newDigest": "sha256:c4c79f952b8b689ffda4d3b2c3c92af8aa7f3dfd702cbca5af71168d9ff3fdc1",
+      "sha256": "62bbdc39cde7509512941583c7af7d6e0f7a4a15b47778ba54abc3e5cf0b746f"
+    },
+    {
+      "id": "BR-RC16-art-24-inc-II-base",
+      "path": "product/rules/BR-RC16-art-24-inc-II-base.yaml",
+      "oldDigest": "sha256:379e501e27d64c1a0ac89f27391c9ae99217e6e91f564e635ba746f5bd9fdbda",
+      "newDigest": "sha256:40ffc36e93b40e77b880eed46a1527ca8a018c3df4960437d61ff1fcb42ad797",
+      "sha256": "6f4dead93e84924f0aa886382fafcae3bd03c3d0c0c6ffd9ed24adb76a421103"
+    },
+    {
+      "id": "BR-RC16-art-4-par-1-base",
+      "path": "product/rules/BR-RC16-art-4-par-1-base.yaml",
+      "oldDigest": "sha256:4c5efa7e8d50effa4e4459873ad836836a7a6f4220ce932a98f76a12fb36848d",
+      "newDigest": "sha256:b0d44706ad6980e8ba2be8cebdc6f5f5df5f3727abf6b7d08a03d984c3be7c36",
+      "sha256": "f6960cbc98034bfb0c53b8b08b265c7d3fcf84c7ddb10df308e6f7b39f932d90"
+    },
+    {
+      "id": "BR-RC16-art-5-par-1-base",
+      "path": "product/rules/BR-RC16-art-5-par-1-base.yaml",
+      "oldDigest": "sha256:1785e89bf77573d6b2a26020b940acd2b5a71f965da55fb943cd24fcebba98d7",
+      "newDigest": "sha256:c0f7ac02e4067600fdab755d99b24ff75b243f15634404b618df306bc9a59838",
+      "sha256": "d0924a161079b844517418a5176730945e1a9995adc5cdf056d40bf72d68ae8c"
+    },
+    {
+      "id": "BR-RC16-art-6-caput-base",
+      "path": "product/rules/BR-RC16-art-6-caput-base.yaml",
+      "oldDigest": "sha256:97b80898381be8b33fe58f44e82d34a161df7e7d2c500fdcb59c04f90ca857c9",
+      "newDigest": "sha256:f5b55ba1c30f96f9508609798c67a10ce302dae851efb302d93ec84f3f1af974",
+      "sha256": "7dc049ef9c866655ce35a48de1ed359c56e81cc747074174399bf1d33edf06e4"
+    },
+    {
+      "id": "BR-RC16-art-7-inc-II-base",
+      "path": "product/rules/BR-RC16-art-7-inc-II-base.yaml",
+      "oldDigest": "sha256:a00f25da2ed0c0d1f646688f9183caa86a669ab37543a768a4ca02064a420e2c",
+      "newDigest": "sha256:98f235a2b5581c970d0cb467efa1fd7e674103d56111856605d214a79f206a1d",
+      "sha256": "620b4d51fccdf8e36d8b4fb7ed9f4e63eaab67caf68d9175a1620bf113b52c5d"
+    },
+    {
+      "id": "BR-RC16-art-8-caput-base",
+      "path": "product/rules/BR-RC16-art-8-caput-base.yaml",
+      "oldDigest": "sha256:01967e033ed60e661de9eb89656df0ea3a6e4ed65dfea67972433df124af2559",
+      "newDigest": "sha256:8607605ae1605254da2139972e0cfa1e0a966f8749a998147f4bb6b2827f85fd",
+      "sha256": "01a7212e0b4d2b85d963aba63e0c287e67ea0f0e5135e607904a1d696a664a91"
+    },
+    {
+      "id": "BR-RC16-art-8-par-2-base",
+      "path": "product/rules/BR-RC16-art-8-par-2-base.yaml",
+      "oldDigest": "sha256:aabf58f509936afe67438bafbfaa0f5b71dfb4c79022702f7f3728940619ad82",
+      "newDigest": "sha256:e5dc7b70cbc46dcde46c387d4d18bd8dc8c520cc53b6c3e33a3e246f94e5f500",
+      "sha256": "6d88e7eb9cb6a62319ce827dfe85d3c4dc259e8ea870f787d56dd85e525ee732"
+    },
+    {
+      "id": "BR-RC16-art-8-par-4-base",
+      "path": "product/rules/BR-RC16-art-8-par-4-base.yaml",
+      "oldDigest": "sha256:f64340184b033d93b66550766a10fd812c6465f91ae1e2aeb17e5a38cb6be034",
+      "newDigest": "sha256:b9218ef27b4efa97d2e64d08ddd5934003e414d5b861993590a206f824af38b4",
+      "sha256": "bc99b827b569b812dbb59c4648c5eb0c67edbbd0ecea972d90e9426d807a128d"
+    },
+    {
+      "id": "BR-RC16-art-8-par-6-base",
+      "path": "product/rules/BR-RC16-art-8-par-6-base.yaml",
+      "oldDigest": "sha256:649a0f7edebf1aa905aa5c0cfaeef96793c14a96233fc2afba9e19449de3594c",
+      "newDigest": "sha256:ddb1c3b16efb4471a4ff1415a8ae6a9ed248b12d518c56b727104c24f2245f38",
+      "sha256": "a64607d7bad153c8df9e330a79990e84f9b415539437c840f92ec23f9a12e191"
+    },
+    {
+      "id": "FACT-RC16-F-REG11-ACAO-ATRIBUICAO",
+      "path": "product/vocabulary/FACT-RC16-F-REG11-ACAO-ATRIBUICAO.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:aee3f44fbab12ca1dc71baab7fae6a81de92aed275ef5371592f51cade210302",
+      "sha256": "388b3bc299a7cb63401bfdf5484f3f76461992bdd8b0e9bb8be7e27e224fa10e"
+    },
+    {
+      "id": "FACT-RC16-F-REG11-CASO-HIGIDEZ",
+      "path": "product/vocabulary/FACT-RC16-F-REG11-CASO-HIGIDEZ.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:84010cb66f9ca8915b23215ed6ee5217dd25b9f648641d4106669348ecf677e3",
+      "sha256": "9c8db7d4694f3789f9cb75c4c8307fd2b351fc37d5435541fb121035c1dadb85"
+    },
+    {
+      "id": "FACT-RC16-F-REG11-DECISAO-FUNDAMENTADA",
+      "path": "product/vocabulary/FACT-RC16-F-REG11-DECISAO-FUNDAMENTADA.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:ec58bb89c2a42bd30f80bf8173ec42fecbcf8ff297fe674886e074885b740c73",
+      "sha256": "c790b35e351467a0716b3505a1547d0715053e1ee2b5b828d5bb453e990ce748"
+    },
+    {
+      "id": "FACT-RC16-F-REG11-DETALHAMENTO-EFICIENCIA",
+      "path": "product/vocabulary/FACT-RC16-F-REG11-DETALHAMENTO-EFICIENCIA.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:ef8a17a56b162c4705022f121adc3ce2a957a8c7e9d0121ed8b0616e470b7a61",
+      "sha256": "1f9eba066d68c423da0268a3b90060995aafe4d73e7e27ba82b975af79ba9fa1"
+    },
+    {
+      "id": "FACT-RC16-F-REG11-DETALHAMENTO-NECESSARIO",
+      "path": "product/vocabulary/FACT-RC16-F-REG11-DETALHAMENTO-NECESSARIO.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:fb9e1656fde25df69e46a4d5980b471dcbe7817a6e4466cc20e55cbf0f1fd46a",
+      "sha256": "95613a60e3f2d6966670a65440febc69b2abc30b9e43d9e648ec0ec457f7669c"
+    },
+    {
+      "id": "FACT-RC16-F-REG11-ENCERRA",
+      "path": "product/vocabulary/FACT-RC16-F-REG11-ENCERRA.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:b701cb9e7e81eabf2ffb70a64b6aa5708958c1016d91edb6455254050d600fa5",
+      "sha256": "7fd16640301895a5aa644050e8563f2ac5b917a0e5500f114df36ceb38e58c88"
+    },
+    {
+      "id": "FACT-RC16-F-REG11-INOBSERVANCIA-CONSTATADA",
+      "path": "product/vocabulary/FACT-RC16-F-REG11-INOBSERVANCIA-CONSTATADA.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:ba63fb755cc3e98b3c10b9cd149319dfc6b9f65c2ac478dbb6d7278c24794eee",
+      "sha256": "d20fd20d5d419aebd64008b5eeab3ff16bbdbdc13b897e8b0c5c24a5e8639a6d"
+    },
+    {
+      "id": "FACT-RC16-F-REG11-PARTES-AUTORIZADAS-ART5",
+      "path": "product/vocabulary/FACT-RC16-F-REG11-PARTES-AUTORIZADAS-ART5.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:9b3fa10d3acc98a91bff610f833516b1d6911d429b121e274cb0b33ee276a9d8",
+      "sha256": "9c5615ef55bc1ac5eec349e72903a396ebc412a6869c460528602386053a9d06"
+    },
+    {
+      "id": "FACT-RC16-F-REG11-POLITICAS-PRESTADORA",
+      "path": "product/vocabulary/FACT-RC16-F-REG11-POLITICAS-PRESTADORA.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:5b11f10384bd3dbce4129e87cd5057eb71e345f0d18bb879de6cfe380812208e",
+      "sha256": "644f504cece206ddbefb21a3bbbf78ad513fcfdd065cd960d8568c66676eb1fb"
+    },
+    {
+      "id": "FACT-RC16-F-REG11-POLITICAS-TOMADORA",
+      "path": "product/vocabulary/FACT-RC16-F-REG11-POLITICAS-TOMADORA.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:23e52e802f2a5a9eec1a83d94240c6dccd6fa560a22d4385b0ae625c589773af",
+      "sha256": "d963354744d1bd9bb42db01608ca50444f7a1c6c9af37ca164771c2e9c9dc5c2"
+    },
+    {
+      "id": "FACT-RC16-F-REG11-REGULA-I",
+      "path": "product/vocabulary/FACT-RC16-F-REG11-REGULA-I.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:af034b7f5e3634e7c73dca8ca32d4fc8e650b5aca8f959e578696a3b571d68a9",
+      "sha256": "b3e2bb85f67456336c48cf8174abadef9a50a2d99a97c4d8801e3da63d36172b"
+    },
+    {
+      "id": "FACT-RC16-F-REG11-REGULA-II",
+      "path": "product/vocabulary/FACT-RC16-F-REG11-REGULA-II.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:29fb0c6a1cf39562ac3fc1e628df4b6d1cd88e3ed52e98aa4c642435e7403237",
+      "sha256": "85b4ca507d3128bd90432c5482b2bae52ababa58101b03f4cca1b4dfbeca7583"
+    },
+    {
+      "id": "FACT-RC16-F-REG11-REGULA-III",
+      "path": "product/vocabulary/FACT-RC16-F-REG11-REGULA-III.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:f8fc1a9f5b9e393c8e9186e42cad559870fc04154d67c17c69b4ddada61ca06e",
+      "sha256": "f5807e1cf5c30a8e638fec22fd72786d143aecef512895ade66b0b9db131eb46"
+    },
+    {
+      "id": "FACT-RC16-F-REG11-REGULA-IV",
+      "path": "product/vocabulary/FACT-RC16-F-REG11-REGULA-IV.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:0427170692e60c175b84de3b51b937995314a86f0dcc00d0ffb35e579e3e0de2",
+      "sha256": "15f051c6b6773982044e2e6ba28ad00be2173a852011bef27d4d58953adc66a9"
+    },
+    {
+      "id": "FACT-RC16-F-REG11-REGULA-V",
+      "path": "product/vocabulary/FACT-RC16-F-REG11-REGULA-V.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:5215ce306191a1a05319cf2d34f004d8bea180215f538976e28bdce1f996ec3b",
+      "sha256": "307976413b2e65a3f66c9403070ef0be368a4c133cc853cc02642dc7b5132b29"
+    },
+    {
+      "id": "FACT-RC16-F-REG11-REGULA-VI",
+      "path": "product/vocabulary/FACT-RC16-F-REG11-REGULA-VI.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:431877e27341386dc842e230249bf4a3be4dc57fdea540b3b3929444f683e373",
+      "sha256": "eb0af73488ed941580b7855987b4b1e94f0a1d7434c7d1a69f3465ebd7921c18"
+    },
+    {
+      "id": "FACT-RC16-F-REG11-REGULA-VII",
+      "path": "product/vocabulary/FACT-RC16-F-REG11-REGULA-VII.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:d767696f64736d21834da8bcf95d8a4287093504e8eab14625603d2df592871c",
+      "sha256": "daac07a7fc47e234546fc097961edc7ccd7a6caeb97a73db630a8b0ba42b36db"
+    },
+    {
+      "id": "FACT-RC16-F-REG11-SUSPENDE",
+      "path": "product/vocabulary/FACT-RC16-F-REG11-SUSPENDE.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:b22053a66eb6c2330d5abb4eaf9e4394f27788e09f25396c5a741d824eb44da8",
+      "sha256": "3d270ce33e4570873b8505da069bf37007ad43d47d5f9e07a4e8785373a3a7d8"
+    },
+    {
+      "id": "FACT-RC16-F-REG11-VETA-RESTRINGE",
+      "path": "product/vocabulary/FACT-RC16-F-REG11-VETA-RESTRINGE.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:729ba37dacbc7a27713fda4c31c93c0c78dee2ae7979247dc9facd928530e24d",
+      "sha256": "3a8caf146078a0b0396b7d744ed7713df31bbfee78ca1dd302903ae5e7bfd3fa"
+    },
+    {
+      "id": "TERM-RC16-C-REG11-ACAO-REGULATORIA",
+      "path": "product/vocabulary/TERM-RC16-C-REG11-ACAO-REGULATORIA.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:73840daabb4b835fdd8bb2ee5cb19d455604d3edb96ff93aedf673698f978c29",
+      "sha256": "6caae3ff9f74eb78b1c45fa3c6a7b024e19dbdeb6af87347f0bbe94348e6d1d8"
+    },
+    {
+      "id": "TERM-RC16-C-REG11-AUTORIDADE-BCB",
+      "path": "product/vocabulary/TERM-RC16-C-REG11-AUTORIDADE-BCB.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:9d0fb1d616878279732a34480c42361e49a97e69b6cc93b5e6128bb4be887562",
+      "sha256": "bead2ea3a36e8db5aafcbfb230fbf730f3f22180c5e15d4ed7d6744f83a73dda"
+    }
+  ]
+}

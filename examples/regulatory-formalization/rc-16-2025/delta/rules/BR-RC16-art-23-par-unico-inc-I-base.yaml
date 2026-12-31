@@ -1,0 +1,61 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-23-par-unico-inc-I-base
+  title: RC16-art-23-par-unico-inc-I-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "BCB: detalhar serviços necessários e adequados à compatibilidade BaaS"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Diretriz na atuação de detalhamento, sem limiar de necessidade, adequação ou eficiência e sem automatizar competência normativa.
+    questionRefs: []
+  applicability:
+    conditionText: regulamentação caput I
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-23-par-unico-inc-I-base
+    revision: 8129ac2fece8fe04e83133f8525bfbf56719f734
+    sourceLocator: 2025/normativos_52766#art-23-par-unico-inc-I
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 1d6f360aa3e684f33bcba3d220fbdf934627d47c936dfdcb63a91fabe6d7446e
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: b
+        conceptRef: TERM-RC16-C-REG11-AUTORIDADE-BCB
+      - kind: forall
+        variable: a
+        conceptRef: TERM-RC16-C-REG11-ACAO-REGULATORIA
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-REG11-DETALHAMENTO-NECESSARIO
+      bindings:
+        autoridade: b
+        acao: a
+    when:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-REG11-ACAO-ATRIBUICAO
+          bindings:
+            autoridade: b
+            acao: a
+        - op: fact
+          factRef: FACT-RC16-F-REG11-REGULA-I
+          bindings:
+            autoridade: b
+            acao: a
+links:
+  - relation: related-to
+    target: BR-RC16-R78

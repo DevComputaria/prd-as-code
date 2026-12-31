@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Term
+metadata:
+  id: TERM-RC17-C-ART8-AVALIACAO-INCISOS
+  title: Avaliação documentada dos incisos do art. 8º
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  definition: Registro de interpretação humana dos incisos I e II do caput, com evidências separadas e justificação da composição; o modelo não determina se os incisos são cumulativos ou alternativos.
+  designations:
+    - Avaliação documentada dos incisos do art. 8º
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/C-ART8-AVALIACAO-INCISOS
+    revision: 8129ac2fece8fe04e83133f8525bfbf56719f734

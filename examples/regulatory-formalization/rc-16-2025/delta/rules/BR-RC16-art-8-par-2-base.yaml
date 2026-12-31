@@ -1,0 +1,59 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-8-par-2-base
+  title: RC16-art-8-par-2-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "contrato BaaS: compreender papéis e responsabilidades do inciso II"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Reúne cláusulas de papéis, informação, esclarecimentos, compartilhamento e obrigações; preserva condições e escopo do §2º nas leituras das cláusulas, sem afirmar execução.
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: governing-context
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-8-par-2-base
+    revision: 8129ac2fece8fe04e83133f8525bfbf56719f734
+    sourceLocator: 2025/normativos_52766#art-8-par-2
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 867ef474cbb9652865f5dbe665cfedeb3f3e44a23bb2386ad16cc5585795a079
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: x
+        conceptRef: TERM-RC16-C-CONTRATO
+    assertion:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-CLAUSULA-INFO-NAO-EM-NOME
+          bindings:
+            contrato: x
+        - op: fact
+          factRef: FACT-RC16-F-CLAUSULA-INFO-NAO-AUTORIZADA
+          bindings:
+            contrato: x
+        - op: fact
+          factRef: FACT-RC16-F-CLAUSULA-ESCLARECIMENTOS
+          bindings:
+            contrato: x
+        - op: fact
+          factRef: FACT-RC16-F-CLAUSULA-COMPARTILHAMENTO
+          bindings:
+            contrato: x
+        - op: fact
+          factRef: FACT-RC16-F-CLAUSULA-OBRIGACOES-TOMADORA
+          bindings:
+            contrato: x

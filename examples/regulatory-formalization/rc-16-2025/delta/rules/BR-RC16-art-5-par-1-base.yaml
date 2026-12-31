@@ -1,0 +1,71 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-5-par-1-base
+  title: RC16-art-5-par-1-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "prestadora e tomadora: aplicar obrigações do caput a ambas"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Dever do caput aplicado às duas partes quando autorizadas; não demonstra efetividade das políticas ou autorização real.
+    questionRefs: []
+  applicability:
+    conditionText: ambas autorizadas pelo BCB
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-5-par-1-base
+    revision: 8129ac2fece8fe04e83133f8525bfbf56719f734
+    sourceLocator: 2025/normativos_52766#art-5-par-1
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 40d9347fdc68598b3cb32d9bbe6126e1e4826c8d259b4a44a79fdb1c7d0c08db
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: c
+        conceptRef: TERM-RC16-C-CONTRATO
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+      - kind: forall
+        variable: t
+        conceptRef: TERM-RC16-C-TOMADORA
+    assertion:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-REG11-POLITICAS-PRESTADORA
+          bindings:
+            prestadora: p
+        - op: fact
+          factRef: FACT-RC16-F-REG11-POLITICAS-TOMADORA
+          bindings:
+            tomadora: t
+    when:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-PARTES-CONTRATO
+          bindings:
+            contrato: c
+            prestadora: p
+            tomadora: t
+        - op: fact
+          factRef: FACT-RC16-F-REG11-PARTES-AUTORIZADAS-ART5
+          bindings:
+            contrato: c
+            prestadora: p
+            tomadora: t
+links:
+  - relation: related-to
+    target: BR-RC16-R23

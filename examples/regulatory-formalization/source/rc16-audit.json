@@ -1,0 +1,305 @@
+[
+  {
+    "candidateId": "RC16-art-2-caput-base",
+    "status": "review-required",
+    "reason": "Obrigação geral de observar a resolução incorpora diversos sujeitos, âmbitos, modalidades, condições e exceções. Não há fórmula única fiel neste subconjunto; conservar ligação normativa às regras específicas.",
+    "sourceFragmentIds": [
+      "art-2-caput",
+      "art-1-caput"
+    ]
+  },
+  {
+    "candidateId": "RC16-art-4-par-1-base",
+    "status": "partial",
+    "reason": "Agrega as condições tipadas de autorização/segmento/regulação e canal eletrônico integrado dos incisos; não resolve as normas externas nem pressupõe existência dos serviços. Quantificação compartilhada é aproximação estrutural.",
+    "sourceFragmentIds": [
+      "art-4-par-1",
+      "art-4-par-1-inc-I",
+      "art-4-par-1-inc-II"
+    ]
+  },
+  {
+    "candidateId": "RC16-art-5-par-1-base",
+    "status": "partial",
+    "reason": "Dever do caput aplicado às duas partes quando autorizadas; não demonstra efetividade das políticas ou autorização real.",
+    "sourceFragmentIds": [
+      "art-5-par-1",
+      "art-5-caput"
+    ]
+  },
+  {
+    "candidateId": "RC16-art-6-caput-base",
+    "status": "partial",
+    "reason": "Veda formalização nas hipóteses enumeradas; exceções permanecem dentro de cada ramo, sem liberar contratação automaticamente. Negação de exceção exige demonstração, não ausência de dados; alcance da composição e nomenclatura pendentes.",
+    "sourceFragmentIds": [
+      "art-6-caput",
+      "art-6-inc-I",
+      "art-6-inc-II",
+      "art-6-inc-III",
+      "art-6-inc-IV",
+      "art-6-inc-V",
+      "art-6-inc-VI",
+      "art-6-par-unico"
+    ]
+  },
+  {
+    "candidateId": "RC16-art-7-inc-II-base",
+    "status": "partial",
+    "reason": "As oito dimensões são predicados de verificação de capacidade da mesma avaliação, respeitando condições de certificação exigida e relatório existente; profundidade e suficiência continuam RC16-A-06.",
+    "sourceFragmentIds": [
+      "art-7-inc-II",
+      "art-7-inc-II-al-a",
+      "art-7-inc-II-al-b",
+      "art-7-inc-II-al-c",
+      "art-7-inc-II-al-d",
+      "art-7-inc-II-al-e",
+      "art-7-inc-II-al-f",
+      "art-7-inc-II-al-g",
+      "art-7-inc-II-al-h"
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-caput-base",
+    "status": "partial",
+    "reason": "Agrega o conteúdo mínimo dos quinze incisos, inclusive condições e vedações contratuais como conteúdo e não conduta real; não afirma execução, suficiência da redação ou cumprimento.",
+    "sourceFragmentIds": [
+      "art-8-caput",
+      "art-8-inc-I",
+      "art-8-inc-II",
+      "art-8-inc-III",
+      "art-8-inc-IV",
+      "art-8-inc-V",
+      "art-8-inc-VI",
+      "art-8-inc-VII",
+      "art-8-inc-VIII",
+      "art-8-inc-IX",
+      "art-8-inc-X",
+      "art-8-inc-XI",
+      "art-8-inc-XII",
+      "art-8-inc-XIII",
+      "art-8-inc-XIV",
+      "art-8-inc-XV"
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-par-2-base",
+    "status": "partial",
+    "reason": "Reúne cláusulas de papéis, informação, esclarecimentos, compartilhamento e obrigações; preserva condições e escopo do §2º nas leituras das cláusulas, sem afirmar execução.",
+    "sourceFragmentIds": [
+      "art-8-par-2",
+      "art-8-par-2-inc-I",
+      "art-8-par-2-inc-II",
+      "art-8-par-2-inc-III",
+      "art-8-par-2-inc-IV",
+      "art-8-par-2-inc-V"
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-par-4-base",
+    "status": "partial",
+    "reason": "Preserva consideração da classificação existente de nuvem/processamento somente quando existente; relevância não é calculada por este perfil, RC16-A-07.",
+    "sourceFragmentIds": [
+      "art-8-par-4",
+      "art-8-par-4-inc-I",
+      "art-8-par-4-inc-II"
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-par-6-base",
+    "status": "partial",
+    "reason": "Agrega conteúdo contratual das contingências de resolução e encerramento, não sua ocorrência. Antecedência, extensão e inadimplemento são conservados, mas não calculados.",
+    "sourceFragmentIds": [
+      "art-8-par-6",
+      "art-8-par-6-inc-I-al-a",
+      "art-8-par-6-inc-I-al-b",
+      "art-8-par-6-inc-I-al-b-item-1",
+      "art-8-par-6-inc-I-al-b-item-2",
+      "art-8-par-6-inc-II-al-a",
+      "art-8-par-6-inc-II-al-b",
+      "art-8-par-6-inc-II-al-c"
+    ]
+  },
+  {
+    "candidateId": "RC16-art-14-caput-base",
+    "status": "partial",
+    "reason": "Recorte do inciso I: identificação de prestadora em superfície ao cliente. Os incisos II e III têm domínios próprios (informação e política); conjunção com quantificação plana imporia dependências/vacuidades artificiais. Manter fórmulas filhas independentes.",
+    "sourceFragmentIds": [
+      "art-14-caput",
+      "art-14-inc-I",
+      "art-14-inc-II",
+      "art-14-inc-III"
+    ]
+  },
+  {
+    "candidateId": "RC16-art-19-caput-base",
+    "status": "review-required",
+    "reason": "Inciso I proíbe papel de prestadora para dois tipos, inciso II proíbe dois papéis para outros tipos. A modalidade proibitiva de caput não deve ser convertida em uma afirmação ou disjunção genérica que altere o escopo do proibido; usar fórmulas filhas independentes.",
+    "sourceFragmentIds": [
+      "art-19-caput",
+      "art-19-inc-I",
+      "art-19-inc-II"
+    ]
+  },
+  {
+    "candidateId": "RC16-art-21-caput-base",
+    "status": "partial",
+    "reason": "Recorte do inciso II: guarda de registros de controle por aplicação. As classes contratuais e procedimentos do inciso I têm eventos e domínios distintos, não reunidos em quantificação plana. Prazo mínimo não autoriza descarte.",
+    "sourceFragmentIds": [
+      "art-21-caput",
+      "art-21-inc-I",
+      "art-21-inc-I-al-a",
+      "art-21-inc-I-al-b",
+      "art-21-inc-II"
+    ]
+  },
+  {
+    "candidateId": "RC16-art-21-inc-I-base",
+    "status": "partial",
+    "reason": "Recorte da alínea b: contrato retido por cinco anos da extinção. A alínea a tem documentação e vínculo próprio; manter sua fórmula separada para não depender de existência de documentos. Não há permissão de descarte.",
+    "sourceFragmentIds": [
+      "art-21-inc-I",
+      "art-21-inc-I-al-a",
+      "art-21-inc-I-al-b"
+    ]
+  },
+  {
+    "candidateId": "RC16-art-23-inc-I-base",
+    "status": "partial",
+    "reason": "Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de ato complementar ou obrigação já aplicável às instituições.",
+    "sourceFragmentIds": [
+      "art-23-inc-I",
+      "art-23-caput"
+    ]
+  },
+  {
+    "candidateId": "RC16-art-23-inc-II-base",
+    "status": "partial",
+    "reason": "Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de ato complementar ou obrigação já aplicável às instituições.",
+    "sourceFragmentIds": [
+      "art-23-inc-II",
+      "art-23-caput"
+    ]
+  },
+  {
+    "candidateId": "RC16-art-23-inc-III-base",
+    "status": "partial",
+    "reason": "Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de ato complementar ou obrigação já aplicável às instituições.",
+    "sourceFragmentIds": [
+      "art-23-inc-III",
+      "art-23-caput"
+    ]
+  },
+  {
+    "candidateId": "RC16-art-23-inc-IV-base",
+    "status": "partial",
+    "reason": "Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de ato complementar ou obrigação já aplicável às instituições.",
+    "sourceFragmentIds": [
+      "art-23-inc-IV",
+      "art-23-caput"
+    ]
+  },
+  {
+    "candidateId": "RC16-art-23-inc-V-base",
+    "status": "partial",
+    "reason": "Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de ato complementar ou obrigação já aplicável às instituições.",
+    "sourceFragmentIds": [
+      "art-23-inc-V",
+      "art-23-caput"
+    ]
+  },
+  {
+    "candidateId": "RC16-art-23-inc-VI-base",
+    "status": "partial",
+    "reason": "Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de ato complementar ou obrigação já aplicável às instituições.",
+    "sourceFragmentIds": [
+      "art-23-inc-VI",
+      "art-23-caput"
+    ]
+  },
+  {
+    "candidateId": "RC16-art-23-inc-VII-base",
+    "status": "partial",
+    "reason": "Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de ato complementar ou obrigação já aplicável às instituições.",
+    "sourceFragmentIds": [
+      "art-23-inc-VII",
+      "art-23-caput"
+    ]
+  },
+  {
+    "candidateId": "RC16-art-23-caput-base",
+    "status": "partial",
+    "reason": "Recorte enumerado dos sete aspectos de atuação complementar, não exaure a competência do BCB nem determina seus exercícios. A permissão caput permanece distinta das permissões filhas.",
+    "sourceFragmentIds": [
+      "art-23-caput",
+      "art-23-inc-I",
+      "art-23-inc-II",
+      "art-23-inc-III",
+      "art-23-inc-IV",
+      "art-23-inc-V",
+      "art-23-inc-VI",
+      "art-23-inc-VII"
+    ]
+  },
+  {
+    "candidateId": "RC16-art-23-par-unico-inc-I-base",
+    "status": "partial",
+    "reason": "Diretriz na atuação de detalhamento, sem limiar de necessidade, adequação ou eficiência e sem automatizar competência normativa.",
+    "sourceFragmentIds": [
+      "art-23-par-unico-inc-I",
+      "art-23-inc-I",
+      "art-23-par-unico"
+    ]
+  },
+  {
+    "candidateId": "RC16-art-23-par-unico-inc-II-base",
+    "status": "partial",
+    "reason": "Diretriz na atuação de detalhamento, sem limiar de necessidade, adequação ou eficiência e sem automatizar competência normativa.",
+    "sourceFragmentIds": [
+      "art-23-par-unico-inc-II",
+      "art-23-inc-I",
+      "art-23-par-unico"
+    ]
+  },
+  {
+    "candidateId": "RC16-art-23-par-unico-base",
+    "status": "partial",
+    "reason": "Agrupa as duas diretrizes para o detalhamento do inciso I. Não mede necessidade, adequação ou eficiência nem autoriza ato complementar.",
+    "sourceFragmentIds": [
+      "art-23-par-unico",
+      "art-23-inc-I",
+      "art-23-par-unico-inc-I",
+      "art-23-par-unico-inc-II"
+    ]
+  },
+  {
+    "candidateId": "RC16-art-24-inc-I-base",
+    "status": "partial",
+    "reason": "Recorte explícito da faculdade de vetar/restringir após constatação. Composição da referência textual à limitação de atuação e estabelecimento de prazo de adequação permanece a revisar (RC16-A-10); não presume decisão, execução ou validade.",
+    "sourceFragmentIds": [
+      "art-24-inc-I",
+      "art-24-caput",
+      "art-24-par-unico"
+    ]
+  },
+  {
+    "candidateId": "RC16-art-24-inc-II-base",
+    "status": "partial",
+    "reason": "A faculdade supervisora não é disparo automático; caso, segurança e higidez exigem avaliação contextual (RC16-A-10). Manifestação prévia é regra própria do parágrafo único.",
+    "sourceFragmentIds": [
+      "art-24-inc-II",
+      "art-24-caput",
+      "art-24-par-unico"
+    ]
+  },
+  {
+    "candidateId": "RC16-art-24-caput-base",
+    "status": "review-required",
+    "reason": "Permission group-scope reúne competências com gatilhos distintos de inobservância e higidez, além da manifestação prévia. Manter fórmulas filhas parciais; não inferir autorização supervisora genérica de executar quaisquer medidas.",
+    "sourceFragmentIds": [
+      "art-24-caput",
+      "art-24-inc-I",
+      "art-24-inc-II",
+      "art-24-par-unico"
+    ]
+  }
+]

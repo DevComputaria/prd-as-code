@@ -1,0 +1,215 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-7-inc-II-base
+  title: RC16-art-7-inc-II-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "prestadora: verificar capacidade da tomadora nas dimensões enumeradas"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - As oito dimensões são predicados de verificação de capacidade da mesma avaliação, respeitando condições de certificação exigida e relatório existente; profundidade e suficiência continuam RC16-A-06.
+    questionRefs:
+      - Q-RC16-A06
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-7-inc-II-base
+    revision: 8129ac2fece8fe04e83133f8525bfbf56719f734
+    sourceLocator: 2025/normativos_52766#art-7-inc-II
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 4068766c184714fd8ebead3228db49ecb79ca499e81189dbbc0c403eeeb2a707
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: a
+        conceptRef: TERM-RC16-C-DILIGENCIA
+      - kind: forall
+        variable: c
+        conceptRef: TERM-RC16-C-CONTRATO
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+      - kind: forall
+        variable: t
+        conceptRef: TERM-RC16-C-TOMADORA
+    assertion:
+      op: all
+      operands:
+        - op: implies
+          antecedent:
+            op: fact
+            factRef: FACT-RC16-F-DILIGENCIA-CONTEXTO
+            bindings:
+              avaliacao: a
+              contrato: c
+              prestadora: p
+              tomadora: t
+          consequent:
+            op: fact
+            factRef: FACT-RC16-F-DIL-CONF-CONTRATUAL
+            bindings:
+              prestadora: p
+              tomadora: t
+              avaliacao: a
+        - op: implies
+          antecedent:
+            op: fact
+            factRef: FACT-RC16-F-DILIGENCIA-CONTEXTO
+            bindings:
+              avaliacao: a
+              contrato: c
+              prestadora: p
+              tomadora: t
+          consequent:
+            op: fact
+            factRef: FACT-RC16-F-DIL-TRANSFERENCIA-DADOS
+            bindings:
+              prestadora: p
+              tomadora: t
+              avaliacao: a
+        - op: implies
+          antecedent:
+            op: fact
+            factRef: FACT-RC16-F-DILIGENCIA-CONTEXTO
+            bindings:
+              avaliacao: a
+              contrato: c
+              prestadora: p
+              tomadora: t
+          consequent:
+            op: all
+            operands:
+              - op: fact
+                factRef: FACT-RC16-F-DIL-CONFIDENCIALIDADE
+                bindings:
+                  prestadora: p
+                  tomadora: t
+                  avaliacao: a
+              - op: fact
+                factRef: FACT-RC16-F-DIL-INTEGRIDADE
+                bindings:
+                  prestadora: p
+                  tomadora: t
+                  avaliacao: a
+              - op: fact
+                factRef: FACT-RC16-F-DIL-DISPONIBILIDADE
+                bindings:
+                  prestadora: p
+                  tomadora: t
+                  avaliacao: a
+              - op: fact
+                factRef: FACT-RC16-F-DIL-RECUPERACAO
+                bindings:
+                  prestadora: p
+                  tomadora: t
+                  avaliacao: a
+        - op: implies
+          antecedent:
+            op: all
+            operands:
+              - op: fact
+                factRef: FACT-RC16-F-DILIGENCIA-CONTEXTO
+                bindings:
+                  avaliacao: a
+                  contrato: c
+                  prestadora: p
+                  tomadora: t
+              - op: fact
+                factRef: FACT-RC16-F-EXIGE-CERTIFICACAO
+                bindings:
+                  prestadora: p
+                  tomadora: t
+                  avaliacao: a
+          consequent:
+            op: fact
+            factRef: FACT-RC16-F-DIL-CERTIFICACAO
+            bindings:
+              prestadora: p
+              tomadora: t
+              avaliacao: a
+        - op: implies
+          antecedent:
+            op: all
+            operands:
+              - op: fact
+                factRef: FACT-RC16-F-DILIGENCIA-CONTEXTO
+                bindings:
+                  avaliacao: a
+                  contrato: c
+                  prestadora: p
+                  tomadora: t
+              - op: fact
+                factRef: FACT-RC16-F-RELATORIO-EXISTENTE
+                bindings:
+                  tomadora: t
+                  avaliacao: a
+          consequent:
+            op: fact
+            factRef: FACT-RC16-F-DIL-RELATORIOS
+            bindings:
+              prestadora: p
+              tomadora: t
+              avaliacao: a
+        - op: implies
+          antecedent:
+            op: fact
+            factRef: FACT-RC16-F-DILIGENCIA-CONTEXTO
+            bindings:
+              avaliacao: a
+              contrato: c
+              prestadora: p
+              tomadora: t
+          consequent:
+            op: fact
+            factRef: FACT-RC16-F-DIL-RECURSOS-MONITORAMENTO
+            bindings:
+              prestadora: p
+              tomadora: t
+              avaliacao: a
+        - op: implies
+          antecedent:
+            op: fact
+            factRef: FACT-RC16-F-DILIGENCIA-CONTEXTO
+            bindings:
+              avaliacao: a
+              contrato: c
+              prestadora: p
+              tomadora: t
+          consequent:
+            op: fact
+            factRef: FACT-RC16-F-DIL-QUALIDADE-ACESSOS
+            bindings:
+              prestadora: p
+              tomadora: t
+              avaliacao: a
+        - op: implies
+          antecedent:
+            op: fact
+            factRef: FACT-RC16-F-DILIGENCIA-CONTEXTO
+            bindings:
+              avaliacao: a
+              contrato: c
+              prestadora: p
+              tomadora: t
+          consequent:
+            op: fact
+            factRef: FACT-RC16-F-DIL-CAPACIDADE-FIN-TECNICA
+            bindings:
+              prestadora: p
+              tomadora: t
+              avaliacao: a
+links:
+  - relation: related-to
+    target: BR-RC16-R34

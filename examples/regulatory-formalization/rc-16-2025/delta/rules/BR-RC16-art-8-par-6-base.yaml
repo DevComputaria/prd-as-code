@@ -1,0 +1,67 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-8-par-6-base
+  title: RC16-art-8-par-6-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "contrato BaaS: prever regime de resolução e encerramento"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Agrega conteúdo contratual das contingências de resolução e encerramento, não sua ocorrência. Antecedência, extensão e inadimplemento são conservados, mas não calculados.
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: governing-context
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-8-par-6-base
+    revision: 8129ac2fece8fe04e83133f8525bfbf56719f734
+    sourceLocator: 2025/normativos_52766#art-8-par-6
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 1e66cb8fba203eb6b96ab15b3b20a55e902532b59e0bc337c95c99fb26f4f51e
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: x
+        conceptRef: TERM-RC16-C-CONTRATO
+    assertion:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-CLAUSULA-ACESSO-REGIME
+          bindings:
+            contrato: x
+        - op: fact
+          factRef: FACT-RC16-F-CLAUSULA-AVISO-REGIME
+          bindings:
+            contrato: x
+        - op: fact
+          factRef: FACT-RC16-F-CLAUSULA-EXTENSAO-REGIME
+          bindings:
+            contrato: x
+        - op: fact
+          factRef: FACT-RC16-F-CLAUSULA-AVISO-INADIMPLEMENTO
+          bindings:
+            contrato: x
+        - op: fact
+          factRef: FACT-RC16-F-CLAUSULA-CONTINUIDADE-ENCERRAMENTO
+          bindings:
+            contrato: x
+        - op: fact
+          factRef: FACT-RC16-F-CLAUSULA-TRANSPARENCIA-ENCERRAMENTO
+          bindings:
+            contrato: x
+        - op: fact
+          factRef: FACT-RC16-F-CLAUSULA-OPCAO-ENCERRAMENTO
+          bindings:
+            contrato: x

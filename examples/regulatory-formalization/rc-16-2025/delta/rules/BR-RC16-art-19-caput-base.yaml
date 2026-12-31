@@ -1,0 +1,30 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-19-caput-base
+  title: RC16-art-19-caput-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "ato: vedar papéis institucionais enumerados"
+  modality: prohibition
+  review:
+    status: pending
+    completeness: review-required
+    limitations:
+      - Inciso I proíbe papel de prestadora para dois tipos, inciso II proíbe dois papéis para outros tipos. A modalidade proibitiva de caput não deve ser convertida em uma afirmação ou disjunção genérica que altere o escopo do proibido; usar fórmulas filhas independentes.
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: governing-context
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-19-caput-base
+    revision: 8129ac2fece8fe04e83133f8525bfbf56719f734
+    sourceLocator: 2025/normativos_52766#art-19-caput
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: e8666c83e2f83ba41e92f0f2be547341a51ae04f3c88ecef3f0f40954d236698
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98

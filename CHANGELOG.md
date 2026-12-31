@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- REG-11 / PRD: overlay regulatório aditivo das duas resoluções, fixado
+  no merge LexFlow REG-11, com delta e auditoria originais, 25 fórmulas
+  parciais, 3 limitações explícitas, 4 termos e 27 tipos de fato novos.
+  Projeção determinística e locks de bytes/digests; mantém bases REG-06
+  e REG-10, 29 questões, 32 registros temporais, 30 casos históricos.
+  RC17 combina os dois ReviewRecord sem invalidar alvos. Gate estrito
+  segue bloqueado; não há evidência operacional ou aprovação jurídica.
+
 - REG-10 / PRD: kind nativo ReviewRecord e perfil pendente
   review-record/v1, identidade de submissão, hashes, versão e vínculos
   por digest de pergunta/regra/requisito; rejeita falsa promoção,

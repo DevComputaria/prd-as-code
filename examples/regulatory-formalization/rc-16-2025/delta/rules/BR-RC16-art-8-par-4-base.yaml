@@ -1,0 +1,61 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-8-par-4-base
+  title: RC16-art-8-par-4-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "prestadora: definir parâmetros de relevância para notificação do inciso VI"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Preserva consideração da classificação existente de nuvem/processamento somente quando existente; relevância não é calculada por este perfil, RC16-A-07.
+    questionRefs:
+      - Q-RC16-A07
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: governing-context
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-8-par-4-base
+    revision: 8129ac2fece8fe04e83133f8525bfbf56719f734
+    sourceLocator: 2025/normativos_52766#art-8-par-4
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 241569ef3759790604ee7259ed94f6c03e8f8234183a63fa67b4de0daa266136
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: x
+        conceptRef: TERM-RC16-C-PRESTADORA
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+    assertion:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-RELEVANCIA-CRITERIOS
+          bindings:
+            prestadora: x
+        - op: implies
+          antecedent:
+            op: fact
+            factRef: FACT-RC16-F-CLASSIFICACAO-NUVEM-EXISTE
+            bindings:
+              prestadora: p
+          consequent:
+            op: fact
+            factRef: FACT-RC16-F-CLASSIFICACAO-NUVEM-CONSIDERADA
+            bindings:
+              prestadora: p
+links:
+  - relation: related-to
+    target: BR-RC16-R45

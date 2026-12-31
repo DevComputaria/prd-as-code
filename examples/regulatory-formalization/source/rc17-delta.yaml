@@ -1,0 +1,121 @@
+concepts:
+  C-ART8-ENTIDADE:
+    designation: Entidade contraparte não sujeita à autorização
+    definition: Entidade contraparte em contrato de correspondente ou parceria; a condição de não sujeição à autorização BCB
+      requer comprovação específica e não se infere da ausência de licença.
+  C-ART8-AVALIACAO-INCISOS:
+    designation: Avaliação documentada dos incisos do art. 8º
+    definition: Registro de interpretação humana dos incisos I e II do caput, com evidências separadas e justificação da composição;
+      o modelo não determina se os incisos são cumulativos ou alternativos.
+factTypes:
+  F-ART8-FIRMA-VINCULO:
+    reading: A instituição firma contrato de correspondente no país ou estabelece parceria com a entidade contraparte.
+    roles:
+      instituicao: C-INST
+      vinculo: C-VINCULO
+      entidade: C-ART8-ENTIDADE
+  F-ART8-OFERTA:
+    reading: O vínculo refere-se a atividades relacionadas à oferta de produtos e serviços financeiros e de pagamento.
+    roles:
+      vinculo: C-VINCULO
+  F-ART8-NAO-SUJEITA:
+    reading: A condição de não sujeição da entidade à autorização de funcionamento pelo BCB foi comprovada.
+    roles:
+      entidade: C-ART8-ENTIDADE
+  F-ART8-INC-I:
+    reading: A entidade utiliza em sua nomenclatura termo que identifica ou caracteriza tipo institucional sujeito à autorização
+      pelo BCB.
+    roles:
+      entidade: C-ART8-ENTIDADE
+      termo: C-TERMO
+  F-ART8-INC-II:
+    reading: A entidade utiliza na apresentação ao público termo que não deixa clara sua condição de contratada ou parceira
+      da instituição autorizada.
+    roles:
+      entidade: C-ART8-ENTIDADE
+      termo: C-TERMO
+      instituicao: C-INST
+  F-ART8-INCISOS-ENQUADRAMENTO:
+    reading: A avaliação documentada e revisada por responsável regulatório concluiu que a composição das evidências dos incisos
+      I e II identifica hipótese do art. 8º no vínculo entre a instituição e a entidade.
+    roles:
+      avaliacao: C-ART8-AVALIACAO-INCISOS
+      instituicao: C-INST
+      vinculo: C-VINCULO
+      entidade: C-ART8-ENTIDADE
+  F-ART8-EXCECAO-I:
+    reading: O vínculo com a entidade promotora de microcrédito enquadra-se, segundo evidência e revisão, na hipótese do §
+      2º, I, descrita na legislação nele referida.
+    roles:
+      vinculo: C-VINCULO
+      entidade: C-ART8-ENTIDADE
+  F-ART8-EXCECAO-II:
+    reading: O vínculo corresponde, segundo evidência e revisão, a serviço acessório ou operacional que viabiliza a oferta
+      de produtos e serviços financeiros e de pagamento, nos termos do § 2º, II.
+    roles:
+      vinculo: C-VINCULO
+formulations:
+  RC17-art-8-caput-base:
+    quantifiers:
+    - kind: forall
+      variable: i
+      concept: C-INST
+    - kind: forall
+      variable: v
+      concept: C-VINCULO
+    - kind: forall
+      variable: e
+      concept: C-ART8-ENTIDADE
+    - kind: forall
+      variable: a
+      concept: C-ART8-AVALIACAO-INCISOS
+    assertion:
+      op: fact
+      fact: F-ART8-FIRMA-VINCULO
+      bindings:
+        instituicao: i
+        vinculo: v
+        entidade: e
+    when:
+      op: all
+      operands:
+      - op: fact
+        fact: F-ART8-OFERTA
+        bindings:
+          vinculo: v
+      - op: fact
+        fact: F-ART8-NAO-SUJEITA
+        bindings:
+          entidade: e
+      - op: fact
+        fact: F-ART8-INCISOS-ENQUADRAMENTO
+        bindings:
+          avaliacao: a
+          instituicao: i
+          vinculo: v
+          entidade: e
+    unless:
+      op: any
+      operands:
+      - op: fact
+        fact: F-ART8-EXCECAO-I
+        bindings:
+          vinculo: v
+          entidade: e
+      - op: fact
+        fact: F-ART8-EXCECAO-II
+        bindings:
+          vinculo: v
+    completeness: partial
+    limitations:
+    - 'A-11: os predicados F-ART8-INC-I e F-ART8-INC-II registram evidências separadas; não se introduz all/any para sua composição.
+      F-ART8-INCISOS-ENQUADRAMENTO é entrada de revisão humana documentada, não resultado inferido pelo modelo nem substituto
+      da interpretação pendente.'
+    - Sem avaliação válida do vínculo e dos dois incisos não há decisão automática. A ausência de prova de sujeição à autorização,
+      de evidência dos incisos ou de evidência de exceção não autoriza concluir a vedação, nem sua não incidência.
+    - As hipóteses do § 2º são preservadas como exceções separadas, somente quando comprovadas; o modelo não decide enquadramento
+      à legislação do inciso I nem classifica atividades acessórias/operacionais do inciso II (A-05/A-06).
+    - A modalidade prohibition é herdada do candidato; a asserção positiva representa a conduta objeto da vedação, não uma
+      permissão ou ordem de contratação. Art. 8º § 1º e seu prazo são tratados separadamente.
+    - Formulação parcial de incidência condicionada à avaliação; não aprovada, não executável como decisão de conformidade,
+      não resolve A-11 e não modifica o gate de promoção pendente.

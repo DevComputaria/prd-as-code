@@ -1,0 +1,54 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-21-caput-base
+  title: RC16-art-21-caput-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "instituicao: manter à disposição dados e documentos para BCB"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - "Recorte do inciso II: guarda de registros de controle por aplicação. As classes contratuais e procedimentos do inciso I têm eventos e domínios distintos, não reunidos em quantificação plana. Prazo mínimo não autoriza descarte."
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-21-caput-base
+    revision: 8129ac2fece8fe04e83133f8525bfbf56719f734
+    sourceLocator: 2025/normativos_52766#art-21-caput
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 500097e1430db5c888dba42e993569e85de1e0443f4cf3c23487e1514365f6ac
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: i
+        conceptRef: TERM-RC16-C-INSTITUICAO
+      - kind: forall
+        variable: r
+        conceptRef: TERM-RC16-C-REGISTRO-CONTROLE
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-REGISTRO-RETIDO-10
+      bindings:
+        instituicao: i
+        registro: r
+    when:
+      op: fact
+      factRef: FACT-RC16-F-REGISTRO-APLICACAO
+      bindings:
+        registro: r
+        instituicao: i
+links:
+  - relation: related-to
+    target: BR-RC16-R75

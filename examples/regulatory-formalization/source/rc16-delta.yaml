@@ -1,0 +1,1247 @@
+concepts:
+  C-REG11-ACAO-REGULATORIA:
+    designation: ação regulatória complementar
+    definition: Atuação do Banco Central do Brasil nos termos de suas atribuições legais para a execução da RC16, ainda sem
+      conclusão de que foi exercida.
+  C-REG11-AUTORIDADE-BCB:
+    designation: autoridade Banco Central do Brasil
+    definition: Autoridade reguladora e supervisora referida na RC16.
+factTypes:
+  F-REG11-PARTES-AUTORIZADAS-ART5:
+    reading: prestadora e tomadora do contrato são instituições autorizadas pelo Banco Central do Brasil
+    roles:
+      contrato: C-CONTRATO
+      prestadora: C-PRESTADORA
+      tomadora: C-TOMADORA
+  F-REG11-POLITICAS-PRESTADORA:
+    reading: políticas, estratégias e estruturas de gerenciamento de riscos da prestadora incluem regras e critérios de prestação
+      de BaaS
+    roles:
+      prestadora: C-PRESTADORA
+  F-REG11-POLITICAS-TOMADORA:
+    reading: políticas, estratégias e estruturas de gerenciamento de riscos da tomadora incluem regras e critérios de prestação
+      de BaaS
+    roles:
+      tomadora: C-TOMADORA
+  F-REG11-ACAO-ATRIBUICAO:
+    reading: ação regulatória de execução da resolução é de competência legal do BCB
+    roles:
+      autoridade: C-REG11-AUTORIDADE-BCB
+      acao: C-REG11-ACAO-REGULATORIA
+  F-REG11-REGULA-I:
+    reading: BCB detalha o escopo dos serviços do art. 4º por meio de ação regulatória
+    roles:
+      autoridade: C-REG11-AUTORIDADE-BCB
+      acao: C-REG11-ACAO-REGULATORIA
+  F-REG11-REGULA-II:
+    reading: BCB acrescenta outros serviços de competência regulatória do BCB ao escopo de BaaS conforme art. 4º, V por meio
+      de ação regulatória
+    roles:
+      autoridade: C-REG11-AUTORIDADE-BCB
+      acao: C-REG11-ACAO-REGULATORIA
+  F-REG11-REGULA-III:
+    reading: BCB disciplina exigência de certificações e outros requisitos técnicos a serem requeridos pela prestadora das
+      tomadoras por meio de ação regulatória
+    roles:
+      autoridade: C-REG11-AUTORIDADE-BCB
+      acao: C-REG11-ACAO-REGULATORIA
+  F-REG11-REGULA-IV:
+    reading: BCB disciplina o escopo dos relatórios especializados do art. 7º, II, e por meio de ação regulatória
+    roles:
+      autoridade: C-REG11-AUTORIDADE-BCB
+      acao: C-REG11-ACAO-REGULATORIA
+  F-REG11-REGULA-V:
+    reading: BCB disciplina a adequação dos mecanismos de acompanhamento e controle do Capítulo VII por meio de ação regulatória
+    roles:
+      autoridade: C-REG11-AUTORIDADE-BCB
+      acao: C-REG11-ACAO-REGULATORIA
+  F-REG11-REGULA-VI:
+    reading: BCB disciplina a forma de disponibilização das informações do art. 20 por meio de ação regulatória
+    roles:
+      autoridade: C-REG11-AUTORIDADE-BCB
+      acao: C-REG11-ACAO-REGULATORIA
+  F-REG11-REGULA-VII:
+    reading: BCB disciplina requisitos técnicos e procedimentos operacionais a serem observados pelas prestadoras para cumprimento
+      da resolução por meio de ação regulatória
+    roles:
+      autoridade: C-REG11-AUTORIDADE-BCB
+      acao: C-REG11-ACAO-REGULATORIA
+  F-REG11-DETALHAMENTO-NECESSARIO:
+    reading: BCB no detalhamento inclui serviços necessários e adequados à compatibilidade da prestação BaaS conforme resolução
+    roles:
+      autoridade: C-REG11-AUTORIDADE-BCB
+      acao: C-REG11-ACAO-REGULATORIA
+  F-REG11-DETALHAMENTO-EFICIENCIA:
+    reading: BCB no detalhamento considera eficiência no cumprimento dos requisitos de integração entre prestadora e tomadora
+    roles:
+      autoridade: C-REG11-AUTORIDADE-BCB
+      acao: C-REG11-ACAO-REGULATORIA
+  F-REG11-DECISAO-FUNDAMENTADA:
+    reading: decisão supervisora fundamentada do BCB refere-se ao contrato de BaaS
+    roles:
+      autoridade: C-REG11-AUTORIDADE-BCB
+      decisao: C-DETERMINACAO-BCB
+      contrato: C-CONTRATO
+  F-REG11-INOBSERVANCIA-CONSTATADA:
+    reading: BCB constata inobservância da resolução na contratação ou serviço BaaS
+    roles:
+      autoridade: C-REG11-AUTORIDADE-BCB
+      decisao: C-DETERMINACAO-BCB
+      contrato: C-CONTRATO
+  F-REG11-VETA-RESTRINGE:
+    reading: BCB por decisão fundamentada veta ou impõe restrições à contratação de serviços de BaaS
+    roles:
+      autoridade: C-REG11-AUTORIDADE-BCB
+      decisao: C-DETERMINACAO-BCB
+      contrato: C-CONTRATO
+  F-REG11-CASO-HIGIDEZ:
+    reading: caso do contrato afeta segurança e higidez do SFN e do SPB conforme apreciação supervisora
+    roles:
+      autoridade: C-REG11-AUTORIDADE-BCB
+      decisao: C-DETERMINACAO-BCB
+      contrato: C-CONTRATO
+  F-REG11-SUSPENDE:
+    reading: BCB determina suspensão do contrato de prestação de serviços de BaaS por decisão fundamentada
+    roles:
+      autoridade: C-REG11-AUTORIDADE-BCB
+      decisao: C-DETERMINACAO-BCB
+      contrato: C-CONTRATO
+  F-REG11-ENCERRA:
+    reading: BCB determina encerramento do contrato de prestação de serviços de BaaS por decisão fundamentada
+    roles:
+      autoridade: C-REG11-AUTORIDADE-BCB
+      decisao: C-DETERMINACAO-BCB
+      contrato: C-CONTRATO
+formulations:
+  RC16-art-4-par-1-base:
+    quantifiers:
+    - kind: forall
+      variable: p
+      concept: C-PRESTADORA
+    - kind: forall
+      variable: s
+      concept: C-SERVICO
+    - kind: forall
+      variable: t
+      concept: C-TOMADORA
+    assertion:
+      op: all
+      operands:
+      - op: implies
+        antecedent:
+          op: fact
+          fact: F-SERVICO-PRESTADORA
+          bindings:
+            prestadora: p
+            servico: s
+        consequent:
+          op: all
+          operands:
+          - op: fact
+            fact: F-PRESTADORA-INSTITUICAO-ART1
+            bindings:
+              prestadora: p
+          - op: fact
+            fact: F-AUTORIZACAO-SERVICO
+            bindings:
+              prestadora: p
+              servico: s
+          - op: implies
+            antecedent:
+              op: fact
+              fact: F-SEGMENTO-ROL-EXAUSTIVO
+              bindings:
+                prestadora: p
+            consequent:
+              op: fact
+              fact: F-SERVICO-ROL-SEGMENTO
+              bindings:
+                prestadora: p
+                servico: s
+          - op: fact
+            fact: F-LEGISLACAO-SERVICO-OBSERVADA
+            bindings:
+              prestadora: p
+              servico: s
+      - op: implies
+        antecedent:
+          op: fact
+          fact: F-SERVICO-PARTES
+          bindings:
+            prestadora: p
+            tomadora: t
+            servico: s
+        consequent:
+          op: all
+          operands:
+          - op: fact
+            fact: F-CANAL-ELETRONICO-INTEGRADO
+            bindings:
+              prestadora: p
+              tomadora: t
+              servico: s
+          - op: fact
+            fact: F-PROCEDIMENTO-CONTRATUAL-OBSERVADO
+            bindings:
+              prestadora: p
+              tomadora: t
+              servico: s
+    completeness: partial
+    limitations:
+    - Agrega as condições tipadas de autorização/segmento/regulação e canal eletrônico integrado dos incisos; não resolve
+      as normas externas nem pressupõe existência dos serviços. Quantificação compartilhada é aproximação estrutural.
+  RC16-art-5-par-1-base:
+    quantifiers:
+    - kind: forall
+      variable: c
+      concept: C-CONTRATO
+    - kind: forall
+      variable: p
+      concept: C-PRESTADORA
+    - kind: forall
+      variable: t
+      concept: C-TOMADORA
+    assertion:
+      op: all
+      operands:
+      - op: fact
+        fact: F-REG11-POLITICAS-PRESTADORA
+        bindings:
+          prestadora: p
+      - op: fact
+        fact: F-REG11-POLITICAS-TOMADORA
+        bindings:
+          tomadora: t
+    completeness: partial
+    limitations:
+    - Dever do caput aplicado às duas partes quando autorizadas; não demonstra efetividade das políticas ou autorização real.
+    when:
+      op: all
+      operands:
+      - op: fact
+        fact: F-PARTES-CONTRATO
+        bindings:
+          contrato: c
+          prestadora: p
+          tomadora: t
+      - op: fact
+        fact: F-REG11-PARTES-AUTORIZADAS-ART5
+        bindings:
+          contrato: c
+          prestadora: p
+          tomadora: t
+  RC16-art-6-caput-base:
+    quantifiers:
+    - kind: forall
+      variable: c
+      concept: C-PROPOSTA
+    - kind: forall
+      variable: p
+      concept: C-PRESTADORA
+    - kind: forall
+      variable: t
+      concept: C-TOMADORA
+    assertion:
+      op: fact
+      fact: F-FORMALIZA-PROPOSTA
+      bindings:
+        prestadora: p
+        proposta: c
+    completeness: partial
+    limitations:
+    - Veda formalização nas hipóteses enumeradas; exceções permanecem dentro de cada ramo, sem liberar contratação automaticamente.
+      Negação de exceção exige demonstração, não ausência de dados; alcance da composição e nomenclatura pendentes.
+    when:
+      op: any
+      operands:
+      - op: all
+        operands:
+        - op: fact
+          fact: F-PARTES-PROPOSTA
+          bindings:
+            proposta: c
+            prestadora: p
+            tomadora: t
+        - op: fact
+          fact: F-FINALIDADE-CORRESPONDENTE
+          bindings:
+            proposta: c
+      - op: all
+        operands:
+        - op: all
+          operands:
+          - op: fact
+            fact: F-PARTES-PROPOSTA
+            bindings:
+              proposta: c
+              prestadora: p
+              tomadora: t
+          - op: fact
+            fact: F-VIGENTE-OUTRA-VISTA
+            bindings:
+              tomadora: t
+              prestadora: p
+        - op: not
+          operand:
+            op: all
+            operands:
+            - op: fact
+              fact: F-TOMADORA-ART1
+              bindings:
+                tomadora: t
+            - op: fact
+              fact: F-MESMO-CONGLOMERADO
+              bindings:
+                prestadora: p
+                tomadora: t
+      - op: all
+        operands:
+        - op: all
+          operands:
+          - op: fact
+            fact: F-PARTES-PROPOSTA
+            bindings:
+              proposta: c
+              prestadora: p
+              tomadora: t
+          - op: fact
+            fact: F-VIGENTE-OUTRA-POUPANCA
+            bindings:
+              tomadora: t
+              prestadora: p
+        - op: not
+          operand:
+            op: all
+            operands:
+            - op: fact
+              fact: F-TOMADORA-ART1
+              bindings:
+                tomadora: t
+            - op: fact
+              fact: F-MESMO-CONGLOMERADO
+              bindings:
+                prestadora: p
+                tomadora: t
+      - op: all
+        operands:
+        - op: all
+          operands:
+          - op: fact
+            fact: F-PARTES-PROPOSTA
+            bindings:
+              proposta: c
+              prestadora: p
+              tomadora: t
+          - op: fact
+            fact: F-VIGENTE-OUTRA-PREPAGA
+            bindings:
+              tomadora: t
+              prestadora: p
+        - op: not
+          operand:
+            op: all
+            operands:
+            - op: fact
+              fact: F-TOMADORA-ART1
+              bindings:
+                tomadora: t
+            - op: fact
+              fact: F-MESMO-CONGLOMERADO
+              bindings:
+                prestadora: p
+                tomadora: t
+      - op: all
+        operands:
+        - op: all
+          operands:
+          - op: fact
+            fact: F-PARTES-PROPOSTA
+            bindings:
+              proposta: c
+              prestadora: p
+              tomadora: t
+          - op: fact
+            fact: F-VIGENTE-OUTRA-POSPAGA
+            bindings:
+              tomadora: t
+              prestadora: p
+        - op: not
+          operand:
+            op: all
+            operands:
+            - op: fact
+              fact: F-TOMADORA-ART1
+              bindings:
+                tomadora: t
+            - op: fact
+              fact: F-MESMO-CONGLOMERADO
+              bindings:
+                prestadora: p
+                tomadora: t
+      - op: all
+        operands:
+        - op: all
+          operands:
+          - op: fact
+            fact: F-PARTES-PROPOSTA
+            bindings:
+              proposta: c
+              prestadora: p
+              tomadora: t
+          - op: fact
+            fact: F-TERMO-SFN-SPB
+            bindings:
+              tomadora: t
+        - op: not
+          operand:
+            op: all
+            operands:
+            - op: fact
+              fact: F-REGULADA-TOMADORA
+              bindings:
+                tomadora: t
+            - op: fact
+              fact: F-NOMENCLATURA-REGRA-ESPECIFICA
+              bindings:
+                tomadora: t
+  RC16-art-7-inc-II-base:
+    quantifiers:
+    - kind: forall
+      variable: a
+      concept: C-DILIGENCIA
+    - kind: forall
+      variable: c
+      concept: C-CONTRATO
+    - kind: forall
+      variable: p
+      concept: C-PRESTADORA
+    - kind: forall
+      variable: t
+      concept: C-TOMADORA
+    assertion:
+      op: all
+      operands:
+      - op: implies
+        antecedent:
+          op: fact
+          fact: F-DILIGENCIA-CONTEXTO
+          bindings:
+            avaliacao: a
+            contrato: c
+            prestadora: p
+            tomadora: t
+        consequent:
+          op: fact
+          fact: F-DIL-CONF-CONTRATUAL
+          bindings:
+            prestadora: p
+            tomadora: t
+            avaliacao: a
+      - op: implies
+        antecedent:
+          op: fact
+          fact: F-DILIGENCIA-CONTEXTO
+          bindings:
+            avaliacao: a
+            contrato: c
+            prestadora: p
+            tomadora: t
+        consequent:
+          op: fact
+          fact: F-DIL-TRANSFERENCIA-DADOS
+          bindings:
+            prestadora: p
+            tomadora: t
+            avaliacao: a
+      - op: implies
+        antecedent:
+          op: fact
+          fact: F-DILIGENCIA-CONTEXTO
+          bindings:
+            avaliacao: a
+            contrato: c
+            prestadora: p
+            tomadora: t
+        consequent:
+          op: all
+          operands:
+          - op: fact
+            fact: F-DIL-CONFIDENCIALIDADE
+            bindings:
+              prestadora: p
+              tomadora: t
+              avaliacao: a
+          - op: fact
+            fact: F-DIL-INTEGRIDADE
+            bindings:
+              prestadora: p
+              tomadora: t
+              avaliacao: a
+          - op: fact
+            fact: F-DIL-DISPONIBILIDADE
+            bindings:
+              prestadora: p
+              tomadora: t
+              avaliacao: a
+          - op: fact
+            fact: F-DIL-RECUPERACAO
+            bindings:
+              prestadora: p
+              tomadora: t
+              avaliacao: a
+      - op: implies
+        antecedent:
+          op: all
+          operands:
+          - op: fact
+            fact: F-DILIGENCIA-CONTEXTO
+            bindings:
+              avaliacao: a
+              contrato: c
+              prestadora: p
+              tomadora: t
+          - op: fact
+            fact: F-EXIGE-CERTIFICACAO
+            bindings:
+              prestadora: p
+              tomadora: t
+              avaliacao: a
+        consequent:
+          op: fact
+          fact: F-DIL-CERTIFICACAO
+          bindings:
+            prestadora: p
+            tomadora: t
+            avaliacao: a
+      - op: implies
+        antecedent:
+          op: all
+          operands:
+          - op: fact
+            fact: F-DILIGENCIA-CONTEXTO
+            bindings:
+              avaliacao: a
+              contrato: c
+              prestadora: p
+              tomadora: t
+          - op: fact
+            fact: F-RELATORIO-EXISTENTE
+            bindings:
+              tomadora: t
+              avaliacao: a
+        consequent:
+          op: fact
+          fact: F-DIL-RELATORIOS
+          bindings:
+            prestadora: p
+            tomadora: t
+            avaliacao: a
+      - op: implies
+        antecedent:
+          op: fact
+          fact: F-DILIGENCIA-CONTEXTO
+          bindings:
+            avaliacao: a
+            contrato: c
+            prestadora: p
+            tomadora: t
+        consequent:
+          op: fact
+          fact: F-DIL-RECURSOS-MONITORAMENTO
+          bindings:
+            prestadora: p
+            tomadora: t
+            avaliacao: a
+      - op: implies
+        antecedent:
+          op: fact
+          fact: F-DILIGENCIA-CONTEXTO
+          bindings:
+            avaliacao: a
+            contrato: c
+            prestadora: p
+            tomadora: t
+        consequent:
+          op: fact
+          fact: F-DIL-QUALIDADE-ACESSOS
+          bindings:
+            prestadora: p
+            tomadora: t
+            avaliacao: a
+      - op: implies
+        antecedent:
+          op: fact
+          fact: F-DILIGENCIA-CONTEXTO
+          bindings:
+            avaliacao: a
+            contrato: c
+            prestadora: p
+            tomadora: t
+        consequent:
+          op: fact
+          fact: F-DIL-CAPACIDADE-FIN-TECNICA
+          bindings:
+            prestadora: p
+            tomadora: t
+            avaliacao: a
+    completeness: partial
+    limitations:
+    - As oito dimensões são predicados de verificação de capacidade da mesma avaliação, respeitando condições de certificação
+      exigida e relatório existente; profundidade e suficiência continuam RC16-A-06.
+  RC16-art-8-caput-base:
+    quantifiers:
+    - kind: forall
+      variable: x
+      concept: C-CONTRATO
+    assertion:
+      op: all
+      operands:
+      - op: fact
+        fact: F-CLAUSULA-OBJETO
+        bindings:
+          contrato: x
+      - op: fact
+        fact: F-CLAUSULA-PAPEIS
+        bindings:
+          contrato: x
+      - op: fact
+        fact: F-CLAUSULA-REMUNERACAO
+        bindings:
+          contrato: x
+      - op: fact
+        fact: F-CLAUSULA-SEGURANCA-DADOS
+        bindings:
+          contrato: x
+      - op: fact
+        fact: F-CLAUSULA-ACESSO-PRESTADORA
+        bindings:
+          contrato: x
+      - op: fact
+        fact: F-CLAUSULA-NOTIFICACAO-TERCEIRO
+        bindings:
+          contrato: x
+      - op: fact
+        fact: F-CLAUSULA-ACESSO-BCB
+        bindings:
+          contrato: x
+      - op: fact
+        fact: F-CLAUSULA-DETERMINACAO-BCB
+        bindings:
+          contrato: x
+      - op: fact
+        fact: F-CLAUSULA-INFORMAR-LIMITACOES
+        bindings:
+          contrato: x
+      - op: fact
+        fact: F-CLAUSULA-DEMANDAS
+        bindings:
+          contrato: x
+      - op: fact
+        fact: F-CLAUSULA-VEDACAO-COBRANCA
+        bindings:
+          contrato: x
+      - op: fact
+        fact: F-CLAUSULA-CIENCIA-PENALIDADES
+        bindings:
+          contrato: x
+      - op: fact
+        fact: F-CLAUSULA-ENCERRAMENTO-ANTECIPADO
+        bindings:
+          contrato: x
+      - op: fact
+        fact: F-CLAUSULA-VEDACAO-VALORES
+        bindings:
+          contrato: x
+      - op: fact
+        fact: F-CLAUSULA-VEDACAO-SUBCONTRATACAO
+        bindings:
+          contrato: x
+    completeness: partial
+    limitations:
+    - Agrega o conteúdo mínimo dos quinze incisos, inclusive condições e vedações contratuais como conteúdo e não conduta
+      real; não afirma execução, suficiência da redação ou cumprimento.
+  RC16-art-8-par-2-base:
+    quantifiers:
+    - kind: forall
+      variable: x
+      concept: C-CONTRATO
+    assertion:
+      op: all
+      operands:
+      - op: fact
+        fact: F-CLAUSULA-INFO-NAO-EM-NOME
+        bindings:
+          contrato: x
+      - op: fact
+        fact: F-CLAUSULA-INFO-NAO-AUTORIZADA
+        bindings:
+          contrato: x
+      - op: fact
+        fact: F-CLAUSULA-ESCLARECIMENTOS
+        bindings:
+          contrato: x
+      - op: fact
+        fact: F-CLAUSULA-COMPARTILHAMENTO
+        bindings:
+          contrato: x
+      - op: fact
+        fact: F-CLAUSULA-OBRIGACOES-TOMADORA
+        bindings:
+          contrato: x
+    completeness: partial
+    limitations:
+    - Reúne cláusulas de papéis, informação, esclarecimentos, compartilhamento e obrigações; preserva condições e escopo do
+      §2º nas leituras das cláusulas, sem afirmar execução.
+  RC16-art-8-par-4-base:
+    quantifiers:
+    - kind: forall
+      variable: x
+      concept: C-PRESTADORA
+    - kind: forall
+      variable: p
+      concept: C-PRESTADORA
+    assertion:
+      op: all
+      operands:
+      - op: fact
+        fact: F-RELEVANCIA-CRITERIOS
+        bindings:
+          prestadora: x
+      - op: implies
+        antecedent:
+          op: fact
+          fact: F-CLASSIFICACAO-NUVEM-EXISTE
+          bindings:
+            prestadora: p
+        consequent:
+          op: fact
+          fact: F-CLASSIFICACAO-NUVEM-CONSIDERADA
+          bindings:
+            prestadora: p
+    completeness: partial
+    limitations:
+    - Preserva consideração da classificação existente de nuvem/processamento somente quando existente; relevância não é calculada
+      por este perfil, RC16-A-07.
+  RC16-art-8-par-6-base:
+    quantifiers:
+    - kind: forall
+      variable: x
+      concept: C-CONTRATO
+    assertion:
+      op: all
+      operands:
+      - op: fact
+        fact: F-CLAUSULA-ACESSO-REGIME
+        bindings:
+          contrato: x
+      - op: fact
+        fact: F-CLAUSULA-AVISO-REGIME
+        bindings:
+          contrato: x
+      - op: fact
+        fact: F-CLAUSULA-EXTENSAO-REGIME
+        bindings:
+          contrato: x
+      - op: fact
+        fact: F-CLAUSULA-AVISO-INADIMPLEMENTO
+        bindings:
+          contrato: x
+      - op: fact
+        fact: F-CLAUSULA-CONTINUIDADE-ENCERRAMENTO
+        bindings:
+          contrato: x
+      - op: fact
+        fact: F-CLAUSULA-TRANSPARENCIA-ENCERRAMENTO
+        bindings:
+          contrato: x
+      - op: fact
+        fact: F-CLAUSULA-OPCAO-ENCERRAMENTO
+        bindings:
+          contrato: x
+    completeness: partial
+    limitations:
+    - Agrega conteúdo contratual das contingências de resolução e encerramento, não sua ocorrência. Antecedência, extensão
+      e inadimplemento são conservados, mas não calculados.
+  RC16-art-14-caput-base:
+    quantifiers:
+    - kind: forall
+      variable: p
+      concept: C-PRESTADORA
+    - kind: forall
+      variable: s
+      concept: C-SERVICO
+    - kind: forall
+      variable: z
+      concept: C-CANAL
+    assertion:
+      op: fact
+      fact: F-PRESTADORA-IDENTIFICADA
+      bindings:
+        canal: z
+        prestadora: p
+    completeness: partial
+    limitations:
+    - 'Recorte do inciso I: identificação de prestadora em superfície ao cliente. Os incisos II e III têm domínios próprios
+      (informação e política); conjunção com quantificação plana imporia dependências/vacuidades artificiais. Manter fórmulas
+      filhas independentes.'
+    when:
+      op: fact
+      fact: F-CANAL-SERVICO
+      bindings:
+        canal: z
+        prestadora: p
+        servico: s
+  RC16-art-21-caput-base:
+    quantifiers:
+    - kind: forall
+      variable: i
+      concept: C-INSTITUICAO
+    - kind: forall
+      variable: r
+      concept: C-REGISTRO-CONTROLE
+    assertion:
+      op: fact
+      fact: F-REGISTRO-RETIDO-10
+      bindings:
+        instituicao: i
+        registro: r
+    completeness: partial
+    limitations:
+    - 'Recorte do inciso II: guarda de registros de controle por aplicação. As classes contratuais e procedimentos do inciso
+      I têm eventos e domínios distintos, não reunidos em quantificação plana. Prazo mínimo não autoriza descarte.'
+    when:
+      op: fact
+      fact: F-REGISTRO-APLICACAO
+      bindings:
+        registro: r
+        instituicao: i
+  RC16-art-21-inc-I-base:
+    quantifiers:
+    - kind: forall
+      variable: i
+      concept: C-INSTITUICAO
+    - kind: forall
+      variable: c
+      concept: C-CONTRATO
+    assertion:
+      op: fact
+      fact: F-CONTRATO-RETIDO-5
+      bindings:
+        instituicao: i
+        contrato: c
+    completeness: partial
+    limitations:
+    - 'Recorte da alínea b: contrato retido por cinco anos da extinção. A alínea a tem documentação e vínculo próprio; manter
+      sua fórmula separada para não depender de existência de documentos. Não há permissão de descarte.'
+    when:
+      op: fact
+      fact: F-INSTITUICAO-CONTRATO
+      bindings:
+        instituicao: i
+        contrato: c
+  RC16-art-23-inc-I-base:
+    quantifiers:
+    - kind: forall
+      variable: b
+      concept: C-REG11-AUTORIDADE-BCB
+    - kind: forall
+      variable: a
+      concept: C-REG11-ACAO-REGULATORIA
+    assertion:
+      op: fact
+      fact: F-REG11-REGULA-I
+      bindings:
+        autoridade: b
+        acao: a
+    completeness: partial
+    limitations:
+    - Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de
+      ato complementar ou obrigação já aplicável às instituições.
+    when:
+      op: fact
+      fact: F-REG11-ACAO-ATRIBUICAO
+      bindings:
+        autoridade: b
+        acao: a
+  RC16-art-23-inc-II-base:
+    quantifiers:
+    - kind: forall
+      variable: b
+      concept: C-REG11-AUTORIDADE-BCB
+    - kind: forall
+      variable: a
+      concept: C-REG11-ACAO-REGULATORIA
+    assertion:
+      op: fact
+      fact: F-REG11-REGULA-II
+      bindings:
+        autoridade: b
+        acao: a
+    completeness: partial
+    limitations:
+    - Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de
+      ato complementar ou obrigação já aplicável às instituições.
+    when:
+      op: fact
+      fact: F-REG11-ACAO-ATRIBUICAO
+      bindings:
+        autoridade: b
+        acao: a
+  RC16-art-23-inc-III-base:
+    quantifiers:
+    - kind: forall
+      variable: b
+      concept: C-REG11-AUTORIDADE-BCB
+    - kind: forall
+      variable: a
+      concept: C-REG11-ACAO-REGULATORIA
+    assertion:
+      op: fact
+      fact: F-REG11-REGULA-III
+      bindings:
+        autoridade: b
+        acao: a
+    completeness: partial
+    limitations:
+    - Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de
+      ato complementar ou obrigação já aplicável às instituições.
+    when:
+      op: fact
+      fact: F-REG11-ACAO-ATRIBUICAO
+      bindings:
+        autoridade: b
+        acao: a
+  RC16-art-23-inc-IV-base:
+    quantifiers:
+    - kind: forall
+      variable: b
+      concept: C-REG11-AUTORIDADE-BCB
+    - kind: forall
+      variable: a
+      concept: C-REG11-ACAO-REGULATORIA
+    assertion:
+      op: fact
+      fact: F-REG11-REGULA-IV
+      bindings:
+        autoridade: b
+        acao: a
+    completeness: partial
+    limitations:
+    - Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de
+      ato complementar ou obrigação já aplicável às instituições.
+    when:
+      op: fact
+      fact: F-REG11-ACAO-ATRIBUICAO
+      bindings:
+        autoridade: b
+        acao: a
+  RC16-art-23-inc-V-base:
+    quantifiers:
+    - kind: forall
+      variable: b
+      concept: C-REG11-AUTORIDADE-BCB
+    - kind: forall
+      variable: a
+      concept: C-REG11-ACAO-REGULATORIA
+    assertion:
+      op: fact
+      fact: F-REG11-REGULA-V
+      bindings:
+        autoridade: b
+        acao: a
+    completeness: partial
+    limitations:
+    - Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de
+      ato complementar ou obrigação já aplicável às instituições.
+    when:
+      op: fact
+      fact: F-REG11-ACAO-ATRIBUICAO
+      bindings:
+        autoridade: b
+        acao: a
+  RC16-art-23-inc-VI-base:
+    quantifiers:
+    - kind: forall
+      variable: b
+      concept: C-REG11-AUTORIDADE-BCB
+    - kind: forall
+      variable: a
+      concept: C-REG11-ACAO-REGULATORIA
+    assertion:
+      op: fact
+      fact: F-REG11-REGULA-VI
+      bindings:
+        autoridade: b
+        acao: a
+    completeness: partial
+    limitations:
+    - Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de
+      ato complementar ou obrigação já aplicável às instituições.
+    when:
+      op: fact
+      fact: F-REG11-ACAO-ATRIBUICAO
+      bindings:
+        autoridade: b
+        acao: a
+  RC16-art-23-inc-VII-base:
+    quantifiers:
+    - kind: forall
+      variable: b
+      concept: C-REG11-AUTORIDADE-BCB
+    - kind: forall
+      variable: a
+      concept: C-REG11-ACAO-REGULATORIA
+    assertion:
+      op: fact
+      fact: F-REG11-REGULA-VII
+      bindings:
+        autoridade: b
+        acao: a
+    completeness: partial
+    limitations:
+    - Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de
+      ato complementar ou obrigação já aplicável às instituições.
+    when:
+      op: fact
+      fact: F-REG11-ACAO-ATRIBUICAO
+      bindings:
+        autoridade: b
+        acao: a
+  RC16-art-23-caput-base:
+    quantifiers:
+    - kind: forall
+      variable: b
+      concept: C-REG11-AUTORIDADE-BCB
+    - kind: forall
+      variable: a
+      concept: C-REG11-ACAO-REGULATORIA
+    assertion:
+      op: any
+      operands:
+      - op: fact
+        fact: F-REG11-REGULA-I
+        bindings:
+          autoridade: b
+          acao: a
+      - op: fact
+        fact: F-REG11-REGULA-II
+        bindings:
+          autoridade: b
+          acao: a
+      - op: fact
+        fact: F-REG11-REGULA-III
+        bindings:
+          autoridade: b
+          acao: a
+      - op: fact
+        fact: F-REG11-REGULA-IV
+        bindings:
+          autoridade: b
+          acao: a
+      - op: fact
+        fact: F-REG11-REGULA-V
+        bindings:
+          autoridade: b
+          acao: a
+      - op: fact
+        fact: F-REG11-REGULA-VI
+        bindings:
+          autoridade: b
+          acao: a
+      - op: fact
+        fact: F-REG11-REGULA-VII
+        bindings:
+          autoridade: b
+          acao: a
+    completeness: partial
+    limitations:
+    - Recorte enumerado dos sete aspectos de atuação complementar, não exaure a competência do BCB nem determina seus exercícios.
+      A permissão caput permanece distinta das permissões filhas.
+    when:
+      op: fact
+      fact: F-REG11-ACAO-ATRIBUICAO
+      bindings:
+        autoridade: b
+        acao: a
+  RC16-art-23-par-unico-inc-I-base:
+    quantifiers:
+    - kind: forall
+      variable: b
+      concept: C-REG11-AUTORIDADE-BCB
+    - kind: forall
+      variable: a
+      concept: C-REG11-ACAO-REGULATORIA
+    assertion:
+      op: fact
+      fact: F-REG11-DETALHAMENTO-NECESSARIO
+      bindings:
+        autoridade: b
+        acao: a
+    completeness: partial
+    limitations:
+    - Diretriz na atuação de detalhamento, sem limiar de necessidade, adequação ou eficiência e sem automatizar competência
+      normativa.
+    when:
+      op: all
+      operands:
+      - op: fact
+        fact: F-REG11-ACAO-ATRIBUICAO
+        bindings:
+          autoridade: b
+          acao: a
+      - op: fact
+        fact: F-REG11-REGULA-I
+        bindings:
+          autoridade: b
+          acao: a
+  RC16-art-23-par-unico-inc-II-base:
+    quantifiers:
+    - kind: forall
+      variable: b
+      concept: C-REG11-AUTORIDADE-BCB
+    - kind: forall
+      variable: a
+      concept: C-REG11-ACAO-REGULATORIA
+    assertion:
+      op: fact
+      fact: F-REG11-DETALHAMENTO-EFICIENCIA
+      bindings:
+        autoridade: b
+        acao: a
+    completeness: partial
+    limitations:
+    - Diretriz na atuação de detalhamento, sem limiar de necessidade, adequação ou eficiência e sem automatizar competência
+      normativa.
+    when:
+      op: all
+      operands:
+      - op: fact
+        fact: F-REG11-ACAO-ATRIBUICAO
+        bindings:
+          autoridade: b
+          acao: a
+      - op: fact
+        fact: F-REG11-REGULA-I
+        bindings:
+          autoridade: b
+          acao: a
+  RC16-art-23-par-unico-base:
+    quantifiers:
+    - kind: forall
+      variable: b
+      concept: C-REG11-AUTORIDADE-BCB
+    - kind: forall
+      variable: a
+      concept: C-REG11-ACAO-REGULATORIA
+    assertion:
+      op: all
+      operands:
+      - op: fact
+        fact: F-REG11-DETALHAMENTO-NECESSARIO
+        bindings:
+          autoridade: b
+          acao: a
+      - op: fact
+        fact: F-REG11-DETALHAMENTO-EFICIENCIA
+        bindings:
+          autoridade: b
+          acao: a
+    completeness: partial
+    limitations:
+    - Agrupa as duas diretrizes para o detalhamento do inciso I. Não mede necessidade, adequação ou eficiência nem autoriza
+      ato complementar.
+    when:
+      op: all
+      operands:
+      - op: fact
+        fact: F-REG11-ACAO-ATRIBUICAO
+        bindings:
+          autoridade: b
+          acao: a
+      - op: fact
+        fact: F-REG11-REGULA-I
+        bindings:
+          autoridade: b
+          acao: a
+  RC16-art-24-inc-I-base:
+    quantifiers:
+    - kind: forall
+      variable: b
+      concept: C-REG11-AUTORIDADE-BCB
+    - kind: forall
+      variable: d
+      concept: C-DETERMINACAO-BCB
+    - kind: forall
+      variable: c
+      concept: C-CONTRATO
+    assertion:
+      op: fact
+      fact: F-REG11-VETA-RESTRINGE
+      bindings:
+        autoridade: b
+        decisao: d
+        contrato: c
+    completeness: partial
+    limitations:
+    - Recorte explícito da faculdade de vetar/restringir após constatação. Composição da referência textual à limitação de
+      atuação e estabelecimento de prazo de adequação permanece a revisar (RC16-A-10); não presume decisão, execução ou validade.
+    when:
+      op: all
+      operands:
+      - op: fact
+        fact: F-REG11-DECISAO-FUNDAMENTADA
+        bindings:
+          autoridade: b
+          decisao: d
+          contrato: c
+      - op: fact
+        fact: F-REG11-INOBSERVANCIA-CONSTATADA
+        bindings:
+          autoridade: b
+          decisao: d
+          contrato: c
+  RC16-art-24-inc-II-base:
+    quantifiers:
+    - kind: forall
+      variable: b
+      concept: C-REG11-AUTORIDADE-BCB
+    - kind: forall
+      variable: d
+      concept: C-DETERMINACAO-BCB
+    - kind: forall
+      variable: c
+      concept: C-CONTRATO
+    assertion:
+      op: any
+      operands:
+      - op: fact
+        fact: F-REG11-SUSPENDE
+        bindings:
+          autoridade: b
+          decisao: d
+          contrato: c
+      - op: fact
+        fact: F-REG11-ENCERRA
+        bindings:
+          autoridade: b
+          decisao: d
+          contrato: c
+    completeness: partial
+    limitations:
+    - A faculdade supervisora não é disparo automático; caso, segurança e higidez exigem avaliação contextual (RC16-A-10).
+      Manifestação prévia é regra própria do parágrafo único.
+    when:
+      op: all
+      operands:
+      - op: fact
+        fact: F-REG11-DECISAO-FUNDAMENTADA
+        bindings:
+          autoridade: b
+          decisao: d
+          contrato: c
+      - op: fact
+        fact: F-REG11-CASO-HIGIDEZ
+        bindings:
+          autoridade: b
+          decisao: d
+          contrato: c

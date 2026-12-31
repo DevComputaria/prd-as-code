@@ -1,0 +1,35 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-24-caput-base
+  title: RC16-art-24-caput-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "BCB: exercer competências enumeradas"
+  modality: permission
+  review:
+    status: pending
+    completeness: review-required
+    limitations:
+      - Permission group-scope reúne competências com gatilhos distintos de inobservância e higidez, além da manifestação prévia. Manter fórmulas filhas parciais; não inferir autorização supervisora genérica de executar quaisquer medidas.
+    questionRefs:
+      - Q-RC16-A10
+  applicability:
+    conditionText: decisão fundamentada
+    conditionRefs:
+      - art-24-par-unico
+    exceptionRefs: []
+  temporal: []
+  scopeKind: governing-context
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-24-caput-base
+    revision: 8129ac2fece8fe04e83133f8525bfbf56719f734
+    sourceLocator: 2025/normativos_52766#art-24-caput
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: def853485cb399c967504dc8a4c8a8d6a6ea4b9a94570e58c6b8b4c45e0c8f5e
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+links:
+  - relation: related-to
+    target: BR-RC16-R79

@@ -1,0 +1,15 @@
+[
+  {
+    "candidateId": "RC17-art-8-caput-base",
+    "status": "partial",
+    "reason": "Representa a conduta de firmar contrato/parceria e o escopo factual do caput; requer avaliação humana documentada da composição dos incisos I/II, preservando A-11 sem inferir relação lógica entre seus predicados. Exceções §2 dependem de comprovação e avaliação (A-05/A-06); não há conclusão automática, promoção continua bloqueada.",
+    "sourceFragmentIds": [
+      "art-8-caput",
+      "art-8-inc-I",
+      "art-8-inc-II",
+      "art-8-par-2",
+      "art-8-par-2-inc-I",
+      "art-8-par-2-inc-II"
+    ]
+  }
+]

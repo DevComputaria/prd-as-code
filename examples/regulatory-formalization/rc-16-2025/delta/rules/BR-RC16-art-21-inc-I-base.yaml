@@ -1,0 +1,60 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-21-inc-I-base
+  title: RC16-art-21-inc-I-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "instituicao: reter classes de documentos especificadas"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - "Recorte da alínea b: contrato retido por cinco anos da extinção. A alínea a tem documentação e vínculo próprio; manter sua fórmula separada para não depender de existência de documentos. Não há permissão de descarte."
+    questionRefs: []
+  applicability:
+    conditionText: mínimo 5 anos
+    conditionRefs: []
+    exceptionRefs: []
+  temporal:
+    - relation: minimum
+      amount: P5Y
+      event: Extinção do contrato, eventos especificados nas alíneas a e b
+      date: null
+      evidenceFragment: art-21-inc-I
+      note: Inciso define prazo mínimo, evento inicial é explicitado nas alíneas; não implica permissão de descarte.
+  scopeKind: governing-context
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-21-inc-I-base
+    revision: 8129ac2fece8fe04e83133f8525bfbf56719f734
+    sourceLocator: 2025/normativos_52766#art-21-inc-I
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 34b4eb480ad437de8620c22cc7115c65f0b65dcba8b3c699a620acf07e28304e
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: i
+        conceptRef: TERM-RC16-C-INSTITUICAO
+      - kind: forall
+        variable: c
+        conceptRef: TERM-RC16-C-CONTRATO
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-CONTRATO-RETIDO-5
+      bindings:
+        instituicao: i
+        contrato: c
+    when:
+      op: fact
+      factRef: FACT-RC16-F-INSTITUICAO-CONTRATO
+      bindings:
+        instituicao: i
+        contrato: c
+links:
+  - relation: related-to
+    target: BR-RC16-R75

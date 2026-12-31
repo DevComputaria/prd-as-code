@@ -1,0 +1,54 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-23-inc-IV-base
+  title: RC16-art-23-inc-IV-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "BCB: disciplinar escopo do relatório especializado art. 7 II e"
+  modality: permission
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de ato complementar ou obrigação já aplicável às instituições.
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-23-inc-IV-base
+    revision: 8129ac2fece8fe04e83133f8525bfbf56719f734
+    sourceLocator: 2025/normativos_52766#art-23-inc-IV
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: e1a0d651c94db89712234109787212cd9fd8eafc66841a863f741956858fb539
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: permission
+    quantifiers:
+      - kind: forall
+        variable: b
+        conceptRef: TERM-RC16-C-REG11-AUTORIDADE-BCB
+      - kind: forall
+        variable: a
+        conceptRef: TERM-RC16-C-REG11-ACAO-REGULATORIA
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-REG11-REGULA-IV
+      bindings:
+        autoridade: b
+        acao: a
+    when:
+      op: fact
+      factRef: FACT-RC16-F-REG11-ACAO-ATRIBUICAO
+      bindings:
+        autoridade: b
+        acao: a
+links:
+  - relation: related-to
+    target: BR-RC16-R77

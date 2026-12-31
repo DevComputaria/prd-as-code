@@ -1,0 +1,20 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-REG11-ENCERRA
+  title: BCB determina encerramento do contrato de prestação de serviços de BaaS por decisão fundamentada
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: BCB determina encerramento do contrato de prestação de serviços de BaaS por decisão fundamentada
+  roles:
+    - name: autoridade
+      conceptRef: TERM-RC16-C-REG11-AUTORIDADE-BCB
+    - name: decisao
+      conceptRef: TERM-RC16-C-DETERMINACAO-BCB
+    - name: contrato
+      conceptRef: TERM-RC16-C-CONTRATO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-REG11-ENCERRA
+    revision: 8129ac2fece8fe04e83133f8525bfbf56719f734

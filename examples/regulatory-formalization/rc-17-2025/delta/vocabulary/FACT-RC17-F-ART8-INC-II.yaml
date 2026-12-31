@@ -1,0 +1,20 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-ART8-INC-II
+  title: A entidade utiliza na apresentação ao público termo que não deixa clara sua condição de contratada ou parceira da instituição autorizada.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: A entidade utiliza na apresentação ao público termo que não deixa clara sua condição de contratada ou parceira da instituição autorizada.
+  roles:
+    - name: entidade
+      conceptRef: TERM-RC17-C-ART8-ENTIDADE
+    - name: termo
+      conceptRef: TERM-RC17-C-TERMO
+    - name: instituicao
+      conceptRef: TERM-RC17-C-INST
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-ART8-INC-II
+    revision: 8129ac2fece8fe04e83133f8525bfbf56719f734
