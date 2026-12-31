@@ -5,6 +5,7 @@ import type { DecisionSpec } from '../domain/decisions.js';
 import { uniqueEdges } from '../domain/graph.js';
 import { inspectTypedRule, inspectTypedConflicts } from './sbvr-typed.js';
 import type { TypedConflict } from './sbvr-typed.js';
+import { inspectReviewRecord } from './review-record.js';
 interface ProcessSpec {
   nodes: { id: string; type: string; decisionRef?: string }[];
   flows: { id: string; from: string; to: string; label?: string; default?: boolean }[];
@@ -15,6 +16,7 @@ export function inspectSemantics(sources: SourceArtifact[], scenarios: Scenario[
   const seen = new Set<string>();
   const typedConflicts: TypedConflict[] = [];
   const externalIdentities = new Map<string,string>();
+  const reviewIdentities = new Map<string,string>();
   function issue(code: string, message: string, source?: SourceArtifact, severity: Diagnostic['severity'] = 'error') {
     diagnostics.push({ code, severity, message, file: source?.path, artifactId: source?.artifact.metadata.id });
   }
@@ -112,6 +114,7 @@ export function inspectSemantics(sources: SourceArtifact[], scenarios: Scenario[
       if (removed !== p.nodes.length) issue('PROCESS_CYCLE_UNSUPPORTED', 'process-basic/v1 supports acyclic models only.', s, 'unsupported');
       for (const scenario of p.scenarios ?? []) if (!scenarios.some(sc => sc.id === scenario)) issue('UNKNOWN_SCENARIO', `${scenario} does not exist.`, s); else edges.push({ from: scenario, to: id, relation: 'illustrates' });
     }
+    if (a.kind === 'ReviewRecord') inspectReviewRecord(s,byId,reviewIdentities,issue,reference);
     if (a.kind === 'Evidence') {
       reference(s, spec.subjectRef as string, 'evidence-for');
       const subject = byId.get(spec.subjectRef as string);

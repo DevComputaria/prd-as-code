@@ -1,0 +1,478 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$defs": {
+    "expression": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "factRef": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9]*-[A-Za-z0-9][A-Za-z0-9-]*$"
+            },
+            "bindings": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "factRef",
+            "bindings"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "not": {
+              "$ref": "#/$defs/expression"
+            }
+          },
+          "required": [
+            "not"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "all": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "all"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "any": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "any"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "implies": {
+              "type": "object",
+              "properties": {
+                "if": {
+                  "$ref": "#/$defs/expression"
+                },
+                "then": {
+                  "$ref": "#/$defs/expression"
+                }
+              },
+              "required": [
+                "if",
+                "then"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "implies"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "const": "prd.devcomputaria/v1alpha1"
+    },
+    "kind": {
+      "const": "ReviewRecord"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9]*-[A-Za-z0-9][A-Za-z0-9-]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "active",
+            "deprecated"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "spec": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "review-record/v1"
+        },
+        "reviewKind": {
+          "enum": [
+            "technical-recommendation",
+            "legal-draft-pending"
+          ]
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "repository": {
+              "type": "string",
+              "minLength": 1
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "recordId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "exportPath": {
+              "type": "string",
+              "minLength": 1
+            },
+            "exportSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "graphPath": {
+              "type": "string",
+              "minLength": 1
+            },
+            "graphSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "commentRepository": {
+              "type": "string",
+              "minLength": 1
+            },
+            "issue": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "commentId": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "commentUrl": {
+              "type": "string",
+              "minLength": 1
+            },
+            "account": {
+              "type": "object",
+              "properties": {
+                "login": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "login",
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "createdAt": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{3})?Z$"
+            },
+            "updatedAt": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{3})?Z$"
+            },
+            "bodySha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "receiptSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "receiptPath": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "repository",
+            "revision",
+            "recordId",
+            "exportPath",
+            "exportSha256",
+            "graphPath",
+            "graphSha256",
+            "commentRepository",
+            "issue",
+            "commentId",
+            "commentUrl",
+            "account",
+            "createdAt",
+            "updatedAt",
+            "bodySha256",
+            "receiptSha256",
+            "receiptPath"
+          ],
+          "additionalProperties": false
+        },
+        "sourceRevision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "projectionSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "submissionMode": {
+          "enum": [
+            "assistant-mediated-user-authorized",
+            "direct-declared"
+          ]
+        },
+        "reviewRole": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewAuthority": {
+          "type": "string",
+          "minLength": 1
+        },
+        "conflictOfInterest": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recommendation": {
+          "enum": [
+            "aprovar-recomendacao",
+            "requer-ajustes",
+            "requer-revisao",
+            "inconclusivo"
+          ]
+        },
+        "reviewNotes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "competence": {
+          "const": "not-verified"
+        },
+        "legalApproval": {
+          "const": "not-granted"
+        },
+        "operationalEvidence": {
+          "const": "not-collected"
+        },
+        "strictGate": {
+          "const": "blocked"
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ref": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9]*-[A-Za-z0-9][A-Za-z0-9-]*$"
+              },
+              "kind": {
+                "enum": [
+                  "OpenQuestion",
+                  "BusinessRule",
+                  "Requirement"
+                ]
+              },
+              "digest": {
+                "type": "string",
+                "pattern": "^sha256:[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "ref",
+              "kind",
+              "digest"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 3
+        },
+        "answers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "questionRef": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9]*-[A-Za-z0-9][A-Za-z0-9-]*$"
+              },
+              "disposition": {
+                "enum": [
+                  "recomendar",
+                  "solicitar-ajuste",
+                  "inconclusivo",
+                  "fora-escopo",
+                  "admitido",
+                  "vedado",
+                  "condicional"
+                ]
+              },
+              "alternative": {
+                "type": "string",
+                "minLength": 1
+              },
+              "interpretation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rationale": {
+                "type": "string",
+                "minLength": 1
+              },
+              "conditions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0
+              },
+              "references": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "evidenceRequirements": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0
+              },
+              "openPoints": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "id",
+              "questionRef",
+              "disposition",
+              "rationale",
+              "conditions",
+              "references",
+              "evidenceRequirements",
+              "openPoints"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "profile",
+        "reviewKind",
+        "source",
+        "sourceRevision",
+        "projectionSha256",
+        "submissionMode",
+        "reviewRole",
+        "reviewAuthority",
+        "conflictOfInterest",
+        "recommendation",
+        "reviewNotes",
+        "competence",
+        "legalApproval",
+        "operationalEvidence",
+        "strictGate",
+        "targets",
+        "answers"
+      ],
+      "additionalProperties": false
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "relation": {
+            "enum": [
+              "uses",
+              "depends-on",
+              "governed-by",
+              "performed-by",
+              "defines",
+              "satisfies",
+              "verifies",
+              "contains",
+              "related-to",
+              "realized-by",
+              "derived-from"
+            ]
+          },
+          "target": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9]*-[A-Za-z0-9][A-Za-z0-9-]*(#[A-Za-z0-9_-]+)?$"
+          }
+        },
+        "required": [
+          "relation",
+          "target"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "additionalProperties": false
+}

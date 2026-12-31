@@ -1,0 +1,97 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: ReviewRecord
+metadata:
+  id: REV-RC17-8262365187-9a66ca05aa3cd0e7790a761715e6170ae54df6fd10177be16a5a3e343822a825
+  title: RC17 art. 6 — recomendação técnica A/A
+  status: draft
+spec:
+  profile: review-record/v1
+  reviewKind: technical-recommendation
+  source:
+    repository: DevComputaria/LexFlow
+    revision: bd8e1705b36ccbce3bf8df4175c307e0b27b0a4d
+    recordId: github-comment-8262365187-sha256-9a66ca05aa3cd0e7790a761715e6170ae54df6fd10177be16a5a3e343822a825
+    exportPath: preview-ui/public/provenance/rc17-art6-reviews.json
+    exportSha256: d83c6b7be7034229d93670cc7832ef2c4af9677811ccbe5506648ee011d136e2
+    graphPath: preview-ui/public/provenance/rc17-art6-reviews.jsonld
+    graphSha256: 68a3aec245391d44eaca26f80c31d1178adaed746a56dd1df6666dada3118add
+    commentRepository: DevComputaria/LexFlow
+    issue: 12
+    commentId: 8262365187
+    commentUrl: https://github.com/DevComputaria/LexFlow/issues/12#issuecomment-8262365187
+    account:
+      login: marcialwushu
+      id: 16365313
+    createdAt: 2026-12-31T18:33:30Z
+    updatedAt: 2026-12-31T18:33:30Z
+    bodySha256: 9a66ca05aa3cd0e7790a761715e6170ae54df6fd10177be16a5a3e343822a825
+    receiptSha256: d292c2d716fa000305945a1d2d02c4d8b8bd681b679dbbdccb839482494bf338
+    receiptPath: reviews/rc17-art6/receipts/8262365187-9a66ca05aa3cd0e7790a761715e6170ae54df6fd10177be16a5a3e343822a825.json
+  sourceRevision: 7dd8865aee9092fd1c079938bb73460cb080291b
+  projectionSha256: 8891be88f7b51a4e08f151c87dc1c18c167892a17a3b5d4b58c4992accb0a7d8
+  submissionMode: assistant-mediated-user-authorized
+  reviewRole: engenharia
+  reviewAuthority: Engenharia/Arquitetura; recomendação técnica para detalhar requisitos e testes. Não constitui parecer jurídico nem validação de conformidade operacional.
+  conflictOfInterest: Nenhum conflito identificado (declaração do revisor).
+  recommendation: aprovar-recomendacao
+  reviewNotes: Aprovação da recomendação técnica para detalhamento de requisitos/testes, não aprovação jurídica. Ambas as questões permanecem bloqueantes até revisão independente e evidências aplicáveis; não promover artefatos nem liberar strict.
+  competence: not-verified
+  legalApproval: not-granted
+  operationalEvidence: not-collected
+  strictGate: blocked
+  targets:
+    - ref: Q-RC17-A03
+      kind: OpenQuestion
+      digest: sha256:29c8aebd5ed7147d41188ecbbf2b525cbf2ef684d0e5b2b48f5050fa6e5cab76
+    - ref: Q-RC17-A04
+      kind: OpenQuestion
+      digest: sha256:4f4d94359346d44b025509bacd1fc40a79fb9b305c1e31ffb26aeaec68ffcfee
+    - ref: BR-RC17-art-6-caput-base
+      kind: BusinessRule
+      digest: sha256:3038d699da98fc5ec7f8f3716ebf9c98297c6ece0c4541c75e65f105909e2402
+    - ref: BR-RC17-art-6-caput-email
+      kind: BusinessRule
+      digest: sha256:c63b53d77d4d61dee9f810e1b1a4f53dfad41afcfdffd1bcfecdefa272ed4b0f
+    - ref: BR-RC17-art-6-caput-link
+      kind: BusinessRule
+      digest: sha256:9f5898638c801f873a2df15960c10c65b6a092b1fa069b6754a294b15c4d3f1b
+    - ref: REQ-RC17-R12
+      kind: Requirement
+      digest: sha256:14aa854e6d64c70ae28bf370a79cfef3ba3b9f7cd17cc7866ca4bec64482a422
+    - ref: REQ-RC17-art-6-caput-email-CONSTRAINT
+      kind: Requirement
+      digest: sha256:ac73ceff857fe656d693e063f7ea5d4426370944edb495e6ff767a5473d29e1f
+    - ref: REQ-RC17-art-6-caput-link-CONSTRAINT
+      kind: Requirement
+      digest: sha256:331f9e27515ee21590b3589309463547f5cb80c6c09334d28e5f361b0f35173b
+  answers:
+    - id: Q-RC17-A03
+      questionRef: Q-RC17-A03
+      disposition: recomendar
+      alternative: A
+      interpretation: Exigir evidência de titularidade e administração do domínio da instituição.
+      rationale: Critério técnico proposto para fundamentar a verificação por evidência, sem inferir propriedade pela mera ausência de dados.
+      conditions:
+        - Terceiros, subdomínios e redirecionamentos devem ser examinados; exceções e aplicabilidade jurídica ainda pendentes.
+      references:
+        - RC 17/2025, art. 6º, caput; 2025/normativos_52767#art-6-caput
+        - https://github.com/DevComputaria/LexFlow/blob/68ef83008526d670380c155743282383bf5099f4/semantic/catalogs/rc17-sbvr.yaml
+      evidenceRequirements: []
+      openPoints:
+        - Validação Jurídico/Compliance do critério e hipóteses de terceiros/redirecionamento.
+        - Evidências operacionais de titularidade e administração não coletadas.
+    - id: Q-RC17-A04
+      questionRef: Q-RC17-A04
+      disposition: recomendar
+      alternative: A
+      interpretation: Inventariar canais e conteúdos por instituição, classificando físicos, digitais e híbridos.
+      rationale: Critério técnico proposto para identificar e delimitar o universo de canais e conteúdos a examinar.
+      conditions:
+        - Limites de aplicação e casos fronteiriços ainda pendentes de revisão Jurídico/Compliance.
+      references:
+        - RC 17/2025, art. 6º, caput; 2025/normativos_52767#art-6-caput
+        - https://github.com/DevComputaria/LexFlow/blob/68ef83008526d670380c155743282383bf5099f4/semantic/catalogs/rc17-sbvr.yaml
+      evidenceRequirements: []
+      openPoints:
+        - Revisão de escopo, classificação de canais híbridos e limites de aplicabilidade.
+        - Inventário real e evidências de execução não coletados.

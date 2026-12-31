@@ -2,7 +2,7 @@ export const API_VERSION = 'prd.devcomputaria/v1alpha1';
 export const PREFIX = {
   Actor: 'ACT', Journey: 'JRN', UseCase: 'UC', Term: 'TERM', BoundedContext: 'CTX',
   FactType: 'FACT', BusinessRule: 'BR', Requirement: 'REQ', Decision: 'DEC',
-  Process: 'PROC', Behavior: 'BEH', Evidence: 'EVD', OpenQuestion: 'Q',
+  Process: 'PROC', Behavior: 'BEH', Evidence: 'EVD', OpenQuestion: 'Q', ReviewRecord: 'REV',
 } as const;
 export type Kind = keyof typeof PREFIX;
 export interface Link { relation: string; target: string }

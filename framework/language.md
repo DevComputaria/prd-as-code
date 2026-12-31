@@ -52,3 +52,12 @@ SHA-256 identifica conteúdo, não identidade de autor. Digests do legado perman
 6. Evidências: pin de conteúdo e metadados declarados, sem autenticação do produtor.
 
 Provar equivalência SBVR/DMN ou inferir processos por exemplos não faz parte da implementação. Dados ausentes não são tratados automaticamente como falso.
+
+## Registro de revisão
+
+`ReviewRecord` (`review-record/v1`, prefixo REV) preserva submissões de
+revisão e vínculos por ID/kind/digest a perguntas, regras e requisitos.
+Identidade de conta e papel declarado não autenticam competência.
+Este perfil não promove artefatos, não resolve questões bloqueantes
+e permanece incompatível com strict enquanto pendente. Veja
+[review-record](profiles/review-record.md).

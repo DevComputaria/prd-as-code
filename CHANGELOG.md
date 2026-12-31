@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- REG-10 / PRD: kind nativo ReviewRecord e perfil pendente
+  review-record/v1, identidade de submissão, hashes, versão e vínculos
+  por digest de pergunta/regra/requisito; rejeita falsa promoção,
+  duplicidade, origem/escopo incorreto e alvo obsoleto. Importador
+  LexFlow fixado materializa overlay aditivo RC17 com 2 registros
+  reais, 8 alvos cada, mantendo produto histórico, questões,
+  casos e gate strict bloqueado. Snapshot somente leitura, referência
+  PROV-O, verificação externa e offline; documentação e mutações.
+
 - REG-07: gate executável de projeção regulatória e relatório JSON com
   âncora do lock, inventário/hash de todos os artefatos, cobertura,
   condições/exceções, tempo, revisão, resultados executados do motor
