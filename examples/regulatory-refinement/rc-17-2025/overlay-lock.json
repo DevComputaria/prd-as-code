@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "regulatory-refinement-overlay/v1",
+  "resolution": 17,
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "c9698f6bf740ad1c40be73cf776f67396bdbc9dd",
+    "lockPath": "semantic/reg12/revision-lock.json",
+    "lockSha256": "c80c245327d96671e7a58ce89358f057f1157ae3cb3a68474fbcaea19d6329f5"
+  },
+  "sourceResolution": {
+    "resolution": 17,
+    "baselineCommit": "8129ac2fece8fe04e83133f8525bfbf56719f734",
+    "baselinePath": "semantic/catalogs/reg11/rc17-sbvr.yaml",
+    "baselineSha256": "908f5a9ab8dafb58895e64c17a33ecd4128f191ec5d886a9755d5a1df3644d46",
+    "baselineLockPath": "semantic/reg11/revision-lock.json",
+    "baselineLockSha256": "ce7776a9ffc1d566c524cae711764260daf6c46b8355af72f8af54ff5c5bb180",
+    "deltaPath": "semantic/reg12/rc17-delta.yaml",
+    "deltaSha256": "7f20d309d3fd4601fd53c42b8fc667bb04aaf6c504811ab267967fb23fb6d9f7",
+    "auditPath": "semantic/reg12/rc17-review.json",
+    "auditSha256": "97d991a05246e91e6a26c3333fd11b71e57ff21c69a2ccaf4c231cac33e13e16",
+    "catalogPath": "semantic/catalogs/reg12/rc17-sbvr.yaml",
+    "catalogSha256": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d",
+    "reviewed": 33,
+    "dispositions": {
+      "improve-partial": 2,
+      "retain-partial": 31
+    },
+    "limitationCategories": {
+      "composition": 8,
+      "evidence": 31,
+      "exception": 8,
+      "external-norm": 2,
+      "human-interpretation": 24,
+      "profile-expressivity": 3,
+      "scope": 23,
+      "technical-detail": 3,
+      "temporal": 12
+    },
+    "chapters": {
+      "II": {
+        "improve-partial": 1,
+        "retain-partial": 2
+      },
+      "III": {
+        "improve-partial": 1,
+        "retain-partial": 11
+      },
+      "IV": {
+        "retain-partial": 2
+      },
+      "V": {
+        "retain-partial": 15
+      },
+      "VII": {
+        "retain-partial": 1
+      }
+    },
+    "changes": [
+      {
+        "candidateId": "RC17-art-3-caput-base",
+        "before": "partial",
+        "after": "partial"
+      },
+      {
+        "candidateId": "RC17-art-5-caput-base",
+        "before": "partial",
+        "after": "partial"
+      }
+    ],
+    "counts": {
+      "clauses": 47,
+      "legacyRules": 36,
+      "candidates": 35,
+      "typedFormulations": 35,
+      "structuredDraft": 2,
+      "partial": 33,
+      "reviewRequired": 0,
+      "ambiguities": 13,
+      "temporalRecords": 22
+    },
+    "reviewStatus": "pending",
+    "promotion": "blocked"
+  },
+  "baseOverlaySha256": "6e7bbd087c30e64cd4ddc9568fc783e11c0824b9743605a9ade1e3a4b3100f14",
+  "baseProjectionSha256": "8891be88f7b51a4e08f151c87dc1c18c167892a17a3b5d4b58c4992accb0a7d8",
+  "reviewStatus": "pending",
+  "artifacts": 229,
+  "typedRules": 35,
+  "typedFormulas": 35,
+  "reviewed": 33,
+  "questions": 13,
+  "modelCases": 10,
+  "reviewRecords": 0,
+  "strict": "blocked",
+  "operationalEvidence": "not-collected",
+  "changes": [
+    {
+      "id": "BR-RC17-art-3-caput-base",
+      "path": "product/rules/BR-RC17-art-3-caput-base.yaml",
+      "oldDigest": "sha256:7e7cf1ad43cc5a84b944232fa09c967785a8a37b2ef7c56228e343b9a71ef526",
+      "newDigest": "sha256:c9e672ad819b2c3c2095a8f895ea0864dbe1a2294e49ceaa45502291bd5e374e",
+      "sha256": "42cc6fc5bf555bd3604779af938db92455d4b71bfcf41896d98b6050f9acfbb0"
+    },
+    {
+      "id": "BR-RC17-art-5-caput-base",
+      "path": "product/rules/BR-RC17-art-5-caput-base.yaml",
+      "oldDigest": "sha256:46e0969f780579f4faf987c332cb142e95beebdbea0ecfaf30cf46517b5da2e5",
+      "newDigest": "sha256:42350b9c2ffc6b1e2c6fb57fe15ce2fa989d76d6866d12ec90a9d5f27895e421",
+      "sha256": "940c5de86f4474fbc6c0507d858e775d57d89354f60cb36917b8c6679c66e86d"
+    },
+    {
+      "id": "FACT-RC17-F-SEM-AUSENCIA-AUTORIZACAO-ESPECIFICA-COMPROVADA",
+      "path": "product/vocabulary/FACT-RC17-F-SEM-AUSENCIA-AUTORIZACAO-ESPECIFICA-COMPROVADA.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:a52e84cb5881f9d0400b3c4934900096f01551e5d07fdeb9414208021742760e",
+      "sha256": "a4b2f0f3ca6ac84cf161cc8b018ebde00f4a6b3e0aeef66039ef033786ef4df5"
+    }
+  ]
+}

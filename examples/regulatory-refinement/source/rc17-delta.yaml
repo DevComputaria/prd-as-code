@@ -1,0 +1,81 @@
+concepts: {}
+factTypes:
+  F-SEM-AUSENCIA-AUTORIZACAO-ESPECIFICA-COMPROVADA:
+    reading: Está comprovado por evidência adequada que a instituição não possui autorização de funcionamento específica para
+      a atividade ou tipo institucional em exame; ausência de informação não constitui comprovação.
+    roles:
+      instituicao: C-INST
+      objeto: C-OBJETO
+formulations:
+  RC17-art-3-caput-base:
+    quantifiers:
+    - kind: forall
+      variable: i
+      concept: C-INST
+    - kind: forall
+      variable: t
+      concept: C-TERMO
+    - kind: forall
+      variable: o
+      concept: C-OBJETO
+    assertion:
+      op: fact
+      fact: F-NOMENCLATURA-TERMO
+      bindings:
+        instituicao: i
+        termo: t
+    when:
+      op: all
+      operands:
+      - op: fact
+        fact: F-SUGERE-OBJETO
+        bindings:
+          termo: t
+          objeto: o
+      - op: fact
+        fact: F-SEM-AUSENCIA-AUTORIZACAO-ESPECIFICA-COMPROVADA
+        bindings:
+          instituicao: i
+          objeto: o
+    completeness: partial
+    limitations:
+    - A ausência de autorização específica é premissa fática comprovada, não inferida de registro faltante. Não se define
+      método de semelhança fonética/morfológica nem composição das exceções §§1–2.
+    - 'Ambiguidades pendentes: RC17-A-02.'
+    - 'Exceções a revisar no catálogo: art-3-par-1, art-3-par-2.'
+  RC17-art-5-caput-base:
+    quantifiers:
+    - kind: forall
+      variable: i
+      concept: C-INST
+    - kind: forall
+      variable: t
+      concept: C-TERMO
+    - kind: forall
+      variable: o
+      concept: C-OBJETO
+    assertion:
+      op: fact
+      fact: F-APRESENTA-TERMO
+      bindings:
+        instituicao: i
+        termo: t
+    when:
+      op: all
+      operands:
+      - op: fact
+        fact: F-SUGERE-OBJETO
+        bindings:
+          termo: t
+          objeto: o
+      - op: fact
+        fact: F-SEM-AUSENCIA-AUTORIZACAO-ESPECIFICA-COMPROVADA
+        bindings:
+          instituicao: i
+          objeto: o
+    completeness: partial
+    limitations:
+    - A ausência de autorização específica é premissa fática comprovada. A sugestão na apresentação, o escopo de canais e
+      as exceções §§1–3 continuam sem classificação ou composição automática.
+    - 'Ambiguidades pendentes: RC17-A-04, RC17-A-12.'
+    - 'Exceções a revisar no catálogo: art-5-par-1, art-5-par-2, art-5-par-3.'

@@ -1,0 +1,54 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-8-par-2-inc-III-base
+  title: RC16-art-8-par-2-inc-III-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "contrato BaaS: prever responsabilidades esclarecimentos ao cliente sobre serviços, portabilidade e cessão"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Composição explícita das cláusulas filhas; cada condição de conteúdo mantém o seu alcance, incluindo referências externas. A presença e redação não comprovam execução nem conformidade material.
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: contract-inclusion
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-8-par-2-inc-III-base
+    revision: c9698f6bf740ad1c40be73cf776f67396bdbc9dd
+    sourceLocator: 2025/normativos_52766#art-8-par-2-inc-III
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 940290db3e23067cad5a3e5ee129b8904fc2886f92fadfdbdd6cd8cb9c3f93c0
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: x
+        conceptRef: TERM-RC16-C-CONTRATO
+    assertion:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-CLAUSULA-INFO-SERVICO
+          bindings:
+            contrato: x
+        - op: fact
+          factRef: FACT-RC16-F-CLAUSULA-INFO-PORTABILIDADE
+          bindings:
+            contrato: x
+        - op: fact
+          factRef: FACT-RC16-F-CLAUSULA-INFO-CESSAO
+          bindings:
+            contrato: x
+links:
+  - relation: related-to
+    target: BR-RC16-R42

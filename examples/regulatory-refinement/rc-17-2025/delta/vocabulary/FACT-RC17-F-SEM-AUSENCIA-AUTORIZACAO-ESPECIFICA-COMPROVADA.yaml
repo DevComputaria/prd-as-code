@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-SEM-AUSENCIA-AUTORIZACAO-ESPECIFICA-COMPROVADA
+  title: Está comprovado por evidência adequada que a instituição não possui autorização de funcionamento específica para a atividade ou tipo institucional em exame; ausência de informação não constitui comprovação.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: Está comprovado por evidência adequada que a instituição não possui autorização de funcionamento específica para a atividade ou tipo institucional em exame; ausência de informação não constitui comprovação.
+  roles:
+    - name: instituicao
+      conceptRef: TERM-RC17-C-INST
+    - name: objeto
+      conceptRef: TERM-RC17-C-OBJETO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-SEM-AUSENCIA-AUTORIZACAO-ESPECIFICA-COMPROVADA
+    revision: c9698f6bf740ad1c40be73cf776f67396bdbc9dd
