@@ -1,0 +1,20 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-REG12-CONTRATO-ART4PAR6
+  title: contrato entre instituição do art. 1º e pessoa jurídica compreende o serviço financeiro ou de pagamento ofertado
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: contrato entre instituição do art. 1º e pessoa jurídica compreende o serviço financeiro ou de pagamento ofertado
+  roles:
+    - name: contrato
+      conceptRef: TERM-RC16-C-REG12-CONTRATO-SERVICO
+    - name: instituicao
+      conceptRef: TERM-RC16-C-INSTITUICAO
+    - name: servico
+      conceptRef: TERM-RC16-C-SERVICO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-REG12-CONTRATO-ART4PAR6
+    revision: c9698f6bf740ad1c40be73cf776f67396bdbc9dd

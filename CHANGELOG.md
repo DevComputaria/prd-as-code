@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- REG-12: revisão aditiva sobre REG-11, auditadas 159 formulações parciais,
+  7 regras revisadas com condições e composição explícitas, 1 Term e
+  7 FactType novos, 15 YAML nativos. Pins de fonte, locks e testes de
+  integridade, materialização cumulativa sem alterar bases históricas;
+  29 questões, 30 casos históricos e alvos dos dois ReviewRecord
+  preservados. Nenhuma promoção ou evidência operacional.
+
 - REG-11 / PRD: overlay regulatório aditivo das duas resoluções, fixado
   no merge LexFlow REG-11, com delta e auditoria originais, 25 fórmulas
   parciais, 3 limitações explícitas, 4 termos e 27 tipos de fato novos.

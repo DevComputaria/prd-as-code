@@ -1,0 +1,744 @@
+[
+  {
+    "candidateId": "RC17-art-2-caput-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "A expressão clara referência ao objeto da autorização exige evidência e juízo de clareza; a fórmula preserva o vínculo nome/objeto sem definir métrica.",
+    "sourceFragmentIds": [
+      "art-2-caput"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "evidence"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "A clareza e a correspondência com o objeto da autorização exigem interpretação; não define medida ou algoritmo.",
+      "Ambiguidades pendentes: RC17-A-01."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-3-caput-base",
+    "statusBefore": "partial",
+    "disposition": "improve-partial",
+    "reason": "A vedação exige sugestão de atividade/tipo sem autorização específica; negar fato não comprovado é inseguro em modelo aberto. Substituir negação por fato positivo de inexistência comprovada, sem decidir semelhança nem exceções.",
+    "sourceFragmentIds": [
+      "art-3-caput",
+      "art-3-par-1",
+      "art-3-par-2",
+      "art-3-par-1-inc-I",
+      "art-3-par-1-inc-II"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "exception",
+      "evidence"
+    ],
+    "resolvedLimitations": [
+      "A condição antes usava negação de fato de autorização; substituída por fato positivo de ausência comprovada, distinguindo informação desconhecida."
+    ],
+    "remainingLimitations": [
+      "A ausência de autorização específica é premissa fática comprovada, não inferida de registro faltante. Não se define método de semelhança fonética/morfológica nem composição das exceções §§1–2.",
+      "Ambiguidades pendentes: RC17-A-02.",
+      "Exceções a revisar no catálogo: art-3-par-1, art-3-par-2."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-3-par-1-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "A filiação e o uso do nome não bastam: os incisos I e II e art. 2 condicionam a faculdade. Composição e prova de clareza não decididas; manter recorte.",
+    "sourceFragmentIds": [
+      "art-3-par-1",
+      "art-3-caput",
+      "art-3-par-1-inc-I",
+      "art-3-par-1-inc-II",
+      "art-2-caput"
+    ],
+    "limitationCategories": [
+      "composition",
+      "human-interpretation",
+      "evidence"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Recorte da filiação e da conduta apenas. Os incisos I e II e o art. 2º condicionam a permissão: não resolvidos neste modelo nem dispensados.",
+      "Ambiguidades pendentes: RC17-A-10.",
+      "Referências condicionantes conservadas no catálogo: art-3-par-1-inc-I, art-3-par-1-inc-II."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-4-caput-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "O tipo objeto da autorização e a divulgação são distintos; o reconhecimento claro pelo cliente e a cobertura de canais permanecem sem critérios verificáveis.",
+    "sourceFragmentIds": [
+      "art-4-caput",
+      "art-1-par-unico-inc-III"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "scope",
+      "evidence"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "A clareza e a cobertura dos canais não foram operacionalizadas.",
+      "Ambiguidades pendentes: RC17-A-01, RC17-A-04."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-5-caput-base",
+    "statusBefore": "partial",
+    "disposition": "improve-partial",
+    "reason": "Termo sugestivo e ausência de autorização específica são condições; substituir negação de fato por ausência explicitamente comprovada. Exceções §§1–3 continuam separadas e interpretação de sugestão/canal pendente.",
+    "sourceFragmentIds": [
+      "art-5-caput",
+      "art-5-par-1",
+      "art-5-par-2",
+      "art-5-par-3"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "scope",
+      "exception",
+      "evidence"
+    ],
+    "resolvedLimitations": [
+      "A condição antes usava negação de fato de autorização; substituída por fato positivo de ausência comprovada, distinguindo informação desconhecida."
+    ],
+    "remainingLimitations": [
+      "A ausência de autorização específica é premissa fática comprovada. A sugestão na apresentação, o escopo de canais e as exceções §§1–3 continuam sem classificação ou composição automática.",
+      "Ambiguidades pendentes: RC17-A-04, RC17-A-12.",
+      "Exceções a revisar no catálogo: art-5-par-1, art-5-par-2, art-5-par-3."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-5-par-1-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Permissão refere-se à apresentação por integrante, com referência a instituição autorizada do conglomerado. Não infere autorização nem identifica canais ou termo sugestivo automaticamente.",
+    "sourceFragmentIds": [
+      "art-5-par-1",
+      "art-5-caput"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "scope",
+      "evidence"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Recorte da referência à instituição autorizada integrante; sem critérios de identificação de termos sugestivos ou dos canais.",
+      "Ambiguidades pendentes: RC17-A-04, RC17-A-12."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-5-par-2-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "O agente é o conglomerado, não a instituição integrante. A identificação da nomenclatura ou termo e a filiação ainda exigem evidência e avaliação de escopo.",
+    "sourceFragmentIds": [
+      "art-5-par-2",
+      "art-5-caput"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "scope",
+      "evidence"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Não equipara a apresentação do conglomerado à de instituição integrante; escopo da apresentação e prova de identidade pendentes.",
+      "Ambiguidades pendentes: RC17-A-04, RC17-A-12."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-5-par-3-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "A faculdade específica de apresentação do sistema cooperativo está separada do uso na nomenclatura previsto no art. 3 §2. Prova de sistema e escopo permanecem.",
+    "sourceFragmentIds": [
+      "art-5-par-3",
+      "art-5-caput",
+      "art-3-par-2"
+    ],
+    "limitationCategories": [
+      "scope",
+      "human-interpretation",
+      "evidence"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Não estende automaticamente a permissão da nomenclatura à apresentação; faculdades separadas, com âmbito e evidências ainda dependentes de revisão.",
+      "Ambiguidades pendentes: RC17-A-04, RC17-A-12."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-6-caput-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Art. 6 abrange e-mails e hiperlinks na apresentação e comunicações eletrônicas. Manter fórmula e digest REG10: propriedade, redirecionamentos, inventário completo e ausência de domínio não resolvidos.",
+    "sourceFragmentIds": [
+      "art-6-caput",
+      "art-1-par-unico-inc-III"
+    ],
+    "limitationCategories": [
+      "scope",
+      "human-interpretation",
+      "evidence",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Recorte de domínio associado aos itens observados; decomposições e-mail/link mantêm escopos independentes. Quantificação de item único não pressupõe que ambos os tipos ocorram. Não resolve propriedade, redirecionamentos ou cobertura da comunicação.",
+      "Ambiguidades pendentes: RC17-A-03, RC17-A-04."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-6-caput-email",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Decomposição e-mail mantém a obrigação do caput somente para itens observados. Ausência de domínio ou de prova de propriedade não é aprovação; digest REG10 preservado.",
+    "sourceFragmentIds": [
+      "art-6-caput",
+      "art-1-par-unico-inc-III"
+    ],
+    "limitationCategories": [
+      "scope",
+      "human-interpretation",
+      "evidence",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Somente e-mails observados no escopo e com domínio associado; ausência de domínio ou prova de propriedade permanece pendente.",
+      "Ambiguidades pendentes: RC17-A-03, RC17-A-04."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-6-caput-link",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Decomposição hiperlink preserva o domínio observado sem presumir titularidade por redirecionamento ou encurtamento. Digest REG10 preservado.",
+    "sourceFragmentIds": [
+      "art-6-caput",
+      "art-1-par-unico-inc-III"
+    ],
+    "limitationCategories": [
+      "scope",
+      "human-interpretation",
+      "evidence",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Somente hiperlinks observados no escopo e com domínio associado; redirecionamentos e encurtadores não são aceitos nem rejeitados automaticamente.",
+      "Ambiguidades pendentes: RC17-A-03, RC17-A-04."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-7-caput-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Caput rege três classes distintas de informação, e parágrafo único amplia a apresentação via parceiros. Composição contextual, clareza e rastreio de canais não integralmente representados, manter partial.",
+    "sourceFragmentIds": [
+      "art-7-caput",
+      "art-7-inc-I",
+      "art-7-inc-II",
+      "art-7-inc-III",
+      "art-7-par-unico"
+    ],
+    "limitationCategories": [
+      "composition",
+      "scope",
+      "human-interpretation",
+      "evidence"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Informações enumeradas nos incisos; condicionadas à autorização ou filiação. Cada classe tem recorte próprio nos incisos sem pressupor existência das quatro classes. Não determina a cobertura dos canais nem a clareza, nem modela integralmente a extensão por correspondentes/parcerias do parágrafo único."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-7-inc-I-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "A atividade específica autorizada deve constar claramente, inclusive na apresentação de terceiros. A relação tipada não prova autorização ou presença em todos os canais abrangidos.",
+    "sourceFragmentIds": [
+      "art-7-inc-I",
+      "art-7-caput",
+      "art-7-par-unico"
+    ],
+    "limitationCategories": [
+      "scope",
+      "human-interpretation",
+      "evidence"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Herda a exigência de clareza e a extensão a correspondentes/parcerias no parágrafo único; cobertura não comprovada.",
+      "Ambiguidades pendentes: RC17-A-01, RC17-A-04."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-7-inc-II-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Serviços autorizados enumerados devem ser divulgados; a formulação não prova classe/autorizações nem clareza e cobertura de parceiros.",
+    "sourceFragmentIds": [
+      "art-7-inc-II",
+      "art-7-caput",
+      "art-7-par-unico"
+    ],
+    "limitationCategories": [
+      "scope",
+      "human-interpretation",
+      "evidence"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Herda clareza e extensão a correspondentes/parcerias; autorização e classe de serviço são fatos verificados, não inferidos.",
+      "Ambiguidades pendentes: RC17-A-01, RC17-A-04."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-7-inc-III-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "A filiação quando aplicável é premissa, não cumprimento inferido por ausência de dado. Mantém revisão de clareza, cobertura e aplicação ao parceiro.",
+    "sourceFragmentIds": [
+      "art-7-inc-III",
+      "art-7-caput",
+      "art-7-par-unico"
+    ],
+    "limitationCategories": [
+      "scope",
+      "human-interpretation",
+      "evidence"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Filiação efetiva é condição de aplicabilidade; não presume ambas as formas de filiação. A formulação não toma ausência de prova de filiação como não aplicabilidade, nem resolve clareza ou extensão a parceiros.",
+      "Ambiguidades pendentes: RC17-A-01, RC17-A-04."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-8-caput-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Os incisos I e II são evidências separadas e A-11 não resolvida. A avaliação humana de composição e exceções comprovadas do §2 continua condição; não deduzir vedação ou permissão por omissão.",
+    "sourceFragmentIds": [
+      "art-8-caput",
+      "art-8-inc-I",
+      "art-8-inc-II",
+      "art-8-par-2-inc-I",
+      "art-8-par-2-inc-II",
+      "art-8-par-2"
+    ],
+    "limitationCategories": [
+      "composition",
+      "human-interpretation",
+      "exception",
+      "external-norm",
+      "evidence",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "A-11: os predicados F-ART8-INC-I e F-ART8-INC-II registram evidências separadas; não se introduz all/any para sua composição. F-ART8-INCISOS-ENQUADRAMENTO é entrada de revisão humana documentada, não resultado inferido pelo modelo nem substituto da interpretação pendente.",
+      "Sem avaliação válida do vínculo e dos dois incisos não há decisão automática. A ausência de prova de sujeição à autorização, de evidência dos incisos ou de evidência de exceção não autoriza concluir a vedação, nem sua não incidência.",
+      "As hipóteses do § 2º são preservadas como exceções separadas, somente quando comprovadas; o modelo não decide enquadramento à legislação do inciso I nem classifica atividades acessórias/operacionais do inciso II (A-05/A-06).",
+      "A modalidade prohibition é herdada do candidato; a asserção positiva representa a conduta objeto da vedação, não uma permissão ou ordem de contratação. Art. 8º § 1º e seu prazo são tratados separadamente.",
+      "Formulação parcial de incidência condicionada à avaliação; não aprovada, não executável como decisão de conformidade, não resolve A-11 e não modifica o gate de promoção pendente."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-8-par-1-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Adequação de vínculos anteriores remete ao caput; incidência e exceções são dependências, e prazo de um ano é documental, não decidível por esta fórmula.",
+    "sourceFragmentIds": [
+      "art-8-par-1",
+      "art-8-caput",
+      "art-8-inc-I",
+      "art-8-inc-II",
+      "art-8-par-2-inc-I",
+      "art-8-par-2-inc-II",
+      "art-14-caput"
+    ],
+    "limitationCategories": [
+      "composition",
+      "exception",
+      "temporal",
+      "evidence",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "A incidência e as medidas de adequação dependem do caput (A-11) e das exceções do §2; nenhuma conjunção/disjunção dos incisos foi assumida. Prazo consta em restrição temporal documental."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-9-caput-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Avaliar aderência é obrigação própria, mas candidato composto e cláusulas subsequentes não permitem tratar toda a avaliação como prova lógica de conformidade.",
+    "sourceFragmentIds": [
+      "art-9-caput",
+      "art-9-par-1"
+    ],
+    "limitationCategories": [
+      "composition",
+      "evidence",
+      "profile-expressivity"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Recorte da obrigação de avaliar; cláusulas dependentes e decomposições tratadas separadamente. ",
+      "Expressa a obrigação de realizar avaliação, não uma afirmação de aderência nem um algoritmo de compliance."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-9-par-1-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Obrigação de plano em desacordo herda exceções por situação específica. Predicado desacordo é institucional, não individualizado por lacuna; anexar dispensa institucional poderia ocultar outras lacunas. Preservar como partial.",
+    "sourceFragmentIds": [
+      "art-9-par-1",
+      "art-9-caput",
+      "art-9-par-4-inc-I",
+      "art-9-par-4-inc-II",
+      "art-9-par-4",
+      "art-8-par-1"
+    ],
+    "limitationCategories": [
+      "exception",
+      "scope",
+      "evidence",
+      "profile-expressivity"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Exige determinação do desacordo, preserva as exceções §4 sem compor a dispensa de elaboração do plano.",
+      "Exceções a revisar no catálogo: art-9-par-4-inc-I, art-9-par-4-inc-II."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-9-par-2-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "O caput contextualiza conteúdo e apresentação, mas fórmula atual só representa inciso I. Inciso II tem atos e prazo próprios; agrupamento de escopo incompleto.",
+    "sourceFragmentIds": [
+      "art-9-par-2",
+      "art-9-caput",
+      "art-9-par-2-inc-I",
+      "art-9-par-2-inc-II",
+      "art-9-par-3"
+    ],
+    "limitationCategories": [
+      "composition",
+      "temporal",
+      "human-interpretation"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Recorte de conteúdo do plano do inciso I; obrigação de elaboração e apresentação no inciso II está em formulações próprias. Nenhuma métrica de complexidade."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-9-par-2-inc-I-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Procedimentos, etapas e prazo são conteúdo mínimo; testemunhas existenciais não garantem suficiência nem a justificativa da complexidade. Limite temporal do §3 registrado separadamente.",
+    "sourceFragmentIds": [
+      "art-9-par-2-inc-I",
+      "art-9-caput",
+      "art-9-par-2",
+      "art-9-par-3"
+    ],
+    "limitationCategories": [
+      "profile-expressivity",
+      "human-interpretation",
+      "temporal",
+      "evidence"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Não quantifica complexidade ou comprova suficiência do procedimento, etapa ou prazo. Prazo máximo do §3 é restrição temporal distinta.",
+      "Ambiguidades pendentes: RC17-A-07."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-9-par-2-inc-I-steps",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Etapas são recorte parcial e a complexidade condiciona seleção e suficiência. Não há métrica normativa ou garantia de completude da lista.",
+    "sourceFragmentIds": [
+      "art-9-par-2-inc-I",
+      "art-9-caput",
+      "art-9-par-2"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "evidence",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Recorte de etapas; não substitui o conteúdo mínimo completo.",
+      "Ambiguidades pendentes: RC17-A-07."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-9-par-2-inc-I-procedures",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Procedimentos são recorte parcial; pertinência à complexidade e cobertura mínima precisam de revisão.",
+    "sourceFragmentIds": [
+      "art-9-par-2-inc-I",
+      "art-9-caput",
+      "art-9-par-2"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "evidence",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Recorte de procedimentos; não substitui o conteúdo mínimo completo.",
+      "Ambiguidades pendentes: RC17-A-07."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-9-par-2-inc-I-duration",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Prazo justificado segundo complexidade e máximo do §3 são dimensões distintas. Não fica determinado termo inicial nem suficiência da justificativa.",
+    "sourceFragmentIds": [
+      "art-9-par-2-inc-I",
+      "art-9-caput",
+      "art-9-par-2",
+      "art-9-par-3"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "temporal",
+      "evidence"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Recorte de prazo baseado em complexidade; limite máximo indicado separadamente, sem contagem de prazo jurídico.",
+      "Ambiguidades pendentes: RC17-A-07."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-9-par-2-inc-II-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Elaborar e apresentar ao BCB são dois atos no mesmo prazo de 120 dias. Incidência depende do plano do §1 e exceções por situação §4; predicado institucional não distingue lacunas.",
+    "sourceFragmentIds": [
+      "art-9-par-2-inc-II",
+      "art-9-caput",
+      "art-9-par-2",
+      "art-9-par-1",
+      "art-9-par-4-inc-I",
+      "art-9-par-4-inc-II",
+      "art-14-caput"
+    ],
+    "limitationCategories": [
+      "exception",
+      "scope",
+      "temporal",
+      "composition",
+      "evidence"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Recorte de elaboração e apresentação do plano do §1; aplicabilidade e exceções do §4 não resolvidas. Prazo de 120 dias consta separado, sem cálculo de data final.",
+      "Ambiguidades pendentes: RC17-A-13."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-9-par-2-inc-II-prepare",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Elaboração e apresentação são atos separados; elaboração não prova entrega. Mesmo prazo, aplicabilidade do plano e exceções não resolvidas.",
+    "sourceFragmentIds": [
+      "art-9-par-2-inc-II",
+      "art-9-caput",
+      "art-9-par-2",
+      "art-9-par-1",
+      "art-9-par-4-inc-I",
+      "art-9-par-4-inc-II",
+      "art-14-caput"
+    ],
+    "limitationCategories": [
+      "exception",
+      "scope",
+      "temporal",
+      "evidence"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Recorte de elaboração; aplicabilidade e exceções do §4 não resolvidas. Não confundir com apresentação.",
+      "Ambiguidades pendentes: RC17-A-13."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-9-par-2-inc-II-submit",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Apresentação ao BCB demanda evidência própria de envio e prazo; não se presume entrega nem incidência do plano, preservando as exceções.",
+    "sourceFragmentIds": [
+      "art-9-par-2-inc-II",
+      "art-9-caput",
+      "art-9-par-2",
+      "art-9-par-1",
+      "art-9-par-4-inc-I",
+      "art-9-par-4-inc-II",
+      "art-14-caput"
+    ],
+    "limitationCategories": [
+      "exception",
+      "scope",
+      "temporal",
+      "evidence"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Recorte de apresentação; aplicabilidade e exceções do §4 não resolvidas. Elaboração não demonstra apresentação.",
+      "Ambiguidades pendentes: RC17-A-13."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-9-par-3-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Um ano limita o prazo do plano, não o prazo de apresentação em 120 dias. Origem não fixa termo inicial; sem cálculo ou contagem normativa.",
+    "sourceFragmentIds": [
+      "art-9-par-3",
+      "art-9-caput",
+      "art-9-par-2-inc-I",
+      "art-9-par-2-inc-II"
+    ],
+    "limitationCategories": [
+      "temporal",
+      "evidence"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Limite expresso de um ano para o prazo previsto no plano, distinto do prazo de 120 dias de apresentação; sem fixar termo inicial não expresso.",
+      "Ambiguidades pendentes: RC17-A-13."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-9-par-5-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "As duas hipóteses de comunicação são ligadas por ou; a norma remete à forma específica e não resolve coexistência com art. 10 II.",
+    "sourceFragmentIds": [
+      "art-9-par-5",
+      "art-9-caput",
+      "art-9-par-4-inc-I",
+      "art-10-inc-II",
+      "art-14-caput"
+    ],
+    "limitationCategories": [
+      "external-norm",
+      "temporal",
+      "human-interpretation",
+      "evidence"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Alternativas expressas por ou; regulamentação específica e coexistência com comunicação do art. 10 II dependem de revisão.",
+      "Ambiguidades pendentes: RC17-A-08, RC17-A-13."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-10-caput-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "A alteração exclusiva herda dois deveres com marcos diferentes. A composição de atos não é prova dos prazos ou efetivação.",
+    "sourceFragmentIds": [
+      "art-10-caput",
+      "art-10-inc-I",
+      "art-10-inc-II",
+      "art-14-caput"
+    ],
+    "limitationCategories": [
+      "composition",
+      "temporal",
+      "evidence",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Contexto da alteração exclusiva, com dois deveres e prazos de marcos distintos nos incisos. Não calcula os prazos."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-10-inc-I-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Efetivação em um ano da vigência só sob alteração exclusiva; prazo de comunicação posterior é distinto. Falta evento real e contagem autorizada.",
+    "sourceFragmentIds": [
+      "art-10-inc-I",
+      "art-10-caput",
+      "art-10-inc-II",
+      "art-14-caput"
+    ],
+    "limitationCategories": [
+      "temporal",
+      "evidence",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Não supõe data de efetivação nem termo final; comunicação do inciso II tem marco posterior distinto.",
+      "Ambiguidades pendentes: RC17-A-13.",
+      "Referências condicionantes conservadas no catálogo: art-10-inc-II."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-10-inc-II-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Comunicação em 90 dias da efetivação não usa vigência como marco nem se satisfaz pela comunicação inicial. Dados de eventos e contagem pendentes.",
+    "sourceFragmentIds": [
+      "art-10-inc-II",
+      "art-10-caput",
+      "art-10-inc-I",
+      "art-9-par-5"
+    ],
+    "limitationCategories": [
+      "temporal",
+      "evidence",
+      "human-interpretation"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Marco de 90 dias é a efetivação, não a vigência; não considera comunicação inicial do art. 9 §5 como prova desta.",
+      "Ambiguidades pendentes: RC17-A-08, RC17-A-13."
+    ]
+  },
+  {
+    "candidateId": "RC17-art-12-caput-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Faculdade do regulador limita-se às normas e medidas necessárias à execução. A necessidade e delimitação concreta ainda não estabelecidas; não predizer atos futuros.",
+    "sourceFragmentIds": [
+      "art-12-caput"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Registra faculdade de baixar norma ou adotar medida necessária do BCB, sem exigir ação conjunta; não prediz normas futuras nem permite medidas de outra natureza. Necessidade e delimitação permanecem sujeitas à revisão."
+    ]
+  }
+]

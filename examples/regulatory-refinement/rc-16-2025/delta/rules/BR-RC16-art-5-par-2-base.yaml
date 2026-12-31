@@ -1,0 +1,65 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-5-par-2-base
+  title: RC16-art-5-par-2-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "conselho de administração ou diretoria: aprovar políticas, estratégias e estruturas"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Existência ou inexistência comprovada do conselho são predicados distintos; ausência de evidência não escolhe a diretoria. Não há garantia de cobertura ou exclusividade no modelo de fatos nem de aprovação material.
+      - As duas implicações de escolha condicional não demonstram a ocorrência da aprovação.
+    questionRefs: []
+  applicability:
+    conditionText: diretoria quando inexistir conselho
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-5-par-2-base
+    revision: c9698f6bf740ad1c40be73cf776f67396bdbc9dd
+    sourceLocator: 2025/normativos_52766#art-5-par-2
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: ac3c4454e2724632460593ad5e5292779a75dd84371d6dd06b8139c96e09297e
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: x
+        conceptRef: TERM-RC16-C-INSTITUICAO
+    assertion:
+      op: all
+      operands:
+        - op: implies
+          antecedent:
+            op: fact
+            factRef: FACT-RC16-F-REG12-CONSELHO-EXISTE
+            bindings:
+              instituicao: x
+          consequent:
+            op: fact
+            factRef: FACT-RC16-F-REG12-CONSELHO-APROVA
+            bindings:
+              instituicao: x
+        - op: implies
+          antecedent:
+            op: fact
+            factRef: FACT-RC16-F-REG12-CONSELHO-INEXISTENTE
+            bindings:
+              instituicao: x
+          consequent:
+            op: fact
+            factRef: FACT-RC16-F-REG12-DIRETORIA-APROVA
+            bindings:
+              instituicao: x
+links:
+  - relation: related-to
+    target: BR-RC16-R24

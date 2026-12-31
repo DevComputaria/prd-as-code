@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "regulatory-refinement-overlay/v1",
+  "resolution": 16,
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "c9698f6bf740ad1c40be73cf776f67396bdbc9dd",
+    "lockPath": "semantic/reg12/revision-lock.json",
+    "lockSha256": "c80c245327d96671e7a58ce89358f057f1157ae3cb3a68474fbcaea19d6329f5"
+  },
+  "sourceResolution": {
+    "resolution": 16,
+    "baselineCommit": "8129ac2fece8fe04e83133f8525bfbf56719f734",
+    "baselinePath": "semantic/catalogs/reg11/rc16-sbvr.yaml",
+    "baselineSha256": "e9b36f64e8340bff103d83d31f5fcad48cb8f726504d562afada8363c8a00d6a",
+    "baselineLockPath": "semantic/reg11/revision-lock.json",
+    "baselineLockSha256": "ce7776a9ffc1d566c524cae711764260daf6c46b8355af72f8af54ff5c5bb180",
+    "deltaPath": "semantic/reg12/rc16-delta.yaml",
+    "deltaSha256": "10c953783eace7d24e5c9f1d2fbf888ecc6dd92553877d2df4b0129b562787ee",
+    "auditPath": "semantic/reg12/rc16-review.json",
+    "auditSha256": "c6b34fb3610a4e210b95ca42c7d5d762ae2bc1148084daf4ddde26442aebadd4",
+    "catalogPath": "semantic/catalogs/reg12/rc16-sbvr.yaml",
+    "catalogSha256": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+    "reviewed": 126,
+    "dispositions": {
+      "improve-partial": 5,
+      "retain-partial": 121
+    },
+    "limitationCategories": {
+      "composition": 42,
+      "evidence": 67,
+      "exception": 6,
+      "external-norm": 43,
+      "human-interpretation": 77,
+      "profile-expressivity": 52,
+      "scope": 119,
+      "technical-detail": 35,
+      "temporal": 30,
+      "vocabulary": 8
+    },
+    "chapters": {
+      "III": {
+        "improve-partial": 1,
+        "retain-partial": 6
+      },
+      "IV": {
+        "improve-partial": 4,
+        "retain-partial": 58
+      },
+      "V": {
+        "retain-partial": 15
+      },
+      "VI": {
+        "retain-partial": 7
+      },
+      "VII": {
+        "retain-partial": 13
+      },
+      "VIII": {
+        "retain-partial": 22
+      }
+    },
+    "changes": [
+      {
+        "candidateId": "RC16-art-4-par-6-inc-III-base",
+        "before": "partial",
+        "after": "partial"
+      },
+      {
+        "candidateId": "RC16-art-5-par-2-base",
+        "before": "partial",
+        "after": "partial"
+      },
+      {
+        "candidateId": "RC16-art-8-inc-V-base",
+        "before": "partial",
+        "after": "partial"
+      },
+      {
+        "candidateId": "RC16-art-8-par-2-inc-III-base",
+        "before": "partial",
+        "after": "partial"
+      },
+      {
+        "candidateId": "RC16-art-8-par-2-inc-V-base",
+        "before": "partial",
+        "after": "partial"
+      }
+    ],
+    "counts": {
+      "clauses": 173,
+      "legacyRules": 81,
+      "candidates": 165,
+      "typedFormulations": 162,
+      "structuredDraft": 36,
+      "partial": 126,
+      "reviewRequired": 3,
+      "ambiguities": 16,
+      "temporalRecords": 10
+    },
+    "reviewStatus": "pending",
+    "promotion": "blocked"
+  },
+  "baseOverlaySha256": "ee21e2e4fb3c6e20d006839224a926c3341359d55120d0ce861312502d7c6479",
+  "baseProjectionSha256": "61cc2970e906ee298f895487d3cbfbeb4e2a45def34bff80fef278504c5f33f3",
+  "reviewStatus": "pending",
+  "artifacts": 621,
+  "typedRules": 165,
+  "typedFormulas": 162,
+  "reviewed": 126,
+  "questions": 16,
+  "modelCases": 20,
+  "reviewRecords": 0,
+  "strict": "blocked",
+  "operationalEvidence": "not-collected",
+  "changes": [
+    {
+      "id": "BR-RC16-art-4-par-6-inc-III-base",
+      "path": "product/rules/BR-RC16-art-4-par-6-inc-III-base.yaml",
+      "oldDigest": "sha256:ffa6b7c260305bd616e0cd95d6349a023567fa5854cfb254333b27f5b11bce46",
+      "newDigest": "sha256:b17f824bfca45ec38a876eca38fc53002a748ab46fba1c8f998074950c0318ab",
+      "sha256": "47ed89d81516009be4db1934c06ebe3d2202c1d85fd1aae18b1c1bb3fd0cb939"
+    },
+    {
+      "id": "BR-RC16-art-5-par-2-base",
+      "path": "product/rules/BR-RC16-art-5-par-2-base.yaml",
+      "oldDigest": "sha256:b542ce7dd7c215d99546c8904b4a193fe606cbd1c9f7a3710ff24c7ad8e2914a",
+      "newDigest": "sha256:9b8951347672d3528bc4841f848789ecc5dc3db107896071d34e8546a252d829",
+      "sha256": "7a9ee5b64784a01ff79761e5055afc181804e2dd7ed91471d86f14bcef01c6fe"
+    },
+    {
+      "id": "BR-RC16-art-8-inc-V-base",
+      "path": "product/rules/BR-RC16-art-8-inc-V-base.yaml",
+      "oldDigest": "sha256:fdeaf96e880cf34671a185fa4c734034f20addf6b272d25f0b78a207a98d6cb9",
+      "newDigest": "sha256:18b554bb92a3b4faa6dc59243e900059cc4d25ec142cec5b24c14fdd7e02cd98",
+      "sha256": "06963dc8ac4e494581f283634bd183ec6c8715b5bf333d005b5fd734b42c746c"
+    },
+    {
+      "id": "BR-RC16-art-8-par-2-inc-III-base",
+      "path": "product/rules/BR-RC16-art-8-par-2-inc-III-base.yaml",
+      "oldDigest": "sha256:1d9f78d58f30b7a6fdd603ffddf53d451c032c09e0337d536711ce1cae9e20bc",
+      "newDigest": "sha256:e22dfac855e12ee20f52c21799f55e35f03052a892bad2c257fe0c18dc8851ff",
+      "sha256": "95a65499bd85a1c7629b7d0e7e728c255bcc4a34a900e7fc1caa8d764e767dd1"
+    },
+    {
+      "id": "BR-RC16-art-8-par-2-inc-V-base",
+      "path": "product/rules/BR-RC16-art-8-par-2-inc-V-base.yaml",
+      "oldDigest": "sha256:2802e39de24d314543bea47e7689956ffbd90e362fa3504c5531067541e3bdfc",
+      "newDigest": "sha256:241a1d5c3d71e168b3d22403b6a59bc3afedbdef3c92ef3709938da98a3c79cc",
+      "sha256": "0e42dd0730f4ef88c91634e27e2f78764282d09bfec844f46341acfb58869d96"
+    },
+    {
+      "id": "FACT-RC16-F-REG12-CONSELHO-APROVA",
+      "path": "product/vocabulary/FACT-RC16-F-REG12-CONSELHO-APROVA.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:19d3df0be2f0c5d3f1563b6bd9c08d9cd9614bb4eba01099de23e870ae6a832f",
+      "sha256": "0befe47abddf8244e803f5c2c73fef4c36dd188080c3feb812d7931036c15730"
+    },
+    {
+      "id": "FACT-RC16-F-REG12-CONSELHO-EXISTE",
+      "path": "product/vocabulary/FACT-RC16-F-REG12-CONSELHO-EXISTE.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:78e31c1f2563bed8432008d9b7069b29c828db98da0118746ec07606091030ae",
+      "sha256": "9767fd047eb28b8e64accd3269ed5b15fbbaa3ca9f55f47a07089423aaab605e"
+    },
+    {
+      "id": "FACT-RC16-F-REG12-CONSELHO-INEXISTENTE",
+      "path": "product/vocabulary/FACT-RC16-F-REG12-CONSELHO-INEXISTENTE.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:8ec722f35c996198ee3525c11bbc4c6af4b84c6f12ea3fbc941e59557ea3ee07",
+      "sha256": "dc725b2f318e4950bb9dfd7580912d60e17603d9163c8fb4292617a9f4f05f66"
+    },
+    {
+      "id": "FACT-RC16-F-REG12-CONTRATO-ART4PAR6",
+      "path": "product/vocabulary/FACT-RC16-F-REG12-CONTRATO-ART4PAR6.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:b951c91acd40292e05f9988a9b8ed12ccc2affaeb40c9f39cafef02b2dab1e1d",
+      "sha256": "d65f9eb1f0f5e660423e08decdbc9b150003e50c3e06404b10bc89401b062876"
+    },
+    {
+      "id": "FACT-RC16-F-REG12-DIRETORIA-APROVA",
+      "path": "product/vocabulary/FACT-RC16-F-REG12-DIRETORIA-APROVA.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:2812a5077c32d7f8bfc4d452cdf35f952ddef1c93786448084d7e1c10e774a34",
+      "sha256": "8d4660b3157d25a78444c10ac0c87020e66a82999bb9eac2602c034b6c36fc3f"
+    },
+    {
+      "id": "FACT-RC16-F-REG12-SERVICO-FORA-ART4",
+      "path": "product/vocabulary/FACT-RC16-F-REG12-SERVICO-FORA-ART4.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:2ad266042206ce4b4a6a120c5ed68f75cf4aa54f8c83474d14fa5e702b912409",
+      "sha256": "861bc190b6e35f16813be8aee3b4067e11bb8f5a48f1339d288e2f3cf6d83a78"
+    },
+    {
+      "id": "TERM-RC16-C-REG12-CONTRATO-SERVICO",
+      "path": "product/vocabulary/TERM-RC16-C-REG12-CONTRATO-SERVICO.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:45b661a882b23cd90b3ec2f997c6675c3a7fb1ae68f5c7c55f013fd0fc8a3687",
+      "sha256": "65afa4a03827f6c185039d21f5d083c93cc9c1a7be8ca9ffb563b52470f09edd"
+    }
+  ]
+}

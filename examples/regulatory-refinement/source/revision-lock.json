@@ -1,0 +1,174 @@
+{
+  "schemaVersion": "lexflow-partial-review/v1",
+  "revision": "reg12",
+  "scope": "technical review of draft semantic subset; no legal approval or automatic compliance",
+  "resolutions": [
+    {
+      "resolution": 16,
+      "baselineCommit": "8129ac2fece8fe04e83133f8525bfbf56719f734",
+      "baselinePath": "semantic/catalogs/reg11/rc16-sbvr.yaml",
+      "baselineSha256": "e9b36f64e8340bff103d83d31f5fcad48cb8f726504d562afada8363c8a00d6a",
+      "baselineLockPath": "semantic/reg11/revision-lock.json",
+      "baselineLockSha256": "ce7776a9ffc1d566c524cae711764260daf6c46b8355af72f8af54ff5c5bb180",
+      "deltaPath": "semantic/reg12/rc16-delta.yaml",
+      "deltaSha256": "10c953783eace7d24e5c9f1d2fbf888ecc6dd92553877d2df4b0129b562787ee",
+      "auditPath": "semantic/reg12/rc16-review.json",
+      "auditSha256": "c6b34fb3610a4e210b95ca42c7d5d762ae2bc1148084daf4ddde26442aebadd4",
+      "catalogPath": "semantic/catalogs/reg12/rc16-sbvr.yaml",
+      "catalogSha256": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "reviewed": 126,
+      "dispositions": {
+        "improve-partial": 5,
+        "retain-partial": 121
+      },
+      "limitationCategories": {
+        "composition": 42,
+        "evidence": 67,
+        "exception": 6,
+        "external-norm": 43,
+        "human-interpretation": 77,
+        "profile-expressivity": 52,
+        "scope": 119,
+        "technical-detail": 35,
+        "temporal": 30,
+        "vocabulary": 8
+      },
+      "chapters": {
+        "III": {
+          "improve-partial": 1,
+          "retain-partial": 6
+        },
+        "IV": {
+          "improve-partial": 4,
+          "retain-partial": 58
+        },
+        "V": {
+          "retain-partial": 15
+        },
+        "VI": {
+          "retain-partial": 7
+        },
+        "VII": {
+          "retain-partial": 13
+        },
+        "VIII": {
+          "retain-partial": 22
+        }
+      },
+      "changes": [
+        {
+          "candidateId": "RC16-art-4-par-6-inc-III-base",
+          "before": "partial",
+          "after": "partial"
+        },
+        {
+          "candidateId": "RC16-art-5-par-2-base",
+          "before": "partial",
+          "after": "partial"
+        },
+        {
+          "candidateId": "RC16-art-8-inc-V-base",
+          "before": "partial",
+          "after": "partial"
+        },
+        {
+          "candidateId": "RC16-art-8-par-2-inc-III-base",
+          "before": "partial",
+          "after": "partial"
+        },
+        {
+          "candidateId": "RC16-art-8-par-2-inc-V-base",
+          "before": "partial",
+          "after": "partial"
+        }
+      ],
+      "counts": {
+        "clauses": 173,
+        "legacyRules": 81,
+        "candidates": 165,
+        "typedFormulations": 162,
+        "structuredDraft": 36,
+        "partial": 126,
+        "reviewRequired": 3,
+        "ambiguities": 16,
+        "temporalRecords": 10
+      },
+      "reviewStatus": "pending",
+      "promotion": "blocked"
+    },
+    {
+      "resolution": 17,
+      "baselineCommit": "8129ac2fece8fe04e83133f8525bfbf56719f734",
+      "baselinePath": "semantic/catalogs/reg11/rc17-sbvr.yaml",
+      "baselineSha256": "908f5a9ab8dafb58895e64c17a33ecd4128f191ec5d886a9755d5a1df3644d46",
+      "baselineLockPath": "semantic/reg11/revision-lock.json",
+      "baselineLockSha256": "ce7776a9ffc1d566c524cae711764260daf6c46b8355af72f8af54ff5c5bb180",
+      "deltaPath": "semantic/reg12/rc17-delta.yaml",
+      "deltaSha256": "7f20d309d3fd4601fd53c42b8fc667bb04aaf6c504811ab267967fb23fb6d9f7",
+      "auditPath": "semantic/reg12/rc17-review.json",
+      "auditSha256": "97d991a05246e91e6a26c3333fd11b71e57ff21c69a2ccaf4c231cac33e13e16",
+      "catalogPath": "semantic/catalogs/reg12/rc17-sbvr.yaml",
+      "catalogSha256": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d",
+      "reviewed": 33,
+      "dispositions": {
+        "improve-partial": 2,
+        "retain-partial": 31
+      },
+      "limitationCategories": {
+        "composition": 8,
+        "evidence": 31,
+        "exception": 8,
+        "external-norm": 2,
+        "human-interpretation": 24,
+        "profile-expressivity": 3,
+        "scope": 23,
+        "technical-detail": 3,
+        "temporal": 12
+      },
+      "chapters": {
+        "II": {
+          "improve-partial": 1,
+          "retain-partial": 2
+        },
+        "III": {
+          "improve-partial": 1,
+          "retain-partial": 11
+        },
+        "IV": {
+          "retain-partial": 2
+        },
+        "V": {
+          "retain-partial": 15
+        },
+        "VII": {
+          "retain-partial": 1
+        }
+      },
+      "changes": [
+        {
+          "candidateId": "RC17-art-3-caput-base",
+          "before": "partial",
+          "after": "partial"
+        },
+        {
+          "candidateId": "RC17-art-5-caput-base",
+          "before": "partial",
+          "after": "partial"
+        }
+      ],
+      "counts": {
+        "clauses": 47,
+        "legacyRules": 36,
+        "candidates": 35,
+        "typedFormulations": 35,
+        "structuredDraft": 2,
+        "partial": 33,
+        "reviewRequired": 0,
+        "ambiguities": 13,
+        "temporalRecords": 22
+      },
+      "reviewStatus": "pending",
+      "promotion": "blocked"
+    }
+  ]
+}

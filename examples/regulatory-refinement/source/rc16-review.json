@@ -1,0 +1,2750 @@
+[
+  {
+    "candidateId": "RC16-art-4-caput-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-4-caput: contrato BaaS — restringir — escopo a um ou mais serviços enumerados. Sem resolver RC16-A-02 por inferência. Manter parcial: A classificação de serviços inovadores e atos complementares é externa ao modelo; não se presume que a lista esteja congelada.",
+    "sourceFragmentIds": [
+      "art-4-caput",
+      "art-4-inc-I",
+      "art-4-inc-II",
+      "art-4-inc-III",
+      "art-4-inc-IV",
+      "art-4-inc-V",
+      "art-4-par-1",
+      "art-4-par-2",
+      "art-4-par-3",
+      "art-4-par-4",
+      "art-4-par-5",
+      "art-4-par-6"
+    ],
+    "limitationCategories": [
+      "composition",
+      "human-interpretation",
+      "scope",
+      "vocabulary"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "A classificação de serviços inovadores e atos complementares é externa ao modelo; não se presume que a lista esteja congelada.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-02.",
+      "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-4-par-1-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-4-par-1: prestadora — restringir — condições de prestação dos serviços. Manter parcial: Agrega as condições tipadas de autorização/segmento/regulação e canal eletrônico integrado dos incisos; não resolve as normas externas nem pressupõe existência dos serviços. Quantificação compartilhada é aproximação estrutural.",
+    "sourceFragmentIds": [
+      "art-4-par-1",
+      "art-4-caput",
+      "art-4-par-1-inc-I",
+      "art-4-par-1-inc-II"
+    ],
+    "limitationCategories": [
+      "composition",
+      "evidence",
+      "external-norm",
+      "profile-expressivity",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Agrega as condições tipadas de autorização/segmento/regulação e canal eletrônico integrado dos incisos; não resolve as normas externas nem pressupõe existência dos serviços. Quantificação compartilhada é aproximação estrutural."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-4-par-1-inc-I-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-4-par-1-inc-I: prestadora — restringir — prestação às instituições do art. 1. Manter parcial: As normas de segmento e autorizações precisam de resolução e evidência independentes.",
+    "sourceFragmentIds": [
+      "art-4-par-1-inc-I",
+      "art-4-caput",
+      "art-4-par-1",
+      "art-4-par-1-inc-I-al-a",
+      "art-4-par-1-inc-I-al-b",
+      "art-4-par-1-inc-I-al-c"
+    ],
+    "limitationCategories": [
+      "composition",
+      "evidence",
+      "external-norm",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "As normas de segmento e autorizações precisam de resolução e evidência independentes.",
+      "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-4-par-1-inc-I-al-c-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-4-par-1-inc-I-al-c: prestadora — observar — legislação e regulamentação aplicáveis. Manter parcial: É uma referência normativa externa; obrigações concretas das demais normas não foram traduzidas.",
+    "sourceFragmentIds": [
+      "art-4-par-1-inc-I-al-c",
+      "art-4-caput",
+      "art-4-par-1",
+      "art-4-par-1-inc-I"
+    ],
+    "limitationCategories": [
+      "external-norm",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "É uma referência normativa externa; obrigações concretas das demais normas não foram traduzidas."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-4-par-1-inc-II-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-4-par-1-inc-II: prestadora e tomadora — utilizar — canal eletrônico integrado. Condição textual preservada: procedimentos contratuais e regulação vigente. Manter parcial: Não define arquitetura técnica única nem resolve toda a regulação aplicável ao canal.",
+    "sourceFragmentIds": [
+      "art-4-par-1-inc-II",
+      "art-4-caput",
+      "art-4-par-1"
+    ],
+    "limitationCategories": [
+      "external-norm",
+      "scope",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Não define arquitetura técnica única nem resolve toda a regulação aplicável ao canal."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-4-par-3-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-4-par-3: prestadora — observar — compatibilidade com normas do arranjo e serviço de pagamento. Condição textual preservada: serviços do inciso II. Sem resolver RC16-A-03 por inferência. Manter parcial: A compatibilidade exige resolver as normas do arranjo e do serviço; nenhum teste universal é definido.",
+    "sourceFragmentIds": [
+      "art-4-par-3",
+      "art-4-caput"
+    ],
+    "limitationCategories": [
+      "external-norm",
+      "human-interpretation",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "A compatibilidade exige resolver as normas do arranjo e do serviço; nenhum teste universal é definido.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-03."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-4-par-6-inc-III-base",
+    "statusBefore": "partial",
+    "disposition": "improve-partial",
+    "reason": "O caput do §6º delimita o contrato celebrado com pessoa jurídica; esse contexto e a classificação afirmativa de serviço fora do rol passam à guarda.",
+    "sourceFragmentIds": [
+      "art-4-par-6-inc-III",
+      "art-4-caput",
+      "art-4-par-6",
+      "art-4-par-6-inc-I",
+      "art-4-par-6-inc-II"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "human-interpretation",
+      "profile-expressivity",
+      "scope",
+      "vocabulary"
+    ],
+    "resolvedLimitations": [
+      "Aplicabilidade do §6º antes não tinha predicado explícito de contrato; exclusão deixou de aparecer como mera negação de serviço no rol."
+    ],
+    "remainingLimitations": [
+      "O escopo do contrato entre instituição e pessoa jurídica e a classificação afirmativa de serviço fora do rol precisam ser demonstrados; não basta ausência de cadastro. A assertiva de oferta permanece recorte proposicional, sem testar legalidade de novas categorias.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-02."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-5-caput-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-5-caput: instituicao — assegurar — regras e critérios de BaaS nas políticas, estratégias e estruturas de risco. Manter parcial: Não demonstra efetividade do gerenciamento de riscos.",
+    "sourceFragmentIds": [
+      "art-5-caput",
+      "art-5-par-1",
+      "art-5-par-2"
+    ],
+    "limitationCategories": [
+      "composition",
+      "evidence",
+      "scope",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Não demonstra efetividade do gerenciamento de riscos.",
+      "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-5-par-1-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-5-par-1: prestadora e tomadora — aplicar — obrigações do caput a ambas. Condição textual preservada: ambas autorizadas pelo BCB. Manter parcial: Dever do caput aplicado às duas partes quando autorizadas; não demonstra efetividade das políticas ou autorização real.",
+    "sourceFragmentIds": [
+      "art-5-par-1",
+      "art-5-caput"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "scope",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Dever do caput aplicado às duas partes quando autorizadas; não demonstra efetividade das políticas ou autorização real."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-5-par-2-base",
+    "statusBefore": "partial",
+    "disposition": "improve-partial",
+    "reason": "A alçada do conselho e a da diretoria na sua inexistência passam a ser ramos condicionados, sem transformar a alternativa em escolha livre.",
+    "sourceFragmentIds": [
+      "art-5-par-2",
+      "art-5-caput"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "profile-expressivity",
+      "scope"
+    ],
+    "resolvedLimitations": [
+      "Condição de inexistência de conselho antes estava somente na leitura e metadado; agora possui predicado de aplicabilidade próprio."
+    ],
+    "remainingLimitations": [
+      "Existência ou inexistência comprovada do conselho são predicados distintos; ausência de evidência não escolhe a diretoria. Não há garantia de cobertura ou exclusividade no modelo de fatos nem de aprovação material.",
+      "As duas implicações de escolha condicional não demonstram a ocorrência da aprovação."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-6-caput-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-6-caput: instituicao — vedar formalização — contratos nas hipóteses dos incisos. Manter parcial: Veda formalização nas hipóteses enumeradas; exceções permanecem dentro de cada ramo, sem liberar contratação automaticamente. Negação de exceção exige demonstração, não ausência de dados; alcance da composição e nomenclatura pendentes.",
+    "sourceFragmentIds": [
+      "art-6-caput",
+      "art-6-inc-I",
+      "art-6-inc-II",
+      "art-6-inc-III",
+      "art-6-inc-IV",
+      "art-6-inc-V",
+      "art-6-inc-VI",
+      "art-6-par-unico"
+    ],
+    "limitationCategories": [
+      "composition",
+      "evidence",
+      "exception",
+      "scope",
+      "technical-detail",
+      "vocabulary"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Veda formalização nas hipóteses enumeradas; exceções permanecem dentro de cada ramo, sem liberar contratação automaticamente. Negação de exceção exige demonstração, não ausência de dados; alcance da composição e nomenclatura pendentes."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-6-inc-I-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-6-inc-I: instituicao — formalizar contrato — tomadora atuar em nome da prestadora como correspondente. Sem resolver RC16-A-04 por inferência. Manter parcial: A caracterização de atuação em nome da prestadora é matéria da regulamentação de correspondentes.",
+    "sourceFragmentIds": [
+      "art-6-inc-I",
+      "art-6-caput"
+    ],
+    "limitationCategories": [
+      "external-norm",
+      "human-interpretation",
+      "scope",
+      "vocabulary"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "A caracterização de atuação em nome da prestadora é matéria da regulamentação de correspondentes.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-04."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-6-inc-II-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-6-inc-II: instituicao — formalizar contrato — tomadora com contrato vigente de depósitos à vista e pagamentos em outra prestadora. Exceção preservada: art-6-par-unico. Manter parcial: Art. 6º, parágrafo único, é exceção cumulativa e restrita aos incisos II a V; não autoriza automaticamente a contratação. Vigência, escopo e conglomerado exigem comprovação. O texto explicita a categoria do contrato vigente com outra prestadora; a composição do escopo da nova proposta não recebe condição adicional sem revisão.",
+    "sourceFragmentIds": [
+      "art-6-inc-II",
+      "art-6-caput",
+      "art-6-par-unico"
+    ],
+    "limitationCategories": [
+      "composition",
+      "evidence",
+      "exception",
+      "external-norm",
+      "human-interpretation",
+      "scope",
+      "temporal"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Art. 6º, parágrafo único, é exceção cumulativa e restrita aos incisos II a V; não autoriza automaticamente a contratação. Vigência, escopo e conglomerado exigem comprovação. O texto explicita a categoria do contrato vigente com outra prestadora; a composição do escopo da nova proposta não recebe condição adicional sem revisão."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-6-inc-III-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-6-inc-III: instituicao — formalizar contrato — tomadora com contrato vigente de poupança e pagamentos em outra prestadora. Exceção preservada: art-6-par-unico. Manter parcial: Art. 6º, parágrafo único, é exceção cumulativa e restrita aos incisos II a V; não autoriza automaticamente a contratação. Vigência, escopo e conglomerado exigem comprovação. O texto explicita a categoria do contrato vigente com outra prestadora; a composição do escopo da nova proposta não recebe condição adicional sem revisão.",
+    "sourceFragmentIds": [
+      "art-6-inc-III",
+      "art-6-caput",
+      "art-6-par-unico"
+    ],
+    "limitationCategories": [
+      "composition",
+      "evidence",
+      "exception",
+      "external-norm",
+      "human-interpretation",
+      "scope",
+      "temporal"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Art. 6º, parágrafo único, é exceção cumulativa e restrita aos incisos II a V; não autoriza automaticamente a contratação. Vigência, escopo e conglomerado exigem comprovação. O texto explicita a categoria do contrato vigente com outra prestadora; a composição do escopo da nova proposta não recebe condição adicional sem revisão."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-6-inc-IV-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-6-inc-IV: instituicao — formalizar contrato — tomadora com contrato vigente de contas pré-pagas e pagamentos em outra prestadora. Exceção preservada: art-6-par-unico. Manter parcial: Art. 6º, parágrafo único, é exceção cumulativa e restrita aos incisos II a V; não autoriza automaticamente a contratação. Vigência, escopo e conglomerado exigem comprovação. O texto explicita a categoria do contrato vigente com outra prestadora; a composição do escopo da nova proposta não recebe condição adicional sem revisão.",
+    "sourceFragmentIds": [
+      "art-6-inc-IV",
+      "art-6-caput",
+      "art-6-par-unico"
+    ],
+    "limitationCategories": [
+      "composition",
+      "evidence",
+      "exception",
+      "external-norm",
+      "human-interpretation",
+      "scope",
+      "temporal"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Art. 6º, parágrafo único, é exceção cumulativa e restrita aos incisos II a V; não autoriza automaticamente a contratação. Vigência, escopo e conglomerado exigem comprovação. O texto explicita a categoria do contrato vigente com outra prestadora; a composição do escopo da nova proposta não recebe condição adicional sem revisão."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-6-inc-V-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-6-inc-V: instituicao — formalizar contrato — tomadora com contrato vigente de contas pós-pagas e pagamentos em outra prestadora. Exceção preservada: art-6-par-unico. Manter parcial: Art. 6º, parágrafo único, é exceção cumulativa e restrita aos incisos II a V; não autoriza automaticamente a contratação. Vigência, escopo e conglomerado exigem comprovação. O texto explicita a categoria do contrato vigente com outra prestadora; a composição do escopo da nova proposta não recebe condição adicional sem revisão.",
+    "sourceFragmentIds": [
+      "art-6-inc-V",
+      "art-6-caput",
+      "art-6-par-unico"
+    ],
+    "limitationCategories": [
+      "composition",
+      "evidence",
+      "exception",
+      "external-norm",
+      "human-interpretation",
+      "scope",
+      "temporal"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Art. 6º, parágrafo único, é exceção cumulativa e restrita aos incisos II a V; não autoriza automaticamente a contratação. Vigência, escopo e conglomerado exigem comprovação. O texto explicita a categoria do contrato vigente com outra prestadora; a composição do escopo da nova proposta não recebe condição adicional sem revisão."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-6-inc-VI-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-6-inc-VI: instituicao — formalizar contrato — tomadora com termos característicos SFN/SPB ou similares. Condição textual preservada: exceto tomadora autorizada e regulamentação específica. Exceção preservada: art-6-inc-VI. Sem resolver RC16-A-05 por inferência. Manter parcial: Não define termos característicos nem limiar de similaridade; a exceção depende cumulativamente de autorização e da regulamentação específica.",
+    "sourceFragmentIds": [
+      "art-6-inc-VI",
+      "art-6-caput"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "exception",
+      "external-norm",
+      "human-interpretation",
+      "scope",
+      "vocabulary"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Não define termos característicos nem limiar de similaridade; a exceção depende cumulativamente de autorização e da regulamentação específica.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-05."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-7-caput-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-7-caput: prestadora — implementar — procedimentos mínimos. Condição textual preservada: antes da contratação e durante prestação. Manter parcial: As dimensões mínimas são detalhadas nos incisos; a ordem temporal depende de evidência.",
+    "sourceFragmentIds": [
+      "art-7-caput",
+      "art-7-inc-I",
+      "art-7-inc-II",
+      "art-7-par-1",
+      "art-7-par-2",
+      "art-7-par-3",
+      "art-7-par-4",
+      "art-7-par-5"
+    ],
+    "limitationCategories": [
+      "composition",
+      "evidence",
+      "profile-expressivity",
+      "scope",
+      "temporal"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "As dimensões mínimas são detalhadas nos incisos; a ordem temporal depende de evidência.",
+      "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.",
+      "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: antes da contratação e durante prestação."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-7-inc-I-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-7-inc-I: prestadora — adotar — governança e gestão de riscos compatíveis com exposições. Sem resolver RC16-A-11 por inferência. Manter parcial: Não fixa critérios ou limiares de compatibilidade.",
+    "sourceFragmentIds": [
+      "art-7-inc-I",
+      "art-7-caput"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Não fixa critérios ou limiares de compatibilidade.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-11."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-7-inc-II-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-7-inc-II: prestadora — verificar — capacidade da tomadora nas dimensões enumeradas. Sem resolver RC16-A-06 por inferência. Manter parcial: As oito dimensões são predicados de verificação de capacidade da mesma avaliação, respeitando condições de certificação exigida e relatório existente; profundidade e suficiência continuam RC16-A-06.",
+    "sourceFragmentIds": [
+      "art-7-inc-II",
+      "art-7-caput",
+      "art-7-inc-II-al-a",
+      "art-7-inc-II-al-b",
+      "art-7-inc-II-al-c",
+      "art-7-inc-II-al-d",
+      "art-7-inc-II-al-e",
+      "art-7-inc-II-al-f",
+      "art-7-inc-II-al-g",
+      "art-7-inc-II-al-h"
+    ],
+    "limitationCategories": [
+      "composition",
+      "human-interpretation",
+      "profile-expressivity",
+      "scope",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "As oito dimensões são predicados de verificação de capacidade da mesma avaliação, respeitando condições de certificação exigida e relatório existente; profundidade e suficiência continuam RC16-A-06."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-7-inc-II-al-a-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-7-inc-II-al-a: prestadora — verificar capacidade — conformidade contratual com legislação e regulação. Sem resolver RC16-A-06 por inferência. Manter parcial: Profundidade, evidência e suficiência da verificação são critérios externos e pendentes; não presume que a capacidade foi demonstrada.",
+    "sourceFragmentIds": [
+      "art-7-inc-II-al-a",
+      "art-7-caput",
+      "art-7-inc-II"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "human-interpretation",
+      "scope",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Profundidade, evidência e suficiência da verificação são critérios externos e pendentes; não presume que a capacidade foi demonstrada.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-06."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-7-inc-II-al-b-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-7-inc-II-al-b: prestadora — verificar capacidade — acesso a informações sobre efetividade da transferência de dados. Sem resolver RC16-A-06 por inferência. Manter parcial: Profundidade, evidência e suficiência da verificação são critérios externos e pendentes; não presume que a capacidade foi demonstrada.",
+    "sourceFragmentIds": [
+      "art-7-inc-II-al-b",
+      "art-7-caput",
+      "art-7-inc-II"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "human-interpretation",
+      "scope",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Profundidade, evidência e suficiência da verificação são critérios externos e pendentes; não presume que a capacidade foi demonstrada.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-06."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-7-inc-II-al-c-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-7-inc-II-al-c: prestadora — verificar capacidade — confidencialidade, integridade, disponibilidade e recuperação de dados. Sem resolver RC16-A-06 por inferência. Manter parcial: As quatro dimensões precisam de evidências distintas e critérios revisados.",
+    "sourceFragmentIds": [
+      "art-7-inc-II-al-c",
+      "art-7-caput",
+      "art-7-inc-II"
+    ],
+    "limitationCategories": [
+      "composition",
+      "evidence",
+      "human-interpretation",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "As quatro dimensões precisam de evidências distintas e critérios revisados.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-06.",
+      "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-7-inc-II-al-c-confidentiality",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-7-inc-II-al-c: prestadora — verificar capacidade — confidencialidade de dados. Sem resolver RC16-A-06 por inferência. Manter parcial: O predicado é a verificação de capacidade para a dimensão nomeada; não prova propriedade técnica real.",
+    "sourceFragmentIds": [
+      "art-7-inc-II-al-c",
+      "art-7-caput",
+      "art-7-inc-II"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "human-interpretation",
+      "profile-expressivity",
+      "scope",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "O predicado é a verificação de capacidade para a dimensão nomeada; não prova propriedade técnica real.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-06."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-7-inc-II-al-c-integrity",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-7-inc-II-al-c: prestadora — verificar capacidade — integridade de dados. Sem resolver RC16-A-06 por inferência. Manter parcial: O predicado é a verificação de capacidade para a dimensão nomeada; não prova propriedade técnica real.",
+    "sourceFragmentIds": [
+      "art-7-inc-II-al-c",
+      "art-7-caput",
+      "art-7-inc-II"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "human-interpretation",
+      "profile-expressivity",
+      "scope",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "O predicado é a verificação de capacidade para a dimensão nomeada; não prova propriedade técnica real.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-06."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-7-inc-II-al-c-availability",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-7-inc-II-al-c: prestadora — verificar capacidade — disponibilidade de dados. Sem resolver RC16-A-06 por inferência. Manter parcial: O predicado é a verificação de capacidade para a dimensão nomeada; não prova propriedade técnica real.",
+    "sourceFragmentIds": [
+      "art-7-inc-II-al-c",
+      "art-7-caput",
+      "art-7-inc-II"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "human-interpretation",
+      "profile-expressivity",
+      "scope",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "O predicado é a verificação de capacidade para a dimensão nomeada; não prova propriedade técnica real.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-06."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-7-inc-II-al-c-recovery",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-7-inc-II-al-c: prestadora — verificar capacidade — recuperação de dados. Sem resolver RC16-A-06 por inferência. Manter parcial: O predicado é a verificação de capacidade para a dimensão nomeada; não prova propriedade técnica real.",
+    "sourceFragmentIds": [
+      "art-7-inc-II-al-c",
+      "art-7-caput",
+      "art-7-inc-II"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "human-interpretation",
+      "profile-expressivity",
+      "scope",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "O predicado é a verificação de capacidade para a dimensão nomeada; não prova propriedade técnica real.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-06."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-7-inc-II-al-d-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-7-inc-II-al-d: prestadora — verificar capacidade — aderência a certificações. Condição textual preservada: quando exigidas pela prestadora; art. 23 III. Sem resolver RC16-A-06 por inferência. Manter parcial: Profundidade, evidência e suficiência da verificação são critérios externos e pendentes; não presume que a capacidade foi demonstrada.",
+    "sourceFragmentIds": [
+      "art-7-inc-II-al-d",
+      "art-7-caput",
+      "art-7-inc-II"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "human-interpretation",
+      "scope",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Profundidade, evidência e suficiência da verificação são critérios externos e pendentes; não presume que a capacidade foi demonstrada.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-06."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-7-inc-II-al-e-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-7-inc-II-al-e: prestadora — verificar capacidade — acesso a relatórios independentes. Condição textual preservada: caso existentes; art. 23 IV. Sem resolver RC16-A-06 por inferência. Manter parcial: Profundidade, evidência e suficiência da verificação são critérios externos e pendentes; não presume que a capacidade foi demonstrada.",
+    "sourceFragmentIds": [
+      "art-7-inc-II-al-e",
+      "art-7-caput",
+      "art-7-inc-II"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "human-interpretation",
+      "scope",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Profundidade, evidência e suficiência da verificação são critérios externos e pendentes; não presume que a capacidade foi demonstrada.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-06."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-7-inc-II-al-f-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-7-inc-II-al-f: prestadora — verificar capacidade — informações e recursos de gestão para monitoramento. Sem resolver RC16-A-06 por inferência. Manter parcial: Profundidade, evidência e suficiência da verificação são critérios externos e pendentes; não presume que a capacidade foi demonstrada.",
+    "sourceFragmentIds": [
+      "art-7-inc-II-al-f",
+      "art-7-caput",
+      "art-7-inc-II"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "human-interpretation",
+      "scope",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Profundidade, evidência e suficiência da verificação são critérios externos e pendentes; não presume que a capacidade foi demonstrada.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-06."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-7-inc-II-al-g-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-7-inc-II-al-g: prestadora — verificar capacidade — qualidade dos controles de acesso e proteção de dados. Condição textual preservada: legislação específica. Sem resolver RC16-A-06 por inferência. Manter parcial: Profundidade, evidência e suficiência da verificação são critérios externos e pendentes; não presume que a capacidade foi demonstrada.",
+    "sourceFragmentIds": [
+      "art-7-inc-II-al-g",
+      "art-7-caput",
+      "art-7-inc-II"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "human-interpretation",
+      "scope",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Profundidade, evidência e suficiência da verificação são critérios externos e pendentes; não presume que a capacidade foi demonstrada.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-06."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-7-inc-II-al-h-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-7-inc-II-al-h: prestadora — verificar capacidade — capacidade financeira e técnica da tomadora. Sem resolver RC16-A-06 por inferência. Manter parcial: Profundidade, evidência e suficiência da verificação são critérios externos e pendentes; não presume que a capacidade foi demonstrada.",
+    "sourceFragmentIds": [
+      "art-7-inc-II-al-h",
+      "art-7-caput",
+      "art-7-inc-II"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "human-interpretation",
+      "scope",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Profundidade, evidência e suficiência da verificação são critérios externos e pendentes; não presume que a capacidade foi demonstrada.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-06."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-7-par-1-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-7-par-1: prestadora — documentar e atualizar — procedimentos e informações da verificação. Condição textual preservada: permanentemente. Manter parcial: Não se inventa intervalo periódico para a atualização permanente.",
+    "sourceFragmentIds": [
+      "art-7-par-1",
+      "art-7-caput"
+    ],
+    "limitationCategories": [
+      "profile-expressivity",
+      "scope",
+      "temporal"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Não se inventa intervalo periódico para a atualização permanente.",
+      "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: permanentemente."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-7-par-3-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-7-par-3: prestadora — possuir — recursos e competências de gestão do contrato. Manter parcial: Suficiência da capacidade não é decidida pelo modelo.",
+    "sourceFragmentIds": [
+      "art-7-par-3",
+      "art-7-caput"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "scope",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Suficiência da capacidade não é decidida pelo modelo."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-7-par-4-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-7-par-4: procedimentos da prestadora — ser compatíveis — natureza, porte, complexidade, criticidade, relevância, estrutura, risco e modelo da tomadora. Sem resolver RC16-A-11 por inferência. Manter parcial: Perfil e compatibilidade exigem avaliação contextual.",
+    "sourceFragmentIds": [
+      "art-7-par-4",
+      "art-7-caput"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Perfil e compatibilidade exigem avaliação contextual.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-11."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-7-par-5-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-7-par-5: prestadora — verificar capacidade — certificação comprovada ou atestado de auditoria independente. Condição textual preservada: a critério da prestadora. Sem resolver RC16-A-06 por inferência. Manter parcial: É faculdade a critério da prestadora, não obrigação de obter certificação ou auditoria; escopo e suficiência exigem revisão.",
+    "sourceFragmentIds": [
+      "art-7-par-5",
+      "art-7-caput"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "É faculdade a critério da prestadora, não obrigação de obter certificação ou auditoria; escopo e suficiência exigem revisão.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-06."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-caput-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-8-caput: contrato BaaS — prever — cláusulas mínimas dos incisos. Manter parcial: Agrega o conteúdo mínimo dos quinze incisos, inclusive condições e vedações contratuais como conteúdo e não conduta real; não afirma execução, suficiência da redação ou cumprimento.",
+    "sourceFragmentIds": [
+      "art-8-caput",
+      "art-8-inc-I",
+      "art-8-inc-II",
+      "art-8-inc-III",
+      "art-8-inc-IV",
+      "art-8-inc-V",
+      "art-8-inc-VI",
+      "art-8-inc-VII",
+      "art-8-inc-VIII",
+      "art-8-inc-IX",
+      "art-8-inc-X",
+      "art-8-inc-XI",
+      "art-8-inc-XII",
+      "art-8-inc-XIII",
+      "art-8-inc-XIV",
+      "art-8-inc-XV",
+      "art-8-par-1",
+      "art-8-par-2",
+      "art-8-par-3",
+      "art-8-par-4",
+      "art-8-par-5",
+      "art-8-par-6"
+    ],
+    "limitationCategories": [
+      "composition",
+      "evidence",
+      "human-interpretation",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Agrega o conteúdo mínimo dos quinze incisos, inclusive condições e vedações contratuais como conteúdo e não conduta real; não afirma execução, suficiência da redação ou cumprimento."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-inc-V-base",
+    "statusBefore": "partial",
+    "disposition": "improve-partial",
+    "reason": "Os três objetos de acesso do inciso V aparecem agora como conjunção de cláusulas; a ocorrência de acesso não é requisito prévio para a cláusula existir.",
+    "sourceFragmentIds": [
+      "art-8-inc-V",
+      "art-8-caput",
+      "art-8-inc-V-al-a",
+      "art-8-inc-V-al-b",
+      "art-8-inc-V-al-c"
+    ],
+    "limitationCategories": [
+      "composition",
+      "evidence",
+      "scope"
+    ],
+    "resolvedLimitations": [
+      "O conteúdo agrupado antes era uma única leitura opaca; as cláusulas filhas já existentes passaram a integrar a expressão."
+    ],
+    "remainingLimitations": [
+      "Composição explícita das cláusulas filhas; cada condição de conteúdo mantém o seu alcance, incluindo referências externas. A presença e redação não comprovam execução nem conformidade material."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-inc-V-al-b-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-8-inc-V-al-b: contrato BaaS — prever acesso — certificações e relatórios do art. 7 II d/e. Manter parcial: Predicado sobre conteúdo da cláusula; não afirma execução, suficiência da redação ou conformidade material.",
+    "sourceFragmentIds": [
+      "art-8-inc-V-al-b",
+      "art-8-caput",
+      "art-8-inc-V"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "human-interpretation",
+      "profile-expressivity",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Predicado sobre conteúdo da cláusula; não afirma execução, suficiência da redação ou conformidade material."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-inc-V-al-c-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-8-inc-V-al-c: contrato BaaS — prever acesso — informações e recursos de monitoramento do art. 7 II f. Manter parcial: Predicado sobre conteúdo da cláusula; não afirma execução, suficiência da redação ou conformidade material.",
+    "sourceFragmentIds": [
+      "art-8-inc-V-al-c",
+      "art-8-caput",
+      "art-8-inc-V"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "human-interpretation",
+      "profile-expressivity",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Predicado sobre conteúdo da cláusula; não afirma execução, suficiência da redação ou conformidade material."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-inc-VI-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-8-inc-VI: contrato BaaS — prever obrigação — notificação prévia pela tomadora da contratação de terceiro para dados relevantes. Condição textual preservada: relevância considerada pela prestadora. Manter parcial: Predicado sobre conteúdo da cláusula; não afirma execução, suficiência da redação ou conformidade material.",
+    "sourceFragmentIds": [
+      "art-8-inc-VI",
+      "art-8-caput"
+    ],
+    "limitationCategories": [
+      "composition",
+      "evidence",
+      "human-interpretation",
+      "profile-expressivity",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Predicado sobre conteúdo da cláusula; não afirma execução, suficiência da redação ou conformidade material.",
+      "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.",
+      "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: relevância considerada pela prestadora."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-inc-VI-embedded",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-8-inc-VI: tomadora — notificar previamente à prestadora — contratação de terceiro para processar ou armazenar dados relevantes. Condição textual preservada: relevância considerada pela prestadora. Manter parcial: Obrigação a prever em contrato, modelada separadamente da presença da cláusula; relevância depende da avaliação da prestadora e art. 8º, §4º.",
+    "sourceFragmentIds": [
+      "art-8-inc-VI",
+      "art-8-caput"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Obrigação a prever em contrato, modelada separadamente da presença da cláusula; relevância depende da avaliação da prestadora e art. 8º, §4º."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-inc-IX-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-8-inc-IX: contrato BaaS — prever obrigação — informação permanente da tomadora sobre limitações. Manter parcial: Predicado sobre conteúdo da cláusula; não afirma execução, suficiência da redação ou conformidade material.",
+    "sourceFragmentIds": [
+      "art-8-inc-IX",
+      "art-8-caput"
+    ],
+    "limitationCategories": [
+      "composition",
+      "evidence",
+      "human-interpretation",
+      "profile-expressivity",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Predicado sobre conteúdo da cláusula; não afirma execução, suficiência da redação ou conformidade material.",
+      "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-inc-IX-embedded",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-8-inc-IX: tomadora — manter prestadora informada — limitações que afetem serviço ou cumprimento normativo. Condição textual preservada: permanentemente. Manter parcial: Não fixa frequência de atualização ou protocolo; obrigação a prever contratualmente.",
+    "sourceFragmentIds": [
+      "art-8-inc-IX",
+      "art-8-caput"
+    ],
+    "limitationCategories": [
+      "scope",
+      "technical-detail",
+      "temporal"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Não fixa frequência de atualização ou protocolo; obrigação a prever contratualmente."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-inc-XI-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-8-inc-XI: contrato BaaS — prever vedação — cobrança em nome próprio pela tomadora de remuneração por serviços da prestadora. Manter parcial: Predicado sobre conteúdo da cláusula; não afirma execução, suficiência da redação ou conformidade material.",
+    "sourceFragmentIds": [
+      "art-8-inc-XI",
+      "art-8-caput"
+    ],
+    "limitationCategories": [
+      "composition",
+      "evidence",
+      "human-interpretation",
+      "profile-expressivity",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Predicado sobre conteúdo da cláusula; não afirma execução, suficiência da redação ou conformidade material.",
+      "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-inc-XIV-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-8-inc-XIV: contrato BaaS — prever vedação — pagamentos, recebimentos e depósitos em conta própria da tomadora ligados a serviços da prestadora. Manter parcial: Predicado sobre conteúdo da cláusula; não afirma execução, suficiência da redação ou conformidade material.",
+    "sourceFragmentIds": [
+      "art-8-inc-XIV",
+      "art-8-caput"
+    ],
+    "limitationCategories": [
+      "composition",
+      "evidence",
+      "human-interpretation",
+      "profile-expressivity",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Predicado sobre conteúdo da cláusula; não afirma execução, suficiência da redação ou conformidade material.",
+      "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-inc-XV-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-8-inc-XV: contrato BaaS — prever vedação — subcontratação pela tomadora dos serviços do art. 4. Manter parcial: Predicado sobre conteúdo da cláusula; não afirma execução, suficiência da redação ou conformidade material.",
+    "sourceFragmentIds": [
+      "art-8-inc-XV",
+      "art-8-caput"
+    ],
+    "limitationCategories": [
+      "composition",
+      "evidence",
+      "human-interpretation",
+      "profile-expressivity",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Predicado sobre conteúdo da cláusula; não afirma execução, suficiência da redação ou conformidade material.",
+      "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-par-1-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-8-par-1: partes contratantes — incluir no objeto contratual — atendimento em nome da prestadora como correspondente. Sem resolver RC16-A-04 por inferência. Manter parcial: A caracterização de atuação em nome é questão interpretativa; afirmação descreve o objeto proibido.",
+    "sourceFragmentIds": [
+      "art-8-par-1",
+      "art-8-caput"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "scope",
+      "vocabulary"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "A caracterização de atuação em nome é questão interpretativa; afirmação descreve o objeto proibido.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-04."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-par-2-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-8-par-2: contrato BaaS — compreender — papéis e responsabilidades do inciso II. Manter parcial: Reúne cláusulas de papéis, informação, esclarecimentos, compartilhamento e obrigações; preserva condições e escopo do §2º nas leituras das cláusulas, sem afirmar execução.",
+    "sourceFragmentIds": [
+      "art-8-par-2",
+      "art-8-caput",
+      "art-8-par-2-inc-I",
+      "art-8-par-2-inc-II",
+      "art-8-par-2-inc-III",
+      "art-8-par-2-inc-IV",
+      "art-8-par-2-inc-V"
+    ],
+    "limitationCategories": [
+      "composition",
+      "evidence",
+      "profile-expressivity",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Reúne cláusulas de papéis, informação, esclarecimentos, compartilhamento e obrigações; preserva condições e escopo do §2º nas leituras das cláusulas, sem afirmar execução."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-par-2-inc-II-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-8-par-2-inc-II: contrato BaaS — prever obrigação — tomadora informar que não é instituição autorizada. Condição textual preservada: conforme o caso. Manter parcial: Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+    "sourceFragmentIds": [
+      "art-8-par-2-inc-II",
+      "art-8-caput",
+      "art-8-par-2"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "external-norm",
+      "profile-expressivity",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+      "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: conforme o caso."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-par-2-inc-III-base",
+    "statusBefore": "partial",
+    "disposition": "improve-partial",
+    "reason": "O agrupador de esclarecimentos passa a conservar serviços/encerramento, portabilidade e cessão como três responsabilidades contratuais separadas.",
+    "sourceFragmentIds": [
+      "art-8-par-2-inc-III",
+      "art-8-caput",
+      "art-8-par-2",
+      "art-8-par-2-inc-III-al-a",
+      "art-8-par-2-inc-III-al-b",
+      "art-8-par-2-inc-III-al-c"
+    ],
+    "limitationCategories": [
+      "composition",
+      "evidence",
+      "scope"
+    ],
+    "resolvedLimitations": [
+      "O conteúdo agrupado antes era uma única leitura opaca; as cláusulas filhas já existentes passaram a integrar a expressão."
+    ],
+    "remainingLimitations": [
+      "Composição explícita das cláusulas filhas; cada condição de conteúdo mantém o seu alcance, incluindo referências externas. A presença e redação não comprovam execução nem conformidade material."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-par-2-inc-III-al-a-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-8-par-2-inc-III-al-a: contrato BaaS — prever esclarecimentos — serviços prestados inclusive encerramento. Condição textual preservada: art. 8 §6. Manter parcial: Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+    "sourceFragmentIds": [
+      "art-8-par-2-inc-III-al-a",
+      "art-8-caput",
+      "art-8-par-2",
+      "art-8-par-2-inc-III"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "external-norm",
+      "profile-expressivity",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+      "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: art. 8 §6."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-par-2-inc-III-al-b-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-8-par-2-inc-III-al-b: contrato BaaS — prever esclarecimentos — procedimentos para portabilidade de crédito. Condição textual preservada: conforme interesse do cliente. Manter parcial: Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+    "sourceFragmentIds": [
+      "art-8-par-2-inc-III-al-b",
+      "art-8-caput",
+      "art-8-par-2",
+      "art-8-par-2-inc-III"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "external-norm",
+      "profile-expressivity",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+      "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: conforme interesse do cliente."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-par-2-inc-III-al-c-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-8-par-2-inc-III-al-c: contrato BaaS — prever esclarecimentos — cessão, exercício de direitos, identificação e contato do cessionário e eventual relação com prestadora. Condição textual preservada: quando houver cessão de crédito. Manter parcial: Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+    "sourceFragmentIds": [
+      "art-8-par-2-inc-III-al-c",
+      "art-8-caput",
+      "art-8-par-2",
+      "art-8-par-2-inc-III"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "external-norm",
+      "profile-expressivity",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+      "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: quando houver cessão de crédito."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-par-2-inc-V-base",
+    "statusBefore": "partial",
+    "disposition": "improve-partial",
+    "reason": "O agrupador de deveres da tomadora passa a distinguir insumos de KYC/risco/fraude/PLD-FT e informação tarifária ao cliente.",
+    "sourceFragmentIds": [
+      "art-8-par-2-inc-V",
+      "art-8-caput",
+      "art-8-par-2",
+      "art-8-par-2-inc-V-al-a",
+      "art-8-par-2-inc-V-al-b"
+    ],
+    "limitationCategories": [
+      "composition",
+      "evidence",
+      "human-interpretation",
+      "scope"
+    ],
+    "resolvedLimitations": [
+      "O conteúdo agrupado antes era uma única leitura opaca; as cláusulas filhas já existentes passaram a integrar a expressão."
+    ],
+    "remainingLimitations": [
+      "Composição explícita das cláusulas filhas; cada condição de conteúdo mantém o seu alcance, incluindo referências externas. A presença e redação não comprovam execução nem conformidade material.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-09."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-par-2-inc-V-al-a-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-8-par-2-inc-V-al-a: contrato BaaS — prever obrigação — tomadora prover informações para KYC, risco, fraude e PLD-FT. Sem resolver RC16-A-09 por inferência. Manter parcial: Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+    "sourceFragmentIds": [
+      "art-8-par-2-inc-V-al-a",
+      "art-8-caput",
+      "art-8-par-2",
+      "art-8-par-2-inc-V"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "external-norm",
+      "human-interpretation",
+      "profile-expressivity",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-09."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-par-2-inc-V-al-b-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-8-par-2-inc-V-al-b: contrato BaaS — prever obrigação — tomadora divulgar tarifas claras e precisas ao cliente. Sem resolver RC16-A-09 por inferência. Manter parcial: Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+    "sourceFragmentIds": [
+      "art-8-par-2-inc-V-al-b",
+      "art-8-caput",
+      "art-8-par-2",
+      "art-8-par-2-inc-V"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "external-norm",
+      "human-interpretation",
+      "profile-expressivity",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-09."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-par-3-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-8-par-3: relação BaaS — servir de barreira — portabilidade de crédito. Condição textual preservada: interesse do cliente. Sem resolver RC16-A-08 por inferência. Manter parcial: Não se estabelece definição completa de barreira indevida.",
+    "sourceFragmentIds": [
+      "art-8-par-3",
+      "art-8-caput"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Não se estabelece definição completa de barreira indevida.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-08."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-par-4-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-8-par-4: prestadora — definir — parâmetros de relevância para notificação do inciso VI. Sem resolver RC16-A-07 por inferência. Manter parcial: Preserva consideração da classificação existente de nuvem/processamento somente quando existente; relevância não é calculada por este perfil, RC16-A-07.",
+    "sourceFragmentIds": [
+      "art-8-par-4",
+      "art-8-caput",
+      "art-8-par-4-inc-I",
+      "art-8-par-4-inc-II"
+    ],
+    "limitationCategories": [
+      "composition",
+      "human-interpretation",
+      "scope",
+      "vocabulary"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Preserva consideração da classificação existente de nuvem/processamento somente quando existente; relevância não é calculada por este perfil, RC16-A-07."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-par-4-inc-I-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-8-par-4-inc-I: prestadora — contemplar — parâmetros nos critérios de contratação art. 5. Sem resolver RC16-A-07 por inferência. Manter parcial: Critérios concretos de relevância são externos ao modelo.",
+    "sourceFragmentIds": [
+      "art-8-par-4-inc-I",
+      "art-8-caput",
+      "art-8-par-4"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Critérios concretos de relevância são externos ao modelo.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-07."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-par-4-inc-II-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-8-par-4-inc-II: prestadora — considerar — classificação de relevância de serviços de nuvem/processamento. Condição textual preservada: quando existente. Sem resolver RC16-A-07 por inferência. Manter parcial: Não obriga criar classificação inexistente; critérios adotados dependem da regulamentação aplicável.",
+    "sourceFragmentIds": [
+      "art-8-par-4-inc-II",
+      "art-8-caput",
+      "art-8-par-4"
+    ],
+    "limitationCategories": [
+      "external-norm",
+      "human-interpretation",
+      "scope",
+      "vocabulary"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Não obriga criar classificação inexistente; critérios adotados dependem da regulamentação aplicável.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-07."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-par-6-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-8-par-6: contrato BaaS — prever — regime de resolução e encerramento. Manter parcial: Agrega conteúdo contratual das contingências de resolução e encerramento, não sua ocorrência. Antecedência, extensão e inadimplemento são conservados, mas não calculados.",
+    "sourceFragmentIds": [
+      "art-8-par-6",
+      "art-8-caput",
+      "art-8-par-6-inc-I",
+      "art-8-par-6-inc-II"
+    ],
+    "limitationCategories": [
+      "composition",
+      "evidence",
+      "scope",
+      "temporal"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Agrega conteúdo contratual das contingências de resolução e encerramento, não sua ocorrência. Antecedência, extensão e inadimplemento são conservados, mas não calculados."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-par-6-inc-I-al-a-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-8-par-6-inc-I-al-a: contrato BaaS — prever obrigação — pleno acesso do responsável pelo regime ao acervo/códigos em posse da tomadora. Condição textual preservada: regime de resolução. Manter parcial: Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+    "sourceFragmentIds": [
+      "art-8-par-6-inc-I-al-a",
+      "art-8-caput",
+      "art-8-par-6",
+      "art-8-par-6-inc-I"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "external-norm",
+      "profile-expressivity",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+      "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: regime de resolução."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-par-6-inc-I-al-b-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-8-par-6-inc-I-al-b: contrato BaaS — prever obrigação — notificação de intenção de interrupção ao responsável, mínimo 30 dias antes. Condição textual preservada: regime de resolução. Sem resolver RC16-A-16 por inferência. Manter parcial: Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+    "sourceFragmentIds": [
+      "art-8-par-6-inc-I-al-b",
+      "art-8-caput",
+      "art-8-par-6",
+      "art-8-par-6-inc-I",
+      "art-8-par-6-inc-I-al-b-item-1",
+      "art-8-par-6-inc-I-al-b-item-2"
+    ],
+    "limitationCategories": [
+      "composition",
+      "evidence",
+      "external-norm",
+      "human-interpretation",
+      "profile-expressivity",
+      "scope",
+      "temporal"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-16.",
+      "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.",
+      "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: regime de resolução."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-par-6-inc-I-al-b-item-1-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-8-par-6-inc-I-al-b-item-1: contrato BaaS — prever obrigação — tomadora aceitar pedido de extensão por 30 dias. Condição textual preservada: pedido do responsável pelo regime. Sem resolver RC16-A-16 por inferência. Manter parcial: Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+    "sourceFragmentIds": [
+      "art-8-par-6-inc-I-al-b-item-1",
+      "art-8-caput",
+      "art-8-par-6",
+      "art-8-par-6-inc-I",
+      "art-8-par-6-inc-I-al-b"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "external-norm",
+      "human-interpretation",
+      "profile-expressivity",
+      "scope",
+      "temporal"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-16.",
+      "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: pedido do responsável pelo regime."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-par-6-inc-I-al-b-item-2-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-8-par-6-inc-I-al-b-item-2: contrato BaaS — prever aplicação — notificação prévia mesmo por inadimplemento de remuneração. Sem resolver RC16-A-16 por inferência. Manter parcial: Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+    "sourceFragmentIds": [
+      "art-8-par-6-inc-I-al-b-item-2",
+      "art-8-caput",
+      "art-8-par-6",
+      "art-8-par-6-inc-I",
+      "art-8-par-6-inc-I-al-b"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "external-norm",
+      "human-interpretation",
+      "profile-expressivity",
+      "scope",
+      "temporal"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-16."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-par-6-inc-II-al-a-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-8-par-6-inc-II-al-a: contrato BaaS — prever — continuidade ou não dos serviços ao cliente. Condição textual preservada: encerramento. Manter parcial: Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+    "sourceFragmentIds": [
+      "art-8-par-6-inc-II-al-a",
+      "art-8-caput",
+      "art-8-par-6",
+      "art-8-par-6-inc-II"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "external-norm",
+      "profile-expressivity",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+      "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: encerramento."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-par-6-inc-II-al-b-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-8-par-6-inc-II-al-b: contrato BaaS — prever obrigação — transparência pela tomadora das consequências ao cliente. Condição textual preservada: encerramento. Manter parcial: Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+    "sourceFragmentIds": [
+      "art-8-par-6-inc-II-al-b",
+      "art-8-caput",
+      "art-8-par-6",
+      "art-8-par-6-inc-II"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "external-norm",
+      "profile-expressivity",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+      "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: encerramento."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-8-par-6-inc-II-al-c-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-8-par-6-inc-II-al-c: contrato BaaS — prever opção — cliente encerrar relacionamento com prestadora ou tomadora. Condição textual preservada: encerramento; no que couber. Manter parcial: Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+    "sourceFragmentIds": [
+      "art-8-par-6-inc-II-al-c",
+      "art-8-caput",
+      "art-8-par-6",
+      "art-8-par-6-inc-II"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "external-norm",
+      "profile-expressivity",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+      "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: encerramento; no que couber."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-9-caput-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-9-caput: prestadora — garantir — confiabilidade, integridade, disponibilidade, segurança, sigilo e conformidade regulatória. Sem resolver RC16-A-12 por inferência. Manter parcial: As propriedades e a regulação aplicável exigem critérios e evidências independentes; o modelo não prova garantia técnica.",
+    "sourceFragmentIds": [
+      "art-9-caput",
+      "art-9-par-unico"
+    ],
+    "limitationCategories": [
+      "composition",
+      "evidence",
+      "external-norm",
+      "human-interpretation",
+      "scope",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "As propriedades e a regulação aplicável exigem critérios e evidências independentes; o modelo não prova garantia técnica.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-12.",
+      "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-9-caput-reliability",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-9-caput: prestadora — garantir — confiabilidade de serviços. Sem resolver RC16-A-12 por inferência. Manter parcial: O predicado descreve a dimensão de responsabilidade; não define métrica ou critério suficiente para demonstrá-la.",
+    "sourceFragmentIds": [
+      "art-9-caput"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "profile-expressivity",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "O predicado descreve a dimensão de responsabilidade; não define métrica ou critério suficiente para demonstrá-la.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-12."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-9-caput-integrity",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-9-caput: prestadora — garantir — integridade de serviços. Sem resolver RC16-A-12 por inferência. Manter parcial: O predicado descreve a dimensão de responsabilidade; não define métrica ou critério suficiente para demonstrá-la.",
+    "sourceFragmentIds": [
+      "art-9-caput"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "profile-expressivity",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "O predicado descreve a dimensão de responsabilidade; não define métrica ou critério suficiente para demonstrá-la.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-12."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-9-caput-availability",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-9-caput: prestadora — garantir — disponibilidade de serviços. Sem resolver RC16-A-12 por inferência. Manter parcial: O predicado descreve a dimensão de responsabilidade; não define métrica ou critério suficiente para demonstrá-la.",
+    "sourceFragmentIds": [
+      "art-9-caput"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "profile-expressivity",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "O predicado descreve a dimensão de responsabilidade; não define métrica ou critério suficiente para demonstrá-la.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-12."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-9-caput-security",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-9-caput: prestadora — garantir — segurança de serviços. Sem resolver RC16-A-12 por inferência. Manter parcial: O predicado descreve a dimensão de responsabilidade; não define métrica ou critério suficiente para demonstrá-la.",
+    "sourceFragmentIds": [
+      "art-9-caput"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "profile-expressivity",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "O predicado descreve a dimensão de responsabilidade; não define métrica ou critério suficiente para demonstrá-la.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-12."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-9-caput-confidentiality",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-9-caput: prestadora — garantir — sigilo de serviços. Sem resolver RC16-A-12 por inferência. Manter parcial: O predicado descreve a dimensão de responsabilidade; não define métrica ou critério suficiente para demonstrá-la.",
+    "sourceFragmentIds": [
+      "art-9-caput"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "profile-expressivity",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "O predicado descreve a dimensão de responsabilidade; não define métrica ou critério suficiente para demonstrá-la.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-12."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-9-caput-regulation",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-9-caput: prestadora — cumprir — legislação e regulamentação aplicáveis. Sem resolver RC16-A-12 por inferência. Manter parcial: O predicado descreve a dimensão de responsabilidade; não define métrica ou critério suficiente para demonstrá-la.",
+    "sourceFragmentIds": [
+      "art-9-caput"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "profile-expressivity",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "O predicado descreve a dimensão de responsabilidade; não define métrica ou critério suficiente para demonstrá-la.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-12."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-9-par-unico-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-9-par-unico: tomadora autorizada — assumir responsabilidade — aplicação do caput no que couber, inclusive ambientes próprios. Condição textual preservada: tomadora autorizada. Sem resolver RC16-A-12 por inferência. Manter parcial: O alcance de no que couber e os ambientes próprios precisam de revisão por responsabilidade.",
+    "sourceFragmentIds": [
+      "art-9-par-unico",
+      "art-9-caput"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "O alcance de no que couber e os ambientes próprios precisam de revisão por responsabilidade.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-12."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-10-caput-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-10-caput: prestadora — responder por — políticas, procedimentos e controles enumerados. Manter parcial: As obrigações materiais de normas de KYC, fraude e PLD-FT não foram convertidas neste recorte.",
+    "sourceFragmentIds": [
+      "art-10-caput",
+      "art-10-inc-I",
+      "art-10-inc-II",
+      "art-10-inc-III",
+      "art-10-par-1",
+      "art-10-par-2",
+      "art-10-par-3"
+    ],
+    "limitationCategories": [
+      "composition",
+      "external-norm",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "As obrigações materiais de normas de KYC, fraude e PLD-FT não foram convertidas neste recorte.",
+      "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-10-par-3-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-10-par-3: prestadora — observar — sigilo bancário e vedação de acesso/fornecimento de informações SCR. Condição textual preservada: tarefas acessórias de crédito. Manter parcial: Agregado obrigatório inclui não realização das condutas proibidas. A regulação de sigilo exige revisão.",
+    "sourceFragmentIds": [
+      "art-10-par-3",
+      "art-10-caput"
+    ],
+    "limitationCategories": [
+      "composition",
+      "external-norm",
+      "human-interpretation",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Agregado obrigatório inclui não realização das condutas proibidas. A regulação de sigilo exige revisão.",
+      "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-10-par-3-secrecy",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-10-par-3: prestadora — observar — sigilo bancário LC 105. Condição textual preservada: tarefas acessórias de crédito. Manter parcial: Dever de sigilo depende da LC 105 e sua aplicação contextual.",
+    "sourceFragmentIds": [
+      "art-10-par-3",
+      "art-10-caput"
+    ],
+    "limitationCategories": [
+      "external-norm",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Dever de sigilo depende da LC 105 e sua aplicação contextual."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-11-caput-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-11-caput: prestadora — adotar — mecanismos de cooperação da tomadora para aderência ao art. 10. Manter parcial: Aderência efetiva e mecanismos concretos não são demonstrados.",
+    "sourceFragmentIds": [
+      "art-11-caput"
+    ],
+    "limitationCategories": [
+      "evidence"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Aderência efetiva e mecanismos concretos não são demonstrados."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-12-caput-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-12-caput: prestadora — cumprir — regulamentação de crédito, controles internos e riscos. Condição textual preservada: serviços do art. 4 IV. Manter parcial: Regulamentação externa não decomposta; não prova conformidade com normas de crédito.",
+    "sourceFragmentIds": [
+      "art-12-caput"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "external-norm",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Regulamentação externa não decomposta; não prova conformidade com normas de crédito."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-13-caput-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-13-caput: instituicao autorizada — designar — diretor responsável. Condição textual preservada: prestadora ou tomadora BaaS. Manter parcial: O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.",
+    "sourceFragmentIds": [
+      "art-13-caput",
+      "art-13-par-unico"
+    ],
+    "limitationCategories": [
+      "composition",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-13-par-unico-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-13-par-unico: diretor responsável — desempenhar — outras funções na instituição. Condição textual preservada: sem conflito de interesses. Sem resolver RC16-A-13 por inferência. Manter parcial: Critério de conflito não está formalizado; não presumir ausência na falta de avaliação.",
+    "sourceFragmentIds": [
+      "art-13-par-unico",
+      "art-13-caput"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Critério de conflito não está formalizado; não presumir ausência na falta de avaliação.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-13."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-14-caput-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-14-caput: prestadora — assegurar — relacionamento com cliente nos itens enumerados. Manter parcial: Recorte do inciso I: identificação de prestadora em superfície ao cliente. Os incisos II e III têm domínios próprios (informação e política); conjunção com quantificação plana imporia dependências/vacuidades artificiais. Manter fórmulas filhas independentes.",
+    "sourceFragmentIds": [
+      "art-14-caput",
+      "art-14-inc-I",
+      "art-14-inc-II",
+      "art-14-inc-III",
+      "art-14-par-unico"
+    ],
+    "limitationCategories": [
+      "composition",
+      "profile-expressivity",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Recorte do inciso I: identificação de prestadora em superfície ao cliente. Os incisos II e III têm domínios próprios (informação e política); conjunção com quantificação plana imporia dependências/vacuidades artificiais. Manter fórmulas filhas independentes."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-14-inc-I-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-14-inc-I: prestadora — assegurar identificação — informações acessíveis e visíveis nas superfícies do cliente. Sem resolver RC16-A-14 por inferência. Manter parcial: Não define métrica de acessibilidade ou visibilidade; precisa de evidência por superfície.",
+    "sourceFragmentIds": [
+      "art-14-inc-I",
+      "art-14-caput"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "human-interpretation",
+      "scope",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Não define métrica de acessibilidade ou visibilidade; precisa de evidência por superfície.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-14."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-14-inc-II-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-14-inc-II: prestadora — assegurar — qualidade e tempestividade dos dados da tomadora à prestadora e clientes. Condição textual preservada: serviços art. 4. Sem resolver RC16-A-14 por inferência. Manter parcial: Qualidade e tempestividade requerem métricas aplicáveis; não se fixa SLA.",
+    "sourceFragmentIds": [
+      "art-14-inc-II",
+      "art-14-caput"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "scope",
+      "technical-detail",
+      "temporal"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Qualidade e tempestividade requerem métricas aplicáveis; não se fixa SLA.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-14."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-14-inc-III-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-14-inc-III: prestadora — assegurar — aderência à política institucional de relacionamento. Manter parcial: A regulação e a política aplicável devem ser consultadas.",
+    "sourceFragmentIds": [
+      "art-14-inc-III",
+      "art-14-caput"
+    ],
+    "limitationCategories": [
+      "external-norm",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "A regulação e a política aplicável devem ser consultadas."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-15-caput-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-15-caput: prestadora — aplicar — tarifas permitidas na regulação às instituições autorizadas. Condição textual preservada: serviços art. 4 em BaaS. Manter parcial: Tabela regulatória vigente de tarifas precisa de resolução externa.",
+    "sourceFragmentIds": [
+      "art-15-caput",
+      "art-15-par-unico"
+    ],
+    "limitationCategories": [
+      "composition",
+      "external-norm",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Tabela regulatória vigente de tarifas precisa de resolução externa.",
+      "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-15-par-unico-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-15-par-unico: prestadora — assegurar informações — tarifas de forma clara e precisa à tomadora. Condição textual preservada: art. 8 §2 V b. Sem resolver RC16-A-09 por inferência. Manter parcial: Não define métricas de clareza e precisão.",
+    "sourceFragmentIds": [
+      "art-15-par-unico",
+      "art-15-caput"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "scope",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Não define métricas de clareza e precisão.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-09."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-16-caput-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-16-caput: prestadora — atender — demandas de seus clientes. Condição textual preservada: serviços art. 4. Manter parcial: O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.",
+    "sourceFragmentIds": [
+      "art-16-caput",
+      "art-16-par-unico"
+    ],
+    "limitationCategories": [
+      "composition",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-17-caput-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-17-caput: instituicao autorizada — instituir — mecanismos de acompanhamento e controle. Condição textual preservada: como prestadora ou tomadora. Manter parcial: Mecanismos devem abranger os incisos; a existência não demonstra efetividade.",
+    "sourceFragmentIds": [
+      "art-17-caput",
+      "art-17-inc-I",
+      "art-17-inc-II",
+      "art-17-inc-III",
+      "art-17-par-unico"
+    ],
+    "limitationCategories": [
+      "composition",
+      "evidence",
+      "scope",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Mecanismos devem abranger os incisos; a existência não demonstra efetividade.",
+      "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-17-inc-II-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-17-inc-II: instituicao autorizada — definir — métricas e indicadores adequados. Sem resolver RC16-A-15 por inferência. Manter parcial: Adequação das métricas e indicadores não possui limiar único.",
+    "sourceFragmentIds": [
+      "art-17-inc-II",
+      "art-17-caput"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "scope",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Adequação das métricas e indicadores não possui limiar único.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-15."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-17-inc-III-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-17-inc-III: instituicao autorizada — identificar e corrigir — eventuais deficiências. Sem resolver RC16-A-15 por inferência. Manter parcial: O agrupamento não fixa critério de efetividade nem prazos.",
+    "sourceFragmentIds": [
+      "art-17-inc-III",
+      "art-17-caput"
+    ],
+    "limitationCategories": [
+      "composition",
+      "human-interpretation",
+      "scope",
+      "technical-detail",
+      "temporal"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "O agrupamento não fixa critério de efetividade nem prazos.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-15.",
+      "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-17-inc-III-detect",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-17-inc-III: instituicao autorizada — identificar — deficiências. Sem resolver RC16-A-15 por inferência. Manter parcial: Sem pressupor prazo ou critério de correção não previsto; a deficiência deve ser identificada e tratada com evidência.",
+    "sourceFragmentIds": [
+      "art-17-inc-III",
+      "art-17-caput"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "human-interpretation",
+      "scope",
+      "temporal"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Sem pressupor prazo ou critério de correção não previsto; a deficiência deve ser identificada e tratada com evidência.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-15."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-17-inc-III-correct",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-17-inc-III: instituicao autorizada — corrigir — deficiências. Sem resolver RC16-A-15 por inferência. Manter parcial: Sem pressupor prazo ou critério de correção não previsto; a deficiência deve ser identificada e tratada com evidência.",
+    "sourceFragmentIds": [
+      "art-17-inc-III",
+      "art-17-caput"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "human-interpretation",
+      "scope",
+      "temporal"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Sem pressupor prazo ou critério de correção não previsto; a deficiência deve ser identificada e tratada com evidência.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-15."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-17-par-unico-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-17-par-unico: auditoria interna — testar — mecanismos de acompanhamento e controle. Condição textual preservada: frequência mínima anual. Manter parcial: Frequência mínima anual representada como metadado temporal; o calendário, evidência e teste da periodicidade não são calculados.",
+    "sourceFragmentIds": [
+      "art-17-par-unico",
+      "art-17-caput"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "profile-expressivity",
+      "scope",
+      "temporal"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Frequência mínima anual representada como metadado temporal; o calendário, evidência e teste da periodicidade não são calculados."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-18-caput-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-18-caput: prestadora — instituir — controle de qualidade da atuação da tomadora. Sem resolver RC16-A-15 por inferência. Manter parcial: Efetividade depende de indicadores e parâmetros adequados.",
+    "sourceFragmentIds": [
+      "art-18-caput",
+      "art-18-inc-I",
+      "art-18-inc-II",
+      "art-18-par-1",
+      "art-18-par-2"
+    ],
+    "limitationCategories": [
+      "composition",
+      "human-interpretation",
+      "scope",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Efetividade depende de indicadores e parâmetros adequados.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-15.",
+      "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-18-inc-I-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-18-inc-I: prestadora — considerar — indicadores de qualidade de atendimento, demandas e reclamações. Sem resolver RC16-A-15 por inferência. Manter parcial: Não define métricas, agregação ou limiar estatístico.",
+    "sourceFragmentIds": [
+      "art-18-inc-I",
+      "art-18-caput"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "scope",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Não define métricas, agregação ou limiar estatístico.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-15."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-18-inc-II-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-18-inc-II: prestadora — considerar — parâmetros de níveis de serviço dos sistemas da tomadora. Sem resolver RC16-A-15 por inferência. Manter parcial: Acordos e níveis concretos são contratuais.",
+    "sourceFragmentIds": [
+      "art-18-inc-II",
+      "art-18-caput"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Acordos e níveis concretos são contratuais.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-15."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-18-par-1-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-18-par-1: prestadora — formalizar e prever — mecanismos contratuais e medidas por irregularidades, inclusive suspensão e encerramento em casos graves. Sem resolver RC16-A-15 por inferência. Manter parcial: Predicado de cláusula contratual, não autorização automática de medida; gravidade e padrões exigem revisão.",
+    "sourceFragmentIds": [
+      "art-18-par-1",
+      "art-18-caput"
+    ],
+    "limitationCategories": [
+      "composition",
+      "evidence",
+      "human-interpretation",
+      "profile-expressivity",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Predicado de cláusula contratual, não autorização automática de medida; gravidade e padrões exigem revisão.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-15.",
+      "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-18-par-1-formalize",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-18-par-1: prestadora — formalizar contratualmente — mecanismos de controle de qualidade. Sem resolver RC16-A-15 por inferência. Manter parcial: Predicado de cláusula contratual, não autorização automática de medida; gravidade e padrões exigem revisão.",
+    "sourceFragmentIds": [
+      "art-18-par-1",
+      "art-18-caput"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "human-interpretation",
+      "profile-expressivity",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Predicado de cláusula contratual, não autorização automática de medida; gravidade e padrões exigem revisão.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-15."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-18-par-1-measures",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-18-par-1: prestadora — prever medidas — irregularidades ou inobservância dos padrões dos indicadores. Condição textual preservada: incluindo possibilidade de suspensão e encerramento em casos graves. Sem resolver RC16-A-15 por inferência. Manter parcial: Predicado de cláusula contratual, não autorização automática de medida; gravidade e padrões exigem revisão.",
+    "sourceFragmentIds": [
+      "art-18-par-1",
+      "art-18-caput"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "human-interpretation",
+      "profile-expressivity",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Predicado de cláusula contratual, não autorização automática de medida; gravidade e padrões exigem revisão.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-15.",
+      "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: incluindo possibilidade de suspensão e encerramento em casos graves."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-18-par-2-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-18-par-2: prestadora — contemplar — indicadores e medidas nos critérios de contratação do art. 5. Manter parcial: A política e sua versão precisam de comprovação.",
+    "sourceFragmentIds": [
+      "art-18-par-2",
+      "art-18-caput"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "A política e sua versão precisam de comprovação."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-20-caput-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-20-caput: prestadora — manter atualizadas — informações sobre tomadoras com contratos vigentes. Manter parcial: Duas destinações distintas; forma de reporte externo pendente.",
+    "sourceFragmentIds": [
+      "art-20-caput",
+      "art-20-inc-I",
+      "art-20-inc-II"
+    ],
+    "limitationCategories": [
+      "composition",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Duas destinações distintas; forma de reporte externo pendente.",
+      "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-20-inc-I-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-20-inc-I: prestadora — atualizar informações — perante BCB. Condição textual preservada: forma definida na regulamentação vigente. Manter parcial: Forma do reporte depende de regulamentação externa.",
+    "sourceFragmentIds": [
+      "art-20-inc-I",
+      "art-20-caput"
+    ],
+    "limitationCategories": [
+      "external-norm",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Forma do reporte depende de regulamentação externa."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-20-inc-II-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-20-inc-II: prestadora — atualizar informações — sítio próprio, identificação e serviços, visível e legível. Manter parcial: Não se presume atualização, visibilidade ou legibilidade sem prova do sítio.",
+    "sourceFragmentIds": [
+      "art-20-inc-II",
+      "art-20-caput"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Não se presume atualização, visibilidade ou legibilidade sem prova do sítio."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-21-caput-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-21-caput: instituicao — manter à disposição — dados e documentos para BCB. Manter parcial: Recorte do inciso II: guarda de registros de controle por aplicação. As classes contratuais e procedimentos do inciso I têm eventos e domínios distintos, não reunidos em quantificação plana. Prazo mínimo não autoriza descarte.",
+    "sourceFragmentIds": [
+      "art-21-caput",
+      "art-21-inc-I",
+      "art-21-inc-II"
+    ],
+    "limitationCategories": [
+      "composition",
+      "profile-expressivity",
+      "scope",
+      "temporal"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Recorte do inciso II: guarda de registros de controle por aplicação. As classes contratuais e procedimentos do inciso I têm eventos e domínios distintos, não reunidos em quantificação plana. Prazo mínimo não autoriza descarte."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-21-inc-I-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-21-inc-I: instituicao — reter — classes de documentos especificadas. Condição textual preservada: mínimo 5 anos. Manter parcial: Recorte da alínea b: contrato retido por cinco anos da extinção. A alínea a tem documentação e vínculo próprio; manter sua fórmula separada para não depender de existência de documentos. Não há permissão de descarte.",
+    "sourceFragmentIds": [
+      "art-21-inc-I",
+      "art-21-caput",
+      "art-21-inc-I-al-a",
+      "art-21-inc-I-al-b"
+    ],
+    "limitationCategories": [
+      "composition",
+      "profile-expressivity",
+      "scope",
+      "temporal"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Recorte da alínea b: contrato retido por cinco anos da extinção. A alínea a tem documentação e vínculo próprio; manter sua fórmula separada para não depender de existência de documentos. Não há permissão de descarte."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-21-inc-I-al-a-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-21-inc-I-al-a: instituicao — reter — documentação dos procedimentos art. 7 §1. Condição textual preservada: mínimo 5 anos da extinção do contrato. Sem resolver RC16-A-16 por inferência. Manter parcial: Período mínimo e evento são metadados; apuração de data, retenções complementares e manutenção à disposição exigem revisão.",
+    "sourceFragmentIds": [
+      "art-21-inc-I-al-a",
+      "art-21-caput",
+      "art-21-inc-I"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "profile-expressivity",
+      "scope",
+      "technical-detail",
+      "temporal"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Período mínimo e evento são metadados; apuração de data, retenções complementares e manutenção à disposição exigem revisão.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-16."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-21-inc-I-al-b-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-21-inc-I-al-b: instituicao — reter — contratos art. 8. Condição textual preservada: mínimo 5 anos da extinção do contrato. Sem resolver RC16-A-16 por inferência. Manter parcial: Período mínimo a partir da extinção; não autoriza descarte automático.",
+    "sourceFragmentIds": [
+      "art-21-inc-I-al-b",
+      "art-21-caput",
+      "art-21-inc-I"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "scope",
+      "temporal"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Período mínimo a partir da extinção; não autoriza descarte automático.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-16."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-21-inc-II-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-21-inc-II: instituicao — reter — dados, registros e informações mecanismos Cap. VII. Condição textual preservada: mínimo 10 anos de cada aplicação. Sem resolver RC16-A-16 por inferência. Manter parcial: Cada aplicação inicia sua própria contagem; verificar datas, preservação e regras adicionais.",
+    "sourceFragmentIds": [
+      "art-21-inc-II",
+      "art-21-caput"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "scope",
+      "temporal"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Cada aplicação inicia sua própria contagem; verificar datas, preservação e regras adicionais.",
+      "Revisão obrigatória das ambiguidades de origem: RC16-A-16."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-22-caput-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-22-caput: instituicao — adequar-se — regulamentação. Condição textual preservada: contrato vigente na entrada em vigor; até 31/12/2026. Manter parcial: O prazo expresso não demonstra conteúdo adequado; a entrada em vigor decorre do art. 25 e publicação DOU; alcance material precisa de revisão.",
+    "sourceFragmentIds": [
+      "art-22-caput"
+    ],
+    "limitationCategories": [
+      "evidence",
+      "human-interpretation",
+      "scope",
+      "temporal"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "O prazo expresso não demonstra conteúdo adequado; a entrada em vigor decorre do art. 25 e publicação DOU; alcance material precisa de revisão."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-23-caput-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-23-caput: BCB — adotar medidas — execução e disciplinamento de aspectos enumerados. Manter parcial: Recorte enumerado dos sete aspectos de atuação complementar, não exaure a competência do BCB nem determina seus exercícios. A permissão caput permanece distinta das permissões filhas.",
+    "sourceFragmentIds": [
+      "art-23-caput",
+      "art-23-inc-I",
+      "art-23-inc-II",
+      "art-23-inc-III",
+      "art-23-inc-IV",
+      "art-23-inc-V",
+      "art-23-inc-VI",
+      "art-23-inc-VII",
+      "art-23-par-unico"
+    ],
+    "limitationCategories": [
+      "composition",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Recorte enumerado dos sete aspectos de atuação complementar, não exaure a competência do BCB nem determina seus exercícios. A permissão caput permanece distinta das permissões filhas."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-23-inc-I-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-23-inc-I: BCB — detalhar — escopo serviços art. 4. Manter parcial: Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de ato complementar ou obrigação já aplicável às instituições.",
+    "sourceFragmentIds": [
+      "art-23-inc-I",
+      "art-23-caput"
+    ],
+    "limitationCategories": [
+      "external-norm",
+      "profile-expressivity",
+      "scope",
+      "temporal"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de ato complementar ou obrigação já aplicável às instituições."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-23-inc-II-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-23-inc-II: BCB — acrescentar — serviços de sua competência ao escopo BaaS. Manter parcial: Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de ato complementar ou obrigação já aplicável às instituições.",
+    "sourceFragmentIds": [
+      "art-23-inc-II",
+      "art-23-caput"
+    ],
+    "limitationCategories": [
+      "external-norm",
+      "profile-expressivity",
+      "scope",
+      "temporal"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de ato complementar ou obrigação já aplicável às instituições."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-23-inc-III-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-23-inc-III: BCB — disciplinar — exigência de certificações e requisitos técnicos das tomadoras. Manter parcial: Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de ato complementar ou obrigação já aplicável às instituições.",
+    "sourceFragmentIds": [
+      "art-23-inc-III",
+      "art-23-caput"
+    ],
+    "limitationCategories": [
+      "external-norm",
+      "profile-expressivity",
+      "scope",
+      "temporal"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de ato complementar ou obrigação já aplicável às instituições."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-23-inc-IV-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-23-inc-IV: BCB — disciplinar — escopo do relatório especializado art. 7 II e. Manter parcial: Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de ato complementar ou obrigação já aplicável às instituições.",
+    "sourceFragmentIds": [
+      "art-23-inc-IV",
+      "art-23-caput"
+    ],
+    "limitationCategories": [
+      "external-norm",
+      "profile-expressivity",
+      "scope",
+      "temporal"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de ato complementar ou obrigação já aplicável às instituições."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-23-inc-V-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-23-inc-V: BCB — adequar — mecanismos do Cap. VII. Manter parcial: Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de ato complementar ou obrigação já aplicável às instituições.",
+    "sourceFragmentIds": [
+      "art-23-inc-V",
+      "art-23-caput"
+    ],
+    "limitationCategories": [
+      "external-norm",
+      "profile-expressivity",
+      "scope",
+      "temporal"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de ato complementar ou obrigação já aplicável às instituições."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-23-inc-VI-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-23-inc-VI: BCB — disciplinar — forma de disponibilização das informações art. 20. Manter parcial: Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de ato complementar ou obrigação já aplicável às instituições.",
+    "sourceFragmentIds": [
+      "art-23-inc-VI",
+      "art-23-caput"
+    ],
+    "limitationCategories": [
+      "external-norm",
+      "profile-expressivity",
+      "scope",
+      "temporal"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de ato complementar ou obrigação já aplicável às instituições."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-23-inc-VII-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-23-inc-VII: BCB — disciplinar — requisitos técnicos e procedimentos operacionais das prestadoras. Manter parcial: Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de ato complementar ou obrigação já aplicável às instituições.",
+    "sourceFragmentIds": [
+      "art-23-inc-VII",
+      "art-23-caput"
+    ],
+    "limitationCategories": [
+      "external-norm",
+      "profile-expressivity",
+      "scope",
+      "temporal"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de ato complementar ou obrigação já aplicável às instituições."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-23-par-unico-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-23-par-unico: BCB — observar — diretrizes gerais. Condição textual preservada: regulamentação caput I. Manter parcial: Agrupa as duas diretrizes para o detalhamento do inciso I. Não mede necessidade, adequação ou eficiência nem autoriza ato complementar.",
+    "sourceFragmentIds": [
+      "art-23-par-unico",
+      "art-23-caput",
+      "art-23-par-unico-inc-I",
+      "art-23-par-unico-inc-II"
+    ],
+    "limitationCategories": [
+      "composition",
+      "external-norm",
+      "human-interpretation",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Agrupa as duas diretrizes para o detalhamento do inciso I. Não mede necessidade, adequação ou eficiência nem autoriza ato complementar."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-23-par-unico-inc-I-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-23-par-unico-inc-I: BCB — detalhar — serviços necessários e adequados à compatibilidade BaaS. Condição textual preservada: regulamentação caput I. Manter parcial: Diretriz na atuação de detalhamento, sem limiar de necessidade, adequação ou eficiência e sem automatizar competência normativa.",
+    "sourceFragmentIds": [
+      "art-23-par-unico-inc-I",
+      "art-23-caput",
+      "art-23-par-unico"
+    ],
+    "limitationCategories": [
+      "external-norm",
+      "human-interpretation",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Diretriz na atuação de detalhamento, sem limiar de necessidade, adequação ou eficiência e sem automatizar competência normativa."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-23-par-unico-inc-II-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-23-par-unico-inc-II: BCB — considerar — eficiência dos requisitos de integração. Condição textual preservada: detalhamento caput I. Manter parcial: Diretriz na atuação de detalhamento, sem limiar de necessidade, adequação ou eficiência e sem automatizar competência normativa.",
+    "sourceFragmentIds": [
+      "art-23-par-unico-inc-II",
+      "art-23-caput",
+      "art-23-par-unico"
+    ],
+    "limitationCategories": [
+      "external-norm",
+      "human-interpretation",
+      "scope"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Diretriz na atuação de detalhamento, sem limiar de necessidade, adequação ou eficiência e sem automatizar competência normativa."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-24-inc-I-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-24-inc-I: BCB — vetar ou restringir — contratação e fixar prazo de adequação. Condição textual preservada: inobservância da norma e referência textual à limitação da atuação do BCB; composição a revisar. Sem resolver RC16-A-10 por inferência. Manter parcial: Recorte explícito da faculdade de vetar/restringir após constatação. Composição da referência textual à limitação de atuação e estabelecimento de prazo de adequação permanece a revisar (RC16-A-10); não presume decisão, execução ou validade.",
+    "sourceFragmentIds": [
+      "art-24-inc-I",
+      "art-24-caput"
+    ],
+    "limitationCategories": [
+      "composition",
+      "evidence",
+      "human-interpretation",
+      "scope",
+      "temporal"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "Recorte explícito da faculdade de vetar/restringir após constatação. Composição da referência textual à limitação de atuação e estabelecimento de prazo de adequação permanece a revisar (RC16-A-10); não presume decisão, execução ou validade."
+    ]
+  },
+  {
+    "candidateId": "RC16-art-24-inc-II-base",
+    "statusBefore": "partial",
+    "disposition": "retain-partial",
+    "reason": "Dispositivo art-24-inc-II: BCB — determinar suspensão ou encerramento — contrato BaaS. Condição textual preservada: casos que afetem segurança e higidez SFN/SPB. Sem resolver RC16-A-10 por inferência. Manter parcial: A faculdade supervisora não é disparo automático; caso, segurança e higidez exigem avaliação contextual (RC16-A-10). Manifestação prévia é regra própria do parágrafo único.",
+    "sourceFragmentIds": [
+      "art-24-inc-II",
+      "art-24-caput"
+    ],
+    "limitationCategories": [
+      "human-interpretation",
+      "scope",
+      "technical-detail"
+    ],
+    "resolvedLimitations": [],
+    "remainingLimitations": [
+      "A faculdade supervisora não é disparo automático; caso, segurança e higidez exigem avaliação contextual (RC16-A-10). Manifestação prévia é regra própria do parágrafo único."
+    ]
+  }
+]

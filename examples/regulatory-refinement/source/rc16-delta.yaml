@@ -1,0 +1,172 @@
+concepts:
+  C-REG12-CONTRATO-SERVICO:
+    designation: contrato de serviço financeiro ou de pagamento
+    definition: Contrato entre instituição referida no art. 1º e pessoa jurídica para prestação de serviços financeiros ou de pagamento,
+      não pressupõe enquadramento BaaS.
+factTypes:
+  F-REG12-CONSELHO-EXISTE:
+    reading: instituição possui conselho de administração
+    roles:
+      instituicao: C-INSTITUICAO
+  F-REG12-CONSELHO-INEXISTENTE:
+    reading: instituição não possui conselho de administração, segundo evidência organizacional
+    roles:
+      instituicao: C-INSTITUICAO
+  F-REG12-CONSELHO-APROVA:
+    reading: conselho da instituição aprova políticas, estratégias e estruturas de gerenciamento de riscos
+    roles:
+      instituicao: C-INSTITUICAO
+  F-REG12-DIRETORIA-APROVA:
+    reading: diretoria da instituição aprova políticas, estratégias e estruturas de gerenciamento de riscos
+    roles:
+      instituicao: C-INSTITUICAO
+  F-REG12-CONTRATO-ART4PAR6:
+    reading: contrato entre instituição do art. 1º e pessoa jurídica compreende o serviço financeiro ou de pagamento ofertado
+    roles:
+      contrato: C-REG12-CONTRATO-SERVICO
+      instituicao: C-INSTITUICAO
+      servico: C-SERVICO
+  F-REG12-SERVICO-FORA-ART4:
+    reading: classificação documentada identifica o serviço como não previsto nos incisos I a V do art. 4º
+    roles:
+      servico: C-SERVICO
+formulations:
+  RC16-art-5-par-2-base:
+    quantifiers:
+    - kind: forall
+      variable: x
+      concept: C-INSTITUICAO
+    assertion:
+      op: all
+      operands:
+      - op: implies
+        antecedent:
+          op: fact
+          fact: F-REG12-CONSELHO-EXISTE
+          bindings:
+            instituicao: x
+        consequent:
+          op: fact
+          fact: F-REG12-CONSELHO-APROVA
+          bindings:
+            instituicao: x
+      - op: implies
+        antecedent:
+          op: fact
+          fact: F-REG12-CONSELHO-INEXISTENTE
+          bindings:
+            instituicao: x
+        consequent:
+          op: fact
+          fact: F-REG12-DIRETORIA-APROVA
+          bindings:
+            instituicao: x
+    completeness: partial
+    limitations:
+    - Existência ou inexistência comprovada do conselho são predicados distintos; ausência de evidência não escolhe a diretoria. Não
+      há garantia de cobertura ou exclusividade no modelo de fatos nem de aprovação material.
+    - As duas implicações de escolha condicional não demonstram a ocorrência da aprovação.
+  RC16-art-8-inc-V-base:
+    quantifiers:
+    - kind: forall
+      variable: x
+      concept: C-CONTRATO
+    assertion:
+      op: all
+      operands:
+      - op: fact
+        fact: F-CLAUSULA-ACESSO-CONFORMIDADE
+        bindings:
+          contrato: x
+      - op: fact
+        fact: F-CLAUSULA-ACESSO-CERT-REL
+        bindings:
+          contrato: x
+      - op: fact
+        fact: F-CLAUSULA-ACESSO-MONITORAMENTO
+        bindings:
+          contrato: x
+    completeness: partial
+    limitations:
+    - Composição explícita das cláusulas filhas; cada condição de conteúdo mantém o seu alcance, incluindo referências externas. A presença
+      e redação não comprovam execução nem conformidade material.
+  RC16-art-8-par-2-inc-III-base:
+    quantifiers:
+    - kind: forall
+      variable: x
+      concept: C-CONTRATO
+    assertion:
+      op: all
+      operands:
+      - op: fact
+        fact: F-CLAUSULA-INFO-SERVICO
+        bindings:
+          contrato: x
+      - op: fact
+        fact: F-CLAUSULA-INFO-PORTABILIDADE
+        bindings:
+          contrato: x
+      - op: fact
+        fact: F-CLAUSULA-INFO-CESSAO
+        bindings:
+          contrato: x
+    completeness: partial
+    limitations:
+    - Composição explícita das cláusulas filhas; cada condição de conteúdo mantém o seu alcance, incluindo referências externas. A presença
+      e redação não comprovam execução nem conformidade material.
+  RC16-art-8-par-2-inc-V-base:
+    quantifiers:
+    - kind: forall
+      variable: x
+      concept: C-CONTRATO
+    assertion:
+      op: all
+      operands:
+      - op: fact
+        fact: F-CLAUSULA-INSUMOS-KYC
+        bindings:
+          contrato: x
+      - op: fact
+        fact: F-CLAUSULA-INFO-TARIFA
+        bindings:
+          contrato: x
+    completeness: partial
+    limitations:
+    - Composição explícita das cláusulas filhas; cada condição de conteúdo mantém o seu alcance, incluindo referências externas. A presença
+      e redação não comprovam execução nem conformidade material.
+    - 'Revisão obrigatória das ambiguidades de origem: RC16-A-09.'
+  RC16-art-4-par-6-inc-III-base:
+    quantifiers:
+    - kind: forall
+      variable: i
+      concept: C-INSTITUICAO
+    - kind: forall
+      variable: s
+      concept: C-SERVICO
+    - kind: forall
+      variable: c
+      concept: C-REG12-CONTRATO-SERVICO
+    assertion:
+      op: fact
+      fact: F-OFERTA-BAAS
+      bindings:
+        instituicao: i
+        servico: s
+    completeness: partial
+    limitations:
+    - O escopo do contrato entre instituição e pessoa jurídica e a classificação afirmativa de serviço fora do rol precisam ser demonstrados;
+      não basta ausência de cadastro. A assertiva de oferta permanece recorte proposicional, sem testar legalidade de novas categorias.
+    - 'Revisão obrigatória das ambiguidades de origem: RC16-A-02.'
+    when:
+      op: all
+      operands:
+      - op: fact
+        fact: F-REG12-CONTRATO-ART4PAR6
+        bindings:
+          contrato: c
+          instituicao: i
+          servico: s
+      - op: fact
+        fact: F-REG12-SERVICO-FORA-ART4
+        bindings:
+          servico: s

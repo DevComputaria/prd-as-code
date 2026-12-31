@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Term
+metadata:
+  id: TERM-RC16-C-REG12-CONTRATO-SERVICO
+  title: contrato de serviço financeiro ou de pagamento
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  definition: Contrato entre instituição referida no art. 1º e pessoa jurídica para prestação de serviços financeiros ou de pagamento, não pressupõe enquadramento BaaS.
+  designations:
+    - contrato de serviço financeiro ou de pagamento
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/C-REG12-CONTRATO-SERVICO
+    revision: c9698f6bf740ad1c40be73cf776f67396bdbc9dd
