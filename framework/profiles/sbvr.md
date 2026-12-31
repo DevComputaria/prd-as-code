@@ -9,3 +9,5 @@ O compilador verifica nomes e tipos. Não avalia mundos possíveis, obrigações
 Necessity não é obligation. Uma obrigação pode ser violada no mundo observado. Nunca converta uma condição necessária em suficiente ao produzir uma decisão.
 
 Referência semântica: https://www.omg.org/spec/SBVR/1.5
+
+Para múltiplas variáveis, AST, revisão, condições e marcos temporais, consulte [sbvr-typed/v2](sbvr-typed.md). O perfil v1 mantém o contrato anterior.

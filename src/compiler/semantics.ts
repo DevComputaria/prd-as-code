@@ -3,6 +3,8 @@ import type { Diagnostic, Edge, Scenario, SourceArtifact } from '../domain/model
 import { analyzeDecision } from '../domain/decisions.js';
 import type { DecisionSpec } from '../domain/decisions.js';
 import { uniqueEdges } from '../domain/graph.js';
+import { inspectTypedRule, inspectTypedConflicts } from './sbvr-typed.js';
+import type { TypedConflict } from './sbvr-typed.js';
 interface ProcessSpec {
   nodes: { id: string; type: string; decisionRef?: string }[];
   flows: { id: string; from: string; to: string; label?: string; default?: boolean }[];
@@ -11,6 +13,8 @@ interface ProcessSpec {
 export function inspectSemantics(sources: SourceArtifact[], scenarios: Scenario[]) {
   const diagnostics: Diagnostic[] = [], edges: Edge[] = [], byId = new Map(sources.map(s => [s.artifact.metadata.id, s]));
   const seen = new Set<string>();
+  const typedConflicts: TypedConflict[] = [];
+  const externalIdentities = new Map<string,string>();
   function issue(code: string, message: string, source?: SourceArtifact, severity: Diagnostic['severity'] = 'error') {
     diagnostics.push({ code, severity, message, file: source?.path, artifactId: source?.artifact.metadata.id });
   }
@@ -34,7 +38,15 @@ export function inspectSemantics(sources: SourceArtifact[], scenarios: Scenario[
       if (new Set(roles.map(r => r.name)).size !== roles.length) issue('DUPLICATE_ROLE', 'Fact roles must be unique.', s);
       for (const role of roles) reference(s, role.conceptRef, 'uses-concept', ['Term']);
     }
-    if (a.kind === 'BusinessRule') {
+    if (spec.profile === 'sbvr-typed/v2' && isRecord(spec.sourceIdentity)) {
+      const key = JSON.stringify([spec.sourceIdentity.system,spec.sourceIdentity.identifier,spec.sourceIdentity.revision,a.kind]);
+      if (externalIdentities.has(key)) issue('SBVR_DUPLICATE_SOURCE_IDENTITY', `External semantic identity already mapped to ${externalIdentities.get(key)}.`, s);
+      externalIdentities.set(key,id);
+    }
+    if (a.kind === 'BusinessRule' && spec.profile === 'sbvr-typed/v2') {
+      const typed = inspectTypedRule(s,byId,issue,reference);
+      if (typed) typedConflicts.push(typed);
+    } else if (a.kind === 'BusinessRule') {
       if (!isRecord(spec.formulation)) issue('NARRATIVE_RULE', 'Narrative-only rule: no structured formulation to type-check.', s, 'unsupported');
       else {
         const f = spec.formulation, q = f.forEach as { variable: string; conceptRef: string };
@@ -108,6 +120,7 @@ export function inspectSemantics(sources: SourceArtifact[], scenarios: Scenario[
     }
     if (a.kind === 'OpenQuestion' && spec.blocking === true) issue('OPEN_QUESTION', spec.question as string, s, 'unsupported');
   }
+  inspectTypedConflicts(typedConflicts,issue);
   for (const sc of scenarios) {
     if (seen.has(sc.id)) diagnostics.push({ code: 'DUPLICATE_ID', severity: 'error', file: sc.file, line: sc.line, message: `Duplicate ID ${sc.id}.` }); seen.add(sc.id);
     for (const [prefix, kind, relation] of [['@process_', 'Process', 'illustrates'], ['@requirement_', 'Requirement', 'verifies'], ['@rule_', 'BusinessRule', 'illustrates-rule']]) for (const tag of sc.tags.filter(t => t.startsWith(prefix!))) {

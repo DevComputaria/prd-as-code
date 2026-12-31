@@ -131,29 +131,81 @@
       "additionalProperties": false
     },
     "spec": {
-      "type": "object",
-      "properties": {
-        "profile": {
-          "const": "sbvr-core/v1"
-        },
-        "definition": {
-          "type": "string",
-          "minLength": 1
-        },
-        "designations": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "const": "sbvr-core/v1"
+            },
+            "definition": {
+              "type": "string",
+              "minLength": 1
+            },
+            "designations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            }
           },
-          "minItems": 1
+          "required": [
+            "profile",
+            "definition"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "const": "sbvr-typed/v2"
+            },
+            "definition": {
+              "type": "string",
+              "minLength": 1
+            },
+            "designations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            },
+            "sourceIdentity": {
+              "type": "object",
+              "properties": {
+                "system": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "identifier": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "revision": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{40}$"
+                }
+              },
+              "required": [
+                "system",
+                "identifier",
+                "revision"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "profile",
+            "definition"
+          ],
+          "additionalProperties": false
         }
-      },
-      "required": [
-        "profile",
-        "definition"
-      ],
-      "additionalProperties": false
+      ]
     },
     "links": {
       "type": "array",

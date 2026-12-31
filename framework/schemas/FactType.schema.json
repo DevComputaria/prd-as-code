@@ -131,44 +131,111 @@
       "additionalProperties": false
     },
     "spec": {
-      "type": "object",
-      "properties": {
-        "profile": {
-          "const": "sbvr-core/v1"
-        },
-        "reading": {
-          "type": "string",
-          "minLength": 1
-        },
-        "roles": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "name": {
-                "type": "string",
-                "minLength": 1
-              },
-              "conceptRef": {
-                "type": "string",
-                "pattern": "^[A-Z][A-Z0-9]*-[A-Za-z0-9][A-Za-z0-9-]*$"
-              }
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "const": "sbvr-core/v1"
             },
-            "required": [
-              "name",
-              "conceptRef"
-            ],
-            "additionalProperties": false
+            "reading": {
+              "type": "string",
+              "minLength": 1
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "conceptRef": {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z0-9]*-[A-Za-z0-9][A-Za-z0-9-]*$"
+                  }
+                },
+                "required": [
+                  "name",
+                  "conceptRef"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            }
           },
-          "minItems": 1
+          "required": [
+            "profile",
+            "reading",
+            "roles"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "const": "sbvr-typed/v2"
+            },
+            "reading": {
+              "type": "string",
+              "minLength": 1
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "conceptRef": {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z0-9]*-[A-Za-z0-9][A-Za-z0-9-]*$"
+                  }
+                },
+                "required": [
+                  "name",
+                  "conceptRef"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            },
+            "sourceIdentity": {
+              "type": "object",
+              "properties": {
+                "system": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "identifier": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "revision": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{40}$"
+                }
+              },
+              "required": [
+                "system",
+                "identifier",
+                "revision"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "profile",
+            "reading",
+            "roles"
+          ],
+          "additionalProperties": false
         }
-      },
-      "required": [
-        "profile",
-        "reading",
-        "roles"
-      ],
-      "additionalProperties": false
+      ]
     },
     "links": {
       "type": "array",

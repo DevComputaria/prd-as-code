@@ -108,6 +108,27 @@
         "global filesystem atomicity",
         "power-loss durability"
       ]
+    },
+    "sbvr-typed/v2": {
+      "implemented": [
+        "versioned term/fact/rule identities",
+        "ordered universal and existential variables",
+        "multiple typed fact roles",
+        "all/any/not/implies, when and unless",
+        "explicit review, source applicability and temporal records",
+        "typed binding/reference validation",
+        "bounded propositional body consistency (12 atoms), exact alpha-equivalent modality conflict detection",
+        "fail-closed strict gate for pending, partial or unformalized candidates"
+      ],
+      "unsupported": [
+        "full OMG SBVR interchange/conformance",
+        "first-order/modal theorem proving",
+        "semantic equivalence of prose or external source",
+        "runtime legal or compliance decisions",
+        "calendar computation and temporal inference",
+        "inferred exception precedence, unknown facts and open world inference",
+        "nested quantifiers, cardinality and navigation beyond ordered variable bindings"
+      ]
     }
   },
   "future": [
