@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R16
+  title: Titularidade da conta no escopo BaaS
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: No recorte do art. 4º, § 2º, a conta do inciso I deve ser de titularidade do cliente na instituição prestadora.
+  formulation:
+    modality: obligation
+    forEach:
+      variable: c
+      conceptRef: TERM-RC16-CONTA-ESCOPO
+    assertion:
+      factRef: FACT-RC16-TITULARIDADE
+      bindings:
+        conta: c

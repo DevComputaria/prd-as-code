@@ -168,6 +168,14 @@ npm run intent:test
 npm run demo
 ```
 
+## Exemplos regulatórios (BACEN Navigator + LexFlow)
+
+[RC 16/2025 e RC 17/2025](examples/regulatory/README.md) são dois produtos de exemplo
+independentes, com catálogo fixado de 117 referências LexFlow, dois recortes
+modelados em PRD e testes de decisão. São rascunhos: RC 17 preserva a ambiguidade
+A-02 e não passa no gate estrito enquanto a revisão estiver pendente. Nenhuma
+conformidade jurídica ou execução da aplicação é afirmada.
+
 ## Copilot
 
 Abra o produto gerado no VS Code, selecione o agente **Product Author** e use as skills de descoberta, comportamento, processo, especificação e revisão. Leia [docs/COPILOT.md](docs/COPILOT.md).

@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R16
+  title: Verificar titularidade no fluxo BaaS
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Para contas previamente identificadas no escopo do art. 4º, I, o produto deve registrar a evidência da titularidade e o resultado da verificação antes de prosseguir para os demais controles.
+  acceptance:
+  - Titularidade confirmada do cliente na prestadora registra a condição atendida neste recorte, sem aprovar o BaaS.
+  - Titularidade divergente registra condição não atendida e encaminha a exceção.
+  - Ausência ou insuficiência de evidência resulta em revisão, nunca em titularidade confirmada.
+  externalRefs:
+  - system: lexflow
+    identifier: bcb-rc-16-r16
+  - system: bacen-navigator
+    identifier: 2025/normativos_52766#art-4-par-2
+links:
+- relation: governed-by
+  target: BR-RC16-R16

@@ -1,0 +1,57 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-RC16-R16
+  title: Triagem didática do recorte regulatório
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+  - name: titularidade
+    type: string
+    values:
+    - CONFIRMADA
+    - DIVERGENTE
+    - INCONCLUSIVA
+  output:
+    name: resultado
+    type: string
+    values:
+    - CONDICAO_ATENDIDA
+    - CONDICAO_NAO_ATENDIDA
+    - REVISAR_EVIDENCIA
+  rules:
+  - id: DROW-RC16-01
+    when:
+      titularidade: CONFIRMADA
+    then: CONDICAO_ATENDIDA
+  - id: DROW-RC16-02
+    when:
+      titularidade: DIVERGENTE
+    then: CONDICAO_NAO_ATENDIDA
+  - id: DROW-RC16-03
+    when:
+      titularidade: INCONCLUSIVA
+    then: REVISAR_EVIDENCIA
+  cases:
+  - id: CASE-RC16-01
+    scenario: SCN-RC16-01
+    input:
+      titularidade: CONFIRMADA
+    expected: CONDICAO_ATENDIDA
+  - id: CASE-RC16-02
+    scenario: SCN-RC16-02
+    input:
+      titularidade: DIVERGENTE
+    expected: CONDICAO_NAO_ATENDIDA
+  - id: CASE-RC16-03
+    scenario: SCN-RC16-03
+    input:
+      titularidade: INCONCLUSIVA
+    expected: REVISAR_EVIDENCIA
+links:
+- relation: satisfies
+  target: REQ-RC16-R16
+- relation: governed-by
+  target: BR-RC16-R16
