@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Adicionados exemplos regulatórios separados RC 16/2025 e RC 17/2025, catálogo com 117 referências fixadas, dois recortes em rascunho, testes e verificação de fonte.
+
 - Renomeada a ferramenta para PRD as a Code, com pacote `@devcomputaria/prd-as-code` e executável `prd`.
 
 ## 0.2.0-alpha.1

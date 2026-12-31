@@ -1,0 +1,68 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-RC17-R03
+  title: Triagem didática do recorte regulatório
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+  - name: avaliacao
+    type: string
+    values:
+    - INDICIO_NAO_AUTORIZADA
+    - AMBIGUA
+    - SEM_EVIDENCIA
+    - SEM_INDICIO
+  output:
+    name: resultado
+    type: string
+    values:
+    - REVISAO_PRIORITARIA
+    - REVISAR_AMBIGUIDADE
+    - REVISAR_EVIDENCIA
+    - REGISTRAR_SEM_INDICIO
+  rules:
+  - id: DROW-RC17-01
+    when:
+      avaliacao: INDICIO_NAO_AUTORIZADA
+    then: REVISAO_PRIORITARIA
+  - id: DROW-RC17-02
+    when:
+      avaliacao: AMBIGUA
+    then: REVISAR_AMBIGUIDADE
+  - id: DROW-RC17-03
+    when:
+      avaliacao: SEM_EVIDENCIA
+    then: REVISAR_EVIDENCIA
+  - id: DROW-RC17-04
+    when:
+      avaliacao: SEM_INDICIO
+    then: REGISTRAR_SEM_INDICIO
+  cases:
+  - id: CASE-RC17-01
+    scenario: SCN-RC17-01
+    input:
+      avaliacao: INDICIO_NAO_AUTORIZADA
+    expected: REVISAO_PRIORITARIA
+  - id: CASE-RC17-02
+    scenario: SCN-RC17-02
+    input:
+      avaliacao: AMBIGUA
+    expected: REVISAR_AMBIGUIDADE
+  - id: CASE-RC17-03
+    scenario: SCN-RC17-03
+    input:
+      avaliacao: SEM_EVIDENCIA
+    expected: REVISAR_EVIDENCIA
+  - id: CASE-RC17-04
+    scenario: SCN-RC17-04
+    input:
+      avaliacao: SEM_INDICIO
+    expected: REGISTRAR_SEM_INDICIO
+links:
+- relation: satisfies
+  target: REQ-RC17-R03
+- relation: governed-by
+  target: BR-RC17-R03

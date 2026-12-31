@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC17-A02
+  title: Critério de semelhança e revisão de exceções
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como classificar semelhança morfológica/fonética, comprovar autorização e avaliar as exceções do art. 3º sem inventar um limiar normativo?
+  blocking: true
+  suggestions:
+  - Definir procedimento e evidência com responsável regulatório; não inferir autorização por ausência de indícios.
+links:
+- relation: related-to
+  target: BR-RC17-R03

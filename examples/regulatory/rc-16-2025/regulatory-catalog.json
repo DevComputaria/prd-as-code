@@ -1,0 +1,880 @@
+{
+  "schemaVersion": "regulatory-example/v1",
+  "status": "draft",
+  "act": {
+    "issuer": "BCB/CMN",
+    "type": "Resolução Conjunta",
+    "number": 16,
+    "date": "2025-11-28",
+    "officialUrl": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20Conjunta&numero=16"
+  },
+  "navigator": {
+    "repository": "DevComputaria/bacen-navigator",
+    "revision": "c88807358692cda8593cdde2c63ae186d4449807",
+    "documentKey": "2025/normativos_52766",
+    "path": "docs/2025/normativos_52766/normativa.json",
+    "gitBlobSha1": "79446b9ac5b211556adf146ca3c94c7377a8209d"
+  },
+  "lexflow": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "2d7e1653f7ae5f72e8032458ecdb4546731d791e",
+    "documentId": "bcb-rc-16",
+    "structuredPath": "bcb-rc-16-28-11-2025/rc16-estrutura-detalhada.json"
+  },
+  "rules": [
+    {
+      "ruleId": "bcb-rc-16-r01",
+      "article": "Art. 1o.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r01.yaml",
+      "sha256": "8641a37314e59681829753edc2a5018c4426224431ac8e5710f81ec57c9a2cf5",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r02",
+      "article": "Art. 2o.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r02.yaml",
+      "sha256": "9eaa8201d762ca1eedcdfaa8a5539230cc29f06d305ba2c3a77d44d267895855",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r03",
+      "article": "Art. 3o, inciso I.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r03.yaml",
+      "sha256": "8075f26ce8a171c2dd84a7e74c0a088192e0f866314f92798e854d0294d0066b",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r04",
+      "article": "Art. 3o, inciso II.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r04.yaml",
+      "sha256": "5a49653d041497e8968cf394af6af581c5081e3a7616dd79b893787fd33e9578",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r05",
+      "article": "Art. 3o, inciso III.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r05.yaml",
+      "sha256": "e1544cfaf76a7ca7b8197c1ad12d4d8c2019c1fc4a4ca82b4e2fc387c78a55d4",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r06",
+      "article": "Art. 3o, inciso IV, alineas a e b.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r06.yaml",
+      "sha256": "e04687008a9c5d45d036b2d29bc2e8451d92cbf80ea457c1651bdf1aa1e82f1d",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r07",
+      "article": "Art. 3o, paragrafo unico, incisos I a IV.",
+      "modality": "proibido",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r07.yaml",
+      "sha256": "7284a1bf8fad18a485afe041853e6da71cb2cd88e39de4e7d64964e875fa429a",
+      "ambiguityIds": [
+        "A-01"
+      ],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r08",
+      "article": "Art. 4o, caput.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r08.yaml",
+      "sha256": "cda7d95b34d09232f0b7312cbfcb39e40163ce17e5b6fdd5740c7a905363266c",
+      "ambiguityIds": [
+        "A-02"
+      ],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r09",
+      "article": "Art. 4o, caput, inciso I, alineas a a d.",
+      "modality": "permitido",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r09.yaml",
+      "sha256": "25198773c28176b50e38097f55e111d446210e0d9b211ececf4fe46730ee5ce8",
+      "ambiguityIds": [
+        "A-02"
+      ],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r10",
+      "article": "Art. 4o, caput, inciso II.",
+      "modality": "permitido",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r10.yaml",
+      "sha256": "2549faf4d3c8e7bf7c6e11ad73e4355afd59e0e1f33ec400f991c2667d750a1f",
+      "ambiguityIds": [
+        "A-02"
+      ],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r11",
+      "article": "Art. 4o, caput, inciso III.",
+      "modality": "permitido",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r11.yaml",
+      "sha256": "35935e31de61798eb9d73f35b3cb87b3454cda676c5c2d0f68b3b3b4f2830f64",
+      "ambiguityIds": [
+        "A-02"
+      ],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r12",
+      "article": "Art. 4o, caput, inciso IV.",
+      "modality": "permitido",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r12.yaml",
+      "sha256": "06ca2ba579bdfb6bca16f17dcb32263437c3cca818fa3819ec8afa55d52ac05f",
+      "ambiguityIds": [
+        "A-02"
+      ],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r13",
+      "article": "Art. 4o, caput, inciso V.",
+      "modality": "permitido",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r13.yaml",
+      "sha256": "47d893f2d2917b6ef280b2e99ce8774ddd5a53d3580cffdbb2ce32c05c51ca83",
+      "ambiguityIds": [
+        "A-02"
+      ],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r14",
+      "article": "Art. 4o, paragrafo 1o, inciso I, alineas a, b e c.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r14.yaml",
+      "sha256": "03f3984d97bdc50e284eca34928d84a07ea7db026babb3e0fd58844183066a89",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r15",
+      "article": "Art. 4o, paragrafo 1o, inciso II.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r15.yaml",
+      "sha256": "e1ebba933bdab1787e5b43e90cacdfbaba40a491c0ad0a4b1b00a293c6202a43",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r16",
+      "article": "Art. 4o, paragrafo 2o.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r16.yaml",
+      "sha256": "187dd257268f5a9c4f1f73ed2c925c04dbea95fc66e431b3e6707db1fd0be9ad",
+      "ambiguityIds": [],
+      "status": "draft-example",
+      "prdIds": [
+        "BR-RC16-R16",
+        "REQ-RC16-R16",
+        "DEC-RC16-R16"
+      ]
+    },
+    {
+      "ruleId": "bcb-rc-16-r17",
+      "article": "Art. 4o, paragrafo 3o.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r17.yaml",
+      "sha256": "0ebe92bc0a9f797c54bb34fcf3d7718b8f029421495806b68a0416c8ad797964",
+      "ambiguityIds": [
+        "A-03"
+      ],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r18",
+      "article": "Art. 4o, paragrafo 4o.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r18.yaml",
+      "sha256": "63dfba8bfe213bc18bb3b9e4f439c2080977a402398453e4396b021a6a200d2e",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r19",
+      "article": "Art. 4o, paragrafo 5o.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r19.yaml",
+      "sha256": "867872d35870f0ded742b1606abd57ffb0af76ec079f97101a101c152196fcb3",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r20",
+      "article": "Art. 4o, paragrafo 6o, incisos I e II.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r20.yaml",
+      "sha256": "3769432ce56fab5737bedf04c8d92a2df634635568afdeed2edd41ca5818a5d0",
+      "ambiguityIds": [
+        "A-02"
+      ],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r21",
+      "article": "Art. 4o, paragrafo 6o, inciso III.",
+      "modality": "proibido",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r21.yaml",
+      "sha256": "25db312362e98cf5f0ed3135ccaab4c207f5b0f51a87c7a889cf8bc533b7a5d6",
+      "ambiguityIds": [
+        "A-02"
+      ],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r22",
+      "article": "Art. 5o, caput.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r22.yaml",
+      "sha256": "4f4a34df4f6c04e57439762136a033680b821e0894f9a5eb3e293f7814ccc83f",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r23",
+      "article": "Art. 5o, paragrafo 1o.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r23.yaml",
+      "sha256": "039ea675454c7d66cdcc5d2c516f5a910ad7207d0e3eca28489bbca6028ae7bf",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r24",
+      "article": "Art. 5o, paragrafo 2o.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r24.yaml",
+      "sha256": "d3c4fd99561fcbcd85f705b2500b98357d1ea884721a345e1f31dcaefd98ef1e",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r25",
+      "article": "Art. 6o, inciso I.",
+      "modality": "proibido",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r25.yaml",
+      "sha256": "a1aa39ecaca64bad9d9d3b122da8d224e3e144c046632f3668828980b75b34be",
+      "ambiguityIds": [
+        "A-04"
+      ],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r26",
+      "article": "Art. 6o, inciso II.",
+      "modality": "proibido",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r26.yaml",
+      "sha256": "161d99b78294347abc9b481f76e017838bc978f9a16d797d4ce2c372e8fcdf3d",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r27",
+      "article": "Art. 6o, inciso III.",
+      "modality": "proibido",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r27.yaml",
+      "sha256": "e90ec126c9680efcaf6333eba6967545df92f8db975730f02404fa09ac1c88be",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r28",
+      "article": "Art. 6o, inciso IV.",
+      "modality": "proibido",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r28.yaml",
+      "sha256": "748c45118f3a91a5dbc74ed0ac063be157287c30b30f6a830c7a59dc65d46dd4",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r29",
+      "article": "Art. 6o, inciso V.",
+      "modality": "proibido",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r29.yaml",
+      "sha256": "9b487ed70e28e2f7f058513c9ed1e2f261889009eefa1dd68314e22b2ccf33c1",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r30",
+      "article": "Art. 6o, inciso VI.",
+      "modality": "proibido",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r30.yaml",
+      "sha256": "703ef991002b9257f60ce4cfc819452c9e31eb62248288d9495bb24444082aec",
+      "ambiguityIds": [
+        "A-05"
+      ],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r31",
+      "article": "Art. 6o, paragrafo unico.",
+      "modality": "permitido",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r31.yaml",
+      "sha256": "08038cd96688482262db27ae3f6c4df446274e845def097bade64af6bfbe567f",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r32",
+      "article": "Art. 7o, caput.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r32.yaml",
+      "sha256": "899bc3435a13c5092febe311af46f7f9a574f120378469e51b82e39d63020f3f",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r33",
+      "article": "Art. 7o, inciso I.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r33.yaml",
+      "sha256": "f00442bae12e241ab8d3b3dde04c6546c1b115a29482be348870e3892d21048e",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r34",
+      "article": "Art. 7o, inciso II, alineas a a h.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r34.yaml",
+      "sha256": "1cdd2e6bcecd0284334a15622a7b0b0c833407a77e93b0d5ec00cfb7b4b6b994",
+      "ambiguityIds": [
+        "A-06"
+      ],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r35",
+      "article": "Art. 7o, paragrafo 1o.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r35.yaml",
+      "sha256": "4cb22109a6042021448355b6ca6ff39043c1c6e3341f532ebba1cb0de3e7d005",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r36",
+      "article": "Art. 7o, paragrafo 2o.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r36.yaml",
+      "sha256": "317b9c63accbecf0b8178dfadbbbf31c8245ce15abea911eca89d4d49bf26252",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r37",
+      "article": "Art. 7o, paragrafo 3o.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r37.yaml",
+      "sha256": "d6a0690303b8e21685ef07d23a5ea09a1b7341573bf4e7e8993d2c6f0e46befc",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r38",
+      "article": "Art. 7o, paragrafo 4o.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r38.yaml",
+      "sha256": "7cb41af49d83db9e2380129d7c93be6010c7f270f56594ad28ab19c91e66d0a9",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r39",
+      "article": "Art. 7o, paragrafo 5o.",
+      "modality": "permitido",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r39.yaml",
+      "sha256": "6e7edfa736360ef1331c37fe8dc949aa3c27c31219692d927982af22e9626ec4",
+      "ambiguityIds": [
+        "A-06"
+      ],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r40",
+      "article": "Art. 8o, caput.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r40.yaml",
+      "sha256": "672904fc40042632324100f2719df4d264cca73f6ccefab74570c45147b97da7",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r41",
+      "article": "Art. 8o, paragrafo 1o.",
+      "modality": "proibido",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r41.yaml",
+      "sha256": "930851da4c2d7dc4f884f5abf00cfb8e52cba53c0135df6067b90edf31a6fc55",
+      "ambiguityIds": [
+        "A-04"
+      ],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r42",
+      "article": "Art. 8o, paragrafo 2o, incisos I a IV.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r42.yaml",
+      "sha256": "4bb14facabaa25890642707f72b9b24e6c72783bb353eea80eb26436ed0fd6b9",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r43",
+      "article": "Art. 8o, paragrafo 2o, inciso V, alineas a e b.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r43.yaml",
+      "sha256": "fafb60107f3988da2199721de7aa30c6a4300ae187f507ddc5c5e24297d76910",
+      "ambiguityIds": [
+        "A-09"
+      ],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r44",
+      "article": "Art. 8o, paragrafo 3o.",
+      "modality": "proibido",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r44.yaml",
+      "sha256": "884c1f5c29d903d04366de0d8412506ae7eeaa6e4b054aba754e249ff6f62eef",
+      "ambiguityIds": [
+        "A-08"
+      ],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r45",
+      "article": "Art. 8o, paragrafo 4o, incisos I e II.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r45.yaml",
+      "sha256": "b449e63f07302b6e6d257032203b95ef5f0ad46e453790d39e5edc263644edf9",
+      "ambiguityIds": [
+        "A-07"
+      ],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r46",
+      "article": "Art. 8o, paragrafo 5o.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r46.yaml",
+      "sha256": "0fbeb69f660e4a6817aac7537f311851727fa02d5e14655affeff92fd24a0b9b",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r47",
+      "article": "Art. 8o, paragrafo 6o, inciso I, alineas a e b, itens 1 e 2.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r47.yaml",
+      "sha256": "72c6c536f63496d3388a085d56045af53045f82e036b35d8f9c9ba4cdd92dcaa",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r48",
+      "article": "Art. 8o, paragrafo 6o, inciso II, alineas a, b e c.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r48.yaml",
+      "sha256": "a9a08a905d32e84c705dcd61fa1f9ec325fd8529dfac946fe0b256ac6da4f883",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r49",
+      "article": "Art. 9o, caput.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r49.yaml",
+      "sha256": "b50fef0ac545c4be2463a3a136d154cbec1692bde9e7db24b4224ffc4d0620c8",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r50",
+      "article": "Art. 9o, paragrafo unico.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r50.yaml",
+      "sha256": "cb55e35d69bf1a4710bf8f9c35173a0a99ea4c79521a51fb8366746a2a16a536",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r51",
+      "article": "Art. 10, caput, incisos I a III.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r51.yaml",
+      "sha256": "ce84536411d5f51cac6edc15a49a4ae39b40864f0923c28154c8cc1a0ae37c48",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r52",
+      "article": "Art. 10, paragrafo 1o.",
+      "modality": "permitido",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r52.yaml",
+      "sha256": "dbe4f4a8ee1683c2db6f6382213f11cc92926b2e101bae63f9b7e181edf520f8",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r53",
+      "article": "Art. 10, paragrafo 2o.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r53.yaml",
+      "sha256": "9a38b3f391532e5de26de9623ff72ae5dd3e0f586bccc621ce3b9ce912e3395d",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r54",
+      "article": "Art. 10, paragrafo 3o.",
+      "modality": "proibido",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r54.yaml",
+      "sha256": "0cf8384c5293fde279aa2341c4344af67dfde26837d288367734c6de6dd00474",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r55",
+      "article": "Art. 11.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r55.yaml",
+      "sha256": "0b538b16552e81eb2b1dd88c99251dd890968c36fb58251b44a8cc5683c37e1d",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r56",
+      "article": "Art. 12.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r56.yaml",
+      "sha256": "a9d54825916a3ea6e3d48e787357e531b463cb796169cdbe0c50f439ce788266",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r57",
+      "article": "Art. 13, caput.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r57.yaml",
+      "sha256": "c08ebcc67a5d93a33df00b20d50632b9544bef1c0febfe3dde5890e913e817d2",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r58",
+      "article": "Art. 13, paragrafo unico.",
+      "modality": "permitido",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r58.yaml",
+      "sha256": "962159fcce73beebcf1c1901187d5f0db4f3dcaa3e844d8568c25936074be5b8",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r59",
+      "article": "Art. 14, inciso I.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r59.yaml",
+      "sha256": "5415032fa2dd9db2ef9c1e913b4384c911ac1edd73ff14b211b8dc712194bb13",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r60",
+      "article": "Art. 14, inciso II.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r60.yaml",
+      "sha256": "6f5ac26137e11cf123d42be86d594dc4fc09c2bdda41e64834fb1bd1ff06e1e8",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r61",
+      "article": "Art. 14, inciso III.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r61.yaml",
+      "sha256": "999844bf60bf8212f73ba0311a9f5d3fedf5fd933519b1fd04b381089ccf6f21",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r62",
+      "article": "Art. 14, paragrafo unico, incisos I e II.",
+      "modality": "permitido",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r62.yaml",
+      "sha256": "6aa01cb3e78cc886ce9ad6600054a451f298f8617924c74a0f6c88ff3a509b7f",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r63",
+      "article": "Art. 15, caput.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r63.yaml",
+      "sha256": "7cbed3705294a9a207c19bd969f36e485de4b9c3d48cc90f33cbf0d48954b51b",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r64",
+      "article": "Art. 15, paragrafo unico.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r64.yaml",
+      "sha256": "edf1c6f1fa21bedfd05be59e36a984506123f1e07c53bc8a6a4d170cc570b9db",
+      "ambiguityIds": [
+        "A-09"
+      ],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r65",
+      "article": "Art. 16, caput.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r65.yaml",
+      "sha256": "13a531fc606620be9fbc7842be98cae16ae21c68465446b1da050e4f1ff1e1cb",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r66",
+      "article": "Art. 16, paragrafo unico.",
+      "modality": "permitido",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r66.yaml",
+      "sha256": "1b306e324a9f30d05d9dfd081d645cb5bb5fc9b6edad59dec3fff9f462649bb8",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r67",
+      "article": "Art. 17, caput, incisos I a III.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r67.yaml",
+      "sha256": "1d211cb7bdfa39b3ac31a6dec97e78e454c0c57b8b4f02bc66559c7250dc9366",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r68",
+      "article": "Art. 17, paragrafo unico.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r68.yaml",
+      "sha256": "ea6f5e1a1cd82d85f382c3140d2f502bc8c33b2f7473857de5272242275d67a5",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r69",
+      "article": "Art. 18, caput, incisos I e II.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r69.yaml",
+      "sha256": "7c1ca9e95f926914f0e83d1d63b24740a6de1a47ce6bb5449b430509cd20e859",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r70",
+      "article": "Art. 18, paragrafo 1o.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r70.yaml",
+      "sha256": "9b91dae71cd60a6be4e350e1328776e56b35a3c7dfea80695dbf246eaafe8cc2",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r71",
+      "article": "Art. 18, paragrafo 2o.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r71.yaml",
+      "sha256": "4e5849a1a1af35d9dc0465b5b0789a34e29662fd915fadb9d29cd13d478ed83b",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r72",
+      "article": "Art. 19, inciso I.",
+      "modality": "proibido",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r72.yaml",
+      "sha256": "f4d541e2e70d6238de8d3c1bfd8ac26d79df2c5c3c0ff6cfb51ee160c17aaf23",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r73",
+      "article": "Art. 19, inciso II.",
+      "modality": "proibido",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r73.yaml",
+      "sha256": "8ca1f72fb592e30498c887497c16d19d970f1617909ee75aea3ee06e739dff84",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r74",
+      "article": "Art. 20, incisos I e II.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r74.yaml",
+      "sha256": "47fbf702e17e4d84cf99cfed37f57284fb6d7627d248519f804b28701b2619e9",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r75",
+      "article": "Art. 21, incisos I e II.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r75.yaml",
+      "sha256": "6a7cba35040efad3977b92894f132bb23e0287fec36f4ccf1f6d818f998f3d1a",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r76",
+      "article": "Art. 22.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r76.yaml",
+      "sha256": "d9409250c637fbc4d9ae5e76e24dfd5c546aeaf22a15075c784f674f8800295d",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r77",
+      "article": "Art. 23, caput.",
+      "modality": "permitido",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r77.yaml",
+      "sha256": "19a7126ee170f24cb70bec26ddbc38da2b8a142a7b35ea7290de177d8c2f731f",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r78",
+      "article": "Art. 23, paragrafo unico, incisos I e II.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r78.yaml",
+      "sha256": "931503a764c348585d320f38ce36b5231fbf4439762fc49c989ccb0ebef0bce6",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r79",
+      "article": "Art. 24, caput, incisos I e II.",
+      "modality": "permitido",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r79.yaml",
+      "sha256": "f3e36622b2ac9edb06fa245be816635bca78d7d54818046ed9cf40a821e08635",
+      "ambiguityIds": [
+        "A-10"
+      ],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r80",
+      "article": "Art. 24, paragrafo unico.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r80.yaml",
+      "sha256": "3cb1dd189d16ef7c9a7ffc8b4a100e114b65b32414664e96d952e2dc17e75ff9",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    },
+    {
+      "ruleId": "bcb-rc-16-r81",
+      "article": "Art. 25.",
+      "modality": "obrigado",
+      "sourcePath": "bcb-rc-16-28-11-2025/sbvr/bcb-rc-16-r81.yaml",
+      "sha256": "2b36df7ab9f4d77a8e36ae5d4742f5bcaad817267e32c3f340f3748b224b7c8f",
+      "ambiguityIds": [],
+      "status": "not-modeled",
+      "prdIds": []
+    }
+  ]
+}
