@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Term
+metadata:
+  id: TERM-RC17-C-ART8-ENTIDADE
+  title: Entidade contraparte não sujeita à autorização
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  definition: Entidade contraparte em contrato de correspondente ou parceria; a condição de não sujeição à autorização BCB requer comprovação específica e não se infere da ausência de licença.
+  designations:
+    - Entidade contraparte não sujeita à autorização
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/C-ART8-ENTIDADE
+    revision: 8129ac2fece8fe04e83133f8525bfbf56719f734

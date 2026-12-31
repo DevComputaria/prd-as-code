@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-ART8-INCISOS-ENQUADRAMENTO
+  title: A avaliação documentada e revisada por responsável regulatório concluiu que a composição das evidências dos incisos I e II identifica hipótese do art. 8º no vínculo entre a instituição e a entidade.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: A avaliação documentada e revisada por responsável regulatório concluiu que a composição das evidências dos incisos I e II identifica hipótese do art. 8º no vínculo entre a instituição e a entidade.
+  roles:
+    - name: avaliacao
+      conceptRef: TERM-RC17-C-ART8-AVALIACAO-INCISOS
+    - name: instituicao
+      conceptRef: TERM-RC17-C-INST
+    - name: vinculo
+      conceptRef: TERM-RC17-C-VINCULO
+    - name: entidade
+      conceptRef: TERM-RC17-C-ART8-ENTIDADE
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-ART8-INCISOS-ENQUADRAMENTO
+    revision: 8129ac2fece8fe04e83133f8525bfbf56719f734

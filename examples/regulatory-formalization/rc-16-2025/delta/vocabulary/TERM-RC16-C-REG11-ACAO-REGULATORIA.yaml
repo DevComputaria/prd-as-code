@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Term
+metadata:
+  id: TERM-RC16-C-REG11-ACAO-REGULATORIA
+  title: ação regulatória complementar
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  definition: Atuação do Banco Central do Brasil nos termos de suas atribuições legais para a execução da RC16, ainda sem conclusão de que foi exercida.
+  designations:
+    - ação regulatória complementar
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/C-REG11-ACAO-REGULATORIA
+    revision: 8129ac2fece8fe04e83133f8525bfbf56719f734

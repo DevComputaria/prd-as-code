@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-REG11-REGULA-I
+  title: BCB detalha o escopo dos serviços do art. 4º por meio de ação regulatória
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: BCB detalha o escopo dos serviços do art. 4º por meio de ação regulatória
+  roles:
+    - name: autoridade
+      conceptRef: TERM-RC16-C-REG11-AUTORIDADE-BCB
+    - name: acao
+      conceptRef: TERM-RC16-C-REG11-ACAO-REGULATORIA
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-REG11-REGULA-I
+    revision: 8129ac2fece8fe04e83133f8525bfbf56719f734

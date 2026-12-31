@@ -1,0 +1,86 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-23-caput-base
+  title: RC16-art-23-caput-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "BCB: adotar medidas execução e disciplinamento de aspectos enumerados"
+  modality: permission
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Recorte enumerado dos sete aspectos de atuação complementar, não exaure a competência do BCB nem determina seus exercícios. A permissão caput permanece distinta das permissões filhas.
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-23-caput-base
+    revision: 8129ac2fece8fe04e83133f8525bfbf56719f734
+    sourceLocator: 2025/normativos_52766#art-23-caput
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 88538383831f9be62a796a5f12e982d736fc10c6c6e12aade104d42859f67bc1
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: permission
+    quantifiers:
+      - kind: forall
+        variable: b
+        conceptRef: TERM-RC16-C-REG11-AUTORIDADE-BCB
+      - kind: forall
+        variable: a
+        conceptRef: TERM-RC16-C-REG11-ACAO-REGULATORIA
+    assertion:
+      op: any
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-REG11-REGULA-I
+          bindings:
+            autoridade: b
+            acao: a
+        - op: fact
+          factRef: FACT-RC16-F-REG11-REGULA-II
+          bindings:
+            autoridade: b
+            acao: a
+        - op: fact
+          factRef: FACT-RC16-F-REG11-REGULA-III
+          bindings:
+            autoridade: b
+            acao: a
+        - op: fact
+          factRef: FACT-RC16-F-REG11-REGULA-IV
+          bindings:
+            autoridade: b
+            acao: a
+        - op: fact
+          factRef: FACT-RC16-F-REG11-REGULA-V
+          bindings:
+            autoridade: b
+            acao: a
+        - op: fact
+          factRef: FACT-RC16-F-REG11-REGULA-VI
+          bindings:
+            autoridade: b
+            acao: a
+        - op: fact
+          factRef: FACT-RC16-F-REG11-REGULA-VII
+          bindings:
+            autoridade: b
+            acao: a
+    when:
+      op: fact
+      factRef: FACT-RC16-F-REG11-ACAO-ATRIBUICAO
+      bindings:
+        autoridade: b
+        acao: a
+links:
+  - relation: related-to
+    target: BR-RC16-R77

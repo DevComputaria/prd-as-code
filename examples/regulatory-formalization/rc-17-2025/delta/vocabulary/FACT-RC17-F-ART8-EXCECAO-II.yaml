@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-ART8-EXCECAO-II
+  title: O vínculo corresponde, segundo evidência e revisão, a serviço acessório ou operacional que viabiliza a oferta de produtos e serviços financeiros e de pagamento, nos termos do § 2º, II.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: O vínculo corresponde, segundo evidência e revisão, a serviço acessório ou operacional que viabiliza a oferta de produtos e serviços financeiros e de pagamento, nos termos do § 2º, II.
+  roles:
+    - name: vinculo
+      conceptRef: TERM-RC17-C-VINCULO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-ART8-EXCECAO-II
+    revision: 8129ac2fece8fe04e83133f8525bfbf56719f734

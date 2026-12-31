@@ -1,0 +1,68 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-24-inc-I-base
+  title: RC16-art-24-inc-I-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "BCB: vetar ou restringir contratação e fixar prazo de adequação"
+  modality: permission
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Recorte explícito da faculdade de vetar/restringir após constatação. Composição da referência textual à limitação de atuação e estabelecimento de prazo de adequação permanece a revisar (RC16-A-10); não presume decisão, execução ou validade.
+    questionRefs:
+      - Q-RC16-A10
+  applicability:
+    conditionText: inobservância da norma e referência textual à limitação da atuação do BCB; composição a revisar
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-24-inc-I-base
+    revision: 8129ac2fece8fe04e83133f8525bfbf56719f734
+    sourceLocator: 2025/normativos_52766#art-24-inc-I
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 97e608548343f11b076dff19841e541a7d3ee81189f61d0005e0eed602884117
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: permission
+    quantifiers:
+      - kind: forall
+        variable: b
+        conceptRef: TERM-RC16-C-REG11-AUTORIDADE-BCB
+      - kind: forall
+        variable: d
+        conceptRef: TERM-RC16-C-DETERMINACAO-BCB
+      - kind: forall
+        variable: c
+        conceptRef: TERM-RC16-C-CONTRATO
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-REG11-VETA-RESTRINGE
+      bindings:
+        autoridade: b
+        decisao: d
+        contrato: c
+    when:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-REG11-DECISAO-FUNDAMENTADA
+          bindings:
+            autoridade: b
+            decisao: d
+            contrato: c
+        - op: fact
+          factRef: FACT-RC16-F-REG11-INOBSERVANCIA-CONSTATADA
+          bindings:
+            autoridade: b
+            decisao: d
+            contrato: c
+links:
+  - relation: related-to
+    target: BR-RC16-R79

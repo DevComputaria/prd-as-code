@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-REG11-POLITICAS-TOMADORA
+  title: políticas, estratégias e estruturas de gerenciamento de riscos da tomadora incluem regras e critérios de prestação de BaaS
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: políticas, estratégias e estruturas de gerenciamento de riscos da tomadora incluem regras e critérios de prestação de BaaS
+  roles:
+    - name: tomadora
+      conceptRef: TERM-RC16-C-TOMADORA
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-REG11-POLITICAS-TOMADORA
+    revision: 8129ac2fece8fe04e83133f8525bfbf56719f734

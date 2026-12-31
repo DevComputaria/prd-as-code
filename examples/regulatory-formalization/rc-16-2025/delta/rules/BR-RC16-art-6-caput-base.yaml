@@ -1,0 +1,201 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-6-caput-base
+  title: RC16-art-6-caput-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "instituicao: vedar formalização contratos nas hipóteses dos incisos"
+  modality: prohibition
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Veda formalização nas hipóteses enumeradas; exceções permanecem dentro de cada ramo, sem liberar contratação automaticamente. Negação de exceção exige demonstração, não ausência de dados; alcance da composição e nomenclatura pendentes.
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: governing-context
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-6-caput-base
+    revision: 8129ac2fece8fe04e83133f8525bfbf56719f734
+    sourceLocator: 2025/normativos_52766#art-6-caput
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: cd290ac578838b11ad37b40deae5615750eff886b9935061bce913e9a04da368
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: prohibition
+    quantifiers:
+      - kind: forall
+        variable: c
+        conceptRef: TERM-RC16-C-PROPOSTA
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+      - kind: forall
+        variable: t
+        conceptRef: TERM-RC16-C-TOMADORA
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-FORMALIZA-PROPOSTA
+      bindings:
+        prestadora: p
+        proposta: c
+    when:
+      op: any
+      operands:
+        - op: all
+          operands:
+            - op: fact
+              factRef: FACT-RC16-F-PARTES-PROPOSTA
+              bindings:
+                proposta: c
+                prestadora: p
+                tomadora: t
+            - op: fact
+              factRef: FACT-RC16-F-FINALIDADE-CORRESPONDENTE
+              bindings:
+                proposta: c
+        - op: all
+          operands:
+            - op: all
+              operands:
+                - op: fact
+                  factRef: FACT-RC16-F-PARTES-PROPOSTA
+                  bindings:
+                    proposta: c
+                    prestadora: p
+                    tomadora: t
+                - op: fact
+                  factRef: FACT-RC16-F-VIGENTE-OUTRA-VISTA
+                  bindings:
+                    tomadora: t
+                    prestadora: p
+            - op: not
+              operand:
+                op: all
+                operands:
+                  - op: fact
+                    factRef: FACT-RC16-F-TOMADORA-ART1
+                    bindings:
+                      tomadora: t
+                  - op: fact
+                    factRef: FACT-RC16-F-MESMO-CONGLOMERADO
+                    bindings:
+                      prestadora: p
+                      tomadora: t
+        - op: all
+          operands:
+            - op: all
+              operands:
+                - op: fact
+                  factRef: FACT-RC16-F-PARTES-PROPOSTA
+                  bindings:
+                    proposta: c
+                    prestadora: p
+                    tomadora: t
+                - op: fact
+                  factRef: FACT-RC16-F-VIGENTE-OUTRA-POUPANCA
+                  bindings:
+                    tomadora: t
+                    prestadora: p
+            - op: not
+              operand:
+                op: all
+                operands:
+                  - op: fact
+                    factRef: FACT-RC16-F-TOMADORA-ART1
+                    bindings:
+                      tomadora: t
+                  - op: fact
+                    factRef: FACT-RC16-F-MESMO-CONGLOMERADO
+                    bindings:
+                      prestadora: p
+                      tomadora: t
+        - op: all
+          operands:
+            - op: all
+              operands:
+                - op: fact
+                  factRef: FACT-RC16-F-PARTES-PROPOSTA
+                  bindings:
+                    proposta: c
+                    prestadora: p
+                    tomadora: t
+                - op: fact
+                  factRef: FACT-RC16-F-VIGENTE-OUTRA-PREPAGA
+                  bindings:
+                    tomadora: t
+                    prestadora: p
+            - op: not
+              operand:
+                op: all
+                operands:
+                  - op: fact
+                    factRef: FACT-RC16-F-TOMADORA-ART1
+                    bindings:
+                      tomadora: t
+                  - op: fact
+                    factRef: FACT-RC16-F-MESMO-CONGLOMERADO
+                    bindings:
+                      prestadora: p
+                      tomadora: t
+        - op: all
+          operands:
+            - op: all
+              operands:
+                - op: fact
+                  factRef: FACT-RC16-F-PARTES-PROPOSTA
+                  bindings:
+                    proposta: c
+                    prestadora: p
+                    tomadora: t
+                - op: fact
+                  factRef: FACT-RC16-F-VIGENTE-OUTRA-POSPAGA
+                  bindings:
+                    tomadora: t
+                    prestadora: p
+            - op: not
+              operand:
+                op: all
+                operands:
+                  - op: fact
+                    factRef: FACT-RC16-F-TOMADORA-ART1
+                    bindings:
+                      tomadora: t
+                  - op: fact
+                    factRef: FACT-RC16-F-MESMO-CONGLOMERADO
+                    bindings:
+                      prestadora: p
+                      tomadora: t
+        - op: all
+          operands:
+            - op: all
+              operands:
+                - op: fact
+                  factRef: FACT-RC16-F-PARTES-PROPOSTA
+                  bindings:
+                    proposta: c
+                    prestadora: p
+                    tomadora: t
+                - op: fact
+                  factRef: FACT-RC16-F-TERMO-SFN-SPB
+                  bindings:
+                    tomadora: t
+            - op: not
+              operand:
+                op: all
+                operands:
+                  - op: fact
+                    factRef: FACT-RC16-F-REGULADA-TOMADORA
+                    bindings:
+                      tomadora: t
+                  - op: fact
+                    factRef: FACT-RC16-F-NOMENCLATURA-REGRA-ESPECIFICA
+                    bindings:
+                      tomadora: t

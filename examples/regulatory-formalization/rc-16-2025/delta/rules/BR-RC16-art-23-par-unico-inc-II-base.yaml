@@ -1,0 +1,61 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-23-par-unico-inc-II-base
+  title: RC16-art-23-par-unico-inc-II-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "BCB: considerar eficiência dos requisitos de integração"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Diretriz na atuação de detalhamento, sem limiar de necessidade, adequação ou eficiência e sem automatizar competência normativa.
+    questionRefs: []
+  applicability:
+    conditionText: detalhamento caput I
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-23-par-unico-inc-II-base
+    revision: 8129ac2fece8fe04e83133f8525bfbf56719f734
+    sourceLocator: 2025/normativos_52766#art-23-par-unico-inc-II
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 18b712b5263e328b8905f3e7788d4ab60b8226305c00f165aceeae5da34c8d3f
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: b
+        conceptRef: TERM-RC16-C-REG11-AUTORIDADE-BCB
+      - kind: forall
+        variable: a
+        conceptRef: TERM-RC16-C-REG11-ACAO-REGULATORIA
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-REG11-DETALHAMENTO-EFICIENCIA
+      bindings:
+        autoridade: b
+        acao: a
+    when:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-REG11-ACAO-ATRIBUICAO
+          bindings:
+            autoridade: b
+            acao: a
+        - op: fact
+          factRef: FACT-RC16-F-REG11-REGULA-I
+          bindings:
+            autoridade: b
+            acao: a
+links:
+  - relation: related-to
+    target: BR-RC16-R78

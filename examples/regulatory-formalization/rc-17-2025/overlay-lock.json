@@ -1,0 +1,158 @@
+{
+  "schemaVersion": "regulatory-formalization-overlay/v1",
+  "resolution": 17,
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "8129ac2fece8fe04e83133f8525bfbf56719f734",
+    "lockPath": "semantic/reg11/revision-lock.json",
+    "lockSha256": "ce7776a9ffc1d566c524cae711764260daf6c46b8355af72f8af54ff5c5bb180"
+  },
+  "sourceResolution": {
+    "resolution": 17,
+    "baselineCommit": "68ef83008526d670380c155743282383bf5099f4",
+    "baselinePath": "semantic/catalogs/rc17-sbvr.yaml",
+    "baselineSha256": "c8e3f947c8c852e8ab8079254b3ee223d37e428a54b5809237caa0cb174ce4c0",
+    "deltaPath": "semantic/reg11/rc17-delta.yaml",
+    "deltaSha256": "3250f85b790036b65330ded9412d6490ade9910c8dd87070832fa5e371e3c5c7",
+    "auditPath": "semantic/reg11/rc17-audit.json",
+    "auditSha256": "e0b319914d1c5b5c9f17f50b8753cd69f702e6c88864e7a8a3235a0c72d2a6e4",
+    "catalogPath": "semantic/catalogs/reg11/rc17-sbvr.yaml",
+    "catalogSha256": "908f5a9ab8dafb58895e64c17a33ecd4128f191ec5d886a9755d5a1df3644d46",
+    "baselineWithoutFormula": 1,
+    "newPartialFormulas": 1,
+    "remainingWithoutFormula": 0,
+    "counts": {
+      "clauses": 47,
+      "legacyRules": 36,
+      "candidates": 35,
+      "typedFormulations": 35,
+      "structuredDraft": 2,
+      "partial": 33,
+      "reviewRequired": 0,
+      "ambiguities": 13,
+      "temporalRecords": 22
+    },
+    "reviewStatus": "pending",
+    "promotion": "blocked"
+  },
+  "baseProjectionSha256": "8891be88f7b51a4e08f151c87dc1c18c167892a17a3b5d4b58c4992accb0a7d8",
+  "sourceLock": {
+    "lexflow": {
+      "commit": "68ef83008526d670380c155743282383bf5099f4",
+      "semanticPath": "semantic/catalogs/rc17-sbvr.yaml",
+      "semanticSha256": "c8e3f947c8c852e8ab8079254b3ee223d37e428a54b5809237caa0cb174ce4c0",
+      "normativePath": "normative/catalogs/rc17-normative-catalog.yaml",
+      "normativeSha256": "035594798bc0d3a636b8ab7de2596c31e93993e65a44cf895d243aae9eec3e36"
+    },
+    "navigator": {
+      "commit": "d90a70467029428b11d4e0d101d40e6b4a8b9c98",
+      "manifestPath": "docs/provenance/v1/2025/normativos_52767/c007bc4de5fba5a8153375b018201cb73c1e1ba382357070d9c69257a989cd9d.manifest.json",
+      "manifestSha256": "c4ce649cc00e6eac18fa6476c8b13483d6a9a09722e1ba5f378bfbf180176cf6",
+      "snapshotPath": "docs/provenance/v1/2025/normativos_52767/c007bc4de5fba5a8153375b018201cb73c1e1ba382357070d9c69257a989cd9d.snapshot.json",
+      "snapshotSha256": "c007bc4de5fba5a8153375b018201cb73c1e1ba382357070d9c69257a989cd9d",
+      "gitBlobSha1": "f7c0112634d3a2498e9f57b4cad397a2aae81e0f",
+      "act": {
+        "id": "br/bcb-cmn/resolucao-conjunta/2025/17/2025-11-28",
+        "jurisdiction": "BR",
+        "issuers": [
+          "BCB",
+          "CMN"
+        ],
+        "type": "Resolução Conjunta",
+        "number": 17,
+        "actYear": 2025,
+        "actDate": "2025-11-28",
+        "bcbId": 52767
+      },
+      "documentKey": "2025/normativos_52767"
+    }
+  },
+  "reviewStatus": "pending",
+  "artifacts": 228,
+  "typedRules": 35,
+  "typedFormulas": 35,
+  "questions": 13,
+  "modelCases": 10,
+  "reviewRecords": 0,
+  "strict": "blocked",
+  "operationalEvidence": "not-collected",
+  "changes": [
+    {
+      "id": "BR-RC17-art-8-caput-base",
+      "path": "product/rules/BR-RC17-art-8-caput-base.yaml",
+      "oldDigest": "sha256:2ae2d181a65e65b6bed93f72952e5ff78acf9f468ffdb065b0764fc0ecabaeb4",
+      "newDigest": "sha256:03dad040205bd5cdbb693fe2183bf285da4f4504a27efb32b2d4ce6d8a47dea0",
+      "sha256": "4997470bdca39645feef0eabed56260a95b18609b1156476dae9b3a38778565c"
+    },
+    {
+      "id": "FACT-RC17-F-ART8-EXCECAO-I",
+      "path": "product/vocabulary/FACT-RC17-F-ART8-EXCECAO-I.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:6302bd2d11cc887e010b04dbea9f0944a18773c78e78549364d3dcf21f6c6900",
+      "sha256": "ef56e7840e0b2946b538b9debebf5599e371317a5d47973f954a07b2b5442316"
+    },
+    {
+      "id": "FACT-RC17-F-ART8-EXCECAO-II",
+      "path": "product/vocabulary/FACT-RC17-F-ART8-EXCECAO-II.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:c160bbc48299f1520772c8c01aa0d5f8f83693f8d34ae8ad56f5c1c8b2b8043d",
+      "sha256": "2e928c8a53043099ef5e34a30930c69b243fad6f831fc2d7b30abcf1775aaaf4"
+    },
+    {
+      "id": "FACT-RC17-F-ART8-FIRMA-VINCULO",
+      "path": "product/vocabulary/FACT-RC17-F-ART8-FIRMA-VINCULO.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:7bf8b7789d49987c010e3474c1c89016bf1767660f6c8489e6207c7887e33d4b",
+      "sha256": "d61d3df36d2eac398522ef77b1b3bf02207b73eda3af62f930b1cd77e09fa282"
+    },
+    {
+      "id": "FACT-RC17-F-ART8-INC-I",
+      "path": "product/vocabulary/FACT-RC17-F-ART8-INC-I.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:d58b4dfd64ebeb68b56309434b149ffaed7b2f9c49b53e3376868bec6f5b75bf",
+      "sha256": "3fabaac69ea23c7793fcf45778aab7686cc943d14b97896574604b3ed85e8dbc"
+    },
+    {
+      "id": "FACT-RC17-F-ART8-INC-II",
+      "path": "product/vocabulary/FACT-RC17-F-ART8-INC-II.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:0c20bf972d7f3d63f77afcf076c25509f2377b3156f008a248c77e4855089a20",
+      "sha256": "b6d4b51ff49697729471b5a42c9a40be50e38128aa9f25dfb55e28a76160e84f"
+    },
+    {
+      "id": "FACT-RC17-F-ART8-INCISOS-ENQUADRAMENTO",
+      "path": "product/vocabulary/FACT-RC17-F-ART8-INCISOS-ENQUADRAMENTO.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:8520e59ebbbab8502a4380f095ab677d78e52766595216161bdb4a170e4f5248",
+      "sha256": "a20a6f8a3ef735403788a456c8299b423ccc2422a55f99b9547abf860c789bea"
+    },
+    {
+      "id": "FACT-RC17-F-ART8-NAO-SUJEITA",
+      "path": "product/vocabulary/FACT-RC17-F-ART8-NAO-SUJEITA.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:3037d25ce0d3b3924c11bcd717e1735a2f62bd75f4500c2025028cf7565f1365",
+      "sha256": "56158110b2657692c740d182ac444091a7b12f25e23ca61daed042006185265a"
+    },
+    {
+      "id": "FACT-RC17-F-ART8-OFERTA",
+      "path": "product/vocabulary/FACT-RC17-F-ART8-OFERTA.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:0eae2e44eefab7d8250c10fcb0278b36fdf19022af036be78353d682465a5efd",
+      "sha256": "69277d18942ed26ca3ef09eb341c315a23e3dfe8c9ff090b8ab376e8650301f2"
+    },
+    {
+      "id": "TERM-RC17-C-ART8-AVALIACAO-INCISOS",
+      "path": "product/vocabulary/TERM-RC17-C-ART8-AVALIACAO-INCISOS.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:bcf014ce9130df9cf964fc6882d1300dda9747a24dfc5e804bd038f0e6baec19",
+      "sha256": "830520625d8ecfe0be587a1a9aea9b915f55a82514bc09d8fed61ce940573780"
+    },
+    {
+      "id": "TERM-RC17-C-ART8-ENTIDADE",
+      "path": "product/vocabulary/TERM-RC17-C-ART8-ENTIDADE.yaml",
+      "oldDigest": null,
+      "newDigest": "sha256:0fd86757e637ae09d10e182c6235da3b3571acc1cf7d70b546b88c7389311f23",
+      "sha256": "e2cfc4d420a7b409f85bbba9d0a2b90e0febf56b7cb328a8f5a9fafb374a0279"
+    }
+  ]
+}

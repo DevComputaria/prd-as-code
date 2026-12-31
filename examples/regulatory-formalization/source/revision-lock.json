@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "lexflow-formalization-revision/v1",
+  "revision": "reg11",
+  "scope": "draft subset, no legal approval or automatic compliance",
+  "resolutions": [
+    {
+      "resolution": 16,
+      "baselineCommit": "68ef83008526d670380c155743282383bf5099f4",
+      "baselinePath": "semantic/catalogs/rc16-sbvr.yaml",
+      "baselineSha256": "44bc5c31acf09a923bfe6ea9037880c7ab208571f39ad818149db013f0a988af",
+      "deltaPath": "semantic/reg11/rc16-delta.yaml",
+      "deltaSha256": "19b536ef5766d47928d57ef622f10324292108f9ee36b1045757814ad7493e67",
+      "auditPath": "semantic/reg11/rc16-audit.json",
+      "auditSha256": "948af5f3f725e65f1505c123a5e11119302965ccb680c7503310fc8169d5d481",
+      "catalogPath": "semantic/catalogs/reg11/rc16-sbvr.yaml",
+      "catalogSha256": "e9b36f64e8340bff103d83d31f5fcad48cb8f726504d562afada8363c8a00d6a",
+      "baselineWithoutFormula": 27,
+      "newPartialFormulas": 24,
+      "remainingWithoutFormula": 3,
+      "counts": {
+        "clauses": 173,
+        "legacyRules": 81,
+        "candidates": 165,
+        "typedFormulations": 162,
+        "structuredDraft": 36,
+        "partial": 126,
+        "reviewRequired": 3,
+        "ambiguities": 16,
+        "temporalRecords": 10
+      },
+      "reviewStatus": "pending",
+      "promotion": "blocked"
+    },
+    {
+      "resolution": 17,
+      "baselineCommit": "68ef83008526d670380c155743282383bf5099f4",
+      "baselinePath": "semantic/catalogs/rc17-sbvr.yaml",
+      "baselineSha256": "c8e3f947c8c852e8ab8079254b3ee223d37e428a54b5809237caa0cb174ce4c0",
+      "deltaPath": "semantic/reg11/rc17-delta.yaml",
+      "deltaSha256": "3250f85b790036b65330ded9412d6490ade9910c8dd87070832fa5e371e3c5c7",
+      "auditPath": "semantic/reg11/rc17-audit.json",
+      "auditSha256": "e0b319914d1c5b5c9f17f50b8753cd69f702e6c88864e7a8a3235a0c72d2a6e4",
+      "catalogPath": "semantic/catalogs/reg11/rc17-sbvr.yaml",
+      "catalogSha256": "908f5a9ab8dafb58895e64c17a33ecd4128f191ec5d886a9755d5a1df3644d46",
+      "baselineWithoutFormula": 1,
+      "newPartialFormulas": 1,
+      "remainingWithoutFormula": 0,
+      "counts": {
+        "clauses": 47,
+        "legacyRules": 36,
+        "candidates": 35,
+        "typedFormulations": 35,
+        "structuredDraft": 2,
+        "partial": 33,
+        "reviewRequired": 0,
+        "ambiguities": 13,
+        "temporalRecords": 22
+      },
+      "reviewStatus": "pending",
+      "promotion": "blocked"
+    }
+  ]
+}

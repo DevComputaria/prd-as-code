@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-ART8-NAO-SUJEITA
+  title: A condição de não sujeição da entidade à autorização de funcionamento pelo BCB foi comprovada.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: A condição de não sujeição da entidade à autorização de funcionamento pelo BCB foi comprovada.
+  roles:
+    - name: entidade
+      conceptRef: TERM-RC17-C-ART8-ENTIDADE
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-ART8-NAO-SUJEITA
+    revision: 8129ac2fece8fe04e83133f8525bfbf56719f734

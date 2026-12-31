@@ -1,0 +1,20 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-ART8-FIRMA-VINCULO
+  title: A instituição firma contrato de correspondente no país ou estabelece parceria com a entidade contraparte.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: A instituição firma contrato de correspondente no país ou estabelece parceria com a entidade contraparte.
+  roles:
+    - name: instituicao
+      conceptRef: TERM-RC17-C-INST
+    - name: vinculo
+      conceptRef: TERM-RC17-C-VINCULO
+    - name: entidade
+      conceptRef: TERM-RC17-C-ART8-ENTIDADE
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-ART8-FIRMA-VINCULO
+    revision: 8129ac2fece8fe04e83133f8525bfbf56719f734

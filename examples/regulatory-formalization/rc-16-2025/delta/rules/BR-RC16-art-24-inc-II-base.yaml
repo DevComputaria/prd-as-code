@@ -1,0 +1,76 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-24-inc-II-base
+  title: RC16-art-24-inc-II-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "BCB: determinar suspensão ou encerramento contrato BaaS"
+  modality: permission
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - A faculdade supervisora não é disparo automático; caso, segurança e higidez exigem avaliação contextual (RC16-A-10). Manifestação prévia é regra própria do parágrafo único.
+    questionRefs:
+      - Q-RC16-A10
+  applicability:
+    conditionText: casos que afetem segurança e higidez SFN/SPB
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-24-inc-II-base
+    revision: 8129ac2fece8fe04e83133f8525bfbf56719f734
+    sourceLocator: 2025/normativos_52766#art-24-inc-II
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: c1c51e1f82cd1dd8d0636eeaccb6ba3952056bff06f1174e46df4f8f28c24a35
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: permission
+    quantifiers:
+      - kind: forall
+        variable: b
+        conceptRef: TERM-RC16-C-REG11-AUTORIDADE-BCB
+      - kind: forall
+        variable: d
+        conceptRef: TERM-RC16-C-DETERMINACAO-BCB
+      - kind: forall
+        variable: c
+        conceptRef: TERM-RC16-C-CONTRATO
+    assertion:
+      op: any
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-REG11-SUSPENDE
+          bindings:
+            autoridade: b
+            decisao: d
+            contrato: c
+        - op: fact
+          factRef: FACT-RC16-F-REG11-ENCERRA
+          bindings:
+            autoridade: b
+            decisao: d
+            contrato: c
+    when:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-REG11-DECISAO-FUNDAMENTADA
+          bindings:
+            autoridade: b
+            decisao: d
+            contrato: c
+        - op: fact
+          factRef: FACT-RC16-F-REG11-CASO-HIGIDEZ
+          bindings:
+            autoridade: b
+            decisao: d
+            contrato: c
+links:
+  - relation: related-to
+    target: BR-RC16-R79
