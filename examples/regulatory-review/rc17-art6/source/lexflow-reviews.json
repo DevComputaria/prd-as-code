@@ -1,0 +1,246 @@
+{
+  "schemaVersion": "lexflow-review-records/v1",
+  "resolution": 17,
+  "sourceLocator": "2025/normativos_52767#art-6-caput",
+  "sourceRevision": "7dd8865aee9092fd1c079938bb73460cb080291b",
+  "projectionSha256": "8891be88f7b51a4e08f151c87dc1c18c167892a17a3b5d4b58c4992accb0a7d8",
+  "reviewStatus": "pending-independent-legal-validation",
+  "strictGate": "blocked",
+  "operationalEvidence": "not-collected",
+  "records": [
+    {
+      "id": "github-comment-8262365187-sha256-9a66ca05aa3cd0e7790a761715e6170ae54df6fd10177be16a5a3e343822a825",
+      "source": {
+        "repository": "DevComputaria/LexFlow",
+        "issue": 12,
+        "commentId": 8262365187,
+        "url": "https://github.com/DevComputaria/LexFlow/issues/12#issuecomment-8262365187",
+        "account": {
+          "login": "marcialwushu",
+          "id": 16365313
+        },
+        "createdAt": "2026-12-31T18:33:30Z",
+        "updatedAt": "2026-12-31T18:33:30Z",
+        "bodySha256": "9a66ca05aa3cd0e7790a761715e6170ae54df6fd10177be16a5a3e343822a825",
+        "receiptSha256": "d292c2d716fa000305945a1d2d02c4d8b8bd681b679dbbdccb839482494bf338",
+        "receiptPath": "reviews/rc17-art6/receipts/8262365187-9a66ca05aa3cd0e7790a761715e6170ae54df6fd10177be16a5a3e343822a825.json"
+      },
+      "reviewKind": "technical-recommendation",
+      "sourceRevision": "7dd8865aee9092fd1c079938bb73460cb080291b",
+      "projectionSha256": "8891be88f7b51a4e08f151c87dc1c18c167892a17a3b5d4b58c4992accb0a7d8",
+      "form": {
+        "schemaVersion": "lexflow-review-response/v1",
+        "issue": 12,
+        "sourceRevision": "7dd8865aee9092fd1c079938bb73460cb080291b",
+        "projectionSha256": "8891be88f7b51a4e08f151c87dc1c18c167892a17a3b5d4b58c4992accb0a7d8",
+        "reviewRole": "engenharia",
+        "reviewScope": "Engenharia/Arquitetura; recomendação técnica para detalhar requisitos e testes. Não constitui parecer jurídico nem validação de conformidade operacional.",
+        "conflictOfInterest": "Nenhum conflito identificado (declaração do revisor).",
+        "questions": [
+          {
+            "id": "Q-RC17-A03",
+            "disposition": "recomendar",
+            "alternative": "A",
+            "interpretation": "Exigir evidência de titularidade e administração do domínio da instituição.",
+            "rationale": "Critério técnico proposto para fundamentar a verificação por evidência, sem inferir propriedade pela mera ausência de dados.",
+            "exceptions": "Terceiros, subdomínios e redirecionamentos devem ser examinados; exceções e aplicabilidade jurídica ainda pendentes.",
+            "sourceReferences": [
+              "RC 17/2025, art. 6º, caput; 2025/normativos_52767#art-6-caput",
+              "https://github.com/DevComputaria/LexFlow/blob/68ef83008526d670380c155743282383bf5099f4/semantic/catalogs/rc17-sbvr.yaml"
+            ],
+            "evidenceReferences": [],
+            "impact": "BR-RC17-art-6-caput-base/email/link e requisitos REQ-RC17-R12 e restrições de e-mail/hiperlink.",
+            "openPoints": [
+              "Validação Jurídico/Compliance do critério e hipóteses de terceiros/redirecionamento.",
+              "Evidências operacionais de titularidade e administração não coletadas."
+            ]
+          },
+          {
+            "id": "Q-RC17-A04",
+            "disposition": "recomendar",
+            "alternative": "A",
+            "interpretation": "Inventariar canais e conteúdos por instituição, classificando físicos, digitais e híbridos.",
+            "rationale": "Critério técnico proposto para identificar e delimitar o universo de canais e conteúdos a examinar.",
+            "exceptions": "Limites de aplicação e casos fronteiriços ainda pendentes de revisão Jurídico/Compliance.",
+            "sourceReferences": [
+              "RC 17/2025, art. 6º, caput; 2025/normativos_52767#art-6-caput",
+              "https://github.com/DevComputaria/LexFlow/blob/68ef83008526d670380c155743282383bf5099f4/semantic/catalogs/rc17-sbvr.yaml"
+            ],
+            "evidenceReferences": [],
+            "impact": "Inventário de canais e conteúdos da instituição; candidatas e requisitos associados ao art. 6º e demais recortes relacionados à questão.",
+            "openPoints": [
+              "Revisão de escopo, classificação de canais híbridos e limites de aplicabilidade.",
+              "Inventário real e evidências de execução não coletados."
+            ]
+          }
+        ],
+        "recommendation": "aprovar-recomendacao",
+        "reviewNotes": "Aprovação da recomendação técnica para detalhamento de requisitos/testes, não aprovação jurídica. Ambas as questões permanecem bloqueantes até revisão independente e evidências aplicáveis; não promover artefatos nem liberar strict."
+      },
+      "submissionMode": "assistant-mediated-user-authorized",
+      "competence": "not-verified",
+      "legalApproval": "not-granted",
+      "operationalEvidence": "not-collected",
+      "strictGate": "blocked"
+    },
+    {
+      "id": "github-comment-8262589564-sha256-b78de2ce4f9f3b669888f45df752a61acbdbd52fa5be0180e7d7469f0cdc992d",
+      "source": {
+        "repository": "DevComputaria/LexFlow",
+        "issue": 13,
+        "commentId": 8262589564,
+        "url": "https://github.com/DevComputaria/LexFlow/issues/13#issuecomment-8262589564",
+        "account": {
+          "login": "marcialwushu",
+          "id": 16365313
+        },
+        "createdAt": "2026-12-31T18:44:16Z",
+        "updatedAt": "2026-12-31T18:44:16Z",
+        "bodySha256": "b78de2ce4f9f3b669888f45df752a61acbdbd52fa5be0180e7d7469f0cdc992d",
+        "receiptSha256": "0ea2d48c5358663890ce3104549367bce6f246bc678690243cd18219be622e53",
+        "receiptPath": "reviews/rc17-art6/receipts/8262589564-b78de2ce4f9f3b669888f45df752a61acbdbd52fa5be0180e7d7469f0cdc992d.json"
+      },
+      "reviewKind": "legal-draft-pending",
+      "sourceRevision": "7dd8865aee9092fd1c079938bb73460cb080291b",
+      "projectionSha256": "8891be88f7b51a4e08f151c87dc1c18c167892a17a3b5d4b58c4992accb0a7d8",
+      "form": {
+        "schemaVersion": "lexflow-legal-review-response/v1",
+        "issue": 13,
+        "reviewRole": "outro",
+        "reviewAuthority": "minuta-assistida-nao-vinculante",
+        "conflictOfInterest": "nao-avaliado",
+        "sourceRevision": "7dd8865aee9092fd1c079938bb73460cb080291b",
+        "projectionSha256": "8891be88f7b51a4e08f151c87dc1c18c167892a17a3b5d4b58c4992accb0a7d8",
+        "answers": [
+          {
+            "questionId": "A03.1",
+            "conclusion": "condicional",
+            "rationale": "O art. 6º exige domínio próprio da instituição autorizada, sem prever expressamente cessão tácita por pertencimento a conglomerado. Em tese, domínio de outra entidade do conglomerado só poderia ser cogitado se houver governança formal, vínculo inequívoco com a instituição autorizada e clareza de apresentação (art. 7º, III), mas a literalidade do caput demanda cautela jurídica. A hipótese não está autorizada por esta minuta.\n",
+            "conditions": [
+              "Instrumento formal de governança/uso intragrupo e identificação inequívoca da entidade autorizada",
+              "Validação jurídica sobre admissibilidade frente aos arts. 1º, 6º e 7º, III"
+            ],
+            "references": [
+              "Resolução Conjunta nº 17/2025, arts. 1º, 6º e 7º, III (DOU 01/12/2025)",
+              "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?numero=17&tipo=Resolu%C3%A7%C3%A3o+Conjunta"
+            ],
+            "evidenceRequirements": [
+              "Registro cadastral/WHOIS do domínio e vínculo societário/conglomerado prudencial",
+              "Política de governança DNS/TLS e coerência com cadastro no Sisbacen/BCB"
+            ],
+            "openPoints": [
+              "Definir se o Jurídico admite uso intragrupo sem subdomínio dedicado à instituição autorizada"
+            ]
+          },
+          {
+            "questionId": "A03.2",
+            "conclusion": "inconclusivo",
+            "rationale": "Controle contratual ou técnico por si só não supre automaticamente a ambiguidade sobre titularidade registral do domínio à luz do art. 6º. A ausência de vedação literal a terceiro operador não equivale a autorização de domínio em nome de terceiro.\n",
+            "conditions": [
+              "Parecer jurídico expresso sobre titularidade registral vs. mandato/administração",
+              "Cláusulas de controle operacional, revogação, retenção de zona DNS e trilhas de auditoria como controles propostos"
+            ],
+            "references": [
+              "Resolução Conjunta nº 17/2025, arts. 6º e 8º (DOU 01/12/2025)"
+            ],
+            "evidenceRequirements": [
+              "Contrato com SLA/cláusulas de controle DNS, logs de alteração de zona e inventário de certificados TLS",
+              "Comprovação de autenticação de e-mail (SPF/DKIM/DMARC) alinhada ao domínio institucional"
+            ],
+            "openPoints": [
+              "Avaliar risco de descaracterização de domínio próprio em auditoria do BCB"
+            ]
+          },
+          {
+            "questionId": "A03.3",
+            "conclusion": "condicional",
+            "rationale": "Encurtadores genéricos de terceiros e cadeias de redirecionamento que expõem domínios externos podem suscitar dúvidas de aderência e clareza de identificação. Subdomínios próprios sob controle institucional são uma abordagem técnica conservadora; redirecionamentos devem ser auditados por etapa (URL apresentada, intermediários e destino final). O art. 6º não contém vedação expressa a encurtadores nem estabelece regra específica para cada etapa.\n",
+            "conditions": [
+              "Bloquear encurtadores públicos/externos em comunicações reguladas como política técnica conservadora até validação jurídica, não como proibição expressa da RC 17",
+              "Propor domínio/subdomínio próprio na URL apresentada e rastreabilidade do destino final; validar o enquadramento jurídico do conjunto"
+            ],
+            "references": [
+              "Resolução Conjunta nº 17/2025, art. 6º (DOU 01/12/2025)"
+            ],
+            "evidenceRequirements": [
+              "Inventário de URLs, resolução de cadeias HTTP (301/302/JS) e allowlist de destinos",
+              "Evidência de que destinos de terceiros não mascaram identidade ou induzem a erro"
+            ],
+            "openPoints": [
+              "Definir regra para links de pagamento/terceiros integrados a jornadas reguladas"
+            ]
+          },
+          {
+            "questionId": "A04.1",
+            "conclusion": "inconclusivo",
+            "rationale": "A RC 17/2025 conecta apresentação ao público aos canais da instituição (art. 1º, parágrafo único, III; art. 6º) e estende expressamente o art. 7º a correspondentes no país e parcerias (art. 7º, parágrafo único), tratando contratos/parcerias no art. 8º. Contudo, o limite exato em que comunicações de parceiros/fornecedores entram no art. 6º exige validação jurídica caso a caso.\n",
+            "conditions": [
+              "Segregar obrigações do art. 6º (domínio próprio) das obrigações do art. 7º, parágrafo único, e art. 8º",
+              "Não presumir extensão automática de hipóteses sem lastro normativo"
+            ],
+            "references": [
+              "Resolução Conjunta nº 17/2025, arts. 1º, 6º, 7º (parágrafo único) e 8º"
+            ],
+            "evidenceRequirements": [
+              "Matriz de canais por contraparte (instituição, correspondente, parceiro, fornecedor)",
+              "Mapeamento contratual vinculado ao art. 8º e ao plano de adequação (art. 9º)"
+            ],
+            "openPoints": [
+              "Fixar critério jurídico de fronteira para campanhas co-branded de fornecedores"
+            ]
+          },
+          {
+            "questionId": "A04.2",
+            "conclusion": "condicional",
+            "rationale": "E-mail, WhatsApp, SMS, apps, portais e QR Codes que disparam hiperlinks ou comunicações eletrônicas integram o inventário técnico a avaliar à luz do art. 6º quando usados na apresentação ao público ou no relacionamento com clientes/usuários. Peças físicas e híbridas exigem análise do ponto de contato digital embutido (QR Code/URL), sem presumir que todas as manifestações físicas estão abrangidas.\n",
+            "conditions": [
+              "Propor padronização de domínios próprios em remetentes, deep links e payloads de QR Code, no escopo aplicável após revisão",
+              "Registrar divergências técnicas transitórias em transições cadastrais/de marca como desvios para avaliação e remediação, não como exceções ou tolerâncias autorizadas"
+            ],
+            "references": [
+              "Resolução Conjunta nº 17/2025, arts. 4º, 6º e 7º"
+            ],
+            "evidenceRequirements": [
+              "Inventário físico/digital/híbrido com amostra de cabeçalhos de e-mail, links e QR Codes",
+              "Testes de destino final e consistência de identidade visual/autorização"
+            ],
+            "openPoints": [
+              "Confirmar tratamento de SMS de operadoras/agregadores com sender ID genérico"
+            ]
+          },
+          {
+            "questionId": "A04.3",
+            "conclusion": "condicional",
+            "rationale": "Os arts. 7º, parágrafo único, 8º e 9º oferecem referências para avaliar a apresentação ao público, contratos/parcerias e adequação da instituição autorizada. A extensão exata de suas responsabilidades supervisórias e das obrigações do terceiro para cada hipótese do art. 6º exige fundamentação jurídica específica. Não se presume transferência de responsabilidade ou aplicação automática de obrigações contratuais de um dispositivo a outro.\n",
+            "conditions": [
+              "Propor cláusulas de conformidade, auditoria, notificação de incidentes e subcontratação como controles de engenharia/governança, sujeitos à validação jurídica",
+              "Propor monitoramento contínuo, plano de remediação e retenção de evidências"
+            ],
+            "references": [
+              "Resolução Conjunta nº 17/2025, arts. 7º (parágrafo único), 8º e 9º"
+            ],
+            "evidenceRequirements": [
+              "Due diligence de terceiros, cláusulas contratuais vigentes e relatórios de monitoria",
+              "Registro de não conformidades e planos de ação com responsáveis"
+            ],
+            "openPoints": [
+              "Definir penalidades contratuais e gatilhos de suspensão de canal em caso de desvio, com avaliação jurídica"
+            ]
+          }
+        ],
+        "recommendation": "requer-revisao",
+        "reviewNotes": "Minuta assistida mantém o gate estrito bloqueado por haver itens inconclusivos (A03.2, A04.1), quatro conclusões condicionais, ausência de validação formal de identidade/competência do revisor Jurídico/Compliance e ausência de evidências operacionais. Os controles DNS/PKI, SPF/DKIM/DMARC, auditoria, monitoramento, contratos e remediação são propostas técnicas, não requisitos textuais adicionais atribuídos à RC 17. Próximos passos: designar revisor competente, confirmar independência, revisar as conclusões, vincular evidências controladas e registrar proveniência PROV-O antes de alterar os artefatos LexFlow/PRD em PR separado.\n"
+      },
+      "submissionMode": "assistant-mediated-user-authorized",
+      "competence": "not-verified",
+      "legalApproval": "not-granted",
+      "operationalEvidence": "not-collected",
+      "strictGate": "blocked"
+    }
+  ],
+  "interpretationCheck": {
+    "status": "technical-consistency-checked-not-legal-approval",
+    "source": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?numero=17&tipo=Resolu%C3%A7%C3%A3o+Conjunta",
+    "conclusion": "Art. 6 imposes own-domain obligation; articles 7 and 8 have distinct scopes. The six draft conclusions do not resolve the legal limits. Proposed technical controls are not additional express requirements of RC17."
+  }
+}

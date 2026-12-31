@@ -42,6 +42,23 @@ specs['Process']=obj({'profile':const('process-basic/v1'),'nodes':arr(node,2),'f
 specs['Behavior']=obj({'profile':const('behavior-core/v1'),'given':arr(s,1),'when':arr(s,1),'then':arr(s,1)})
 specs['Evidence']=obj({'profile':const('evidence/v1'),'subjectRef':ident,'subjectDigest':{'type':'string','pattern':'^sha256:[a-f0-9]{64}$'},'commit':s,'producer':s,'executedAt':s,'outcome':{'enum':['passed','failed','inconclusive']},'resultPath':s},['profile','subjectRef','subjectDigest','commit','producer','executedAt','outcome'])
 specs['OpenQuestion']=obj({'profile':const('product-core/v1'),'question':s,'blocking':{'type':'boolean'},'suggestions':arr(s)},['profile','question','blocking'])
+# A review submission is not an Evidence artifact or an approval. v1
+# intentionally imports only pending, non-authoritative review records.
+review_digest={'type':'string','pattern':'^sha256:[a-f0-9]{64}$'}
+review_timestamp={'type':'string','pattern':r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$'}
+review_account=obj({'login':s,'id':{'type':'integer','minimum':1}})
+review_source=obj({'repository':s,'revision':commit,'recordId':s,'exportPath':s,'exportSha256':sha,'graphPath':s,'graphSha256':sha,'commentRepository':s,'issue':{'type':'integer','minimum':1},'commentId':{'type':'integer','minimum':1},'commentUrl':s,'account':review_account,'createdAt':review_timestamp,'updatedAt':review_timestamp,'bodySha256':sha,'receiptSha256':sha,'receiptPath':s})
+review_target=obj({'ref':ident,'kind':{'enum':['OpenQuestion','BusinessRule','Requirement']},'digest':review_digest})
+review_answer=obj({'id':s,'questionRef':ident,'disposition':{'enum':['recomendar','solicitar-ajuste','inconclusivo','fora-escopo','admitido','vedado','condicional']},'alternative':s,'interpretation':s,'rationale':s,'conditions':arr(s),'references':arr(s,1),'evidenceRequirements':arr(s),'openPoints':arr(s,1)},['id','questionRef','disposition','rationale','conditions','references','evidenceRequirements','openPoints'])
+specs['ReviewRecord']=obj({
+ 'profile':const('review-record/v1'),'reviewKind':{'enum':['technical-recommendation','legal-draft-pending']},
+ 'source':review_source,'sourceRevision':commit,'projectionSha256':sha,
+ 'submissionMode':{'enum':['assistant-mediated-user-authorized','direct-declared']},
+ 'reviewRole':s,'reviewAuthority':s,'conflictOfInterest':s,'recommendation':{'enum':['aprovar-recomendacao','requer-ajustes','requer-revisao','inconclusivo']},'reviewNotes':s,
+ 'competence':const('not-verified'),'legalApproval':const('not-granted'),'operationalEvidence':const('not-collected'),'strictGate':const('blocked'),
+ 'targets':arr(review_target,3),'answers':arr(review_answer,1)
+})
+
 meta=obj({'id':ident,'title':s,'status':{'enum':['draft','active','deprecated']}})
 def artifact(kind,spec):return obj({'apiVersion':const('prd.devcomputaria/v1alpha1'),'kind':const(kind),'metadata':meta,'spec':spec,'links':arr(link)},['apiVersion','kind','metadata','spec'])
 umbrella={'$schema':'http://json-schema.org/draft-07/schema#','$id':'https://prd.devcomputaria/schemas/artifact','$defs':{'expression':expr,'typedExpression':typed_expr},'oneOf':[artifact(k,v) for k,v in specs.items()]}

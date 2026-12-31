@@ -129,6 +129,21 @@
         "inferred exception precedence, unknown facts and open world inference",
         "nested quantifiers, cardinality and navigation beyond ordered variable bindings"
       ]
+    },
+    "review-record/v1": {
+      "implemented": [
+        "pending review submission records with immutable GitHub comment version identity",
+        "reviewer account and declared role distinct from verified competence",
+        "target kind and canonical digest binding for questions, rules and requirements",
+        "explicit answer references and fail-closed strict gate",
+        "versioned LexFlow export and PROV-O reference with pinned importer overlay"
+      ],
+      "unsupported": [
+        "legal approval or verified reviewer credentials",
+        "automatic question resolution or promotion",
+        "producer signature/authentication or operational evidence",
+        "live fetching from unpinned external systems"
+      ]
     }
   },
   "future": [

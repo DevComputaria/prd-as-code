@@ -1,0 +1,159 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: ReviewRecord
+metadata:
+  id: REV-RC17-8262589564-b78de2ce4f9f3b669888f45df752a61acbdbd52fa5be0180e7d7469f0cdc992d
+  title: RC17 art. 6 — minuta jurídica pendente
+  status: draft
+spec:
+  profile: review-record/v1
+  reviewKind: legal-draft-pending
+  source:
+    repository: DevComputaria/LexFlow
+    revision: bd8e1705b36ccbce3bf8df4175c307e0b27b0a4d
+    recordId: github-comment-8262589564-sha256-b78de2ce4f9f3b669888f45df752a61acbdbd52fa5be0180e7d7469f0cdc992d
+    exportPath: preview-ui/public/provenance/rc17-art6-reviews.json
+    exportSha256: d83c6b7be7034229d93670cc7832ef2c4af9677811ccbe5506648ee011d136e2
+    graphPath: preview-ui/public/provenance/rc17-art6-reviews.jsonld
+    graphSha256: 68a3aec245391d44eaca26f80c31d1178adaed746a56dd1df6666dada3118add
+    commentRepository: DevComputaria/LexFlow
+    issue: 13
+    commentId: 8262589564
+    commentUrl: https://github.com/DevComputaria/LexFlow/issues/13#issuecomment-8262589564
+    account:
+      login: marcialwushu
+      id: 16365313
+    createdAt: 2026-12-31T18:44:16Z
+    updatedAt: 2026-12-31T18:44:16Z
+    bodySha256: b78de2ce4f9f3b669888f45df752a61acbdbd52fa5be0180e7d7469f0cdc992d
+    receiptSha256: 0ea2d48c5358663890ce3104549367bce6f246bc678690243cd18219be622e53
+    receiptPath: reviews/rc17-art6/receipts/8262589564-b78de2ce4f9f3b669888f45df752a61acbdbd52fa5be0180e7d7469f0cdc992d.json
+  sourceRevision: 7dd8865aee9092fd1c079938bb73460cb080291b
+  projectionSha256: 8891be88f7b51a4e08f151c87dc1c18c167892a17a3b5d4b58c4992accb0a7d8
+  submissionMode: assistant-mediated-user-authorized
+  reviewRole: outro
+  reviewAuthority: minuta-assistida-nao-vinculante
+  conflictOfInterest: nao-avaliado
+  recommendation: requer-revisao
+  reviewNotes: |
+    Minuta assistida mantém o gate estrito bloqueado por haver itens inconclusivos (A03.2, A04.1), quatro conclusões condicionais, ausência de validação formal de identidade/competência do revisor Jurídico/Compliance e ausência de evidências operacionais. Os controles DNS/PKI, SPF/DKIM/DMARC, auditoria, monitoramento, contratos e remediação são propostas técnicas, não requisitos textuais adicionais atribuídos à RC 17. Próximos passos: designar revisor competente, confirmar independência, revisar as conclusões, vincular evidências controladas e registrar proveniência PROV-O antes de alterar os artefatos LexFlow/PRD em PR separado.
+  competence: not-verified
+  legalApproval: not-granted
+  operationalEvidence: not-collected
+  strictGate: blocked
+  targets:
+    - ref: Q-RC17-A03
+      kind: OpenQuestion
+      digest: sha256:29c8aebd5ed7147d41188ecbbf2b525cbf2ef684d0e5b2b48f5050fa6e5cab76
+    - ref: Q-RC17-A04
+      kind: OpenQuestion
+      digest: sha256:4f4d94359346d44b025509bacd1fc40a79fb9b305c1e31ffb26aeaec68ffcfee
+    - ref: BR-RC17-art-6-caput-base
+      kind: BusinessRule
+      digest: sha256:3038d699da98fc5ec7f8f3716ebf9c98297c6ece0c4541c75e65f105909e2402
+    - ref: BR-RC17-art-6-caput-email
+      kind: BusinessRule
+      digest: sha256:c63b53d77d4d61dee9f810e1b1a4f53dfad41afcfdffd1bcfecdefa272ed4b0f
+    - ref: BR-RC17-art-6-caput-link
+      kind: BusinessRule
+      digest: sha256:9f5898638c801f873a2df15960c10c65b6a092b1fa069b6754a294b15c4d3f1b
+    - ref: REQ-RC17-R12
+      kind: Requirement
+      digest: sha256:14aa854e6d64c70ae28bf370a79cfef3ba3b9f7cd17cc7866ca4bec64482a422
+    - ref: REQ-RC17-art-6-caput-email-CONSTRAINT
+      kind: Requirement
+      digest: sha256:ac73ceff857fe656d693e063f7ea5d4426370944edb495e6ff767a5473d29e1f
+    - ref: REQ-RC17-art-6-caput-link-CONSTRAINT
+      kind: Requirement
+      digest: sha256:331f9e27515ee21590b3589309463547f5cb80c6c09334d28e5f361b0f35173b
+  answers:
+    - id: A03.1
+      questionRef: Q-RC17-A03
+      disposition: condicional
+      rationale: |
+        O art. 6º exige domínio próprio da instituição autorizada, sem prever expressamente cessão tácita por pertencimento a conglomerado. Em tese, domínio de outra entidade do conglomerado só poderia ser cogitado se houver governança formal, vínculo inequívoco com a instituição autorizada e clareza de apresentação (art. 7º, III), mas a literalidade do caput demanda cautela jurídica. A hipótese não está autorizada por esta minuta.
+      conditions:
+        - Instrumento formal de governança/uso intragrupo e identificação inequívoca da entidade autorizada
+        - Validação jurídica sobre admissibilidade frente aos arts. 1º, 6º e 7º, III
+      references:
+        - Resolução Conjunta nº 17/2025, arts. 1º, 6º e 7º, III (DOU 01/12/2025)
+        - https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?numero=17&tipo=Resolu%C3%A7%C3%A3o+Conjunta
+      evidenceRequirements:
+        - Registro cadastral/WHOIS do domínio e vínculo societário/conglomerado prudencial
+        - Política de governança DNS/TLS e coerência com cadastro no Sisbacen/BCB
+      openPoints:
+        - Definir se o Jurídico admite uso intragrupo sem subdomínio dedicado à instituição autorizada
+    - id: A03.2
+      questionRef: Q-RC17-A03
+      disposition: inconclusivo
+      rationale: |
+        Controle contratual ou técnico por si só não supre automaticamente a ambiguidade sobre titularidade registral do domínio à luz do art. 6º. A ausência de vedação literal a terceiro operador não equivale a autorização de domínio em nome de terceiro.
+      conditions:
+        - Parecer jurídico expresso sobre titularidade registral vs. mandato/administração
+        - Cláusulas de controle operacional, revogação, retenção de zona DNS e trilhas de auditoria como controles propostos
+      references:
+        - Resolução Conjunta nº 17/2025, arts. 6º e 8º (DOU 01/12/2025)
+      evidenceRequirements:
+        - Contrato com SLA/cláusulas de controle DNS, logs de alteração de zona e inventário de certificados TLS
+        - Comprovação de autenticação de e-mail (SPF/DKIM/DMARC) alinhada ao domínio institucional
+      openPoints:
+        - Avaliar risco de descaracterização de domínio próprio em auditoria do BCB
+    - id: A03.3
+      questionRef: Q-RC17-A03
+      disposition: condicional
+      rationale: |
+        Encurtadores genéricos de terceiros e cadeias de redirecionamento que expõem domínios externos podem suscitar dúvidas de aderência e clareza de identificação. Subdomínios próprios sob controle institucional são uma abordagem técnica conservadora; redirecionamentos devem ser auditados por etapa (URL apresentada, intermediários e destino final). O art. 6º não contém vedação expressa a encurtadores nem estabelece regra específica para cada etapa.
+      conditions:
+        - Bloquear encurtadores públicos/externos em comunicações reguladas como política técnica conservadora até validação jurídica, não como proibição expressa da RC 17
+        - Propor domínio/subdomínio próprio na URL apresentada e rastreabilidade do destino final; validar o enquadramento jurídico do conjunto
+      references:
+        - Resolução Conjunta nº 17/2025, art. 6º (DOU 01/12/2025)
+      evidenceRequirements:
+        - Inventário de URLs, resolução de cadeias HTTP (301/302/JS) e allowlist de destinos
+        - Evidência de que destinos de terceiros não mascaram identidade ou induzem a erro
+      openPoints:
+        - Definir regra para links de pagamento/terceiros integrados a jornadas reguladas
+    - id: A04.1
+      questionRef: Q-RC17-A04
+      disposition: inconclusivo
+      rationale: |
+        A RC 17/2025 conecta apresentação ao público aos canais da instituição (art. 1º, parágrafo único, III; art. 6º) e estende expressamente o art. 7º a correspondentes no país e parcerias (art. 7º, parágrafo único), tratando contratos/parcerias no art. 8º. Contudo, o limite exato em que comunicações de parceiros/fornecedores entram no art. 6º exige validação jurídica caso a caso.
+      conditions:
+        - Segregar obrigações do art. 6º (domínio próprio) das obrigações do art. 7º, parágrafo único, e art. 8º
+        - Não presumir extensão automática de hipóteses sem lastro normativo
+      references:
+        - Resolução Conjunta nº 17/2025, arts. 1º, 6º, 7º (parágrafo único) e 8º
+      evidenceRequirements:
+        - Matriz de canais por contraparte (instituição, correspondente, parceiro, fornecedor)
+        - Mapeamento contratual vinculado ao art. 8º e ao plano de adequação (art. 9º)
+      openPoints:
+        - Fixar critério jurídico de fronteira para campanhas co-branded de fornecedores
+    - id: A04.2
+      questionRef: Q-RC17-A04
+      disposition: condicional
+      rationale: |
+        E-mail, WhatsApp, SMS, apps, portais e QR Codes que disparam hiperlinks ou comunicações eletrônicas integram o inventário técnico a avaliar à luz do art. 6º quando usados na apresentação ao público ou no relacionamento com clientes/usuários. Peças físicas e híbridas exigem análise do ponto de contato digital embutido (QR Code/URL), sem presumir que todas as manifestações físicas estão abrangidas.
+      conditions:
+        - Propor padronização de domínios próprios em remetentes, deep links e payloads de QR Code, no escopo aplicável após revisão
+        - Registrar divergências técnicas transitórias em transições cadastrais/de marca como desvios para avaliação e remediação, não como exceções ou tolerâncias autorizadas
+      references:
+        - Resolução Conjunta nº 17/2025, arts. 4º, 6º e 7º
+      evidenceRequirements:
+        - Inventário físico/digital/híbrido com amostra de cabeçalhos de e-mail, links e QR Codes
+        - Testes de destino final e consistência de identidade visual/autorização
+      openPoints:
+        - Confirmar tratamento de SMS de operadoras/agregadores com sender ID genérico
+    - id: A04.3
+      questionRef: Q-RC17-A04
+      disposition: condicional
+      rationale: |
+        Os arts. 7º, parágrafo único, 8º e 9º oferecem referências para avaliar a apresentação ao público, contratos/parcerias e adequação da instituição autorizada. A extensão exata de suas responsabilidades supervisórias e das obrigações do terceiro para cada hipótese do art. 6º exige fundamentação jurídica específica. Não se presume transferência de responsabilidade ou aplicação automática de obrigações contratuais de um dispositivo a outro.
+      conditions:
+        - Propor cláusulas de conformidade, auditoria, notificação de incidentes e subcontratação como controles de engenharia/governança, sujeitos à validação jurídica
+        - Propor monitoramento contínuo, plano de remediação e retenção de evidências
+      references:
+        - Resolução Conjunta nº 17/2025, arts. 7º (parágrafo único), 8º e 9º
+      evidenceRequirements:
+        - Due diligence de terceiros, cláusulas contratuais vigentes e relatórios de monitoria
+        - Registro de não conformidades e planos de ação com responsáveis
+      openPoints:
+        - Definir penalidades contratuais e gatilhos de suspensão de canal em caso de desvio, com avaliação jurídica
