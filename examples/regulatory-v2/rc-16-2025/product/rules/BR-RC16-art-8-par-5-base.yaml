@@ -1,0 +1,59 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-8-par-5-base
+  title: RC16-art-8-par-5-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "tomadora: abranger comunicação incidentes de segurança e medidas de prevenção, mitigação e solução"
+  modality: obligation
+  review:
+    status: pending
+    completeness: structured-draft
+    limitations:
+      - Não se fixa prazo de comunicação ou taxonomia de incidentes não previstos no recorte.
+    questionRefs: []
+  applicability:
+    conditionText: obrigação do inciso IX
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-8-par-5-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-8-par-5
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: cda45dc9ef7f554d2289a30e8b4c4b5ace4d3182ef5c1069d41354a6051bfc71
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: i
+        conceptRef: TERM-RC16-C-INCIDENTE
+      - kind: forall
+        variable: t
+        conceptRef: TERM-RC16-C-TOMADORA
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-INCIDENTE-COMUNICADO
+      bindings:
+        incidente: i
+        tomadora: t
+        prestadora: p
+    when:
+      op: fact
+      factRef: FACT-RC16-F-INCIDENTE-CONTEXTO
+      bindings:
+        incidente: i
+        tomadora: t
+        prestadora: p
+links:
+  - relation: related-to
+    target: BR-RC16-R46

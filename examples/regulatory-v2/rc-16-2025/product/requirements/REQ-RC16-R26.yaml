@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R26
+  title: Verificar exclusividade de contas à vista
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: Consultar ou documentar contratos vigentes da tomadora com outras prestadoras para abertura, manutenção ou encerramento de contas de depósitos à vista e pagamentos por essas contas.
+  acceptance:
+    - Registrar tipo de conta, outro contrato, vigência e prestadora
+    - conflito encontrado é sinalizado salvo avaliação documentada da exceção R31
+    - falta de visibilidade contratual permanece inconclusiva.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r26
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-6-inc-II
+  attributes:
+    classificationRationale: Verifica a restrição relativa à existência de contrato vigente com outra prestadora para contas à vista, com revisão da exceção aplicável em R31.
+    domains: contratacao
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R26
+  - relation: governed-by
+    target: BR-RC16-art-6-inc-II-base

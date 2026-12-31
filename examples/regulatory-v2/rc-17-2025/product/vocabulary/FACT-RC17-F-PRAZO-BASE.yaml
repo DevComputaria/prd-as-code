@@ -1,0 +1,20 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-PRAZO-BASE
+  title: O prazo é fundamentado na complexidade da adequação do plano.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: O prazo é fundamentado na complexidade da adequação do plano.
+  roles:
+    - name: plano
+      conceptRef: TERM-RC17-C-PLANO
+    - name: prazo
+      conceptRef: TERM-RC17-C-PRAZO
+    - name: complexidade
+      conceptRef: TERM-RC17-C-COMPLEXIDADE
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-PRAZO-BASE
+    revision: 68ef83008526d670380c155743282383bf5099f4

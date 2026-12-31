@@ -1,0 +1,78 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-art-9-par-2-inc-II-base
+  title: RC17-art-9-par-2-inc-II-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "instituicao autorizada: elaborar e apresentar plano ao BCB"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Recorte de elaboração e apresentação do plano do §1; aplicabilidade e exceções do §4 não resolvidas. Prazo de 120 dias consta separado, sem cálculo de data final.
+      - "Ambiguidades pendentes: RC17-A-13."
+    questionRefs:
+      - Q-RC17-A13
+  applicability:
+    conditionText: 120 dias da entrada em vigor
+    conditionRefs: []
+    exceptionRefs: []
+  temporal:
+    - relation: deadline
+      amount: P120D
+      event: Entrada em vigor da RC 17; elaboração e apresentação do plano ao BCB.
+      date: null
+      evidenceFragment: art-9-par-2-inc-II
+      note: Prazo de 120 dias; distinguir elaboração de apresentação e verificar aplicabilidade e forma de contagem.
+    - relation: effective
+      amount: null
+      event: Publicação no DOU; entrada em vigor da RC 17.
+      date: 2025-12-01
+      evidenceFragment: art-14-caput
+      note: Data documentada de publicação e vigência (catálogo de origem); não é data de vencimento.
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17-art-9-par-2-inc-II-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52767#art-9-par-2-inc-II
+    snapshotSha256: c007bc4de5fba5a8153375b018201cb73c1e1ba382357070d9c69257a989cd9d
+    sourceTextSha256: 9e3cf468c85d29e3cd89417ea71d11deae9040c473ceb5c41ad108fe09866a16
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: i
+        conceptRef: TERM-RC17-C-INST
+      - kind: exists
+        variable: p
+        conceptRef: TERM-RC17-C-PLANO
+      - kind: exists
+        variable: b
+        conceptRef: TERM-RC17-C-BCB
+    assertion:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC17-F-ELABORA-PLANO
+          bindings:
+            instituicao: i
+            plano: p
+        - op: fact
+          factRef: FACT-RC17-F-APRESENTA-PLANO
+          bindings:
+            instituicao: i
+            plano: p
+            autoridade: b
+    when:
+      op: fact
+      factRef: FACT-RC17-F-DESACORDO
+      bindings:
+        instituicao: i
+links:
+  - relation: related-to
+    target: BR-RC17-R25

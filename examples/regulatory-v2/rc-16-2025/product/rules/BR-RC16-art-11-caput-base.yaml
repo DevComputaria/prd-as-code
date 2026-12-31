@@ -1,0 +1,44 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-11-caput-base
+  title: RC16-art-11-caput-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "prestadora: adotar mecanismos de cooperação da tomadora para aderência ao art. 10"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Aderência efetiva e mecanismos concretos não são demonstrados.
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-11-caput-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-11-caput
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 22caeba72a2cc7f7066cf0e5f104795c38952dd7c3fcab47023c6314063362a0
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: x
+        conceptRef: TERM-RC16-C-PRESTADORA
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-COOPERACAO-TOMADORA
+      bindings:
+        prestadora: x
+links:
+  - relation: related-to
+    target: BR-RC16-R55

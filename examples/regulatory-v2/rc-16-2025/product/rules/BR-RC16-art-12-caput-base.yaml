@@ -1,0 +1,60 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-12-caput-base
+  title: RC16-art-12-caput-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "prestadora: cumprir regulamentação de crédito, controles internos e riscos"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Regulamentação externa não decomposta; não prova conformidade com normas de crédito.
+    questionRefs: []
+  applicability:
+    conditionText: serviços do art. 4 IV
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-12-caput-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-12-caput
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 46e5e642ee6089ae1105a6b1458fdc3158842b60daa479609c3af84cc83fd4d3
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+      - kind: forall
+        variable: s
+        conceptRef: TERM-RC16-C-SERVICO
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-CREDITO-REGULACAO-CONTROLES
+      bindings:
+        prestadora: p
+        servico: s
+    when:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-SERVICO-PRESTADORA
+          bindings:
+            prestadora: p
+            servico: s
+        - op: fact
+          factRef: FACT-RC16-F-SERVICO-INC-IV
+          bindings:
+            servico: s
+links:
+  - relation: related-to
+    target: BR-RC16-R56

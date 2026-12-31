@@ -1,0 +1,37 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R07
+  title: Separar modelos excluídos do BaaS
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: Registrar a classificação de cada modelo contratual e sua fundamentação quando pertencer às categorias de correspondente, processamento/nuvem, Open Finance ou subcredenciador/rede; encaminhar híbridos ou classificação incerta para revisão.
+  acceptance:
+    - Exibir a categoria excluída e o fundamento quando identificáveis
+    - não declarar elegível um modelo híbrido apenas porque não aparece na lista
+    - manter a evidência da análise.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r07
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-3-par-unico
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-3-par-unico-inc-I
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-3-par-unico-inc-II
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-3-par-unico-inc-III
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-3-par-unico-inc-IV
+  attributes:
+    classificationRationale: Restringe a classificação BaaS aos modelos abrangidos e rejeita conclusão por ausência da lista de exclusões, preservando a revisão dos híbridos.
+    domains: definicoes;escopo;contratacao
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R07
+  - relation: related-to
+    target: Q-RC16-A01

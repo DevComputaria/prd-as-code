@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R11
+  title: Classificar serviços de credenciamento
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E permitido incluir no escopo servicos de credenciamento a aceitacao de instrumentos de pagamento em arranjos de pagamento.

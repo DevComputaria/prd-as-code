@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-MESMO-CONGLOMERADO
+  title: prestadora e tomadora integram o mesmo conglomerado prudencial
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: prestadora e tomadora integram o mesmo conglomerado prudencial
+  roles:
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+    - name: tomadora
+      conceptRef: TERM-RC16-C-TOMADORA
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-MESMO-CONGLOMERADO
+    revision: 68ef83008526d670380c155743282383bf5099f4

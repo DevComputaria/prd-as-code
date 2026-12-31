@@ -1,0 +1,14 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R21
+  title: Registrar hipótese de exceção para serviços acessórios
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E permitido manter contratos relacionados a servicos acessorios ou operacionais que viabilizem a oferta de produtos e servicos financeiros e de pagamento, sem aplicacao da vedacao do Art. 8o, caput.
+links:
+- relation: related-to
+  target: BR-RC17-R17
+- relation: related-to
+  target: BR-RC17-R18

@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R64
+  title: Fornecer informação tarifária à tomadora
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que a prestadora assegure a tomadora informacoes claras e precisas sobre cobranca de tarifas aos clientes.
+links:
+- relation: related-to
+  target: BR-RC16-R63

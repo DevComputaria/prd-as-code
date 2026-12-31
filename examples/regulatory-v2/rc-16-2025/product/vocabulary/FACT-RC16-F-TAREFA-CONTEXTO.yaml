@@ -1,0 +1,20 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-TAREFA-CONTEXTO
+  title: tarefa acessória é relativa ao serviço prestado por prestadora por intermédio da tomadora
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: tarefa acessória é relativa ao serviço prestado por prestadora por intermédio da tomadora
+  roles:
+    - name: tarefa
+      conceptRef: TERM-RC16-C-TAREFA-ACESSORIA
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+    - name: tomadora
+      conceptRef: TERM-RC16-C-TOMADORA
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-TAREFA-CONTEXTO
+    revision: 68ef83008526d670380c155743282383bf5099f4

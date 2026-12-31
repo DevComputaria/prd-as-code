@@ -1,0 +1,31 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R59
+  title: Identificar prestadora nos canais e documentos
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: quality
+  statement: Vincular interfaces, canais, contratos, documentos e instrumentos de pagamento usados nos serviços do art. 4º à identificação visível e acessível da prestadora.
+  acceptance:
+    - Inventariar cada superfície e prova de identificação
+    - ausência ou dificuldade observada é registrada
+    - não inventar tamanho, contraste ou norma de acessibilidade específica do ato.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r59
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-14-inc-I
+  attributes:
+    classificationRationale: Visibilidade e acessibilidade da identificação da prestadora são atributos qualitativos das superfícies do cliente; não se acrescenta padrão ou limiar de acessibilidade.
+    domains: identidade;qualidade;atendimento
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R59
+  - relation: governed-by
+    target: BR-RC16-art-14-inc-I-base
+  - relation: related-to
+    target: Q-RC16-A14

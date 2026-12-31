@@ -1,0 +1,69 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-8-inc-XI-embedded
+  title: RC16-art-8-inc-XI-embedded
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "tomadora: cobrar em nome próprio tarifa, comissão ou remuneração por serviço ofertado pela prestadora"
+  modality: prohibition
+  review:
+    status: pending
+    completeness: structured-draft
+    limitations:
+      - Vedação a prever contratualmente; não se confunde com remuneração entre as partes.
+    questionRefs: []
+  applicability:
+    conditionText: quando se referir aos serviços da prestadora
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: embedded-contract-term
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-8-inc-XI-embedded
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-8-inc-XI
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: fd6b79d8b32c40a2f2283901f73b4e64b6a9835142edbc200d64ccc1c23142ba
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: prohibition
+    quantifiers:
+      - kind: forall
+        variable: t
+        conceptRef: TERM-RC16-C-TOMADORA
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+      - kind: forall
+        variable: v
+        conceptRef: TERM-RC16-C-TARIFA
+      - kind: forall
+        variable: c
+        conceptRef: TERM-RC16-C-CONTRATO
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-COBRANCA-PROPRIA
+      bindings:
+        tomadora: t
+        tarifa: v
+        prestadora: p
+    when:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-PARTES-CONTRATO
+          bindings:
+            contrato: c
+            prestadora: p
+            tomadora: t
+        - op: fact
+          factRef: FACT-RC16-F-TARIFA-SERVICO-PRESTADORA
+          bindings:
+            tarifa: v
+            prestadora: p
+links:
+  - relation: related-to
+    target: BR-RC16-R40

@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-MEDIDAS-ADEQUACAO-VINCULO
+  title: A instituição adota medidas para adequar o vínculo às condições do art. 8 caput.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: A instituição adota medidas para adequar o vínculo às condições do art. 8 caput.
+  roles:
+    - name: instituicao
+      conceptRef: TERM-RC17-C-INST
+    - name: vinculo
+      conceptRef: TERM-RC17-C-VINCULO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-MEDIDAS-ADEQUACAO-VINCULO
+    revision: 68ef83008526d670380c155743282383bf5099f4

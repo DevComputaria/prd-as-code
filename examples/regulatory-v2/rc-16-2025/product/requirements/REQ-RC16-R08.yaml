@@ -1,0 +1,32 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R08
+  title: Validar escopo contratual exclusivo
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: Catalogar os serviços previstos em cada minuta e confrontá-los com as categorias do art. 4º, incisos I a V, na versão aplicável.
+  acceptance:
+    - Um serviço sem categoria confirmada é sinalizado para revisão
+    - cada item identificado aponta para a categoria e versão regulatória
+    - escopo misto não recebe aprovação automática.
+    - Escopo sem ao menos um serviço definido é sinalizado como lacuna; presença de um serviço permitido não valida os demais.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r08
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-4-caput
+  attributes:
+    classificationRationale: Limita o conteúdo do contrato a um ou mais serviços enquadrados no art. 4º; o catálogo é o mecanismo de verificação, não uma aprovação automática.
+    domains: escopo;contratacao
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R08
+  - relation: governed-by
+    target: BR-RC16-art-4-caput-base
+  - relation: related-to
+    target: Q-RC16-A02

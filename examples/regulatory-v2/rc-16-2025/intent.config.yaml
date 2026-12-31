@@ -1,0 +1,6 @@
+apiVersion: prd.devcomputaria/v1alpha1
+name: RC 16/2025 — Banking as a Service — projeção v2 (draft)
+language: pt
+product: product
+policies:
+  requireCitations: false

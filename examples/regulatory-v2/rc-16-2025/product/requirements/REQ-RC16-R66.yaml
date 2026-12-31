@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R66
+  title: Registrar atendimento delegado sem transferência de responsabilidade
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Permitir registro de atendimento pela tomadora e preservar no mesmo fluxo a prestadora responsável pela demanda.
+  acceptance:
+    - Atendimento delegado tem agente, informação compartilhada e prestadora responsável
+    - delegação não constitui excludente de responsabilidade
+    - decisão de não delegar não é descumprimento.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r66
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-16-par-unico
+  attributes:
+    classificationRationale: Permite registrar atendimento delegado sem substituir a prestadora responsável; delegação continua facultativa.
+    domains: atendimento;responsabilidades
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R66
+  - relation: governed-by
+    target: BR-RC16-art-16-par-unico-base

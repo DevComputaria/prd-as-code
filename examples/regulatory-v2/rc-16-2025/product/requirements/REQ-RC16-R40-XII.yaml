@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R40-XII
+  title: Cláusula XII — Declaração de ciência de penalidades
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Registrar presença de declaração de ciência da tomadora sobre penalidades aplicáveis às operações privativas/vedadas por conta própria, com referências às Leis 7.492/1986 e 13.506/2017.
+  acceptance:
+    - A declaração é localizada na minuta ou contrato; não inferir responsabilidade penal nem substituir orientação jurídica.
+    - Cláusula ausente ou inconclusiva fica pendente de revisão.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r40
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-8-inc-XII
+  parentRef: REQ-RC16-R40
+  attributes:
+    classificationRationale: Define registro da declaração de ciência e das referências legais; não decide responsabilidade penal ou nova condição de sanção.
+    domains: contratacao
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R40
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-XII-base

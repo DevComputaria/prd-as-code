@@ -1,0 +1,46 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC16-A06
+  title: Profundidade minima da verificacao de capacidade da tomadora
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Qual profundidade de verificação e prova de capacidade é suficiente?
+  blocking: true
+  suggestions:
+    - Dossiê de evidências por dimensão de capacidade
+    - Certificação/auditoria com avaliação explícita do escopo e lacunas
+links:
+  - relation: related-to
+    target: BR-RC16-R34
+  - relation: related-to
+    target: BR-RC16-R39
+  - relation: related-to
+    target: BR-RC16-art-7-inc-II-base
+  - relation: related-to
+    target: BR-RC16-art-7-inc-II-al-a-base
+  - relation: related-to
+    target: BR-RC16-art-7-inc-II-al-b-base
+  - relation: related-to
+    target: BR-RC16-art-7-inc-II-al-c-base
+  - relation: related-to
+    target: BR-RC16-art-7-inc-II-al-c-confidentiality
+  - relation: related-to
+    target: BR-RC16-art-7-inc-II-al-c-integrity
+  - relation: related-to
+    target: BR-RC16-art-7-inc-II-al-c-availability
+  - relation: related-to
+    target: BR-RC16-art-7-inc-II-al-c-recovery
+  - relation: related-to
+    target: BR-RC16-art-7-inc-II-al-d-base
+  - relation: related-to
+    target: BR-RC16-art-7-inc-II-al-e-base
+  - relation: related-to
+    target: BR-RC16-art-7-inc-II-al-f-base
+  - relation: related-to
+    target: BR-RC16-art-7-inc-II-al-g-base
+  - relation: related-to
+    target: BR-RC16-art-7-inc-II-al-h-base
+  - relation: related-to
+    target: BR-RC16-art-7-par-5-base

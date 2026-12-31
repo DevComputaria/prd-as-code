@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-ITEM-PUBLICO
+  title: O item eletrônico é utilizado pela instituição na apresentação ao público.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: O item eletrônico é utilizado pela instituição na apresentação ao público.
+  roles:
+    - name: instituicao
+      conceptRef: TERM-RC17-C-INST
+    - name: item
+      conceptRef: TERM-RC17-C-ITEM-ELETRONICO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-ITEM-PUBLICO
+    revision: 68ef83008526d670380c155743282383bf5099f4

@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-REGISTRO-RETIDO-10
+  title: instituição mantém à disposição do BCB registro pelo prazo mínimo de dez anos contado de cada aplicação do mecanismo
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: instituição mantém à disposição do BCB registro pelo prazo mínimo de dez anos contado de cada aplicação do mecanismo
+  roles:
+    - name: instituicao
+      conceptRef: TERM-RC16-C-INSTITUICAO
+    - name: registro
+      conceptRef: TERM-RC16-C-REGISTRO-CONTROLE
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-REGISTRO-RETIDO-10
+    revision: 68ef83008526d670380c155743282383bf5099f4

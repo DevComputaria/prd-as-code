@@ -1,0 +1,48 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-art-12-caput-base
+  title: RC17-art-12-caput-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "BCB: baixar normas e adotar medidas execução da resolução"
+  modality: permission
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Registra faculdade de baixar norma ou adotar medida necessária do BCB, sem exigir ação conjunta; não prediz normas futuras nem permite medidas de outra natureza. Necessidade e delimitação permanecem sujeitas à revisão.
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17-art-12-caput-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52767#art-12-caput
+    snapshotSha256: c007bc4de5fba5a8153375b018201cb73c1e1ba382357070d9c69257a989cd9d
+    sourceTextSha256: da0db4a9ba5f788ebc04c5e8dbe7d45d7ce120e7bfc6937ccce470d6a65f3699
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: permission
+    quantifiers:
+      - kind: forall
+        variable: b
+        conceptRef: TERM-RC17-C-BCB
+      - kind: forall
+        variable: x
+        conceptRef: TERM-RC17-C-ATO-EXECUCAO
+    assertion:
+      op: fact
+      factRef: FACT-RC17-F-BAIXA-OU-ADOTA-ATO
+      bindings:
+        autoridade: b
+        ato: x
+links:
+  - relation: related-to
+    target: BR-RC17-R34

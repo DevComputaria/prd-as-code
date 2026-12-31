@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC16-A07
+  title: Parametros para definir relevancia de servico a ser notificado
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como determinar relevância de dados ou serviços terceirizados?
+  blocking: true
+  suggestions:
+    - Avaliar classificação existente de nuvem/processamento
+    - Definir critérios de contratação revisados para serviços não classificados
+links:
+  - relation: related-to
+    target: BR-RC16-R45
+  - relation: related-to
+    target: BR-RC16-art-8-par-4-base
+  - relation: related-to
+    target: BR-RC16-art-8-par-4-inc-I-base
+  - relation: related-to
+    target: BR-RC16-art-8-par-4-inc-II-base

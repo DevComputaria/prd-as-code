@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Term
+metadata:
+  id: TERM-RC16-C-TAREFA-ACESSORIA
+  title: tarefa acessória
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  definition: Tarefa acessória realizada pela tomadora para procedimentos de responsabilidade da prestadora.
+  designations:
+    - tarefa acessória
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/C-TAREFA-ACESSORIA
+    revision: 68ef83008526d670380c155743282383bf5099f4

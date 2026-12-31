@@ -1,0 +1,20 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-VALOR-PRESTADORA
+  title: valor refere-se a serviço prestado pela prestadora ao cliente no contrato
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: valor refere-se a serviço prestado pela prestadora ao cliente no contrato
+  roles:
+    - name: valor
+      conceptRef: TERM-RC16-C-VALOR-SERVICO
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+    - name: contrato
+      conceptRef: TERM-RC16-C-CONTRATO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-VALOR-PRESTADORA
+    revision: 68ef83008526d670380c155743282383bf5099f4

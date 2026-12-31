@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-APRESENTACAO-CONGLOMERADO
+  title: O conglomerado utiliza o termo ou nomenclatura em sua apresentação ao público.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: O conglomerado utiliza o termo ou nomenclatura em sua apresentação ao público.
+  roles:
+    - name: conglomerado
+      conceptRef: TERM-RC17-C-CONGLOMERADO
+    - name: termo
+      conceptRef: TERM-RC17-C-TERMO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-APRESENTACAO-CONGLOMERADO
+    revision: 68ef83008526d670380c155743282383bf5099f4

@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-TERMO-ATIVIDADE-TIPO-NOME
+  title: O termo sugere atividade, tipo autorizado ou nomenclatura da instituição referida, segundo o art. 5 §1.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: O termo sugere atividade, tipo autorizado ou nomenclatura da instituição referida, segundo o art. 5 §1.
+  roles:
+    - name: termo
+      conceptRef: TERM-RC17-C-TERMO
+    - name: referida
+      conceptRef: TERM-RC17-C-INST
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-TERMO-ATIVIDADE-TIPO-NOME
+    revision: 68ef83008526d670380c155743282383bf5099f4

@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-TARIFA-INFORMACAO-TOMADORA
+  title: prestadora assegura à tomadora informações claras e precisas sobre tarifas cobradas aos clientes
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: prestadora assegura à tomadora informações claras e precisas sobre tarifas cobradas aos clientes
+  roles:
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+    - name: tomadora
+      conceptRef: TERM-RC16-C-TOMADORA
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-TARIFA-INFORMACAO-TOMADORA
+    revision: 68ef83008526d670380c155743282383bf5099f4

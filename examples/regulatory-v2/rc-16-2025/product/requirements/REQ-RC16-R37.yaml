@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R37
+  title: Registrar recursos e competências de gestão
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Vincular contrato BaaS a recursos e competências para análise de informações e utilização de mecanismos de monitoramento pela prestadora.
+  acceptance:
+    - Registrar responsável, recurso, competência e evidência
+    - lacunas de capacidade ficam pendentes
+    - existência de ferramenta não prova competência da equipe.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r37
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-7-par-3
+  attributes:
+    classificationRationale: Define o registro de recursos e competências de gestão por contrato; possuir a ferramenta não demonstra a suficiência da competência.
+    domains: diligencia;monitoramento
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R37
+  - relation: governed-by
+    target: BR-RC16-art-7-par-3-base

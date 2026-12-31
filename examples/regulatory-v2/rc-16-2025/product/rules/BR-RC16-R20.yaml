@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R20
+  title: Separar contratos fora do escopo
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio considerar fora do regramento BaaS contratos para servicos financeiros/de pagamento nao previstos no art. 4o, I a V.
+links:
+- relation: related-to
+  target: BR-RC16-R08

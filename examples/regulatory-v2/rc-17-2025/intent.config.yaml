@@ -1,0 +1,6 @@
+apiVersion: prd.devcomputaria/v1alpha1
+name: RC 17/2025 — Nomenclatura e apresentação ao público — projeção v2 (draft)
+language: pt
+product: product
+policies:
+  requireCitations: false

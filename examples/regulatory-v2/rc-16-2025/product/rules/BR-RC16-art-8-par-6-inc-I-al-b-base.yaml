@@ -1,0 +1,54 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-8-par-6-inc-I-al-b-base
+  title: RC16-art-8-par-6-inc-I-al-b-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "contrato BaaS: prever obrigação notificação de intenção de interrupção ao responsável, mínimo 30 dias antes"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.
+      - "Revisão obrigatória das ambiguidades de origem: RC16-A-16."
+      - O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.
+      - "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: regime de resolução."
+    questionRefs:
+      - Q-RC16-A16
+  applicability:
+    conditionText: regime de resolução
+    conditionRefs: []
+    exceptionRefs: []
+  temporal:
+    - relation: minimum
+      amount: P30D
+      event: Data prevista para interrupção do serviço, contagem retroativa da notificação prévia ao responsável pelo regime
+      date: null
+      evidenceFragment: art-8-par-6-inc-I-al-b
+      note: Antecedência mínima de trinta dias, no regime de resolução. Não fixa calendário operacional.
+  scopeKind: contract-inclusion
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-8-par-6-inc-I-al-b-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-8-par-6-inc-I-al-b
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 02440286192f471cafd8d871e099dbe3d210715874309ccdb2e1e94c15428f83
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: x
+        conceptRef: TERM-RC16-C-CONTRATO
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-CLAUSULA-AVISO-REGIME
+      bindings:
+        contrato: x
+links:
+  - relation: related-to
+    target: BR-RC16-R47

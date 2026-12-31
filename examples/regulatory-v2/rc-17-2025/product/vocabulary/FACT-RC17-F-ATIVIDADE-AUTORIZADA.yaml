@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-ATIVIDADE-AUTORIZADA
+  title: A atividade específica é objeto de autorização pelo BCB à instituição.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: A atividade específica é objeto de autorização pelo BCB à instituição.
+  roles:
+    - name: instituicao
+      conceptRef: TERM-RC17-C-INST
+    - name: atividade
+      conceptRef: TERM-RC17-C-ATIVIDADE
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-ATIVIDADE-AUTORIZADA
+    revision: 68ef83008526d670380c155743282383bf5099f4

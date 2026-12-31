@@ -1,0 +1,35 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-art-8-caput-base
+  title: RC17-art-8-caput-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "instituicao autorizada: vedar contratação/parceria entidades não sujeitas à autorização nas hipóteses enumeradas"
+  modality: prohibition
+  review:
+    status: pending
+    completeness: review-required
+    limitations:
+      - Sem formulação lógica tipada aprovada para este candidato; preservar escopo, condições, exceções e sujeito antes da formalização.
+    questionRefs:
+      - Q-RC17-A11
+  applicability:
+    conditionText: atividades ligadas à oferta financeira e de pagamento
+    conditionRefs:
+      - art-8-inc-I
+      - art-8-inc-II
+    exceptionRefs:
+      - art-8-par-2-inc-I
+      - art-8-par-2-inc-II
+  temporal: []
+  scopeKind: governing-context
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17-art-8-caput-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52767#art-8-caput
+    snapshotSha256: c007bc4de5fba5a8153375b018201cb73c1e1ba382357070d9c69257a989cd9d
+    sourceTextSha256: 5df82657648dc4ae060ba3de066ca71e92ea0c873d78f340c84edc948cd75996
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98

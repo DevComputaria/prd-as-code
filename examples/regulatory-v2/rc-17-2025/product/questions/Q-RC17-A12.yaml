@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC17-A12
+  title: RC17-A-12
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como avaliar termos sugestivos na apresentação pública e aplicar cada exceção correta?
+  blocking: true
+  suggestions:
+    - Triagem contextual por atividade e tipo
+    - Revisão do conteúdo, pertencimento e hipótese específica
+links:
+  - relation: related-to
+    target: BR-RC17-art-5-caput-base
+  - relation: related-to
+    target: BR-RC17-art-5-par-1-base
+  - relation: related-to
+    target: BR-RC17-art-5-par-2-base
+  - relation: related-to
+    target: BR-RC17-art-5-par-3-base

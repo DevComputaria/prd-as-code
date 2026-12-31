@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Term
+metadata:
+  id: TERM-RC16-C-DETERMINACAO-BCB
+  title: determinação fundamentada do BCB
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  definition: Decisão supervisora explícita do BCB referente ao contrato, nos termos do art. 24.
+  designations:
+    - determinação fundamentada do BCB
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/C-DETERMINACAO-BCB
+    revision: 68ef83008526d670380c155743282383bf5099f4

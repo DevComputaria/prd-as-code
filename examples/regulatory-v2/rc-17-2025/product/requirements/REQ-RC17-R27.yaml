@@ -1,0 +1,27 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R27
+  title: Registrar exceção de alteração exclusiva de nome empresarial
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O produto deve permitir registrar e revisar a não aplicação da obrigação de elaborar plano quando a única adequação necessária for a mudança do nome empresarial.
+  acceptance:
+    - O levantamento de lacunas demonstra se a mudança de nome é realmente a única adequação.
+    - Quando enquadrada, a hipótese é vinculada ao acompanhamento dos arts. 9º, § 5º, e 10.
+    - Outra lacuna existente ou escopo de adequação indeterminado impede confirmar a exceção.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-17-r27
+    - system: bacen-navigator
+      identifier: 2025/normativos_52767#art-9-par-4-inc-I
+  attributes:
+    classificationRationale: Registrar e revisar a hipótese de dispensa do plano para alteração exclusiva de nome é função de fluxo e documentação, sem dispensar outras verificações.
+    domains: adequacao;nomenclatura
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC17-R27

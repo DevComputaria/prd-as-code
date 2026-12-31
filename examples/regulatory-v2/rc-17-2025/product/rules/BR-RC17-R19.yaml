@@ -1,0 +1,20 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R19
+  title: Acompanhar adequação dos vínculos anteriores à vigência
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio adotar medidas para adequar contratos de correspondentes no pais e parcerias firmados antes da vigencia ao Art. 8o, caput, no prazo maximo de um ano da entrada em vigor.
+links:
+- relation: related-to
+  target: BR-RC17-R17
+- relation: related-to
+  target: BR-RC17-R18
+- relation: related-to
+  target: BR-RC17-R20
+- relation: related-to
+  target: BR-RC17-R21
+- relation: related-to
+  target: BR-RC17-R36

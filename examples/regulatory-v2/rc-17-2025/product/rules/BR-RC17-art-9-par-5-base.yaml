@@ -1,0 +1,80 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-art-9-par-5-base
+  title: RC17-art-9-par-5-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "instituicao autorizada: comunicar ao BCB condição de aderência ou mudança exclusiva de nome"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Alternativas expressas por ou; regulamentação específica e coexistência com comunicação do art. 10 II dependem de revisão.
+      - "Ambiguidades pendentes: RC17-A-08, RC17-A-13."
+    questionRefs:
+      - Q-RC17-A08
+      - Q-RC17-A13
+  applicability:
+    conditionText: 90 dias da entrada em vigor; forma específica
+    conditionRefs: []
+    exceptionRefs: []
+  temporal:
+    - relation: deadline
+      amount: P90D
+      event: Entrada em vigor da RC 17; comunicação da condição de aderência ou alteração exclusiva do nome.
+      date: null
+      evidenceFragment: art-9-par-5
+      note: Prazo de 90 dias a partir da vigência, forma da regulamentação específica; não se confunde com comunicação após efetivação.
+    - relation: effective
+      amount: null
+      event: Publicação no DOU; entrada em vigor da RC 17.
+      date: 2025-12-01
+      evidenceFragment: art-14-caput
+      note: Data documentada de publicação e vigência (catálogo de origem); não é data de vencimento.
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17-art-9-par-5-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52767#art-9-par-5
+    snapshotSha256: c007bc4de5fba5a8153375b018201cb73c1e1ba382357070d9c69257a989cd9d
+    sourceTextSha256: 7df5f45268e74ad95575ec8ded3ca226a2af57c72788677e71faf495e14885ef
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: i
+        conceptRef: TERM-RC17-C-INST
+      - kind: forall
+        variable: c
+        conceptRef: TERM-RC17-C-CONDICAO
+      - kind: exists
+        variable: b
+        conceptRef: TERM-RC17-C-BCB
+    assertion:
+      op: fact
+      factRef: FACT-RC17-F-COMUNICA-CONDICAO
+      bindings:
+        instituicao: i
+        condicao: c
+        autoridade: b
+    when:
+      op: any
+      operands:
+        - op: fact
+          factRef: FACT-RC17-F-CONDICAO-ADERENTE
+          bindings:
+            instituicao: i
+            condicao: c
+        - op: fact
+          factRef: FACT-RC17-F-CONDICAO-SO-NOME
+          bindings:
+            instituicao: i
+            condicao: c
+links:
+  - relation: related-to
+    target: BR-RC17-R29

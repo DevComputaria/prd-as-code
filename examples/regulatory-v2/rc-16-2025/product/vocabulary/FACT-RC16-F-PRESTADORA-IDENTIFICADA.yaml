@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-PRESTADORA-IDENTIFICADA
+  title: superfície apresenta identificação da prestadora de forma acessível e visível ao cliente
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: superfície apresenta identificação da prestadora de forma acessível e visível ao cliente
+  roles:
+    - name: canal
+      conceptRef: TERM-RC16-C-CANAL
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-PRESTADORA-IDENTIFICADA
+    revision: 68ef83008526d670380c155743282383bf5099f4

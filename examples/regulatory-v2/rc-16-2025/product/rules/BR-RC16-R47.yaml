@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R47
+  title: Prever acesso e comunicação em regime de resolução
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que contrato preveja, em regime de resolucao da prestadora, acesso pleno do responsavel ao acervo contratual/informacional e notificacao previa de interrupcao com antecedencia minima de 30 dias, incluindo possibilidade de prazo adicional de 30 dias e aplicacao tambem quando houver inadimplemento de remuneracao.
+links:
+- relation: related-to
+  target: BR-RC16-R40

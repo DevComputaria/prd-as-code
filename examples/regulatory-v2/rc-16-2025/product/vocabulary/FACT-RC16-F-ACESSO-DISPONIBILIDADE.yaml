@@ -1,0 +1,20 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-ACESSO-DISPONIBILIDADE
+  title: recurso oferece acesso da prestadora a dados e informações de disponibilidade em plataformas ou sistemas eletrônicos da tomadora
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: recurso oferece acesso da prestadora a dados e informações de disponibilidade em plataformas ou sistemas eletrônicos da tomadora
+  roles:
+    - name: recurso
+      conceptRef: TERM-RC16-C-RECURSO-GESTAO
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+    - name: tomadora
+      conceptRef: TERM-RC16-C-TOMADORA
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-ACESSO-DISPONIBILIDADE
+    revision: 68ef83008526d670380c155743282383bf5099f4

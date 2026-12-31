@@ -1,0 +1,39 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R43
+  title: Registrar insumos KYC e comunicação de tarifas
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Definir os dados que a tomadora provê à prestadora para KYC, perfil de risco, prevenção de fraude e PLD-FT, e registrar comunicação das tarifas da prestadora ao cliente.
+  acceptance:
+    - Relacionar categoria de informação a responsabilidade da prestadora
+    - manter evidência da comunicação de tarifas
+    - falhas na precisão ou clareza exigem revisão humana A-09.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r43
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-8-par-2-inc-V
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-8-par-2-inc-V-al-a
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-8-par-2-inc-V-al-b
+  attributes:
+    classificationRationale: Define insumos e responsabilidades de identificação, perfil de risco, fraude e PLD-FT, bem como evidência da comunicação tarifária; não demonstra eficácia ou clareza.
+    domains: contratacao;kyc;fraude;pld-ft;tarifas
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R43
+  - relation: governed-by
+    target: BR-RC16-art-8-par-2-inc-V-base
+  - relation: governed-by
+    target: BR-RC16-art-8-par-2-inc-V-al-a-base
+  - relation: governed-by
+    target: BR-RC16-art-8-par-2-inc-V-al-b-base
+  - relation: related-to
+    target: Q-RC16-A09

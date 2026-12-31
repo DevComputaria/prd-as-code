@@ -1,0 +1,62 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-21-inc-II-base
+  title: RC16-art-21-inc-II-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "instituicao: reter dados, registros e informações mecanismos Cap. VII"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Cada aplicação inicia sua própria contagem; verificar datas, preservação e regras adicionais.
+      - "Revisão obrigatória das ambiguidades de origem: RC16-A-16."
+    questionRefs:
+      - Q-RC16-A16
+  applicability:
+    conditionText: mínimo 10 anos de cada aplicação
+    conditionRefs: []
+    exceptionRefs: []
+  temporal:
+    - relation: minimum
+      amount: P10Y
+      event: Cada aplicação dos mecanismos de acompanhamento e controle do Capítulo VII
+      date: null
+      evidenceFragment: art-21-inc-II
+      note: Cada aplicação inicia contagem própria; não autoriza descarte automático.
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-21-inc-II-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-21-inc-II
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: d71f095a36c422e86accdd3e20f87a2ada167efb10f79de21032047654659e09
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: i
+        conceptRef: TERM-RC16-C-INSTITUICAO
+      - kind: forall
+        variable: r
+        conceptRef: TERM-RC16-C-REGISTRO-CONTROLE
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-REGISTRO-RETIDO-10
+      bindings:
+        instituicao: i
+        registro: r
+    when:
+      op: fact
+      factRef: FACT-RC16-F-REGISTRO-APLICACAO
+      bindings:
+        registro: r
+        instituicao: i
+links:
+  - relation: related-to
+    target: BR-RC16-R75

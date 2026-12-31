@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R18
+  title: Controlar origem ou destino da transação
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: Para pagamentos no inciso II, verificar se a origem ou o destino corresponde a conta do cliente mantida na prestadora, com evidência dos atributos dos extremos da transação.
+  acceptance:
+    - Há condição atendida somente quando pelo menos um extremo é comprovadamente a conta pertinente e a operação foi delimitada ao inciso II
+    - dois extremos confirmadamente distintos não atendem ao recorte
+    - vínculo indeterminado exige revisão.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r18
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-4-par-4
+  attributes:
+    classificationRationale: O vínculo de origem ou destino à conta do cliente na prestadora delimita a condição de pagamento do inciso II; situação incerta não confirma atendimento.
+    domains: escopo;identidade
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R18
+  - relation: governed-by
+    target: BR-RC16-art-4-par-4-base

@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R04
+  title: Avaliar uso do nome do conglomerado
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E permitido usar o nome do conglomerado na nomenclatura, desde que fique claro ao cliente o tipo de instituicao com que se relaciona.
+links:
+- relation: related-to
+  target: BR-RC17-R02
+- relation: related-to
+  target: BR-RC17-R03
+- relation: related-to
+  target: BR-RC17-R05

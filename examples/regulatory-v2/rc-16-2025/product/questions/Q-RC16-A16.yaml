@@ -1,0 +1,26 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC16-A16
+  title: RC16-A-16
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Quais eventos comprovam início e término dos prazos de notificação, extensão e retenção?
+  blocking: true
+  suggestions:
+    - Registrar datas e eventos com prova documental
+    - Submeter casos de interrupção/contagem controversa à revisão regulatória
+links:
+  - relation: related-to
+    target: BR-RC16-art-8-par-6-inc-I-al-b-base
+  - relation: related-to
+    target: BR-RC16-art-8-par-6-inc-I-al-b-item-1-base
+  - relation: related-to
+    target: BR-RC16-art-8-par-6-inc-I-al-b-item-2-base
+  - relation: related-to
+    target: BR-RC16-art-21-inc-I-al-a-base
+  - relation: related-to
+    target: BR-RC16-art-21-inc-I-al-b-base
+  - relation: related-to
+    target: BR-RC16-art-21-inc-II-base

@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Term
+metadata:
+  id: TERM-RC16-C-DIRETOR
+  title: diretor responsável
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  definition: Diretor indicado pela instituição conforme o art. 13.
+  designations:
+    - diretor responsável
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/C-DIRETOR
+    revision: 68ef83008526d670380c155743282383bf5099f4

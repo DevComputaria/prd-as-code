@@ -1,0 +1,26 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC16-A09
+  title: Nivel de detalhe de informacoes "claras e precisas" ao cliente
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como verificar clareza e precisão nas informações de tarifas?
+  blocking: true
+  suggestions:
+    - Revisão humana de conteúdo e contexto
+    - Testes qualitativos de compreensão e rastreio das fontes tarifárias
+links:
+  - relation: related-to
+    target: BR-RC16-R43
+  - relation: related-to
+    target: BR-RC16-R64
+  - relation: related-to
+    target: BR-RC16-art-8-par-2-inc-V-base
+  - relation: related-to
+    target: BR-RC16-art-8-par-2-inc-V-al-a-base
+  - relation: related-to
+    target: BR-RC16-art-8-par-2-inc-V-al-b-base
+  - relation: related-to
+    target: BR-RC16-art-15-par-unico-base

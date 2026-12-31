@@ -1,0 +1,31 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R04
+  title: Avaliar uso do nome do conglomerado
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O produto deve registrar, quando houver uso do nome de conglomerado por instituição integrante, a evidência de filiação prudencial e a avaliação de clareza do tipo institucional apresentado ao cliente, considerando o art. 2º e a condição do inciso II.
+  acceptance:
+    - O registro identifica instituição, conglomerado, nome utilizado e evidência de filiação.
+    - A informação destinada ao cliente permite avaliação humana do tipo de instituição e fica vinculada à revisão do art. 2º e do inciso II.
+    - Filiação ou clareza inconclusivas mantêm o uso sob revisão.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-17-r04
+    - system: bacen-navigator
+      identifier: 2025/normativos_52767#art-3-par-1-inc-I
+  attributes:
+    classificationRationale: Cadastrar evidência de filiação e avaliação do tipo institucional apresentado ao cliente é função de revisão de nomenclatura contextualizada.
+    domains: nomenclatura;apresentacao
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC17-R04
+  - relation: related-to
+    target: Q-RC17-A01
+  - relation: related-to
+    target: Q-RC17-A10

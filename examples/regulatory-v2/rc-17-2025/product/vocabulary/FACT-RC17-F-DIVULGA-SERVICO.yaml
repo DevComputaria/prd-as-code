@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-DIVULGA-SERVICO
+  title: A instituição faz constar claramente o serviço autorizado na apresentação ao público.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: A instituição faz constar claramente o serviço autorizado na apresentação ao público.
+  roles:
+    - name: instituicao
+      conceptRef: TERM-RC17-C-INST
+    - name: servico
+      conceptRef: TERM-RC17-C-SERVICO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-DIVULGA-SERVICO
+    revision: 68ef83008526d670380c155743282383bf5099f4

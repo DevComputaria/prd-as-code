@@ -1,0 +1,39 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-21-inc-I-base
+  title: RC16-art-21-inc-I-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "instituicao: reter classes de documentos especificadas"
+  modality: obligation
+  review:
+    status: pending
+    completeness: review-required
+    limitations:
+      - Sem formulação lógica tipada aprovada para este candidato; preservar escopo, condições, exceções e sujeito antes da formalização.
+    questionRefs: []
+  applicability:
+    conditionText: mínimo 5 anos
+    conditionRefs: []
+    exceptionRefs: []
+  temporal:
+    - relation: minimum
+      amount: P5Y
+      event: Extinção do contrato, eventos especificados nas alíneas a e b
+      date: null
+      evidenceFragment: art-21-inc-I
+      note: Inciso define prazo mínimo, evento inicial é explicitado nas alíneas; não implica permissão de descarte.
+  scopeKind: governing-context
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-21-inc-I-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-21-inc-I
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 34b4eb480ad437de8620c22cc7115c65f0b65dcba8b3c699a620acf07e28304e
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+links:
+  - relation: related-to
+    target: BR-RC16-R75

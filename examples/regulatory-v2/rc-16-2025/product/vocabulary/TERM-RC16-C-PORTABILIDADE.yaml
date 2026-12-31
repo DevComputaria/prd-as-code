@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Term
+metadata:
+  id: TERM-RC16-C-PORTABILIDADE
+  title: pedido de portabilidade de crédito
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  definition: Pedido de portabilidade de operação originada em BaaS conforme interesse do cliente.
+  designations:
+    - pedido de portabilidade de crédito
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/C-PORTABILIDADE
+    revision: 68ef83008526d670380c155743282383bf5099f4

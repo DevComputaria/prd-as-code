@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-CONCEDIDA
+  title: A autorização foi concedida à instituição pelo BCB.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: A autorização foi concedida à instituição pelo BCB.
+  roles:
+    - name: instituicao
+      conceptRef: TERM-RC17-C-INST
+    - name: autorizacao
+      conceptRef: TERM-RC17-C-AUTORIZACAO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-CONCEDIDA
+    revision: 68ef83008526d670380c155743282383bf5099f4

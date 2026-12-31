@@ -1,0 +1,78 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-6-inc-II-base
+  title: RC16-art-6-inc-II-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "instituicao: formalizar contrato tomadora com contrato vigente de depósitos à vista e pagamentos em outra prestadora"
+  modality: prohibition
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Art. 6º, parágrafo único, é exceção cumulativa e restrita aos incisos II a V; não autoriza automaticamente a contratação. Vigência, escopo e conglomerado exigem comprovação. O texto explicita a categoria do contrato vigente com outra prestadora; a composição do escopo da nova proposta não recebe condição adicional sem revisão.
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs:
+      - art-6-par-unico
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-6-inc-II-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-6-inc-II
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: f282f33a2760a4448c749344d8ebf51a0d997effb3ea1d977097729a2cfb68f2
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: prohibition
+    quantifiers:
+      - kind: forall
+        variable: c
+        conceptRef: TERM-RC16-C-PROPOSTA
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+      - kind: forall
+        variable: t
+        conceptRef: TERM-RC16-C-TOMADORA
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-FORMALIZA-PROPOSTA
+      bindings:
+        prestadora: p
+        proposta: c
+    when:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-PARTES-PROPOSTA
+          bindings:
+            proposta: c
+            prestadora: p
+            tomadora: t
+        - op: fact
+          factRef: FACT-RC16-F-VIGENTE-OUTRA-VISTA
+          bindings:
+            tomadora: t
+            prestadora: p
+    unless:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-TOMADORA-ART1
+          bindings:
+            tomadora: t
+        - op: fact
+          factRef: FACT-RC16-F-MESMO-CONGLOMERADO
+          bindings:
+            prestadora: p
+            tomadora: t
+links:
+  - relation: related-to
+    target: BR-RC16-R26

@@ -1,0 +1,56 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-8-par-3-base
+  title: RC16-art-8-par-3-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "relação BaaS: servir de barreira portabilidade de crédito"
+  modality: prohibition
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Não se estabelece definição completa de barreira indevida.
+      - "Revisão obrigatória das ambiguidades de origem: RC16-A-08."
+    questionRefs:
+      - Q-RC16-A08
+  applicability:
+    conditionText: interesse do cliente
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-8-par-3-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-8-par-3
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 7cdb0ad883f231482b2e6af158d8385e7e8546ff28b98147679be2e36e93ffd5
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: prohibition
+    quantifiers:
+      - kind: forall
+        variable: c
+        conceptRef: TERM-RC16-C-CONTRATO
+      - kind: forall
+        variable: s
+        conceptRef: TERM-RC16-C-PORTABILIDADE
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-BARREIRA-PORTABILIDADE
+      bindings:
+        contrato: c
+        pedido: s
+    when:
+      op: fact
+      factRef: FACT-RC16-F-PORTABILIDADE-CONTEXTO
+      bindings:
+        pedido: s
+        contrato: c
+links:
+  - relation: related-to
+    target: BR-RC16-R44

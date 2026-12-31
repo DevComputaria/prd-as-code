@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-CLAUSULA-ACESSO-MONITORAMENTO
+  title: contrato prevê acesso da prestadora a informações e recursos de gestão adequados ao monitoramento do art. 7º, II, f
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: contrato prevê acesso da prestadora a informações e recursos de gestão adequados ao monitoramento do art. 7º, II, f
+  roles:
+    - name: contrato
+      conceptRef: TERM-RC16-C-CONTRATO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-CLAUSULA-ACESSO-MONITORAMENTO
+    revision: 68ef83008526d670380c155743282383bf5099f4

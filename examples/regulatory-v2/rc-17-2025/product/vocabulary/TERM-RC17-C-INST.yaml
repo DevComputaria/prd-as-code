@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Term
+metadata:
+  id: TERM-RC17-C-INST
+  title: Instituição autorizada
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  definition: Instituição autorizada a funcionar pelo BCB, no âmbito do art. 1º.
+  designations:
+    - Instituição autorizada
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/C-INST
+    revision: 68ef83008526d670380c155743282383bf5099f4

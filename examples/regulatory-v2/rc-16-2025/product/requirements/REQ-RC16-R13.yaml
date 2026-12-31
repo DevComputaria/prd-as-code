@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R13
+  title: Gerir ampliação regulatória do escopo
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: Somente propor inclusão de categorias adicionais como serviços BaaS quando houver fundamento específico do BCB nos termos do art. 23.
+  acceptance:
+    - Cada nova categoria referencia ato, dispositivo e versão aplicável
+    - ausência de ato ou vigência indeterminada exige revisão
+    - a mudança não é promovida automaticamente.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r13
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-4-inc-V
+  attributes:
+    classificationRationale: Condiciona ampliação do catálogo a fundamento e vigência em ato específico do BCB, sem promoção automática.
+    domains: escopo;governanca
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R13
+  - relation: related-to
+    target: Q-RC16-A02

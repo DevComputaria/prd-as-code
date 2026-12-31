@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Term
+metadata:
+  id: TERM-RC17-C-DOMINIO
+  title: Domínio de internet
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  definition: Domínio de internet associado ao e-mail ou hiperlink; titularidade e controle dependem de evidência.
+  designations:
+    - Domínio de internet
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/C-DOMINIO
+    revision: 68ef83008526d670380c155743282383bf5099f4

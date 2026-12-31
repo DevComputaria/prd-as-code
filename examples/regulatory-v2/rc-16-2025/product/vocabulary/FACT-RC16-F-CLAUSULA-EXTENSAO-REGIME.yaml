@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-CLAUSULA-EXTENSAO-REGIME
+  title: contrato prevê dever da tomadora de aceitar eventual pedido do responsável pelo regime de prazo adicional de 30 dias para interrupção
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: contrato prevê dever da tomadora de aceitar eventual pedido do responsável pelo regime de prazo adicional de 30 dias para interrupção
+  roles:
+    - name: contrato
+      conceptRef: TERM-RC16-C-CONTRATO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-CLAUSULA-EXTENSAO-REGIME
+    revision: 68ef83008526d670380c155743282383bf5099f4

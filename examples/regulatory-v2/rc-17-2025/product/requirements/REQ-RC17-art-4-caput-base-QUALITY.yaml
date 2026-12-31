@@ -1,0 +1,33 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-art-4-caput-base-QUALITY
+  title: A apresentação ao público das instituições abrangidas deve deixar claro aos clientes e usuários o tipo de instituição autorizado pelo BCB.
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: quality
+  statement: A apresentação ao público das instituições abrangidas deve deixar claro aos clientes e usuários o tipo de instituição autorizado pelo BCB.
+  acceptance:
+    - Registrar revisão humana da clareza da identificação em cada apresentação abrangida, sem inventar escore ou métrica de clareza.
+  attributes:
+    classificationRationale: Atributo de qualidade do serviço/informação regulado, não do catálogo.
+    domains: apresentacao
+    projectionVersion: regulatory-v2
+    target: regulated-service-or-process
+  externalRefs:
+    - system: bacen-navigator
+      identifier: 2025/normativos_52767#art-4-caput
+    - system: lexflow
+      identifier: bcb-rc-17-r07
+    - system: lexflow-candidate
+      identifier: RC17-art-4-caput-base
+links:
+  - relation: governed-by
+    target: BR-RC17-art-4-caput-base
+  - relation: related-to
+    target: REQ-RC17-R07
+  - relation: related-to
+    target: Q-RC17-A01
+  - relation: related-to
+    target: Q-RC17-A04

@@ -1,0 +1,72 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-art-8-par-1-base
+  title: RC17-art-8-par-1-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "instituicao autorizada: adequar contratos e parcerias anteriores à vigência"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - A incidência e as medidas de adequação dependem do caput (A-11) e das exceções do §2; nenhuma conjunção/disjunção dos incisos foi assumida. Prazo consta em restrição temporal documental.
+    questionRefs: []
+  applicability:
+    conditionText: um ano da entrada em vigor
+    conditionRefs: []
+    exceptionRefs: []
+  temporal:
+    - relation: deadline
+      amount: P1Y
+      event: Entrada em vigor da RC 17; adoção de medidas para adequar vínculos anteriores.
+      date: null
+      evidenceFragment: art-8-par-1
+      note: Um ano contado da vigência; incidência e contagem ainda sujeitas a revisão.
+    - relation: effective
+      amount: null
+      event: Publicação no DOU; entrada em vigor da RC 17.
+      date: 2025-12-01
+      evidenceFragment: art-14-caput
+      note: Data documentada de publicação e vigência (catálogo de origem); não é data de vencimento.
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17-art-8-par-1-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52767#art-8-par-1
+    snapshotSha256: c007bc4de5fba5a8153375b018201cb73c1e1ba382357070d9c69257a989cd9d
+    sourceTextSha256: 52f25e0cf793a3bea202c6111832be2b303d4e0e7acd11c9e0e090a1637b4198
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: i
+        conceptRef: TERM-RC17-C-INST
+      - kind: forall
+        variable: v
+        conceptRef: TERM-RC17-C-VINCULO
+    assertion:
+      op: fact
+      factRef: FACT-RC17-F-MEDIDAS-ADEQUACAO-VINCULO
+      bindings:
+        instituicao: i
+        vinculo: v
+    when:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC17-F-VINCULO-INST
+          bindings:
+            instituicao: i
+            vinculo: v
+        - op: fact
+          factRef: FACT-RC17-F-VINCULO-ANTERIOR
+          bindings:
+            vinculo: v
+links:
+  - relation: related-to
+    target: BR-RC17-R19

@@ -1,0 +1,20 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-DOC-RETIDO-5
+  title: instituição mantém à disposição do BCB documentação de procedimentos pelo prazo mínimo de cinco anos contado da extinção do contrato
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: instituição mantém à disposição do BCB documentação de procedimentos pelo prazo mínimo de cinco anos contado da extinção do contrato
+  roles:
+    - name: instituicao
+      conceptRef: TERM-RC16-C-INSTITUICAO
+    - name: documentacao
+      conceptRef: TERM-RC16-C-DOCUMENTACAO-PROCEDIMENTOS
+    - name: contrato
+      conceptRef: TERM-RC16-C-CONTRATO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-DOC-RETIDO-5
+    revision: 68ef83008526d670380c155743282383bf5099f4

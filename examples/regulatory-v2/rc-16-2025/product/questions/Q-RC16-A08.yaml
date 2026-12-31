@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC16-A08
+  title: Limites da "barreira" para portabilidade de credito
+  status: draft
+spec:
+  profile: product-core/v1
+  question: O que configura barreira à portabilidade no caso concreto?
+  blocking: true
+  suggestions:
+    - Avaliar condições e etapas contratuais
+    - Testar fluxos e evidências de atendimento/portabilidade
+links:
+  - relation: related-to
+    target: BR-RC16-R44
+  - relation: related-to
+    target: BR-RC16-art-8-par-3-base

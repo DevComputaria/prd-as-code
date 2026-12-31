@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Term
+metadata:
+  id: TERM-RC16-C-TERCEIRIZACAO
+  title: contratação de terceiro
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  definition: Contratação de terceiro pela tomadora para processamento ou armazenamento de dados ou informações.
+  designations:
+    - contratação de terceiro
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/C-TERCEIRIZACAO
+    revision: 68ef83008526d670380c155743282383bf5099f4

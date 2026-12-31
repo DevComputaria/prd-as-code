@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R06
+  title: Documentar identificação de sistema cooperativo
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E permitido a cooperativa de credito e instituicoes de sistema cooperativo usar termo que identifique o sistema cooperativo na nomenclatura.
+links:
+- relation: related-to
+  target: BR-RC17-R03

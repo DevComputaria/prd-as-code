@@ -1,0 +1,65 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-7-inc-II-al-c-availability
+  title: RC16-art-7-inc-II-al-c-availability
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "prestadora: verificar capacidade disponibilidade de dados"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - O predicado é a verificação de capacidade para a dimensão nomeada; não prova propriedade técnica real.
+      - "Revisão obrigatória das ambiguidades de origem: RC16-A-06."
+    questionRefs:
+      - Q-RC16-A06
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: decomposition-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-7-inc-II-al-c-availability
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-7-inc-II-al-c
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 5fc6ace25a92f407edd284def0b85d9cfd123cc08129ac9661ec8f76b2c5eb29
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: a
+        conceptRef: TERM-RC16-C-DILIGENCIA
+      - kind: forall
+        variable: c
+        conceptRef: TERM-RC16-C-CONTRATO
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+      - kind: forall
+        variable: t
+        conceptRef: TERM-RC16-C-TOMADORA
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-DIL-DISPONIBILIDADE
+      bindings:
+        prestadora: p
+        tomadora: t
+        avaliacao: a
+    when:
+      op: fact
+      factRef: FACT-RC16-F-DILIGENCIA-CONTEXTO
+      bindings:
+        avaliacao: a
+        contrato: c
+        prestadora: p
+        tomadora: t
+links:
+  - relation: related-to
+    target: BR-RC16-R34

@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R40-VII
+  title: Cláusula VII — Acesso do BCB a contratos e informações
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Registrar a cláusula de permissão de acesso do BCB a contrato, documentação, informações dos serviços e procedimentos/códigos de acesso.
+  acceptance:
+    - A cláusula de acesso à autoridade é localizada; o artefato não contém senhas ou códigos reais.
+    - Cláusula ausente ou inconclusiva fica pendente de revisão.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r40
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-8-inc-VII
+  parentRef: REQ-RC16-R40
+  attributes:
+    classificationRationale: O requisito é registrar a cláusula que prevê permissão de acesso ao BCB; não é ordem de conceder acesso real nem de armazenar credenciais.
+    domains: reporte;contratacao;supervisao
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R40
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-VII-base

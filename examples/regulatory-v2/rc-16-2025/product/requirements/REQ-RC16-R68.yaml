@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R68
+  title: Controlar teste anual de auditoria interna
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: Registrar testes periódicos pela auditoria interna dos mecanismos do art. 17 e acompanhar o requisito de frequência mínima anual.
+  acceptance:
+    - Cada teste registra mecanismo, data, autoria da auditoria interna e resultado
+    - ausência de teste no período anual esperado é sinalizada
+    - não inventar calendário de corte ou considerar outro tipo de revisão equivalente.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r68
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-17-par-unico
+  attributes:
+    classificationRationale: A frequência mínima anual de testes pela auditoria interna é condição temporal expressa; não se presume calendário de corte adicional.
+    domains: auditoria;monitoramento
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R68
+  - relation: governed-by
+    target: BR-RC16-art-17-par-unico-base

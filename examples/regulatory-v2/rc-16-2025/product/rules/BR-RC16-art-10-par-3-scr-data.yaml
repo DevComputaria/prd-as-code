@@ -1,0 +1,65 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-10-par-3-scr-data
+  title: RC16-art-10-par-3-scr-data
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "prestadora: fornecer informação informações do SCR à tomadora"
+  modality: prohibition
+  review:
+    status: pending
+    completeness: structured-draft
+    limitations:
+      - Conduta proibida explicitada; comprovação de acesso e de origem do dado são fatos distintos.
+    questionRefs: []
+  applicability:
+    conditionText: tarefas acessórias de crédito
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: decomposition-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-10-par-3-scr-data
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-10-par-3
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 1dd984df52361195e4fd99708ffb2a7f2c9e10ff41d292854671b16cf8903d13
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: prohibition
+    quantifiers:
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+      - kind: forall
+        variable: t
+        conceptRef: TERM-RC16-C-TOMADORA
+      - kind: forall
+        variable: x
+        conceptRef: TERM-RC16-C-TAREFA-ACESSORIA
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-FORNECE-DADOS-SCR
+      bindings:
+        prestadora: p
+        tomadora: t
+        tarefa: x
+    when:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-TAREFA-CONTEXTO
+          bindings:
+            tarefa: x
+            prestadora: p
+            tomadora: t
+        - op: fact
+          factRef: FACT-RC16-F-TAREFA-CREDITO
+          bindings:
+            tarefa: x
+links:
+  - relation: related-to
+    target: BR-RC16-R54

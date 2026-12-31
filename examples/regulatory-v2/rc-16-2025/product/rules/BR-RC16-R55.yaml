@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R55
+  title: Registrar mecanismos de cooperação
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio adotar mecanismos para garantir cooperacao da tomadora na aderencia a politica/procedimentos/controles do art. 10.
+links:
+- relation: related-to
+  target: BR-RC16-R51

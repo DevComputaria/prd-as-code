@@ -1,0 +1,69 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-8-inc-XIV-payment
+  title: RC16-art-8-inc-XIV-payment
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "tomadora: realizar pagamentos em conta própria valores de serviços da prestadora"
+  modality: prohibition
+  review:
+    status: pending
+    completeness: structured-draft
+    limitations:
+      - Vedação a prever contratualmente; a identificação do valor e da conta própria precisa de evidência.
+    questionRefs: []
+  applicability:
+    conditionText: nos serviços BaaS
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: embedded-contract-term
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-8-inc-XIV-payment
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-8-inc-XIV
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 68153ed75b41b65e5beb79e8b6db95e508255bd5c84451151301f010a3d29aa6
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: prohibition
+    quantifiers:
+      - kind: forall
+        variable: t
+        conceptRef: TERM-RC16-C-TOMADORA
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+      - kind: forall
+        variable: v
+        conceptRef: TERM-RC16-C-VALOR-SERVICO
+      - kind: forall
+        variable: c
+        conceptRef: TERM-RC16-C-CONTRATO
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-VALOR-PROPRIO-PAGAMENTO
+      bindings:
+        tomadora: t
+        valor: v
+    when:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-PARTES-CONTRATO
+          bindings:
+            contrato: c
+            prestadora: p
+            tomadora: t
+        - op: fact
+          factRef: FACT-RC16-F-VALOR-PRESTADORA
+          bindings:
+            valor: v
+            prestadora: p
+            contrato: c
+links:
+  - relation: related-to
+    target: BR-RC16-R40

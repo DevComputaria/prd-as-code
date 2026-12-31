@@ -1,0 +1,31 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-art-9-par-2-inc-II-base-CONSTRAINT
+  title: O plano de adequação sujeito ao art. 9º, § 2º, II, deve ser elaborado e apresentado ao BCB em 120 dias contados da vigência.
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: O plano de adequação sujeito ao art. 9º, § 2º, II, deve ser elaborado e apresentado ao BCB em 120 dias contados da vigência.
+  acceptance:
+    - Registrar evidências de elaboração e apresentação e avaliação da aplicação e do prazo, sem promover aprovação automática.
+  attributes:
+    classificationRationale: Restrição explícita do serviço ou processo regulado, não prazo de execução do catálogo.
+    domains: reporte
+    projectionVersion: regulatory-v2
+    target: regulated-service-or-process
+  externalRefs:
+    - system: bacen-navigator
+      identifier: 2025/normativos_52767#art-9-par-2-inc-II
+    - system: lexflow
+      identifier: bcb-rc-17-r25
+    - system: lexflow-candidate
+      identifier: RC17-art-9-par-2-inc-II-base
+links:
+  - relation: governed-by
+    target: BR-RC17-art-9-par-2-inc-II-base
+  - relation: related-to
+    target: REQ-RC17-R25
+  - relation: related-to
+    target: Q-RC17-A13

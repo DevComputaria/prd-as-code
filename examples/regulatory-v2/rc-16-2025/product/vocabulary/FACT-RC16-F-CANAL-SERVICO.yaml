@@ -1,0 +1,20 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-CANAL-SERVICO
+  title: superfície é disponibilizada ao cliente ou relacionada a serviço contratado
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: superfície é disponibilizada ao cliente ou relacionada a serviço contratado
+  roles:
+    - name: canal
+      conceptRef: TERM-RC16-C-CANAL
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+    - name: servico
+      conceptRef: TERM-RC16-C-SERVICO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-CANAL-SERVICO
+    revision: 68ef83008526d670380c155743282383bf5099f4

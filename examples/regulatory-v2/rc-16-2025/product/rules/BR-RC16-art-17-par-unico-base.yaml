@@ -1,0 +1,70 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-17-par-unico-base
+  title: RC16-art-17-par-unico-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "auditoria interna: testar mecanismos de acompanhamento e controle"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Frequência mínima anual representada como metadado temporal; o calendário, evidência e teste da periodicidade não são calculados.
+    questionRefs: []
+  applicability:
+    conditionText: frequência mínima anual
+    conditionRefs: []
+    exceptionRefs: []
+  temporal:
+    - relation: periodicity
+      amount: P1Y
+      event: Testes periódicos dos mecanismos pela auditoria interna da instituição
+      date: null
+      evidenceFragment: art-17-par-unico
+      note: Frequência mínima anual; sem inferir data inicial, ciclo civil ou data específica de vencimento.
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-17-par-unico-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-17-par-unico
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 0e7628bac509aba698b6a949151fbe27686efd81b096adceda094e3360cdd79a
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: i
+        conceptRef: TERM-RC16-C-INSTITUICAO
+      - kind: forall
+        variable: m
+        conceptRef: TERM-RC16-C-MECANISMO
+      - kind: forall
+        variable: a
+        conceptRef: TERM-RC16-C-AUDITORIA-INTERNA
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-TESTE-ANUAL
+      bindings:
+        mecanismo: m
+        auditoria: a
+    when:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-MECANISMO-INSTITUICAO
+          bindings:
+            mecanismo: m
+            instituicao: i
+        - op: fact
+          factRef: FACT-RC16-F-AUDITORIA-INSTITUICAO
+          bindings:
+            auditoria: a
+            instituicao: i
+links:
+  - relation: related-to
+    target: BR-RC16-R68

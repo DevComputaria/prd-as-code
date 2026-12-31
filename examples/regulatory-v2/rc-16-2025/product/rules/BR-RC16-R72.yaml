@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R72
+  title: Identificar tipos vedados como prestadora
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E proibido que cooperativas de credito e sociedades de arrendamento mercantil atuem como prestadoras de BaaS.

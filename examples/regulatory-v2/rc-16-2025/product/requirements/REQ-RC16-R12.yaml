@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R12
+  title: Classificar operações de crédito
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Registrar no escopo contratual fases de oferta, contratação, administração e cobrança de operações de crédito quando efetivamente pactuadas.
+  acceptance:
+    - Indicar as fases cobertas pelo contrato
+    - ausência de uma fase não é por si só descumprimento de uma permissão
+    - manter revisão da autorização aplicável.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r12
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-4-inc-IV
+  attributes:
+    classificationRationale: Permite catalogar fases de crédito efetivamente contratadas; preservar a completude de um registro não equivale a exigir oferta de todas as fases.
+    domains: escopo;credito
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R12
+  - relation: related-to
+    target: Q-RC16-A02

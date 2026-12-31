@@ -1,0 +1,45 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-art-9-caput-base
+  title: RC17-art-9-caput-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "instituicao autorizada: avaliar aderência à resolução"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - "Recorte da obrigação de avaliar; cláusulas dependentes e decomposições tratadas separadamente. "
+      - Expressa a obrigação de realizar avaliação, não uma afirmação de aderência nem um algoritmo de compliance.
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17-art-9-caput-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52767#art-9-caput
+    snapshotSha256: c007bc4de5fba5a8153375b018201cb73c1e1ba382357070d9c69257a989cd9d
+    sourceTextSha256: 5a71b2d9526cf43ccb82b2cab9290111fa0705face86ab1f275351f35151571a
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: i
+        conceptRef: TERM-RC17-C-INST
+    assertion:
+      op: fact
+      factRef: FACT-RC17-F-AVALIA-ADERENCIA
+      bindings:
+        instituicao: i
+links:
+  - relation: related-to
+    target: BR-RC17-R22

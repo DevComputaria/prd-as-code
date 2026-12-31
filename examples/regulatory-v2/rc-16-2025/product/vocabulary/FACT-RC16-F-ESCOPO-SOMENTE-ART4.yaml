@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-ESCOPO-SOMENTE-ART4
+  title: todos os serviços do contrato pertencem às categorias aplicáveis do art. 4º
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: todos os serviços do contrato pertencem às categorias aplicáveis do art. 4º
+  roles:
+    - name: contrato
+      conceptRef: TERM-RC16-C-CONTRATO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-ESCOPO-SOMENTE-ART4
+    revision: 68ef83008526d670380c155743282383bf5099f4

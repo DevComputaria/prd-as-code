@@ -1,0 +1,59 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-7-par-2-base
+  title: RC16-art-7-par-2-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "recursos de gestão: conter acesso da prestadora a dados de disponibilidade nos sistemas da tomadora"
+  modality: obligation
+  review:
+    status: pending
+    completeness: structured-draft
+    limitations:
+      - Os fatos são predicados declarados; não demonstram evidência de aplicação nem aprovação jurídica.
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-7-par-2-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-7-par-2
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 2b34f93171cf0fb8251043ef1121401aa2fa35125c2d9aeecf40e3a1552c544a
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: r
+        conceptRef: TERM-RC16-C-RECURSO-GESTAO
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+      - kind: forall
+        variable: t
+        conceptRef: TERM-RC16-C-TOMADORA
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-ACESSO-DISPONIBILIDADE
+      bindings:
+        recurso: r
+        prestadora: p
+        tomadora: t
+    when:
+      op: fact
+      factRef: FACT-RC16-F-RECURSO-CONTEXTO
+      bindings:
+        recurso: r
+        prestadora: p
+        tomadora: t
+links:
+  - relation: related-to
+    target: BR-RC16-R36

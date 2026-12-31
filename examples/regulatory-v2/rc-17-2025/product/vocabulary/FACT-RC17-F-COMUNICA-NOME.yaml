@@ -1,0 +1,20 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-COMUNICA-NOME
+  title: A instituição comunica ao BCB a alteração efetivada do nome empresarial.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: A instituição comunica ao BCB a alteração efetivada do nome empresarial.
+  roles:
+    - name: instituicao
+      conceptRef: TERM-RC17-C-INST
+    - name: alteracao
+      conceptRef: TERM-RC17-C-ALTERACAO
+    - name: autoridade
+      conceptRef: TERM-RC17-C-BCB
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-COMUNICA-NOME
+    revision: 68ef83008526d670380c155743282383bf5099f4

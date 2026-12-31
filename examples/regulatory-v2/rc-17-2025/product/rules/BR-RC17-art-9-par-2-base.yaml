@@ -1,0 +1,102 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-art-9-par-2-base
+  title: RC17-art-9-par-2-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "plano de adequação: compreender conteúdo e prazo dos incisos"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Recorte de conteúdo do plano do inciso I; obrigação de elaboração e apresentação no inciso II está em formulações próprias. Nenhuma métrica de complexidade.
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal:
+    - relation: maximum
+      amount: P1Y
+      event: Prazo previsto no plano referido no art. 9 §2 I.
+      date: null
+      evidenceFragment: art-9-par-3
+      note: Limite de duração de um ano; o dispositivo não fixa termo inicial específico para a contagem.
+    - relation: deadline
+      amount: P120D
+      event: Entrada em vigor da RC 17; elaboração e apresentação do plano ao BCB.
+      date: null
+      evidenceFragment: art-9-par-2-inc-II
+      note: Prazo de 120 dias; distinguir elaboração de apresentação e verificar aplicabilidade e forma de contagem.
+    - relation: effective
+      amount: null
+      event: Publicação no DOU; entrada em vigor da RC 17.
+      date: 2025-12-01
+      evidenceFragment: art-14-caput
+      note: Data documentada de publicação e vigência (catálogo de origem); não é data de vencimento.
+  scopeKind: governing-context
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17-art-9-par-2-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52767#art-9-par-2
+    snapshotSha256: c007bc4de5fba5a8153375b018201cb73c1e1ba382357070d9c69257a989cd9d
+    sourceTextSha256: 4a4fe536f2621ecaafd70091ffda1da7941ff6ddb124671d6825e9acecaab1ca
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC17-C-PLANO
+      - kind: exists
+        variable: r
+        conceptRef: TERM-RC17-C-PROCEDIMENTO
+      - kind: exists
+        variable: e
+        conceptRef: TERM-RC17-C-ETAPA
+      - kind: exists
+        variable: z
+        conceptRef: TERM-RC17-C-PRAZO
+      - kind: exists
+        variable: c
+        conceptRef: TERM-RC17-C-COMPLEXIDADE
+    assertion:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC17-F-PLANO-PROCEDIMENTO
+          bindings:
+            plano: p
+            procedimento: r
+        - op: fact
+          factRef: FACT-RC17-F-PLANO-ETAPA
+          bindings:
+            plano: p
+            etapa: e
+        - op: fact
+          factRef: FACT-RC17-F-PLANO-PRAZO
+          bindings:
+            plano: p
+            prazo: z
+        - op: fact
+          factRef: FACT-RC17-F-PROCEDIMENTO-BASE
+          bindings:
+            plano: p
+            procedimento: r
+            complexidade: c
+        - op: fact
+          factRef: FACT-RC17-F-ETAPA-BASE
+          bindings:
+            plano: p
+            etapa: e
+            complexidade: c
+        - op: fact
+          factRef: FACT-RC17-F-PRAZO-BASE
+          bindings:
+            plano: p
+            prazo: z
+            complexidade: c

@@ -1,0 +1,77 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-4-par-4-base
+  title: RC16-art-4-par-4-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "transação de pagamento: restringir origem ou destino contas do cliente na prestadora"
+  modality: obligation
+  review:
+    status: pending
+    completeness: structured-draft
+    limitations:
+      - O disjuntivo preserva origem ou destino; a comprovação dos extremos e o alcance do termo exclusivamente requerem revisão contextual.
+    questionRefs: []
+  applicability:
+    conditionText: serviços do inciso II
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-4-par-4-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-4-par-4
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: e5190c5eb0d05ef3e770e7a51d31b8b4a0e1fba53c3d7ab77285620840e008ec
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: t
+        conceptRef: TERM-RC16-C-TRANSACAO
+      - kind: forall
+        variable: s
+        conceptRef: TERM-RC16-C-SERVICO
+      - kind: forall
+        variable: c
+        conceptRef: TERM-RC16-C-CLIENTE
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+    assertion:
+      op: any
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-ORIGEM-CONTA-CLIENTE
+          bindings:
+            transacao: t
+            cliente: c
+            prestadora: p
+        - op: fact
+          factRef: FACT-RC16-F-DESTINO-CONTA-CLIENTE
+          bindings:
+            transacao: t
+            cliente: c
+            prestadora: p
+    when:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-TRANSACAO-CONTEXTO
+          bindings:
+            transacao: t
+            servico: s
+            cliente: c
+            prestadora: p
+        - op: fact
+          factRef: FACT-RC16-F-SERVICO-INC-II
+          bindings:
+            servico: s
+links:
+  - relation: related-to
+    target: BR-RC16-R18

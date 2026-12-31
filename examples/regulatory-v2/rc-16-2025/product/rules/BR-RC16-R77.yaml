@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R77
+  title: Competência normativa complementar do BCB
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E permitido ao BCB adotar medidas necessarias para execucao da resolucao e disciplinar os aspectos dos incisos I a VII do art. 23.

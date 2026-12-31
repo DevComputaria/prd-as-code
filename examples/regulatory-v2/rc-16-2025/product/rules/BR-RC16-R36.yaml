@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R36
+  title: Disponibilizar dados de disponibilidade
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que recursos de gestao contenham meio para a prestadora acessar dados/informacoes de disponibilidade por plataformas/sistemas da tomadora.
+links:
+- relation: related-to
+  target: BR-RC16-R34

@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R29
+  title: Acompanhar comunicação da condição de aderência
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio comunicar ao BCB, em ate 90 dias da entrada em vigor e na forma regulamentar especifica, a condicao de aderencia ou de enquadramento na hipotese de alteracao apenas do nome empresarial.
+links:
+- relation: related-to
+  target: BR-RC17-R22
+- relation: related-to
+  target: BR-RC17-R27
+- relation: related-to
+  target: BR-RC17-R36

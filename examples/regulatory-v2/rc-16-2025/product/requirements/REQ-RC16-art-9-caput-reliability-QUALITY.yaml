@@ -1,0 +1,31 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-art-9-caput-reliability-QUALITY
+  title: A prestadora deve garantir a confiabilidade dos serviços prestados no âmbito da RC 16.
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: quality
+  statement: A prestadora deve garantir a confiabilidade dos serviços prestados no âmbito da RC 16.
+  acceptance:
+    - Registrar critério de confiabilidade e evidências revisadas para os serviços abrangidos, sem presumir SLO mínimo.
+  attributes:
+    classificationRationale: Atributo de qualidade do serviço/informação regulado, não do catálogo.
+    domains: seguranca
+    projectionVersion: regulatory-v2
+    target: regulated-service-or-process
+  externalRefs:
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-9-caput
+    - system: lexflow
+      identifier: bcb-rc-16-r49
+    - system: lexflow-candidate
+      identifier: RC16-art-9-caput-reliability
+links:
+  - relation: governed-by
+    target: BR-RC16-art-9-caput-reliability
+  - relation: related-to
+    target: REQ-RC16-R49
+  - relation: related-to
+    target: Q-RC16-A12

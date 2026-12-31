@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R24
+  title: Documentar aprovação pelo órgão competente
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: Registrar o ato de aprovação das políticas, estratégias e estruturas pelo conselho de administração ou, quando não existente, pela diretoria.
+  acceptance:
+    - Preservar documento, órgão, data e versão aprovada
+    - uso da diretoria registra ausência de conselho
+    - aprovação ausente ou órgão indeterminado não é tratado como aprovação.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r24
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-5-par-2
+  attributes:
+    classificationRationale: "Exige o órgão competente como condição da aprovação registrada: conselho de administração ou diretoria quando aquele não existe."
+    domains: governanca
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R24
+  - relation: governed-by
+    target: BR-RC16-art-5-par-2-base

@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R76
+  title: Acompanhar adequação de contratos vigentes na entrada em vigor
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que instituicoes com contrato vigente na entrada em vigor para servicos abrangidos se adequem ao disposto na resolucao ate 31/12/2026.
+links:
+- relation: related-to
+  target: BR-RC16-R81

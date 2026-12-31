@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R52
+  title: Registrar tarefas acessórias delegadas
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Identificar tarefas acessórias executadas pela tomadora e controles da prestadora que permanecem sob sua responsabilidade.
+  acceptance:
+    - Cada tarefa tem escopo permitido, prestadora responsável e procedimento relacionado
+    - ausência de delegação não constitui falta
+    - delegação não altera titularidade da responsabilidade.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r52
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-10-par-1
+  attributes:
+    classificationRationale: Define inventário das tarefas acessórias e vínculo dos controles sob responsabilidade da prestadora; delegar é faculdade, não nova obrigação.
+    domains: responsabilidades
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R52
+  - relation: governed-by
+    target: BR-RC16-art-10-par-1-base

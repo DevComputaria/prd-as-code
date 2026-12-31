@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R53
+  title: Vincular ferramentas a tarefas acessórias
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que a prestadora prove procedimentos, mecanismos e ferramentas para tarefas acessorias executadas pela tomadora.
+links:
+- relation: related-to
+  target: BR-RC16-R52

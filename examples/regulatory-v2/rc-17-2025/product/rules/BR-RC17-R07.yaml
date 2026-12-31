@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R07
+  title: Avaliar identificação pública do tipo autorizado
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio usar, na apresentacao ao publico, termos que deixem claro aos clientes e usuarios o tipo de instituicao objeto da autorizacao concedida pelo BCB.
+links:
+- relation: related-to
+  target: TERM-RC17-APRESENTACAO

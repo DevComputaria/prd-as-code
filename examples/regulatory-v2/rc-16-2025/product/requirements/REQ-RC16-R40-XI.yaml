@@ -1,0 +1,31 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R40-XI
+  title: Cláusula XI — Vedação de cobrança própria da tomadora
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: Registrar cláusula de vedação de cobrança em nome da tomadora de tarifa, comissão ou remuneração pelo produto ou serviço ofertado pela prestadora.
+  acceptance:
+    - O trecho da vedação corresponde às cobranças em nome da tomadora no escopo da prestação; lacuna fica pendente.
+    - Cláusula ausente ou inconclusiva fica pendente de revisão.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r40
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-8-inc-XI
+  parentRef: REQ-RC16-R40
+  attributes:
+    classificationRationale: O conteúdo contratual deve representar a vedação de cobrança própria da tomadora no escopo descrito; registrar a cláusula não comprova comportamento financeiro.
+    domains: tarifas;contratacao
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R40
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-XI-base
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-XI-embedded

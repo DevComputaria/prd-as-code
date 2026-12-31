@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R71
+  title: Vincular indicadores aos critérios de contratação
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Associar indicadores, parâmetros e medidas do art. 18 à versão dos critérios de contratação definidos nos termos do art. 5º.
+  acceptance:
+    - Cada indicador ou medida possui vínculo ao critério vigente ou lacuna registrada
+    - mudanças de contrato geram revisão do vínculo
+    - não presumir aderência pela simples existência de indicadores.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r71
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-18-par-2
+  attributes:
+    classificationRationale: Define associação rastreável de indicadores, parâmetros e medidas aos critérios de contratação vigentes, sem presumir suficiência por existir o vínculo.
+    domains: qualidade;governanca
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R71
+  - relation: governed-by
+    target: BR-RC16-art-18-par-2-base

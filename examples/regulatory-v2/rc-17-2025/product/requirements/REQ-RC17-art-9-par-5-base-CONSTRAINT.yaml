@@ -1,0 +1,33 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-art-9-par-5-base-CONSTRAINT
+  title: As instituições aderentes ou na situação do art. 9º, § 4º, I, devem comunicar essa condição ao BCB em 90 dias desde a vigência, na forma regulamentar específica.
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: As instituições aderentes ou na situação do art. 9º, § 4º, I, devem comunicar essa condição ao BCB em 90 dias desde a vigência, na forma regulamentar específica.
+  acceptance:
+    - Registrar evidência da comunicação, revisão de enquadramento, prazo e forma específica.
+  attributes:
+    classificationRationale: Restrição explícita do serviço ou processo regulado, não prazo de execução do catálogo.
+    domains: reporte
+    projectionVersion: regulatory-v2
+    target: regulated-service-or-process
+  externalRefs:
+    - system: bacen-navigator
+      identifier: 2025/normativos_52767#art-9-par-5
+    - system: lexflow
+      identifier: bcb-rc-17-r29
+    - system: lexflow-candidate
+      identifier: RC17-art-9-par-5-base
+links:
+  - relation: governed-by
+    target: BR-RC17-art-9-par-5-base
+  - relation: related-to
+    target: REQ-RC17-R29
+  - relation: related-to
+    target: Q-RC17-A08
+  - relation: related-to
+    target: Q-RC17-A13

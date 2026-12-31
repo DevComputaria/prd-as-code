@@ -1,0 +1,67 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-10-par-1-base
+  title: RC16-art-10-par-1-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "prestadora: valer-se da tomadora tarefas acessórias"
+  modality: permission
+  review:
+    status: pending
+    completeness: structured-draft
+    limitations:
+      - Faculdade condicionada, não obrigação de delegar nem transferência de responsabilidade.
+    questionRefs: []
+  applicability:
+    conditionText: sem prejuízo de responsabilidades
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-10-par-1-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-10-par-1
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: a8fd29a9587c379001f8b5ef6cc2fa35927940cfca400c97f6bb0f6d85f9a399
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: permission
+    quantifiers:
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+      - kind: forall
+        variable: t
+        conceptRef: TERM-RC16-C-TOMADORA
+      - kind: forall
+        variable: x
+        conceptRef: TERM-RC16-C-TAREFA-ACESSORIA
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-DELEGA-ACESSORIA
+      bindings:
+        prestadora: p
+        tomadora: t
+        tarefa: x
+    when:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-TAREFA-CONTEXTO
+          bindings:
+            tarefa: x
+            prestadora: p
+            tomadora: t
+        - op: fact
+          factRef: FACT-RC16-F-RESPONSABILIDADES-PRESERVADAS
+          bindings:
+            prestadora: p
+            tomadora: t
+            tarefa: x
+links:
+  - relation: related-to
+    target: BR-RC16-R52

@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-VALOR-PROPRIO-PAGAMENTO
+  title: tomadora realiza transação de pagamento em conta própria de valor referente a serviço da prestadora
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: tomadora realiza transação de pagamento em conta própria de valor referente a serviço da prestadora
+  roles:
+    - name: tomadora
+      conceptRef: TERM-RC16-C-TOMADORA
+    - name: valor
+      conceptRef: TERM-RC16-C-VALOR-SERVICO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-VALOR-PROPRIO-PAGAMENTO
+    revision: 68ef83008526d670380c155743282383bf5099f4

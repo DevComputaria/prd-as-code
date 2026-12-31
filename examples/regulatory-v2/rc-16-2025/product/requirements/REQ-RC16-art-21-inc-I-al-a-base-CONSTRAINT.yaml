@@ -1,0 +1,31 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-art-21-inc-I-al-a-base-CONSTRAINT
+  title: Manter a documentação dos procedimentos do art. 7º, § 1º, à disposição do BCB por no mínimo cinco anos desde a extinção do contrato.
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: Manter a documentação dos procedimentos do art. 7º, § 1º, à disposição do BCB por no mínimo cinco anos desde a extinção do contrato.
+  acceptance:
+    - Evidenciar retenção mínima de cinco anos a partir da extinção do contrato; não substituir o evento por data arbitrária.
+  attributes:
+    classificationRationale: Restrição explícita do serviço ou processo regulado, não prazo de execução do catálogo.
+    domains: retencao
+    projectionVersion: regulatory-v2
+    target: regulated-service-or-process
+  externalRefs:
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-21-inc-I-al-a
+    - system: lexflow
+      identifier: bcb-rc-16-r75
+    - system: lexflow-candidate
+      identifier: RC16-art-21-inc-I-al-a-base
+links:
+  - relation: governed-by
+    target: BR-RC16-art-21-inc-I-al-a-base
+  - relation: related-to
+    target: REQ-RC16-R75
+  - relation: related-to
+    target: Q-RC16-A16

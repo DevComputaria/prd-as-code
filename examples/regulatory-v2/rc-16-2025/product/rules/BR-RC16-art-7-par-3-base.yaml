@@ -1,0 +1,44 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-7-par-3-base
+  title: RC16-art-7-par-3-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "prestadora: possuir recursos e competências de gestão do contrato"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Suficiência da capacidade não é decidida pelo modelo.
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-7-par-3-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-7-par-3
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: e26894e4930c822d1a8ae85eff1bb657a408ae4a0b15e1f515bbd44aaf3465dc
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: x
+        conceptRef: TERM-RC16-C-PRESTADORA
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-CAPACIDADE-GESTAO
+      bindings:
+        prestadora: x
+links:
+  - relation: related-to
+    target: BR-RC16-R37

@@ -1,0 +1,64 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-13-par-unico-base
+  title: RC16-art-13-par-unico-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "diretor responsável: desempenhar outras funções na instituição"
+  modality: permission
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Critério de conflito não está formalizado; não presumir ausência na falta de avaliação.
+      - "Revisão obrigatória das ambiguidades de origem: RC16-A-13."
+    questionRefs:
+      - Q-RC16-A13
+  applicability:
+    conditionText: sem conflito de interesses
+    conditionRefs:
+      - art-13-caput
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-13-par-unico-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-13-par-unico
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 529b59cf57c9de8ce97fdd0c682f7121507e56fd3e120c1c0dc87a32954d6fe5
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: permission
+    quantifiers:
+      - kind: forall
+        variable: d
+        conceptRef: TERM-RC16-C-DIRETOR
+      - kind: forall
+        variable: i
+        conceptRef: TERM-RC16-C-INSTITUICAO
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-OUTRAS-FUNCOES
+      bindings:
+        diretor: d
+        instituicao: i
+    when:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-DIRETOR-INSTITUICAO
+          bindings:
+            diretor: d
+            instituicao: i
+        - op: fact
+          factRef: FACT-RC16-F-SEM-CONFLITO
+          bindings:
+            diretor: d
+            instituicao: i
+links:
+  - relation: related-to
+    target: BR-RC16-R58

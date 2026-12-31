@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-CLAUSULA-ACESSO-BCB
+  title: contrato prevê permissão de acesso do BCB ao contrato, documentação, informações dos serviços e procedimentos/códigos de acesso
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: contrato prevê permissão de acesso do BCB ao contrato, documentação, informações dos serviços e procedimentos/códigos de acesso
+  roles:
+    - name: contrato
+      conceptRef: TERM-RC16-C-CONTRATO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-CLAUSULA-ACESSO-BCB
+    revision: 68ef83008526d670380c155743282383bf5099f4

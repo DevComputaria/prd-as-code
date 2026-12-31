@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Term
+metadata:
+  id: TERM-RC16-C-PROPOSTA
+  title: proposta de contratação de BaaS
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  definition: Contrato proposto ainda sujeito à análise das vedações e condições de contratação.
+  designations:
+    - proposta de contratação de BaaS
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/C-PROPOSTA
+    revision: 68ef83008526d670380c155743282383bf5099f4

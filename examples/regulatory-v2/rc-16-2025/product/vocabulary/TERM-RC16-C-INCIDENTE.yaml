@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Term
+metadata:
+  id: TERM-RC16-C-INCIDENTE
+  title: incidente de segurança
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  definition: Incidente de violação da segurança dos dados e informações dos serviços prestados.
+  designations:
+    - incidente de segurança
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/C-INCIDENTE
+    revision: 68ef83008526d670380c155743282383bf5099f4

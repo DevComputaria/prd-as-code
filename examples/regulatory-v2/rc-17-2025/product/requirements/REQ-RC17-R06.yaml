@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R06
+  title: Documentar identificação de sistema cooperativo
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O produto deve registrar o uso de termo identificador de sistema cooperativo na nomenclatura de cooperativa de crédito ou instituição integrante e comprovação da pertinência do termo ao sistema.
+  acceptance:
+    - O registro distingue a instituição, o sistema e o termo identificador utilizado.
+    - A filiação é respaldada por evidência referenciada e avaliação do termo.
+    - Não demonstrada a filiação, a hipótese de permissão não é marcada como confirmada.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-17-r06
+    - system: bacen-navigator
+      identifier: 2025/normativos_52767#art-3-par-2
+  attributes:
+    classificationRationale: Registrar termo identificador e comprovação de filiação ao sistema cooperativo é funcionalidade de documentação da hipótese de permissão, não obrigação de usar o termo.
+    domains: nomenclatura
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC17-R06
+  - relation: governed-by
+    target: BR-RC17-art-3-par-2-base

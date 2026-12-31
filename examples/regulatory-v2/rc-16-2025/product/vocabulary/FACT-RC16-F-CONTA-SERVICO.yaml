@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-CONTA-SERVICO
+  title: conta está vinculada ao serviço do cliente na prestadora
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: conta está vinculada ao serviço do cliente na prestadora
+  roles:
+    - name: conta
+      conceptRef: TERM-RC16-C-CONTA
+    - name: servico
+      conceptRef: TERM-RC16-C-SERVICO
+    - name: cliente
+      conceptRef: TERM-RC16-C-CLIENTE
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-CONTA-SERVICO
+    revision: 68ef83008526d670380c155743282383bf5099f4

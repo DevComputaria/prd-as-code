@@ -1,0 +1,69 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-4-par-5-base
+  title: RC16-art-4-par-5-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "cliente: ser devedor operação de crédito contratada com a prestadora"
+  modality: obligation
+  review:
+    status: pending
+    completeness: structured-draft
+    limitations:
+      - Os fatos são predicados declarados; não demonstram evidência de aplicação nem aprovação jurídica.
+    questionRefs: []
+  applicability:
+    conditionText: serviços do inciso IV
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-4-par-5-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-4-par-5
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 9109d81a503f4eba0cd11f258d7504d438c8d1dfbc03835c9d375f0ef1bf75f1
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: o
+        conceptRef: TERM-RC16-C-OPERACAO-CREDITO
+      - kind: forall
+        variable: s
+        conceptRef: TERM-RC16-C-SERVICO
+      - kind: forall
+        variable: c
+        conceptRef: TERM-RC16-C-CLIENTE
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-CLIENTE-DEVEDOR
+      bindings:
+        cliente: c
+        operacao: o
+        prestadora: p
+    when:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-CREDITO-CONTEXTO
+          bindings:
+            operacao: o
+            servico: s
+            cliente: c
+            prestadora: p
+        - op: fact
+          factRef: FACT-RC16-F-SERVICO-INC-IV
+          bindings:
+            servico: s
+links:
+  - relation: related-to
+    target: BR-RC16-R19

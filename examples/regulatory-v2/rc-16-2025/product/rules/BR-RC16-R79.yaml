@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R79
+  title: Competência supervisora de restrição ou suspensão
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E permitido ao BCB, em decisao fundamentada, vetar ou impor restricoes a contratacao de BaaS com prazo para adequacao e determinar suspensao ou encerramento de contrato em casos que afetem seguranca/higidez do SFN e do SPB.

@@ -1,0 +1,59 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-8-inc-IX-embedded
+  title: RC16-art-8-inc-IX-embedded
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "tomadora: manter prestadora informada limitações que afetem serviço ou cumprimento normativo"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Não fixa frequência de atualização ou protocolo; obrigação a prever contratualmente.
+    questionRefs: []
+  applicability:
+    conditionText: permanentemente
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: embedded-contract-term
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-8-inc-IX-embedded
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-8-inc-IX
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 7dea1c38e5f0186bc8ccea078e626cc6f3b9dc2ac9c6cd014ef856b9b6cb7a4a
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: t
+        conceptRef: TERM-RC16-C-TOMADORA
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+      - kind: forall
+        variable: l
+        conceptRef: TERM-RC16-C-LIMITACAO
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-INFORMADA-LIMITACAO
+      bindings:
+        tomadora: t
+        prestadora: p
+        limitacao: l
+    when:
+      op: fact
+      factRef: FACT-RC16-F-LIMITACAO-CONTEXTO
+      bindings:
+        limitacao: l
+        prestadora: p
+        tomadora: t
+links:
+  - relation: related-to
+    target: BR-RC16-R40

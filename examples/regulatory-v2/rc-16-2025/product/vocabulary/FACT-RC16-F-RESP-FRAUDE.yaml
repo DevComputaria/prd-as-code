@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-RESP-FRAUDE
+  title: prestadora responde pela política, procedimentos e controles de prevenção de fraudes
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: prestadora responde pela política, procedimentos e controles de prevenção de fraudes
+  roles:
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-RESP-FRAUDE
+    revision: 68ef83008526d670380c155743282383bf5099f4

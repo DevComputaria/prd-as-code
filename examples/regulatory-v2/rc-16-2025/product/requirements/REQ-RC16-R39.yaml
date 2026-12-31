@@ -1,0 +1,31 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R39
+  title: Registrar opção por certificação ou auditoria
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Permitir à prestadora vincular evidência de aderência às certificações exigidas ou auditoria independente à verificação de capacidade, registrando escopo e critério escolhido.
+  acceptance:
+    - Registrar tipo, entidade emissora/auditora, escopo e vigência quando aplicável
+    - divergências e lacunas são submetidas à revisão
+    - certificação genérica não equivale a validar todas as dimensões.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r39
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-7-par-5
+  attributes:
+    classificationRationale: Permite registrar a opção por certificação ou auditoria e vincular suas evidências; a faculdade escolhida não equivale a suficiência integral.
+    domains: diligencia;auditoria
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R39
+  - relation: governed-by
+    target: BR-RC16-art-7-par-5-base
+  - relation: related-to
+    target: Q-RC16-A06

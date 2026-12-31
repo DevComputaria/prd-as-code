@@ -1,0 +1,47 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R67
+  title: Acompanhar controles da resolução
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Manter registro de mecanismos de acompanhamento com processos, testes e trilhas, métricas/indicadores e tratamento de deficiências.
+  acceptance:
+    - Cada mecanismo dispõe de responsável, controle, evidência e estado
+    - deficiências identificadas têm ação e histórico
+    - evidências ou resultados inexistentes não são marcados como testes executados.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r67
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-17-caput
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-17-inc-I
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-17-inc-II
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-17-inc-III
+  attributes:
+    classificationRationale: Define o registro de mecanismos, trilhas, testes, indicadores e ações de tratamento, sem falsamente apresentar testes executados.
+    domains: auditoria;monitoramento;qualidade
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R67
+  - relation: governed-by
+    target: BR-RC16-art-17-caput-base
+  - relation: governed-by
+    target: BR-RC16-art-17-inc-I-base
+  - relation: governed-by
+    target: BR-RC16-art-17-inc-II-base
+  - relation: governed-by
+    target: BR-RC16-art-17-inc-III-base
+  - relation: governed-by
+    target: BR-RC16-art-17-inc-III-detect
+  - relation: governed-by
+    target: BR-RC16-art-17-inc-III-correct
+  - relation: related-to
+    target: Q-RC16-A15

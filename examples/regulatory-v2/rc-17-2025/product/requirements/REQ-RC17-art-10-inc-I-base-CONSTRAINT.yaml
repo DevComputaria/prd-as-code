@@ -1,0 +1,31 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-art-10-inc-I-base-CONSTRAINT
+  title: Quando a mudança de nome empresarial for a única alteração necessária à adequação, deve ser efetivada em um ano contado da vigência.
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: Quando a mudança de nome empresarial for a única alteração necessária à adequação, deve ser efetivada em um ano contado da vigência.
+  acceptance:
+    - Registrar revisão de exclusividade da adequação, marco inicial e evidência da efetivação.
+  attributes:
+    classificationRationale: Restrição explícita do serviço ou processo regulado, não prazo de execução do catálogo.
+    domains: adequacao
+    projectionVersion: regulatory-v2
+    target: regulated-service-or-process
+  externalRefs:
+    - system: bacen-navigator
+      identifier: 2025/normativos_52767#art-10-inc-I
+    - system: lexflow
+      identifier: bcb-rc-17-r30
+    - system: lexflow-candidate
+      identifier: RC17-art-10-inc-I-base
+links:
+  - relation: governed-by
+    target: BR-RC17-art-10-inc-I-base
+  - relation: related-to
+    target: REQ-RC17-R30
+  - relation: related-to
+    target: Q-RC17-A13

@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-GARANTIA-INTEGRIDADE
+  title: prestadora garante integridade dos serviços de BaaS
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: prestadora garante integridade dos serviços de BaaS
+  roles:
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+    - name: servico
+      conceptRef: TERM-RC16-C-SERVICO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-GARANTIA-INTEGRIDADE
+    revision: 68ef83008526d670380c155743282383bf5099f4

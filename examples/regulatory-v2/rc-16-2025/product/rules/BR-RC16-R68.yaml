@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R68
+  title: Controlar teste anual de auditoria interna
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio submeter mecanismos do art. 17 a testes periodicos pela auditoria interna, com frequencia minima anual.
+links:
+- relation: related-to
+  target: BR-RC16-R67

@@ -1,0 +1,37 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R09
+  title: Classificar serviços de contas
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Permitir o registro de abertura, manutenção e encerramento de contas nas quatro modalidades do inciso I, sem converter a permissão em obrigação de ofertar todas.
+  acceptance:
+    - Registrar tipo de conta e serviço
+    - associar à modalidade prevista
+    - tipo não classificado exige revisão, e o catálogo não presume autorização institucional.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r09
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-4-inc-I
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-4-inc-I-al-a
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-4-inc-I-al-b
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-4-inc-I-al-c
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-4-inc-I-al-d
+  attributes:
+    classificationRationale: Permite cadastrar modalidades e operações de contas efetivamente contempladas; não obriga o produto a oferecer todas as modalidades permitidas.
+    domains: escopo
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R09
+  - relation: related-to
+    target: Q-RC16-A02

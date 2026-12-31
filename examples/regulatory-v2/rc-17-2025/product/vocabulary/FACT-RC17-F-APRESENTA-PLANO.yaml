@@ -1,0 +1,20 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-APRESENTA-PLANO
+  title: A instituição apresenta o plano de adequação ao BCB.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: A instituição apresenta o plano de adequação ao BCB.
+  roles:
+    - name: instituicao
+      conceptRef: TERM-RC17-C-INST
+    - name: plano
+      conceptRef: TERM-RC17-C-PLANO
+    - name: autoridade
+      conceptRef: TERM-RC17-C-BCB
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-APRESENTA-PLANO
+    revision: 68ef83008526d670380c155743282383bf5099f4

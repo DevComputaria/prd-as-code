@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R16
+  title: Estender divulgação aos canais de correspondentes e parceiros
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O produto deve relacionar as apresentações ao público disponibilizadas por correspondentes ou parceiros às obrigações de divulgação das atividades, serviços e filiação aplicável do art. 7º.
+  acceptance:
+    - Cada apresentação de terceiro é associada ao contrato ou parceria, instituição responsável e canal.
+    - A revisão referencia separadamente os resultados dos incisos I, II e III do art. 7º.
+    - Ausência de acesso ao conteúdo do terceiro ou avaliação incompleta gera uma lacuna de cobertura, não dispensa.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-17-r16
+    - system: bacen-navigator
+      identifier: 2025/normativos_52767#art-7-par-unico
+  attributes:
+    classificationRationale: Associar conteúdo público de terceiros ao contrato e aos incisos aplicáveis é rastreamento funcional de cobertura.
+    domains: apresentacao;contratacao
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC17-R16
+  - relation: related-to
+    target: Q-RC17-A04

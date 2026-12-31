@@ -1,0 +1,14 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Term
+metadata:
+  id: TERM-RC16-TOMADORA
+  title: Entidade tomadora de serviços de BaaS
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  definition: Pessoa jurídica estabelecida no Brasil para cujos clientes são disponibilizados os serviços previstos no art. 4º.
+  designations:
+  - Entidade tomadora de serviços de BaaS
+links:
+- relation: derived-from
+  target: BR-RC16-R05

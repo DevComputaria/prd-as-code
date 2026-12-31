@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- REG-06: projeções regulatórias v2 independentes RC 16 e RC 17, fixadas nos
+  commits Navigator e LexFlow aprovados. 220 fragmentos, 200 candidatos
+  tipados, 57 termos, 249 fatos, 29 questões bloqueantes; os 120 requisitos
+  históricos receberam categorias e domínios justificados, com mais 21
+  derivados de atributos/restrições do serviço regulado. Preservados módulos
+  históricos, IDs, decisões e 30 cenários. Adaptador determinístico,
+  verificação de hashes e regeneração exata; nenhuma aprovação jurídica.
+
 - REG-05: perfil aditivo `sbvr-typed/v2` com quantificadores ordenados,
   múltiplos papéis tipados, composição lógica, guardas/exceções, identidade
   de origem e marcadores temporais. Verificador de binding e consistência

@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC17-A05
+  title: Fronteira das atividades de oferta
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como distinguir atividade relacionada à oferta de serviço acessório?
+  blocking: true
+  suggestions:
+    - Avaliar objeto e papel na cadeia de oferta
+    - Avaliar função efetiva e risco de confusão ao cliente
+links:
+  - relation: related-to
+    target: BR-RC17-R17
+  - relation: related-to
+    target: BR-RC17-R18

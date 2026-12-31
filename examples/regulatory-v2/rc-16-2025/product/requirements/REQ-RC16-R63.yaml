@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R63
+  title: Confrontar tarifas permitidas
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: Relacionar as tarifas incidentes nos serviços BaaS à regra tarifária vigente aplicável à instituição autorizada e ao serviço específico.
+  acceptance:
+    - Cada tarifa tem serviço, versão normativa e fundamento
+    - tarifa sem previsão confirmada é sinalizada e revisada
+    - não deduzir tarifa válida apenas porque consta de contrato BaaS.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r63
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-15-caput
+  attributes:
+    classificationRationale: A tarifa requer fundamento na regulamentação vigente aplicável; a existência em contrato BaaS não valida a cobrança por si só.
+    domains: tarifas;escopo
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R63
+  - relation: governed-by
+    target: BR-RC16-art-15-caput-base

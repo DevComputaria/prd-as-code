@@ -1,0 +1,33 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-23-caput-base
+  title: RC16-art-23-caput-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "BCB: adotar medidas execução e disciplinamento de aspectos enumerados"
+  modality: permission
+  review:
+    status: pending
+    completeness: review-required
+    limitations:
+      - Sem formulação lógica tipada aprovada para este candidato; preservar escopo, condições, exceções e sujeito antes da formalização.
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-23-caput-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-23-caput
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 88538383831f9be62a796a5f12e982d736fc10c6c6e12aade104d42859f67bc1
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+links:
+  - relation: related-to
+    target: BR-RC16-R77

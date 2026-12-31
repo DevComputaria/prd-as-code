@@ -1,0 +1,37 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R24
+  title: Detalhar procedimentos, etapas e prazo do plano
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O produto deve permitir que o plano de adequação registre procedimentos, etapas e prazo justificado conforme a complexidade, sem impor uma métrica não definida na resolução.
+  acceptance:
+    - O plano versionado identifica procedimentos, etapas e prazo para adequação.
+    - Cada etapa é relacionada às lacunas e o responsável documenta a justificativa da complexidade.
+    - Complexidade não avaliada ou campo mínimo ausente é sinalizado para revisão.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-17-r24
+    - system: bacen-navigator
+      identifier: 2025/normativos_52767#art-9-par-2-inc-I
+  attributes:
+    classificationRationale: Permitir registro de procedimentos, etapas e prazo justificado constitui função de gestão do plano; não define métrica de qualidade ou complexidade.
+    domains: adequacao
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC17-R24
+  - relation: governed-by
+    target: BR-RC17-art-9-par-2-inc-I-base
+  - relation: governed-by
+    target: BR-RC17-art-9-par-2-inc-I-steps
+  - relation: governed-by
+    target: BR-RC17-art-9-par-2-inc-I-procedures
+  - relation: governed-by
+    target: BR-RC17-art-9-par-2-inc-I-duration
+  - relation: related-to
+    target: Q-RC17-A07

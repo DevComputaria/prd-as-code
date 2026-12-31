@@ -1,0 +1,31 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R44
+  title: Preservar possibilidade de portabilidade do crédito
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: constraint
+  statement: Registrar pedidos de portabilidade de crédito originado em BaaS, dependências da relação contratual e eventos de tratamento pelo responsável.
+  acceptance:
+    - Pedido tem protocolo, andamento e resultado
+    - obstáculo atribuído ao BaaS é sinalizado e revisado
+    - critérios de barreira indevida permanecem A-08, sem prazo inventado.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r44
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-8-par-3
+  attributes:
+    classificationRationale: Preserva a vedação de barreira indevida à portabilidade no escopo; a identificação de obstáculos exige revisão e não define prazo próprio.
+    domains: credito;atendimento
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R44
+  - relation: governed-by
+    target: BR-RC16-art-8-par-3-base
+  - relation: related-to
+    target: Q-RC16-A08

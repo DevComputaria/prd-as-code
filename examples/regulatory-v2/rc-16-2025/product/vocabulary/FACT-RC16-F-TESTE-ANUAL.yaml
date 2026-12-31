@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-TESTE-ANUAL
+  title: mecanismo é submetido a testes periódicos de frequência mínima anual pela auditoria interna da instituição
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: mecanismo é submetido a testes periódicos de frequência mínima anual pela auditoria interna da instituição
+  roles:
+    - name: mecanismo
+      conceptRef: TERM-RC16-C-MECANISMO
+    - name: auditoria
+      conceptRef: TERM-RC16-C-AUDITORIA-INTERNA
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-TESTE-ANUAL
+    revision: 68ef83008526d670380c155743282383bf5099f4

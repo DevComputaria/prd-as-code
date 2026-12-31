@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-TERCEIRO-CONTEXTO
+  title: contratação de terceiro é da tomadora no contexto do contrato com prestadora
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: contratação de terceiro é da tomadora no contexto do contrato com prestadora
+  roles:
+    - name: terceiro
+      conceptRef: TERM-RC16-C-TERCEIRIZACAO
+    - name: tomadora
+      conceptRef: TERM-RC16-C-TOMADORA
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+    - name: contrato
+      conceptRef: TERM-RC16-C-CONTRATO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-TERCEIRO-CONTEXTO
+    revision: 68ef83008526d670380c155743282383bf5099f4

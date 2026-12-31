@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-INDICADORES-ATENDIMENTO
+  title: prestadora considera indicadores de qualidade de atendimento, inclusive demandas e reclamações registradas
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: prestadora considera indicadores de qualidade de atendimento, inclusive demandas e reclamações registradas
+  roles:
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-INDICADORES-ATENDIMENTO
+    revision: 68ef83008526d670380c155743282383bf5099f4

@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC17-A03
+  title: Escopo de domínio próprio
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como definir domínio próprio diante de terceiros, subdomínios e redirecionamentos?
+  blocking: true
+  suggestions:
+    - Evidência de titularidade e administração
+    - Evidência de controle efetivo, com enquadramento revisado
+links:
+  - relation: related-to
+    target: BR-RC17-R12
+  - relation: related-to
+    target: BR-RC17-art-6-caput-base
+  - relation: related-to
+    target: BR-RC17-art-6-caput-email
+  - relation: related-to
+    target: BR-RC17-art-6-caput-link

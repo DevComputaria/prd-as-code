@@ -1,0 +1,54 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-4-par-1-inc-I-al-c-base
+  title: RC16-art-4-par-1-inc-I-al-c-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "prestadora: observar legislação e regulamentação aplicáveis"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - É uma referência normativa externa; obrigações concretas das demais normas não foram traduzidas.
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-4-par-1-inc-I-al-c-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-4-par-1-inc-I-al-c
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: cafa07dad8339d0f63b32dc1fe3a1d545b33389b44740889d0a62776d6abfd24
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+      - kind: forall
+        variable: s
+        conceptRef: TERM-RC16-C-SERVICO
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-LEGISLACAO-SERVICO-OBSERVADA
+      bindings:
+        prestadora: p
+        servico: s
+    when:
+      op: fact
+      factRef: FACT-RC16-F-SERVICO-PRESTADORA
+      bindings:
+        prestadora: p
+        servico: s
+links:
+  - relation: related-to
+    target: BR-RC16-R14

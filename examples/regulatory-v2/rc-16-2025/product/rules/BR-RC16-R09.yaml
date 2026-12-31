@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R09
+  title: Classificar serviços de contas
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E permitido incluir no escopo abertura, manutencao e encerramento de contas de deposito a vista, poupanca, pagamento pre-paga e pagamento pos-paga.

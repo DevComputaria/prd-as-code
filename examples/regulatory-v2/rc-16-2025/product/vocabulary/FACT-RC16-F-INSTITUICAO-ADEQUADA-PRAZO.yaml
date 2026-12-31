@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-INSTITUICAO-ADEQUADA-PRAZO
+  title: instituição adequa-se quanto ao contrato abrangido à regulamentação até 31/12/2026
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: instituição adequa-se quanto ao contrato abrangido à regulamentação até 31/12/2026
+  roles:
+    - name: instituicao
+      conceptRef: TERM-RC16-C-INSTITUICAO
+    - name: contrato
+      conceptRef: TERM-RC16-C-CONTRATO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-INSTITUICAO-ADEQUADA-PRAZO
+    revision: 68ef83008526d670380c155743282383bf5099f4

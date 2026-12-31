@@ -1,0 +1,5486 @@
+{
+  "schemaVersion": "regulatory-projection/v2",
+  "status": "draft",
+  "sourceLock": {
+    "lexflow": {
+      "commit": "68ef83008526d670380c155743282383bf5099f4",
+      "semanticPath": "semantic/catalogs/rc17-sbvr.yaml",
+      "semanticSha256": "c8e3f947c8c852e8ab8079254b3ee223d37e428a54b5809237caa0cb174ce4c0",
+      "normativePath": "normative/catalogs/rc17-normative-catalog.yaml",
+      "normativeSha256": "035594798bc0d3a636b8ab7de2596c31e93993e65a44cf895d243aae9eec3e36"
+    },
+    "navigator": {
+      "commit": "d90a70467029428b11d4e0d101d40e6b4a8b9c98",
+      "manifestPath": "docs/provenance/v1/2025/normativos_52767/c007bc4de5fba5a8153375b018201cb73c1e1ba382357070d9c69257a989cd9d.manifest.json",
+      "manifestSha256": "c4ce649cc00e6eac18fa6476c8b13483d6a9a09722e1ba5f378bfbf180176cf6",
+      "snapshotPath": "docs/provenance/v1/2025/normativos_52767/c007bc4de5fba5a8153375b018201cb73c1e1ba382357070d9c69257a989cd9d.snapshot.json",
+      "snapshotSha256": "c007bc4de5fba5a8153375b018201cb73c1e1ba382357070d9c69257a989cd9d",
+      "gitBlobSha1": "f7c0112634d3a2498e9f57b4cad397a2aae81e0f",
+      "act": {
+        "id": "br/bcb-cmn/resolucao-conjunta/2025/17/2025-11-28",
+        "jurisdiction": "BR",
+        "issuers": [
+          "BCB",
+          "CMN"
+        ],
+        "type": "Resolução Conjunta",
+        "number": 17,
+        "actYear": 2025,
+        "actDate": "2025-11-28",
+        "bcbId": 52767
+      },
+      "documentKey": "2025/normativos_52767"
+    }
+  },
+  "counts": {
+    "fragments": 47,
+    "candidates": 35,
+    "terms": 26,
+    "facts": 58,
+    "questions": 13,
+    "requirements": 34,
+    "derivedRequirements": 10
+  },
+  "fragments": [
+    {
+      "id": "art-1-caput",
+      "chapter": {
+        "id": "I",
+        "title": "DO OBJETO E DO ÂMBITO DE APLICAÇÃO"
+      },
+      "domain": "definicoes",
+      "chapterDomain": "definicoes",
+      "classification": "scope",
+      "modality": null,
+      "modalScope": null,
+      "conditionText": null,
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-1-caput",
+      "sourceTextSha256": "0fee57964040856325030e7b8c4cb122931723bc44774d768c2f78a5f36ac119",
+      "sourceRawBlockSha256": "b24b9ec4c1f428099c50025db5743ac3707aa200f2eb460e5cd3a06477e2f50e",
+      "parent": null,
+      "children": [
+        "art-1-par-unico"
+      ],
+      "ancestorScopeRefs": [],
+      "legacyRuleIds": [
+        "bcb-rc-17-r01"
+      ],
+      "candidateRuleIds": [],
+      "ambiguityRefs": [],
+      "sourceText": "Esta Resolução Conjunta disciplina a nomenclatura e a forma de apresentação ao público das instituições autorizadas a funcionar pelo Banco Central do Brasil."
+    },
+    {
+      "id": "art-1-par-unico",
+      "chapter": {
+        "id": "I",
+        "title": "DO OBJETO E DO ÂMBITO DE APLICAÇÃO"
+      },
+      "domain": "definicoes",
+      "chapterDomain": "definicoes",
+      "classification": "context",
+      "modality": null,
+      "modalScope": null,
+      "conditionText": null,
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-1-par-unico",
+      "sourceTextSha256": "cd7c8d28111749252d427ea73ef5c10853c6ca89a6bdda2ae96b88c6cd27dd37",
+      "sourceRawBlockSha256": "d113fadf51c08c70737e93bcbba0abec21bd6fcf3256a039077a375ab2523430",
+      "parent": "art-1-caput",
+      "children": [
+        "art-1-par-unico-inc-I",
+        "art-1-par-unico-inc-II",
+        "art-1-par-unico-inc-III"
+      ],
+      "ancestorScopeRefs": [
+        "art-1-caput"
+      ],
+      "legacyRuleIds": [],
+      "candidateRuleIds": [],
+      "ambiguityRefs": [],
+      "sourceText": "Para fins desta Resolução Conjunta, consideram-se:"
+    },
+    {
+      "id": "art-1-par-unico-inc-I",
+      "chapter": {
+        "id": "I",
+        "title": "DO OBJETO E DO ÂMBITO DE APLICAÇÃO"
+      },
+      "domain": "definicoes",
+      "chapterDomain": "definicoes",
+      "classification": "definition",
+      "modality": null,
+      "modalScope": null,
+      "conditionText": null,
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-1-par-unico-inc-I",
+      "sourceTextSha256": "848aaaa5ae6a426859b36ffa3330bf0effe10222c2ff3ecab5c8684783a2b06c",
+      "sourceRawBlockSha256": "be6fc57ac8b04e8b4c964a452a172a001ad17b78a191198d14b3fda332262c39",
+      "parent": "art-1-par-unico",
+      "children": [],
+      "ancestorScopeRefs": [
+        "art-1-caput",
+        "art-1-par-unico"
+      ],
+      "legacyRuleIds": [],
+      "candidateRuleIds": [],
+      "ambiguityRefs": [],
+      "sourceText": "nomenclatura: o nome empresarial, o nome fantasia, a marca e o domínio de internet;"
+    },
+    {
+      "id": "art-1-par-unico-inc-II",
+      "chapter": {
+        "id": "I",
+        "title": "DO OBJETO E DO ÂMBITO DE APLICAÇÃO"
+      },
+      "domain": "definicoes",
+      "chapterDomain": "definicoes",
+      "classification": "definition",
+      "modality": null,
+      "modalScope": null,
+      "conditionText": null,
+      "surfaceConnectiveAfter": "e",
+      "sourceLocator": "2025/normativos_52767#art-1-par-unico-inc-II",
+      "sourceTextSha256": "b949f59f8cbb5d434f37ded4eebc66316431530b7283c2ec8a99642fd86dfd4f",
+      "sourceRawBlockSha256": "c33eebbddac4979ced30182aa8e206c68a119e442421fa3204b23ae8c1156d0f",
+      "parent": "art-1-par-unico",
+      "children": [],
+      "ancestorScopeRefs": [
+        "art-1-caput",
+        "art-1-par-unico"
+      ],
+      "legacyRuleIds": [],
+      "candidateRuleIds": [],
+      "ambiguityRefs": [],
+      "sourceText": "termo: palavra, fragmento de palavra, expressão ou frase, em português ou em língua estrangeira, utilizado na nomenclatura de instituições autorizadas a funcionar pelo Banco Central do Brasil; e"
+    },
+    {
+      "id": "art-1-par-unico-inc-III",
+      "chapter": {
+        "id": "I",
+        "title": "DO OBJETO E DO ÂMBITO DE APLICAÇÃO"
+      },
+      "domain": "definicoes",
+      "chapterDomain": "definicoes",
+      "classification": "definition",
+      "modality": null,
+      "modalScope": null,
+      "conditionText": null,
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-1-par-unico-inc-III",
+      "sourceTextSha256": "13a2684ce1e248d9b655509ddb1c09a2d101bc6aace511d89ee778c1ae8c8cb1",
+      "sourceRawBlockSha256": "5dfe4761125a164ceba664c339917d184775166eb9b3ad5f8446f6832a4eab23",
+      "parent": "art-1-par-unico",
+      "children": [],
+      "ancestorScopeRefs": [
+        "art-1-caput",
+        "art-1-par-unico"
+      ],
+      "legacyRuleIds": [],
+      "candidateRuleIds": [],
+      "ambiguityRefs": [],
+      "sourceText": "apresentação ao público: conteúdo do conjunto de canais de comunicação e de atendimento a clientes e usuários da instituição autorizada a funcionar pelo Banco Central do Brasil."
+    },
+    {
+      "id": "art-2-caput",
+      "chapter": {
+        "id": "II",
+        "title": "DA NOMENCLATURA"
+      },
+      "domain": "nomenclatura",
+      "chapterDomain": "nomenclatura",
+      "classification": "obligation",
+      "modality": "obligation",
+      "modalScope": null,
+      "conditionText": null,
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-2-caput",
+      "sourceTextSha256": "47e59fe5ed87359e7423d0c2d98a123e59f6e2ae47804e4e8f1e44f2ddd7d567",
+      "sourceRawBlockSha256": "225c547c5c97d6e6895fb0acf07177db1f761a7c3077ac98d74c10d2127fcacc",
+      "parent": null,
+      "children": [],
+      "ancestorScopeRefs": [],
+      "legacyRuleIds": [
+        "bcb-rc-17-r02"
+      ],
+      "candidateRuleIds": [
+        "RC17-art-2-caput-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-01"
+      ],
+      "sourceText": "As instituições referidas no art. 1º devem utilizar, em seu nome empresarial, termos que estabeleçam clara referência ao objeto da autorização para funcionamento concedida pelo Banco Central do Brasil."
+    },
+    {
+      "id": "art-3-caput",
+      "chapter": {
+        "id": "II",
+        "title": "DA NOMENCLATURA"
+      },
+      "domain": "nomenclatura",
+      "chapterDomain": "nomenclatura",
+      "classification": "prohibition",
+      "modality": "prohibition",
+      "modalScope": null,
+      "conditionText": "literalmente ou por semelhança morfológica/fonética",
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-3-caput",
+      "sourceTextSha256": "9dc4db32e64f3525eb4fff9bababee8811eb5025a08e43bd63177baa5e5fca93",
+      "sourceRawBlockSha256": "44ffc574c0dfeeda1254b60d49275d71ad2b19c12a5842f5c955f70a9ef59eec",
+      "parent": null,
+      "children": [
+        "art-3-par-1",
+        "art-3-par-2"
+      ],
+      "ancestorScopeRefs": [],
+      "legacyRuleIds": [
+        "bcb-rc-17-r03"
+      ],
+      "candidateRuleIds": [
+        "RC17-art-3-caput-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-02"
+      ],
+      "sourceText": "É vedado às instituições referidas no art. 1º utilizar, em sua nomenclatura, termo que sugira, literalmente ou por semelhança morfológica ou fonética, atividade ou tipo de instituição para a qual não tenha autorização de funcionamento específica."
+    },
+    {
+      "id": "art-3-par-1",
+      "chapter": {
+        "id": "II",
+        "title": "DA NOMENCLATURA"
+      },
+      "domain": "nomenclatura",
+      "chapterDomain": "nomenclatura",
+      "classification": "context",
+      "modality": null,
+      "modalScope": "permission",
+      "conditionText": "desde que satisfeitas as condições dos incisos",
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-3-par-1",
+      "sourceTextSha256": "b92af3aa3d8ecc96011f3b5fd3520d5314b09acfdca4d55c2640aba8a17fbc10",
+      "sourceRawBlockSha256": "ec39ade7cfcb419f7e38e6f65d5a2169bd41dc41e70f94c25a1839ec9e426ab7",
+      "parent": "art-3-caput",
+      "children": [
+        "art-3-par-1-inc-I",
+        "art-3-par-1-inc-II"
+      ],
+      "ancestorScopeRefs": [
+        "art-3-caput"
+      ],
+      "legacyRuleIds": [],
+      "candidateRuleIds": [
+        "RC17-art-3-par-1-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-10"
+      ],
+      "sourceText": "É permitido às instituições integrantes de conglomerado prudencial a utilização do nome do conglomerado em sua nomenclatura, desde que:"
+    },
+    {
+      "id": "art-3-par-1-inc-I",
+      "chapter": {
+        "id": "II",
+        "title": "DA NOMENCLATURA"
+      },
+      "domain": "nomenclatura",
+      "chapterDomain": "nomenclatura",
+      "classification": "condition",
+      "modality": null,
+      "modalScope": null,
+      "conditionText": "observado art. 2",
+      "surfaceConnectiveAfter": "e",
+      "sourceLocator": "2025/normativos_52767#art-3-par-1-inc-I",
+      "sourceTextSha256": "23ea4648847516ce746966ca0b205b7d790460dad0780f569ab903a5ffe77e8d",
+      "sourceRawBlockSha256": "82771888e43ad2d1148ff03d09c99fad84eee7b5eb5b967eae07e09fc791854a",
+      "parent": "art-3-par-1",
+      "children": [],
+      "ancestorScopeRefs": [
+        "art-3-caput",
+        "art-3-par-1"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r04"
+      ],
+      "candidateRuleIds": [],
+      "ambiguityRefs": [
+        "RC17-A-01",
+        "RC17-A-10"
+      ],
+      "sourceText": "fique claro para o cliente com que tipo de instituição do conglomerado está se relacionando, observado o disposto no art. 2º; e"
+    },
+    {
+      "id": "art-3-par-1-inc-II",
+      "chapter": {
+        "id": "II",
+        "title": "DA NOMENCLATURA"
+      },
+      "domain": "nomenclatura",
+      "chapterDomain": "nomenclatura",
+      "classification": "condition",
+      "modality": null,
+      "modalScope": null,
+      "conditionText": null,
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-3-par-1-inc-II",
+      "sourceTextSha256": "df8200b9b91f2cff704ac7efec782d39b20cdddd640d4058785d1aed18a84523",
+      "sourceRawBlockSha256": "e9faec961005897d688b94fdaa7d9910b61a717818d66c38ef8fa5c126b87807",
+      "parent": "art-3-par-1",
+      "children": [],
+      "ancestorScopeRefs": [
+        "art-3-caput",
+        "art-3-par-1"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r05"
+      ],
+      "candidateRuleIds": [],
+      "ambiguityRefs": [
+        "RC17-A-10"
+      ],
+      "sourceText": "o nome do conglomerado não contenha termo que identifique ou caracterize tipo de instituição sujeita à autorização pelo Banco Central do Brasil que não integre o conglomerado."
+    },
+    {
+      "id": "art-3-par-2",
+      "chapter": {
+        "id": "II",
+        "title": "DA NOMENCLATURA"
+      },
+      "domain": "nomenclatura",
+      "chapterDomain": "nomenclatura",
+      "classification": "permission",
+      "modality": "permission",
+      "modalScope": null,
+      "conditionText": null,
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-3-par-2",
+      "sourceTextSha256": "67f5ea28df910ed72a9044e46c8361f785adc8885a3316a719ea2bb002bc224f",
+      "sourceRawBlockSha256": "8fea9abd03a1614995ed4cdc55cfc65fa9866244800399ab85c142041940c6a0",
+      "parent": "art-3-caput",
+      "children": [],
+      "ancestorScopeRefs": [
+        "art-3-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r06"
+      ],
+      "candidateRuleIds": [
+        "RC17-art-3-par-2-base"
+      ],
+      "ambiguityRefs": [],
+      "sourceText": "É permitido à cooperativa de crédito e demais instituições integrantes de sistema cooperativo utilizar, em sua nomenclatura, termo que identifique o sistema cooperativo a que pertença."
+    },
+    {
+      "id": "art-4-caput",
+      "chapter": {
+        "id": "III",
+        "title": "DA APRESENTAÇÃO AO PÚBLICO"
+      },
+      "domain": "apresentacao",
+      "chapterDomain": "apresentacao",
+      "classification": "obligation",
+      "modality": "obligation",
+      "modalScope": null,
+      "conditionText": null,
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-4-caput",
+      "sourceTextSha256": "4bae8cd05f49d643d8744d1b9d3df64137a0a74e6ece79c5d9684e12a110a542",
+      "sourceRawBlockSha256": "b556ce17a4c3f55ad7dbd20552256ebe8a0064a03eab285b93fce71cf78a54b8",
+      "parent": null,
+      "children": [],
+      "ancestorScopeRefs": [],
+      "legacyRuleIds": [
+        "bcb-rc-17-r07"
+      ],
+      "candidateRuleIds": [
+        "RC17-art-4-caput-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-01",
+        "RC17-A-04"
+      ],
+      "sourceText": "As instituições referidas no art. 1º devem utilizar, em sua apresentação ao público, termos que deixem claro aos clientes e usuários o tipo de instituição objeto da autorização para funcionamento concedida pelo Banco Central do Brasil."
+    },
+    {
+      "id": "art-5-caput",
+      "chapter": {
+        "id": "III",
+        "title": "DA APRESENTAÇÃO AO PÚBLICO"
+      },
+      "domain": "apresentacao",
+      "chapterDomain": "apresentacao",
+      "classification": "prohibition",
+      "modality": "prohibition",
+      "modalScope": null,
+      "conditionText": null,
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-5-caput",
+      "sourceTextSha256": "f427cef72b96701e6c5ece9af01529a6cb89f8023502189b03f63d436e28353c",
+      "sourceRawBlockSha256": "7d9e8523b3544697915f9ed75a3dc1ffd9ae47dd0890d9e5beb5ae8f691a36fa",
+      "parent": null,
+      "children": [
+        "art-5-par-1",
+        "art-5-par-2",
+        "art-5-par-3"
+      ],
+      "ancestorScopeRefs": [],
+      "legacyRuleIds": [
+        "bcb-rc-17-r08"
+      ],
+      "candidateRuleIds": [
+        "RC17-art-5-caput-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-04",
+        "RC17-A-12"
+      ],
+      "sourceText": "É vedado às instituições referidas no art. 1º utilizar, em sua apresentação ao público, termos que sugiram atividade ou tipo de instituição para a qual não tenha autorização de funcionamento específica."
+    },
+    {
+      "id": "art-5-par-1",
+      "chapter": {
+        "id": "III",
+        "title": "DA APRESENTAÇÃO AO PÚBLICO"
+      },
+      "domain": "apresentacao",
+      "chapterDomain": "apresentacao",
+      "classification": "permission",
+      "modality": "permission",
+      "modalScope": null,
+      "conditionText": null,
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-5-par-1",
+      "sourceTextSha256": "6c29240f1c0848a59bdc09a0e7f7aad4cba3cec43cd62b6e535f37f18da9e68d",
+      "sourceRawBlockSha256": "b49405e6680ef06f5fb687f8f3eddd20fd03bb309f3296c401ee74828050004a",
+      "parent": "art-5-caput",
+      "children": [],
+      "ancestorScopeRefs": [
+        "art-5-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r09"
+      ],
+      "candidateRuleIds": [
+        "RC17-art-5-par-1-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-04",
+        "RC17-A-12"
+      ],
+      "sourceText": "É permitido às instituições integrantes de conglomerado prudencial utilizar, em sua apresentação ao público, termo que sugira a atividade, o tipo de instituição autorizada ou a nomenclatura de uma das instituições autorizadas a funcionar pelo Banco Central do Brasil que integrem o conglomerado."
+    },
+    {
+      "id": "art-5-par-2",
+      "chapter": {
+        "id": "III",
+        "title": "DA APRESENTAÇÃO AO PÚBLICO"
+      },
+      "domain": "apresentacao",
+      "chapterDomain": "apresentacao",
+      "classification": "permission",
+      "modality": "permission",
+      "modalScope": null,
+      "conditionText": null,
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-5-par-2",
+      "sourceTextSha256": "94e899d42055b031d2839770381da94644338c357654e257580f24e882f79cea",
+      "sourceRawBlockSha256": "9b5e9af9bdd4ee44178b07ecffb314f0e8c8b908af56a27f0afd4adc53311bc6",
+      "parent": "art-5-caput",
+      "children": [],
+      "ancestorScopeRefs": [
+        "art-5-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r10"
+      ],
+      "candidateRuleIds": [
+        "RC17-art-5-par-2-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-04",
+        "RC17-A-12"
+      ],
+      "sourceText": "É permitido ao conglomerado prudencial utilizar, em sua apresentação ao público, termo ou nomenclatura de uma das instituições autorizadas a funcionar pelo Banco Central do Brasil que integrem o conglomerado."
+    },
+    {
+      "id": "art-5-par-3",
+      "chapter": {
+        "id": "III",
+        "title": "DA APRESENTAÇÃO AO PÚBLICO"
+      },
+      "domain": "apresentacao",
+      "chapterDomain": "apresentacao",
+      "classification": "permission",
+      "modality": "permission",
+      "modalScope": null,
+      "conditionText": null,
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-5-par-3",
+      "sourceTextSha256": "a97eb27895d0cc1bdefe0e607ba43ccfe154f55b5a1e535a1929ffa65ee63bc9",
+      "sourceRawBlockSha256": "9ef25afb72b4f227dee2476183d6098a407612f7d1affc969a3b1026c6e769f3",
+      "parent": "art-5-caput",
+      "children": [],
+      "ancestorScopeRefs": [
+        "art-5-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r11"
+      ],
+      "candidateRuleIds": [
+        "RC17-art-5-par-3-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-04",
+        "RC17-A-12"
+      ],
+      "sourceText": "É permitido à cooperativa de crédito e às demais instituições integrantes de sistema cooperativo utilizar, em sua apresentação ao público, termo que identifique o sistema cooperativo a que pertença."
+    },
+    {
+      "id": "art-6-caput",
+      "chapter": {
+        "id": "III",
+        "title": "DA APRESENTAÇÃO AO PÚBLICO"
+      },
+      "domain": "dominio",
+      "chapterDomain": "dominio",
+      "classification": "obligation",
+      "modality": "obligation",
+      "modalScope": null,
+      "conditionText": "apresentação e comunicação eletrônica",
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-6-caput",
+      "sourceTextSha256": "d1213ecf64d158c4cabaf1314ea951614e52de654fff0b7ac862b32763f64fa1",
+      "sourceRawBlockSha256": "e430459ea3df6febfcc8933015cd1378dfb3dc21c93032c8abc1609a7250412d",
+      "parent": null,
+      "children": [],
+      "ancestorScopeRefs": [],
+      "legacyRuleIds": [
+        "bcb-rc-17-r12"
+      ],
+      "candidateRuleIds": [
+        "RC17-art-6-caput-base",
+        "RC17-art-6-caput-email",
+        "RC17-art-6-caput-link"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-03",
+        "RC17-A-04"
+      ],
+      "sourceText": "As instituições referidas no art. 1º devem utilizar domínio de internet próprio em todos os e-mails e hiperlinks utilizados em sua apresentação ao público e em comunicações com clientes e usuários, realizadas por meio de sistemas eletrônicos ou de aplicativos de mensagens."
+    },
+    {
+      "id": "art-7-caput",
+      "chapter": {
+        "id": "III",
+        "title": "DA APRESENTAÇÃO AO PÚBLICO"
+      },
+      "domain": "apresentacao",
+      "chapterDomain": "apresentacao",
+      "classification": "context",
+      "modality": null,
+      "modalScope": "obligation",
+      "conditionText": null,
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-7-caput",
+      "sourceTextSha256": "5749c422d98c6a4ecccb8bcb2bf2e8a6fccb8153fd667c81b02673a42e072df6",
+      "sourceRawBlockSha256": "e9af71e87017650c758a66d4cbe24f2f6fc2c3f0e4450d3456393675e086187b",
+      "parent": null,
+      "children": [
+        "art-7-inc-I",
+        "art-7-inc-II",
+        "art-7-inc-III",
+        "art-7-par-unico"
+      ],
+      "ancestorScopeRefs": [],
+      "legacyRuleIds": [],
+      "candidateRuleIds": [
+        "RC17-art-7-caput-base"
+      ],
+      "ambiguityRefs": [],
+      "sourceText": "As instituições referidas no art. 1º devem fazer constar, em sua apresentação ao público, de forma clara:"
+    },
+    {
+      "id": "art-7-inc-I",
+      "chapter": {
+        "id": "III",
+        "title": "DA APRESENTAÇÃO AO PÚBLICO"
+      },
+      "domain": "apresentacao",
+      "chapterDomain": "apresentacao",
+      "classification": "obligation",
+      "modality": "obligation",
+      "modalScope": null,
+      "conditionText": null,
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-7-inc-I",
+      "sourceTextSha256": "5bdc522114ee4630d376fea6ce14cccfbccf245acb20a0b64ec1e92aec5c860b",
+      "sourceRawBlockSha256": "5ab59951a497a45344e9baeee19e84ce889fb8394e8317afcd7f74be596f0865",
+      "parent": "art-7-caput",
+      "children": [],
+      "ancestorScopeRefs": [
+        "art-7-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r13"
+      ],
+      "candidateRuleIds": [
+        "RC17-art-7-inc-I-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-01",
+        "RC17-A-04"
+      ],
+      "sourceText": "as atividades específicas objeto de autorização pelo Banco Central do Brasil;"
+    },
+    {
+      "id": "art-7-inc-II",
+      "chapter": {
+        "id": "III",
+        "title": "DA APRESENTAÇÃO AO PÚBLICO"
+      },
+      "domain": "apresentacao",
+      "chapterDomain": "apresentacao",
+      "classification": "obligation",
+      "modality": "obligation",
+      "modalScope": null,
+      "conditionText": null,
+      "surfaceConnectiveAfter": "e",
+      "sourceLocator": "2025/normativos_52767#art-7-inc-II",
+      "sourceTextSha256": "ba1a392cade33e82db3e85bbb32705b7a36ea0a8d323af386f14ead99b185b67",
+      "sourceRawBlockSha256": "1e11441f74a165d8a6404bfe13cd7ee8bdc5683d38805085016c5975aff7e2ec",
+      "parent": "art-7-caput",
+      "children": [],
+      "ancestorScopeRefs": [
+        "art-7-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r14"
+      ],
+      "candidateRuleIds": [
+        "RC17-art-7-inc-II-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-01",
+        "RC17-A-04"
+      ],
+      "sourceText": "os serviços financeiros, de ativos virtuais, de consórcio ou de pagamento autorizados; e"
+    },
+    {
+      "id": "art-7-inc-III",
+      "chapter": {
+        "id": "III",
+        "title": "DA APRESENTAÇÃO AO PÚBLICO"
+      },
+      "domain": "apresentacao",
+      "chapterDomain": "apresentacao",
+      "classification": "obligation",
+      "modality": "obligation",
+      "modalScope": null,
+      "conditionText": "quando aplicável",
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-7-inc-III",
+      "sourceTextSha256": "d8d29a060ff52328bf967879883adbbc8c967c33a86a428ce30a6db966bc2c72",
+      "sourceRawBlockSha256": "1f75cd418d5b74eb8ec4276304bddb7fce979559b364610f36e8f0650c308f28",
+      "parent": "art-7-caput",
+      "children": [],
+      "ancestorScopeRefs": [
+        "art-7-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r15"
+      ],
+      "candidateRuleIds": [
+        "RC17-art-7-inc-III-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-01",
+        "RC17-A-04"
+      ],
+      "sourceText": "o conglomerado prudencial ou o sistema cooperativo a que pertencem, quando aplicável."
+    },
+    {
+      "id": "art-7-par-unico",
+      "chapter": {
+        "id": "III",
+        "title": "DA APRESENTAÇÃO AO PÚBLICO"
+      },
+      "domain": "apresentacao",
+      "chapterDomain": "apresentacao",
+      "classification": "scope",
+      "modality": null,
+      "modalScope": null,
+      "conditionText": null,
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-7-par-unico",
+      "sourceTextSha256": "e399965ffc9169951f3d84dc74bd6d23a0062259111589d752472a9fa4b265c1",
+      "sourceRawBlockSha256": "39efe0dd8e2bd4caf070fe7a62aff7d5a92d66d1d34efb6dcfd403095f46d40a",
+      "parent": "art-7-caput",
+      "children": [],
+      "ancestorScopeRefs": [
+        "art-7-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r16"
+      ],
+      "candidateRuleIds": [],
+      "ambiguityRefs": [
+        "RC17-A-04"
+      ],
+      "sourceText": "O disposto no caput se aplica inclusive quando a apresentação ao público for disponibilizada por meio de contratos de correspondentes no país ou de parcerias."
+    },
+    {
+      "id": "art-8-caput",
+      "chapter": {
+        "id": "IV",
+        "title": "DOS CONTRATOS E PARCERIAS"
+      },
+      "domain": "contratacao",
+      "chapterDomain": "contratacao",
+      "classification": "context",
+      "modality": null,
+      "modalScope": "prohibition",
+      "conditionText": "atividades ligadas à oferta financeira e de pagamento",
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-8-caput",
+      "sourceTextSha256": "5df82657648dc4ae060ba3de066ca71e92ea0c873d78f340c84edc948cd75996",
+      "sourceRawBlockSha256": "458fd8e3f9c3242202c6ecfde83599ac45519620c308e2b0605587829800ecd0",
+      "parent": null,
+      "children": [
+        "art-8-inc-I",
+        "art-8-inc-II",
+        "art-8-par-1",
+        "art-8-par-2"
+      ],
+      "ancestorScopeRefs": [],
+      "legacyRuleIds": [],
+      "candidateRuleIds": [
+        "RC17-art-8-caput-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-11"
+      ],
+      "sourceText": "É vedado às instituições referidas no art. 1º firmar contratos de correspondente no país ou estabelecer parcerias para a realização de atividades relacionadas à oferta de produtos e serviços financeiros e de pagamento com entidades não sujeitas à autorização de funcionamento pelo Banco Central do Brasil, que utilizem:"
+    },
+    {
+      "id": "art-8-inc-I",
+      "chapter": {
+        "id": "IV",
+        "title": "DOS CONTRATOS E PARCERIAS"
+      },
+      "domain": "contratacao",
+      "chapterDomain": "contratacao",
+      "classification": "condition",
+      "modality": null,
+      "modalScope": null,
+      "conditionText": "condição da vedação de contratar no caput",
+      "surfaceConnectiveAfter": "e",
+      "sourceLocator": "2025/normativos_52767#art-8-inc-I",
+      "sourceTextSha256": "26f9bc7b4de2a9ae7c9320e14d56859b305fa77966bbcbd948ab180650f7b173",
+      "sourceRawBlockSha256": "5ef5ceb2cc8b0fb41a4f9540b40a3d92de40ecbd658f7175016321d097f589f3",
+      "parent": "art-8-caput",
+      "children": [],
+      "ancestorScopeRefs": [
+        "art-8-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r17"
+      ],
+      "candidateRuleIds": [],
+      "ambiguityRefs": [
+        "RC17-A-05",
+        "RC17-A-11"
+      ],
+      "sourceText": "em sua nomenclatura, termo que identifique ou caracterize tipo de instituição sujeita à autorização pelo Banco Central do Brasil; e"
+    },
+    {
+      "id": "art-8-inc-II",
+      "chapter": {
+        "id": "IV",
+        "title": "DOS CONTRATOS E PARCERIAS"
+      },
+      "domain": "contratacao",
+      "chapterDomain": "contratacao",
+      "classification": "condition",
+      "modality": null,
+      "modalScope": null,
+      "conditionText": "condição da vedação de contratar no caput",
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-8-inc-II",
+      "sourceTextSha256": "3dde1267d065b7d54348d14b65fbb099425dd351120d17d4e80a8beae49df3de",
+      "sourceRawBlockSha256": "e990a25b69d53724041a76e0c89840196727d3c92b211eb3008178c123abbc0a",
+      "parent": "art-8-caput",
+      "children": [],
+      "ancestorScopeRefs": [
+        "art-8-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r18"
+      ],
+      "candidateRuleIds": [],
+      "ambiguityRefs": [
+        "RC17-A-05",
+        "RC17-A-11"
+      ],
+      "sourceText": "em sua apresentação ao público, termos que não deixem claro para os clientes e usuários a sua condição de entidade contratada ou parceira da instituição autorizada a funcionar pelo Banco Central do Brasil."
+    },
+    {
+      "id": "art-8-par-1",
+      "chapter": {
+        "id": "IV",
+        "title": "DOS CONTRATOS E PARCERIAS"
+      },
+      "domain": "contratacao",
+      "chapterDomain": "contratacao",
+      "classification": "transition",
+      "modality": "obligation",
+      "modalScope": null,
+      "conditionText": "um ano da entrada em vigor",
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-8-par-1",
+      "sourceTextSha256": "52f25e0cf793a3bea202c6111832be2b303d4e0e7acd11c9e0e090a1637b4198",
+      "sourceRawBlockSha256": "3a896df3c657e23657ae767d93c51d487f2a9ff786728d2451be6557dfa5c5c3",
+      "parent": "art-8-caput",
+      "children": [],
+      "ancestorScopeRefs": [
+        "art-8-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r19"
+      ],
+      "candidateRuleIds": [
+        "RC17-art-8-par-1-base"
+      ],
+      "ambiguityRefs": [],
+      "sourceText": "As instituições mencionadas no art. 1º devem adotar medidas para adequar os contratos de correspondentes no país ou de parcerias, firmados antes da data de entrada em vigor desta Resolução Conjunta, ao disposto no caput, no prazo de um ano, contado a partir da data de entrada em vigor desta Resolução Conjunta."
+    },
+    {
+      "id": "art-8-par-2",
+      "chapter": {
+        "id": "IV",
+        "title": "DOS CONTRATOS E PARCERIAS"
+      },
+      "domain": "contratacao",
+      "chapterDomain": "contratacao",
+      "classification": "context",
+      "modality": null,
+      "modalScope": null,
+      "conditionText": null,
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-8-par-2",
+      "sourceTextSha256": "61764a10485fea270c0450672b7baf667301bce5897c20440277d82b4bfddf01",
+      "sourceRawBlockSha256": "8fdaa77019f07dfed51e48fa792374732217987476c6b470c058b3fcbd18d94c",
+      "parent": "art-8-caput",
+      "children": [
+        "art-8-par-2-inc-I",
+        "art-8-par-2-inc-II"
+      ],
+      "ancestorScopeRefs": [
+        "art-8-caput"
+      ],
+      "legacyRuleIds": [],
+      "candidateRuleIds": [],
+      "ambiguityRefs": [],
+      "sourceText": "O disposto no caput não se aplica:"
+    },
+    {
+      "id": "art-8-par-2-inc-I",
+      "chapter": {
+        "id": "IV",
+        "title": "DOS CONTRATOS E PARCERIAS"
+      },
+      "domain": "contratacao",
+      "chapterDomain": "contratacao",
+      "classification": "exception",
+      "modality": null,
+      "modalScope": null,
+      "conditionText": "legislação PNMPO e economia solidária",
+      "surfaceConnectiveAfter": "e",
+      "sourceLocator": "2025/normativos_52767#art-8-par-2-inc-I",
+      "sourceTextSha256": "6f6804371cee5af593c335c2ab09a655d99027234904671b1c076482580e047d",
+      "sourceRawBlockSha256": "1625575d55aa4c2afe88592b06133f7475ac86810e021cb1466f4e507e394713",
+      "parent": "art-8-par-2",
+      "children": [],
+      "ancestorScopeRefs": [
+        "art-8-caput",
+        "art-8-par-2"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r20"
+      ],
+      "candidateRuleIds": [],
+      "ambiguityRefs": [],
+      "sourceText": "aos contratos ou parcerias firmados com entidades promotoras de microcrédito, ao amparo da legislação que dispõe sobre o Programa Nacional de Microcrédito Produtivo Orientado – PNMPO, e sobre os empreendimentos de economia solidária e da Política Nacional de Economia Solidária; e"
+    },
+    {
+      "id": "art-8-par-2-inc-II",
+      "chapter": {
+        "id": "IV",
+        "title": "DOS CONTRATOS E PARCERIAS"
+      },
+      "domain": "contratacao",
+      "chapterDomain": "contratacao",
+      "classification": "exception",
+      "modality": null,
+      "modalScope": null,
+      "conditionText": "viabilizam oferta; exemplos não exaustivos",
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-8-par-2-inc-II",
+      "sourceTextSha256": "cecd1e073171134a5966ff4b6addf1cf69a2dd366863c81f9c4f0cafd8cdfa9e",
+      "sourceRawBlockSha256": "d7eae6f0d74106a0e81fe66bf0829a3029229d940e34b648812dcda125a8e554",
+      "parent": "art-8-par-2",
+      "children": [],
+      "ancestorScopeRefs": [
+        "art-8-caput",
+        "art-8-par-2"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r21"
+      ],
+      "candidateRuleIds": [],
+      "ambiguityRefs": [
+        "RC17-A-06"
+      ],
+      "sourceText": "aos contratos relacionados a serviços acessórios ou operacionais que viabilizam a oferta de produtos e serviços financeiros e de pagamento, a exemplo dos serviços de tecnologia da informação, infraestrutura, logística e rede terceirizada de terminais de autoatendimento."
+    },
+    {
+      "id": "art-9-caput",
+      "chapter": {
+        "id": "V",
+        "title": "DO PLANO DE ADEQUAÇÃO"
+      },
+      "domain": "adequacao",
+      "chapterDomain": "adequacao",
+      "classification": "obligation",
+      "modality": "obligation",
+      "modalScope": null,
+      "conditionText": null,
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-9-caput",
+      "sourceTextSha256": "5a71b2d9526cf43ccb82b2cab9290111fa0705face86ab1f275351f35151571a",
+      "sourceRawBlockSha256": "b425945cc13a96fba26fd80043847804b098f9e37f02e62b67e3a20817134d1b",
+      "parent": null,
+      "children": [
+        "art-9-par-1",
+        "art-9-par-2",
+        "art-9-par-3",
+        "art-9-par-4",
+        "art-9-par-5"
+      ],
+      "ancestorScopeRefs": [],
+      "legacyRuleIds": [
+        "bcb-rc-17-r22"
+      ],
+      "candidateRuleIds": [
+        "RC17-art-9-caput-base"
+      ],
+      "ambiguityRefs": [],
+      "sourceText": "As instituições referidas no art. 1º devem avaliar sua aderência ao disposto nesta Resolução Conjunta."
+    },
+    {
+      "id": "art-9-par-1",
+      "chapter": {
+        "id": "V",
+        "title": "DO PLANO DE ADEQUAÇÃO"
+      },
+      "domain": "adequacao",
+      "chapterDomain": "adequacao",
+      "classification": "obligation",
+      "modality": "obligation",
+      "modalScope": null,
+      "conditionText": "em desacordo com a resolução",
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-9-par-1",
+      "sourceTextSha256": "6399498945e5c28d8f72e47d44508a80b6a75c7ae5d6315819e20daf5f79120f",
+      "sourceRawBlockSha256": "9bb1c4d8539e1c4abd97d19c21b741617f4b174c4efc4a794c9f1fa26654597f",
+      "parent": "art-9-caput",
+      "children": [],
+      "ancestorScopeRefs": [
+        "art-9-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r23"
+      ],
+      "candidateRuleIds": [
+        "RC17-art-9-par-1-base"
+      ],
+      "ambiguityRefs": [],
+      "sourceText": "As instituições que estejam em desacordo com o disposto nesta Resolução Conjunta devem elaborar plano de adequação."
+    },
+    {
+      "id": "art-9-par-2",
+      "chapter": {
+        "id": "V",
+        "title": "DO PLANO DE ADEQUAÇÃO"
+      },
+      "domain": "adequacao",
+      "chapterDomain": "adequacao",
+      "classification": "context",
+      "modality": null,
+      "modalScope": "obligation",
+      "conditionText": null,
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-9-par-2",
+      "sourceTextSha256": "4a4fe536f2621ecaafd70091ffda1da7941ff6ddb124671d6825e9acecaab1ca",
+      "sourceRawBlockSha256": "85d429045f929627b6247174572692f4a756f8ed5686f9d98e4115e95e6a94a7",
+      "parent": "art-9-caput",
+      "children": [
+        "art-9-par-2-inc-I",
+        "art-9-par-2-inc-II"
+      ],
+      "ancestorScopeRefs": [
+        "art-9-caput"
+      ],
+      "legacyRuleIds": [],
+      "candidateRuleIds": [
+        "RC17-art-9-par-2-base"
+      ],
+      "ambiguityRefs": [],
+      "sourceText": "O plano de adequação mencionado no § 1º deve:"
+    },
+    {
+      "id": "art-9-par-2-inc-I",
+      "chapter": {
+        "id": "V",
+        "title": "DO PLANO DE ADEQUAÇÃO"
+      },
+      "domain": "adequacao",
+      "chapterDomain": "adequacao",
+      "classification": "obligation",
+      "modality": "obligation",
+      "modalScope": null,
+      "conditionText": "baseado na complexidade da adequação",
+      "surfaceConnectiveAfter": "e",
+      "sourceLocator": "2025/normativos_52767#art-9-par-2-inc-I",
+      "sourceTextSha256": "0b775aca590f30a4fe6ceab82c98ca8f4b2d506399209c5ab37a98a8a1bb9a41",
+      "sourceRawBlockSha256": "f131f07b0093a275409fa224dd5391060fa0613f2dd32b5ffa583c5fbdcac20a",
+      "parent": "art-9-par-2",
+      "children": [],
+      "ancestorScopeRefs": [
+        "art-9-caput",
+        "art-9-par-2"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r24"
+      ],
+      "candidateRuleIds": [
+        "RC17-art-9-par-2-inc-I-base",
+        "RC17-art-9-par-2-inc-I-steps",
+        "RC17-art-9-par-2-inc-I-procedures",
+        "RC17-art-9-par-2-inc-I-duration"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-07"
+      ],
+      "sourceText": "compreender, no mínimo, os procedimentos e as etapas que serão adotados, bem como o prazo para a instituição se adequar ao disposto nesta Resolução Conjunta, com base na complexidade da adequação; e"
+    },
+    {
+      "id": "art-9-par-2-inc-II",
+      "chapter": {
+        "id": "V",
+        "title": "DO PLANO DE ADEQUAÇÃO"
+      },
+      "domain": "reporte",
+      "chapterDomain": "adequacao",
+      "classification": "transition",
+      "modality": "obligation",
+      "modalScope": null,
+      "conditionText": "120 dias da entrada em vigor",
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-9-par-2-inc-II",
+      "sourceTextSha256": "9e3cf468c85d29e3cd89417ea71d11deae9040c473ceb5c41ad108fe09866a16",
+      "sourceRawBlockSha256": "72ff0d84ef81caca185a9312ea37c7e530ab81bb82410ef2c411c5f0f6228356",
+      "parent": "art-9-par-2",
+      "children": [],
+      "ancestorScopeRefs": [
+        "art-9-caput",
+        "art-9-par-2"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r25"
+      ],
+      "candidateRuleIds": [
+        "RC17-art-9-par-2-inc-II-base",
+        "RC17-art-9-par-2-inc-II-prepare",
+        "RC17-art-9-par-2-inc-II-submit"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-13"
+      ],
+      "sourceText": "ser elaborado e apresentado ao Banco Central do Brasil no prazo de cento e vinte dias, contado a partir da data da entrada em vigor desta Resolução Conjunta."
+    },
+    {
+      "id": "art-9-par-3",
+      "chapter": {
+        "id": "V",
+        "title": "DO PLANO DE ADEQUAÇÃO"
+      },
+      "domain": "adequacao",
+      "chapterDomain": "adequacao",
+      "classification": "obligation",
+      "modality": "obligation",
+      "modalScope": null,
+      "conditionText": "prazo do inciso I §2",
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-9-par-3",
+      "sourceTextSha256": "e6785d08ba737351caf09c6337b12e54c6142e1b220a862e9bd3e3a776f17567",
+      "sourceRawBlockSha256": "7a82a1ca7a080a6d7f4e6d8f53d7a72f6d2bd931a4280be4b35de1b55932e16b",
+      "parent": "art-9-caput",
+      "children": [],
+      "ancestorScopeRefs": [
+        "art-9-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r26"
+      ],
+      "candidateRuleIds": [
+        "RC17-art-9-par-3-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-13"
+      ],
+      "sourceText": "O prazo referido no inciso I do § 2º deve ser de, no máximo, um ano."
+    },
+    {
+      "id": "art-9-par-4",
+      "chapter": {
+        "id": "V",
+        "title": "DO PLANO DE ADEQUAÇÃO"
+      },
+      "domain": "adequacao",
+      "chapterDomain": "adequacao",
+      "classification": "context",
+      "modality": null,
+      "modalScope": null,
+      "conditionText": null,
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-9-par-4",
+      "sourceTextSha256": "ded0201706dfaf99728c4cadf2fb676a870569ac35165103822bebfed73d47b2",
+      "sourceRawBlockSha256": "e27964f517c59b8a06a9a1fc7f9c534ce10355fa69c6b795e22054d36e7161c1",
+      "parent": "art-9-caput",
+      "children": [
+        "art-9-par-4-inc-I",
+        "art-9-par-4-inc-II"
+      ],
+      "ancestorScopeRefs": [
+        "art-9-caput"
+      ],
+      "legacyRuleIds": [],
+      "candidateRuleIds": [],
+      "ambiguityRefs": [],
+      "sourceText": "O disposto no § 1º não se aplica:"
+    },
+    {
+      "id": "art-9-par-4-inc-I",
+      "chapter": {
+        "id": "V",
+        "title": "DO PLANO DE ADEQUAÇÃO"
+      },
+      "domain": "adequacao",
+      "chapterDomain": "adequacao",
+      "classification": "exception",
+      "modality": null,
+      "modalScope": null,
+      "conditionText": null,
+      "surfaceConnectiveAfter": "e",
+      "sourceLocator": "2025/normativos_52767#art-9-par-4-inc-I",
+      "sourceTextSha256": "ca62eacec82447bcc827ce277c31229b1fad607ac73a8721d01b018c8fde1699",
+      "sourceRawBlockSha256": "9c7d3936dd7cc490e13359678387616805263d9e35396c7b76b70c165bb9f74b",
+      "parent": "art-9-par-4",
+      "children": [],
+      "ancestorScopeRefs": [
+        "art-9-caput",
+        "art-9-par-4"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r27"
+      ],
+      "candidateRuleIds": [],
+      "ambiguityRefs": [],
+      "sourceText": "à situação em que a adequação envolve apenas a alteração do nome empresarial; e"
+    },
+    {
+      "id": "art-9-par-4-inc-II",
+      "chapter": {
+        "id": "V",
+        "title": "DO PLANO DE ADEQUAÇÃO"
+      },
+      "domain": "adequacao",
+      "chapterDomain": "adequacao",
+      "classification": "exception",
+      "modality": null,
+      "modalScope": null,
+      "conditionText": "observar art. 8 §1",
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-9-par-4-inc-II",
+      "sourceTextSha256": "604a4cbd0bbbcd1a76458999af0bf72e5484e8e34e0be0863385eaf203224ded",
+      "sourceRawBlockSha256": "50e781b7e3a354728263ba972af14b3a2c6b8b561e9419d0559c98ed97602388",
+      "parent": "art-9-par-4",
+      "children": [],
+      "ancestorScopeRefs": [
+        "art-9-caput",
+        "art-9-par-4"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r28"
+      ],
+      "candidateRuleIds": [],
+      "ambiguityRefs": [],
+      "sourceText": "à adequação dos contratos de correspondentes no país ou de parcerias, que deve observar o disposto no art. 8º, § 1º, desta Resolução Conjunta."
+    },
+    {
+      "id": "art-9-par-5",
+      "chapter": {
+        "id": "V",
+        "title": "DO PLANO DE ADEQUAÇÃO"
+      },
+      "domain": "reporte",
+      "chapterDomain": "adequacao",
+      "classification": "transition",
+      "modality": "obligation",
+      "modalScope": null,
+      "conditionText": "90 dias da entrada em vigor; forma específica",
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-9-par-5",
+      "sourceTextSha256": "7df5f45268e74ad95575ec8ded3ca226a2af57c72788677e71faf495e14885ef",
+      "sourceRawBlockSha256": "3ccee02bc9ead96b205ab749bd37aa544fe4f8e0bb28a590db39344ec6c41804",
+      "parent": "art-9-caput",
+      "children": [],
+      "ancestorScopeRefs": [
+        "art-9-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r29"
+      ],
+      "candidateRuleIds": [
+        "RC17-art-9-par-5-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-08",
+        "RC17-A-13"
+      ],
+      "sourceText": "As instituições de que trata o art. 1º que estejam aderentes ao disposto nesta Resolução Conjunta, ou que se enquadrem na situação de que trata o inciso I do § 4º devem comunicar essa condição ao Banco Central do Brasil, no prazo de noventa dias, contado a partir da data da entrada em vigor desta Resolução Conjunta, na forma da regulamentação específica."
+    },
+    {
+      "id": "art-10-caput",
+      "chapter": {
+        "id": "V",
+        "title": "DO PLANO DE ADEQUAÇÃO"
+      },
+      "domain": "adequacao",
+      "chapterDomain": "adequacao",
+      "classification": "context",
+      "modality": null,
+      "modalScope": "obligation",
+      "conditionText": "única alteração necessária",
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-10-caput",
+      "sourceTextSha256": "94340ce8bc6eb77271a52334370baf23f442969104b92f1f70fa30dfadce431a",
+      "sourceRawBlockSha256": "f14d743eb2e9a1aef83a2813a8bd3206784b450689d277f6661cfe402ea880af",
+      "parent": null,
+      "children": [
+        "art-10-inc-I",
+        "art-10-inc-II",
+        "art-10-par-unico"
+      ],
+      "ancestorScopeRefs": [],
+      "legacyRuleIds": [],
+      "candidateRuleIds": [
+        "RC17-art-10-caput-base"
+      ],
+      "ambiguityRefs": [],
+      "sourceText": "A alteração do nome empresarial, se consistir na única alteração necessária para adequação ao disposto nesta Resolução Conjunta, deve:"
+    },
+    {
+      "id": "art-10-inc-I",
+      "chapter": {
+        "id": "V",
+        "title": "DO PLANO DE ADEQUAÇÃO"
+      },
+      "domain": "adequacao",
+      "chapterDomain": "adequacao",
+      "classification": "transition",
+      "modality": "obligation",
+      "modalScope": null,
+      "conditionText": "um ano da entrada em vigor",
+      "surfaceConnectiveAfter": "e",
+      "sourceLocator": "2025/normativos_52767#art-10-inc-I",
+      "sourceTextSha256": "699a1f4ab333f214c1e1b5892af15308ebe7bc1ccc5ff5be595374e1c1e03efd",
+      "sourceRawBlockSha256": "65b66a468e386120186213438d198ba8e4850dfb34d170a64a14e3fc7842372c",
+      "parent": "art-10-caput",
+      "children": [],
+      "ancestorScopeRefs": [
+        "art-10-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r30"
+      ],
+      "candidateRuleIds": [
+        "RC17-art-10-inc-I-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-13"
+      ],
+      "sourceText": "ser efetuada no prazo de um ano, contado a partir da data da entrada em vigor desta Resolução Conjunta; e"
+    },
+    {
+      "id": "art-10-inc-II",
+      "chapter": {
+        "id": "V",
+        "title": "DO PLANO DE ADEQUAÇÃO"
+      },
+      "domain": "reporte",
+      "chapterDomain": "adequacao",
+      "classification": "transition",
+      "modality": "obligation",
+      "modalScope": null,
+      "conditionText": "90 dias após efetivação",
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-10-inc-II",
+      "sourceTextSha256": "4333c042a4e003bde3cca607e78be4b396d2f92bd00c421b3f9d07a8d97157f3",
+      "sourceRawBlockSha256": "bab66ff4ffcc48b413dc98ce8c31df38063f666e51caf3391e30d1606bb6269e",
+      "parent": "art-10-caput",
+      "children": [],
+      "ancestorScopeRefs": [
+        "art-10-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r31"
+      ],
+      "candidateRuleIds": [
+        "RC17-art-10-inc-II-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-08",
+        "RC17-A-13"
+      ],
+      "sourceText": "ser comunicada ao Banco Central do Brasil no prazo de noventa dias após a sua efetivação."
+    },
+    {
+      "id": "art-10-par-unico",
+      "chapter": {
+        "id": "V",
+        "title": "DO PLANO DE ADEQUAÇÃO"
+      },
+      "domain": "adequacao",
+      "chapterDomain": "adequacao",
+      "classification": "permission",
+      "modality": "permission",
+      "modalScope": null,
+      "conditionText": "exclusivamente mudança de nome para adequação",
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-10-par-unico",
+      "sourceTextSha256": "90d1b10d30750b57fdfc6109f636720598ea85d250519c1863f549c5c08fde5b",
+      "sourceRawBlockSha256": "b5d4f9687a763dfc12c501d95f8c4117d7e6735d06f14beb6beccecf474cbcae",
+      "parent": "art-10-caput",
+      "children": [],
+      "ancestorScopeRefs": [
+        "art-10-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r32"
+      ],
+      "candidateRuleIds": [
+        "RC17-art-10-par-unico-base"
+      ],
+      "ambiguityRefs": [],
+      "sourceText": "Fica autorizada a alteração do estatuto ou do contrato social que consista exclusivamente na alteração do nome empresarial da instituição para adequação ao disposto nesta Resolução Conjunta."
+    },
+    {
+      "id": "art-11-caput",
+      "chapter": {
+        "id": "VI",
+        "title": "DISPOSIÇÕES GERAIS"
+      },
+      "domain": "escopo",
+      "chapterDomain": "escopo",
+      "classification": "scope",
+      "modality": null,
+      "modalScope": null,
+      "conditionText": null,
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-11-caput",
+      "sourceTextSha256": "3b30be165a03d182cd94b10562e41e6d41ee6b0c06fd69b8ecae746ed2cc6d93",
+      "sourceRawBlockSha256": "958cd97b6e35932ff1761de0bacf75867cb7bc2bbf6027ae88659420def9dd89",
+      "parent": null,
+      "children": [],
+      "ancestorScopeRefs": [],
+      "legacyRuleIds": [
+        "bcb-rc-17-r33"
+      ],
+      "candidateRuleIds": [],
+      "ambiguityRefs": [
+        "RC17-A-09"
+      ],
+      "sourceText": "O disposto nos Capítulos I, II, III e IV desta Resolução Conjunta aplica-se inclusive aos pedidos de autorização já protocolizados no Banco Central do Brasil."
+    },
+    {
+      "id": "art-12-caput",
+      "chapter": {
+        "id": "VII",
+        "title": "DISPOSIÇÕES FINAIS"
+      },
+      "domain": "supervisao",
+      "chapterDomain": "supervisao",
+      "classification": "regulatory-competence",
+      "modality": "permission",
+      "modalScope": null,
+      "conditionText": null,
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-12-caput",
+      "sourceTextSha256": "da0db4a9ba5f788ebc04c5e8dbe7d45d7ce120e7bfc6937ccce470d6a65f3699",
+      "sourceRawBlockSha256": "3e878bfd3aaeac5e9af77f0c3fbef7de0e36ac960859ce2c015f76c2fc2de3e9",
+      "parent": null,
+      "children": [],
+      "ancestorScopeRefs": [],
+      "legacyRuleIds": [
+        "bcb-rc-17-r34"
+      ],
+      "candidateRuleIds": [
+        "RC17-art-12-caput-base"
+      ],
+      "ambiguityRefs": [],
+      "sourceText": "O Banco Central do Brasil poderá baixar as normas e adotar as medidas necessárias à execução do disposto nesta Resolução Conjunta."
+    },
+    {
+      "id": "art-13-caput",
+      "chapter": {
+        "id": "VII",
+        "title": "DISPOSIÇÕES FINAIS"
+      },
+      "domain": "revogacao",
+      "chapterDomain": "revogacao",
+      "classification": "legal-effect",
+      "modality": null,
+      "modalScope": null,
+      "conditionText": null,
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-13-caput",
+      "sourceTextSha256": "9f02fe0bfa54cd46cbed428087312c8728e7d79c2a390aeebbecbac53d84fc65",
+      "sourceRawBlockSha256": "4aa3d03e317d5894527dd15dcef609235e838e8a4314883f03525c8a346e293b",
+      "parent": null,
+      "children": [],
+      "ancestorScopeRefs": [],
+      "legacyRuleIds": [
+        "bcb-rc-17-r35"
+      ],
+      "candidateRuleIds": [],
+      "ambiguityRefs": [],
+      "sourceText": "Fica revogado o art. 8º da Resolução CMN nº 4.935, de 29 de julho de 2021, publicada no Diário Oficial da União de 2 de agosto de 2021."
+    },
+    {
+      "id": "art-14-caput",
+      "chapter": {
+        "id": "VII",
+        "title": "DISPOSIÇÕES FINAIS"
+      },
+      "domain": "vigencia",
+      "chapterDomain": "vigencia",
+      "classification": "legal-effect",
+      "modality": null,
+      "modalScope": null,
+      "conditionText": null,
+      "surfaceConnectiveAfter": null,
+      "sourceLocator": "2025/normativos_52767#art-14-caput",
+      "sourceTextSha256": "463b0a9f689e62256ebd9e2d5b46764f1f4469609716b25880c587e878f59cac",
+      "sourceRawBlockSha256": "988fc54fcd9c5876f150b96ff9ccefbd17771cbd1ea3aac7967eb190bb3571c5",
+      "parent": null,
+      "children": [],
+      "ancestorScopeRefs": [],
+      "legacyRuleIds": [
+        "bcb-rc-17-r36"
+      ],
+      "candidateRuleIds": [],
+      "ambiguityRefs": [],
+      "sourceText": "Esta Resolução Conjunta entra em vigor na data de sua publicação."
+    }
+  ],
+  "contextRelations": [
+    {
+      "from": "art-3-par-1",
+      "relation": "permission-with-condition",
+      "to": [
+        "art-3-par-1-inc-I",
+        "art-3-par-1-inc-II"
+      ],
+      "interpretation": "Desde que; conectivo e literal; composição cumulativa candidata pendente de revisão A-10",
+      "reviewStatus": "pending"
+    },
+    {
+      "from": "art-3-par-1-inc-I",
+      "relation": "depends-on",
+      "to": [
+        "art-2-caput"
+      ],
+      "interpretation": "Observado art. 2",
+      "reviewStatus": "pending"
+    },
+    {
+      "from": "art-3-par-1",
+      "relation": "exception-to",
+      "to": [
+        "art-3-caput"
+      ],
+      "interpretation": "Hipótese de utilização de nome do conglomerado com condições",
+      "reviewStatus": "pending"
+    },
+    {
+      "from": "art-3-par-2",
+      "relation": "exception-to",
+      "to": [
+        "art-3-caput"
+      ],
+      "interpretation": "Hipótese de sistema cooperativo",
+      "reviewStatus": "pending"
+    },
+    {
+      "from": "art-5-par-1",
+      "relation": "exception-to",
+      "to": [
+        "art-5-caput"
+      ],
+      "interpretation": "Instituição integrante de conglomerado",
+      "reviewStatus": "pending"
+    },
+    {
+      "from": "art-5-par-2",
+      "relation": "exception-to",
+      "to": [
+        "art-5-caput"
+      ],
+      "interpretation": "Conglomerado prudencial",
+      "reviewStatus": "pending"
+    },
+    {
+      "from": "art-5-par-3",
+      "relation": "exception-to",
+      "to": [
+        "art-5-caput"
+      ],
+      "interpretation": "Sistema cooperativo",
+      "reviewStatus": "pending"
+    },
+    {
+      "from": "art-7-par-unico",
+      "relation": "extends-scope",
+      "to": [
+        "art-7-caput"
+      ],
+      "interpretation": "Correspondentes e parcerias",
+      "reviewStatus": "pending"
+    },
+    {
+      "from": "art-8-caput",
+      "relation": "composition-review",
+      "to": [
+        "art-8-inc-I",
+        "art-8-inc-II"
+      ],
+      "interpretation": "Conectivo e literal; incidência conjunta ou independente pendente A-11",
+      "reviewStatus": "pending"
+    },
+    {
+      "from": "art-8-par-1",
+      "relation": "transition-for",
+      "to": [
+        "art-8-caput"
+      ],
+      "interpretation": "Contratos e parcerias anteriores à vigência",
+      "reviewStatus": "pending"
+    },
+    {
+      "from": "art-8-par-2-inc-I",
+      "relation": "exception-to",
+      "to": [
+        "art-8-caput"
+      ],
+      "interpretation": "Microcrédito nas hipóteses legais indicadas",
+      "reviewStatus": "pending"
+    },
+    {
+      "from": "art-8-par-2-inc-II",
+      "relation": "exception-to",
+      "to": [
+        "art-8-caput"
+      ],
+      "interpretation": "Serviços acessórios ou operacionais",
+      "reviewStatus": "pending"
+    },
+    {
+      "from": "art-9-par-2",
+      "relation": "elaborates",
+      "to": [
+        "art-9-par-1"
+      ],
+      "interpretation": "Conteúdo e apresentação do plano",
+      "reviewStatus": "pending"
+    },
+    {
+      "from": "art-9-par-3",
+      "relation": "constrains",
+      "to": [
+        "art-9-par-2-inc-I"
+      ],
+      "interpretation": "Duração máxima do plano, não prazo de apresentação",
+      "reviewStatus": "pending"
+    },
+    {
+      "from": "art-9-par-4-inc-I",
+      "relation": "exception-to",
+      "to": [
+        "art-9-par-1"
+      ],
+      "interpretation": "Somente mudança de nome",
+      "reviewStatus": "pending"
+    },
+    {
+      "from": "art-9-par-4-inc-II",
+      "relation": "exception-to",
+      "to": [
+        "art-9-par-1"
+      ],
+      "interpretation": "Adequação de contratos e parcerias",
+      "reviewStatus": "pending"
+    },
+    {
+      "from": "art-9-par-4-inc-II",
+      "relation": "depends-on",
+      "to": [
+        "art-8-par-1"
+      ],
+      "interpretation": "Observar prazo de adequação de contrato",
+      "reviewStatus": "pending"
+    },
+    {
+      "from": "art-9-par-5",
+      "relation": "depends-on",
+      "to": [
+        "art-9-par-4-inc-I"
+      ],
+      "interpretation": "Comunicar condição de aderência ou alteração exclusiva",
+      "reviewStatus": "pending"
+    },
+    {
+      "from": "art-10-caput",
+      "relation": "elaborates",
+      "to": [
+        "art-9-par-4-inc-I"
+      ],
+      "interpretation": "Alteração exclusivamente do nome empresarial",
+      "reviewStatus": "pending"
+    },
+    {
+      "from": "art-10-inc-II",
+      "relation": "condition-of",
+      "to": [
+        "art-10-inc-I"
+      ],
+      "interpretation": "Comunicação após efetivação, não a comunicação inicial de art. 9 §5",
+      "reviewStatus": "pending"
+    },
+    {
+      "from": "art-11-caput",
+      "relation": "extends-scope",
+      "to": [
+        "art-1-caput",
+        "art-2-caput",
+        "art-3-caput",
+        "art-4-caput",
+        "art-5-caput",
+        "art-6-caput",
+        "art-7-caput",
+        "art-8-caput"
+      ],
+      "interpretation": "Capítulos I-IV, incluindo todos os seus dispositivos, para pedidos já protocolizados",
+      "reviewStatus": "pending"
+    },
+    {
+      "from": "art-9-par-2",
+      "relation": "depends-on",
+      "to": [
+        "art-9-par-1"
+      ],
+      "interpretation": "Conteúdo e prazo vinculados à obrigação de elaborar plano; revisar aplicabilidade do §4",
+      "reviewStatus": "pending"
+    },
+    {
+      "from": "art-9-par-2-inc-I",
+      "relation": "depends-on",
+      "to": [
+        "art-9-par-1"
+      ],
+      "interpretation": "Plano exigível no âmbito do §1; revisão de exceções do §4",
+      "reviewStatus": "pending"
+    },
+    {
+      "from": "art-9-par-2-inc-II",
+      "relation": "depends-on",
+      "to": [
+        "art-9-par-1"
+      ],
+      "interpretation": "Apresentação do plano exigível no âmbito do §1; revisão de exceções do §4",
+      "reviewStatus": "pending"
+    }
+  ],
+  "artifactHashes": {
+    "behaviors/rc-17-r12.feature": "507074a0a82f02acbff55914974e8f68bbb45b1da9ad1da1b18b8b64cca48836",
+    "behaviors/rc-17-r25.feature": "f7ad48dc27660af5a46f86980c006c7ee4ec919dd1471dcb4d7e0ba21f19943f",
+    "behaviors/rc-17.feature": "4b005ce991da2bd58543bbe9a39a0d1bd27ee7ea91d2236a0af279214bb8f2f8",
+    "decisions/DEC-RC17-R03.yaml": "70051fcdcc0cd52bfb6ec70e35435b78b5d231d58bbfdcff337246b1477fbd42",
+    "decisions/DEC-RC17-R12.yaml": "38a94193847aa797966a5c53c1372c508a8fd7b377ac9aa4c6377f5f2818a9d3",
+    "decisions/DEC-RC17-R25.yaml": "f96fd7378931b732fe983f2723d76cf9924d2266e3b33834bf74f42150617fa7",
+    "questions/Q-RC17-A01.yaml": "9758250f8cf2eaaacf5328e3902bc25055cda2451c9582273623f6447de8ba4f",
+    "questions/Q-RC17-A02.yaml": "6d05901c247176b0da6109cdd15803522e0fb538939b50b17e1602621537a7ea",
+    "questions/Q-RC17-A03.yaml": "e9e3562567170db7cab1b2b45cfed4e2333cece3cc42258a6be02e6fe1b8217a",
+    "questions/Q-RC17-A04.yaml": "79d6373fd83cde6057a4ddec900140f3f04904bbe1f1432749e44a4753fb8737",
+    "questions/Q-RC17-A05.yaml": "4f378f5de8cf6122f959cbb3c9b414eb500a23bb1ae359333ebb34509e83ed6e",
+    "questions/Q-RC17-A06.yaml": "4e781e0e31ca0523c27dd44994a3225770c04ed6046301724d806e3db682d29a",
+    "questions/Q-RC17-A07.yaml": "b97d73121b52a4d083e7ed3bfef088feed964951e34cd4b710e2d7503ee371f7",
+    "questions/Q-RC17-A08.yaml": "a1e2613a9cfd2ac81b336759c4bc26f4c316670c1f04e667ab25bbe6ef60afeb",
+    "questions/Q-RC17-A09.yaml": "f0972f163473c90d844da6fb7d1097fecbb2498cdc46f3533aaf8bbd16f7529b",
+    "questions/Q-RC17-A10.yaml": "d4ab2501b79e7564844deede881d4aed63c79f2a0c55a95a34b0f6bb2ad3b442",
+    "questions/Q-RC17-A11.yaml": "9452e6b6a492799b88860e6d15eb4955215ceca975d7398e69a52bbce1df03b4",
+    "questions/Q-RC17-A12.yaml": "0fdf7640f110a908d53a50e94878477e67f30bbe3279154c9e86a08eb5d11857",
+    "questions/Q-RC17-A13.yaml": "b9b259acde6f335f8b3b1756e4f41a04116c9e54f4757cdf91b626a5af30d877",
+    "requirements/REQ-RC17-art-10-inc-I-base-CONSTRAINT.yaml": "902df825bd0117d28f7d20caac16aa8353b8063f0e1a77e673af36c329e75a53",
+    "requirements/REQ-RC17-art-10-inc-II-base-CONSTRAINT.yaml": "45c014af4b69001eccbcaa507bdb3b5e3bd9e1782f6882163115d09b89605caf",
+    "requirements/REQ-RC17-art-4-caput-base-QUALITY.yaml": "26daac8db28273488f15e227ca56109179b9ec749cd780ca26945f8235e0311a",
+    "requirements/REQ-RC17-art-6-caput-email-CONSTRAINT.yaml": "d9d91af1cdc6a7bdc062aa3d0b05d70a0ce93d32350f142235395ddc9d68ffea",
+    "requirements/REQ-RC17-art-6-caput-link-CONSTRAINT.yaml": "15f2c53052883e81d1cbd604be559a4b470d110fd5608096fd0e62e0433f2e6a",
+    "requirements/REQ-RC17-art-7-caput-base-QUALITY.yaml": "e87dff6043c3e63eadf354253c835aec95f4908732a6604ec8c6c5c6cfeeb4b8",
+    "requirements/REQ-RC17-art-8-par-1-base-CONSTRAINT.yaml": "110f9d1dd3bb8b197774bf37bda92e0e8759de726340567b0e7a3488c0b0bc9f",
+    "requirements/REQ-RC17-art-9-par-2-inc-II-base-CONSTRAINT.yaml": "d7da4451f4b1abc405aa8baff0004c5add7d6434840fcf317d9efa28287c9840",
+    "requirements/REQ-RC17-art-9-par-3-base-CONSTRAINT.yaml": "58cefe8e6f615b0fa9d80cd420e30d625d8f0c53b4a4b41531d7d41eec916a19",
+    "requirements/REQ-RC17-art-9-par-5-base-CONSTRAINT.yaml": "8daac89bf941729e58cfef29922dbb4eea6b65b84c0db97e1400a9e03338d25a",
+    "requirements/REQ-RC17-R02.yaml": "7a3ca7de2ecfd37eb77afe8c2d0610e60cbf8f8298202551542d743373c7bc63",
+    "requirements/REQ-RC17-R03.yaml": "c543846e4c200261e51ddd066ab916c6dd8e40cd480164b3d7667aed1045659a",
+    "requirements/REQ-RC17-R04.yaml": "bf4777f99504d8b41e0fb8ab2edb787592255ee32f02f8ed5ddfaaf17f83f04d",
+    "requirements/REQ-RC17-R05.yaml": "5cd2869e1b2e19dfef10890b0170bdf6c87f0a72b694463ac5851abb8f41371e",
+    "requirements/REQ-RC17-R06.yaml": "8e830ae93d545c6b476dbe707df5c2d9ad469be615e5a00ea56f56a2acb6b678",
+    "requirements/REQ-RC17-R07.yaml": "dc30862bb969d0648e9ddf243adace46013bcb53d8303526a8a490f2331f0253",
+    "requirements/REQ-RC17-R08.yaml": "6d5dbced874dee58533511804c4eafbb644f62701ab951299606b64606a974a1",
+    "requirements/REQ-RC17-R09.yaml": "1bc683c81707d87a8d8b2d8e1d7d83736eeb5e58462a168b23169aa0e3ceafbf",
+    "requirements/REQ-RC17-R10.yaml": "788a006d2308583a69796733295082dba3ead4c6553ee9b204398f8d5456a9de",
+    "requirements/REQ-RC17-R11.yaml": "a44860011cf1b0bec28a286117ccb096f91cfa15c1679049d58d9e6fb4116636",
+    "requirements/REQ-RC17-R12.yaml": "37c483422cc3ba255e895a718c09b7e4b2af7b440e18c16508a7a77af4319fd5",
+    "requirements/REQ-RC17-R13.yaml": "093753d9ccd84596e7e25b0a5acb70d45a2438f013b3d51c1be57c2e7a83d8f4",
+    "requirements/REQ-RC17-R14.yaml": "b3eb293b2eb902ceacfbd0eeb338badeea1f0cbfcf3da4839f952e08e8228e2b",
+    "requirements/REQ-RC17-R15.yaml": "2dfbc051b2f83d80d18c7885654352b7cc01ebb55b72912e91248fa042b8d2ae",
+    "requirements/REQ-RC17-R16.yaml": "03ca3fbb41078d9dd05aee98b87eda63c6b399af31457ebdb00437012acf8c0a",
+    "requirements/REQ-RC17-R17.yaml": "3e7d00491e76747e42c49148912ea56301550ee7705875fb0a0ca8cc6b57a541",
+    "requirements/REQ-RC17-R18.yaml": "4f0cd4969d92bbc2c171213c4cb7d960e01f2da00d43af95a866d7aad0f8ab9f",
+    "requirements/REQ-RC17-R19.yaml": "ba9d3390b2bf1be7b5b0976148a601b74d1bad9ae166f9364c1f507814b50d17",
+    "requirements/REQ-RC17-R20.yaml": "bfd3c1a972bd113a531ec3ecf0e9dbf00ae6c8597a943c01ba5c9e3bd184a926",
+    "requirements/REQ-RC17-R21.yaml": "bca2b923c0c8486a8cf738836973589e9e8239973201a41a3d5a8ee429fadedb",
+    "requirements/REQ-RC17-R22.yaml": "36f985568eb3edbc755aabfc37cdd366f4f1a069a226d4a2006c0d068d4ca52c",
+    "requirements/REQ-RC17-R23.yaml": "0afb95eabc25f1b80912736c222cc62963123d6d7264c99aa7dd28c5edb9a61e",
+    "requirements/REQ-RC17-R24.yaml": "1449a4232cc3a29a31ae892edb43fc75f58259e8513fe0234b8ced51d000a2dc",
+    "requirements/REQ-RC17-R25.yaml": "662df194d08f06067079c4d670b9bd3895bc861b34b8932d7b445963eb89054a",
+    "requirements/REQ-RC17-R26.yaml": "bb06545a4231d4ccfed1a278ca21734fcfb4340e71ba37edc3d8e487a6247450",
+    "requirements/REQ-RC17-R27.yaml": "f427ace40fcb931e18733916777a9e6623a97c98d932541c0c139d6a92a32cb0",
+    "requirements/REQ-RC17-R28.yaml": "608593acee0310241f12f612e4c2046317cb7d379a6e6ac28df5ac0b8dce8446",
+    "requirements/REQ-RC17-R29.yaml": "a8a280510e5a7181e17ffedca93b62e1074da7b3f048115c3b0699633017be77",
+    "requirements/REQ-RC17-R30.yaml": "673f81233286f548567e18c8dbdbfcb772b097e50ff87d040629a5de7a02c165",
+    "requirements/REQ-RC17-R31.yaml": "5e497547f9f6ceb0676ef66d93a68644b7d1361b6751265411ed1b2152b26be7",
+    "requirements/REQ-RC17-R32.yaml": "041eb3a49bd7e7f7b21bdfb747c9d2b29c141c0f2fc6a20a162721a9575f4422",
+    "requirements/REQ-RC17-R33.yaml": "316df2773c80dbdafb1044cc0162d5264b41da4ff19822d787383abe4d5493f6",
+    "requirements/REQ-RC17-R35.yaml": "485e5659a43eab707412bdf0b7177e6199f89cdc6079f757707f33e5bdc2f27e",
+    "requirements/REQ-RC17-R36.yaml": "6e6aaa743217181a73e8dcea2362214e57460300be7b9dc488590f6b1e2d9b34",
+    "rules/BR-RC17-art-10-caput-base.yaml": "2a3dd924b2336c07d825ca6bce12681c6127181de4b5b1254180cf487c0676e4",
+    "rules/BR-RC17-art-10-inc-I-base.yaml": "b98a515d91a7c49361d017c6f33f2187c5bd8770df1220c192bdf8e3349cc705",
+    "rules/BR-RC17-art-10-inc-II-base.yaml": "78274e3283442aa9d76c05ff4bacd77561fbf054f4118832ffb7d77895ef955d",
+    "rules/BR-RC17-art-10-par-unico-base.yaml": "05f2803bb56a7c99b00e70fcca58ebf725acded23b5746ebba632c6434355949",
+    "rules/BR-RC17-art-12-caput-base.yaml": "22a213d3dcb00bb4cf987561864f005cb5bc8c34ff01228c2a46047fa7a368b5",
+    "rules/BR-RC17-art-2-caput-base.yaml": "fe92d5fd9dd3d3c3b723c2b909561303bbf528588339ab2f4ab913e388813374",
+    "rules/BR-RC17-art-3-caput-base.yaml": "a1f88ad500e196067524c24b123ad9f9494ddec438d7ef601ef204a42663d7be",
+    "rules/BR-RC17-art-3-par-1-base.yaml": "a2d24989c66841533dbf1632f209af73c3bae6aaf57161d187fa209dadb73ce6",
+    "rules/BR-RC17-art-3-par-2-base.yaml": "2a39044ab4061f561c7889016ae4fb9a01b7d5b6995b8aa078b0608e76fa2b68",
+    "rules/BR-RC17-art-4-caput-base.yaml": "00552fc21d8c742a84991ae55e58a3cd7c4857f7b90b1cb5669f290d4852e66c",
+    "rules/BR-RC17-art-5-caput-base.yaml": "fa50587d09f459ee94d69d667cc2b765b450e25c58f075d404be64a84a777626",
+    "rules/BR-RC17-art-5-par-1-base.yaml": "5f030c471409c383eed1be749c064132b195112291eba8e3271ab7b13d66a152",
+    "rules/BR-RC17-art-5-par-2-base.yaml": "a22ccbdf9758badbe28b096e2697dcee5bf2c104db83472a76648a09c4513551",
+    "rules/BR-RC17-art-5-par-3-base.yaml": "b55b8410429795263f70312e5c56727aa0e38e5eec7066a30f5dde38174b31bc",
+    "rules/BR-RC17-art-6-caput-base.yaml": "ff7707663696446a88cf0c0bbc3d08d0237b6869a145e457f84e462e5bb0d3a2",
+    "rules/BR-RC17-art-6-caput-email.yaml": "7c38f7bf893b0e9d29e91b797f1d21bcc98d6dc187bc611f5afd9fa49b15b5c4",
+    "rules/BR-RC17-art-6-caput-link.yaml": "6bc2b75386a249ef24a0713088b5e0bd66f2b005c9d8fb3a149918030d31a2b2",
+    "rules/BR-RC17-art-7-caput-base.yaml": "44adfa0c96e235b49fd034d1e5583386e5f8526ca6acb469ced894daeef50c83",
+    "rules/BR-RC17-art-7-inc-I-base.yaml": "cbac191aed3fa270a8083dfc230ed413277c72ff47ddd60c0b7c2cff51df64aa",
+    "rules/BR-RC17-art-7-inc-II-base.yaml": "6093e04de6109ff93076c944a28d0079e0b8913b307ce00aecf00d55b9d68b96",
+    "rules/BR-RC17-art-7-inc-III-base.yaml": "0954cbec7f07c99c3000bda5e1743f1b2c239d2822d334a6c5d902bfe712b6b7",
+    "rules/BR-RC17-art-8-caput-base.yaml": "d5b4b4e8f878f3d81179efec5fd7633d750f81c851703d285a1edae6994a9fe4",
+    "rules/BR-RC17-art-8-par-1-base.yaml": "c21185ca12517a10dcf5606a8cb562bb99049f9c211a0ded0ac787ef43ed8719",
+    "rules/BR-RC17-art-9-caput-base.yaml": "9a98ff974e42a92bd753b1e4c08ee443c50606fee88f95b22d20cd84d10395f7",
+    "rules/BR-RC17-art-9-par-1-base.yaml": "d35839b7280686ed9b1801f658f8f8a2367560ca2a0ecf45fe7e325eeb62a8c0",
+    "rules/BR-RC17-art-9-par-2-base.yaml": "8cab72df4bf0457b61cffb0807984af5cd5d3a742ff417f359ac1d480dcb14e8",
+    "rules/BR-RC17-art-9-par-2-inc-I-base.yaml": "5354cf0dc48ec63c5e366438b5a22cb753f85717246c2ee8f9e55f1ba1c86dd7",
+    "rules/BR-RC17-art-9-par-2-inc-I-duration.yaml": "50846ad17a689a9552fd7566faec8763bf21bc7e1dba39d9816b6154222e4537",
+    "rules/BR-RC17-art-9-par-2-inc-I-procedures.yaml": "69c5f423cd8abeecee89c9c87c0f18a2933c360d2b8b6d05bcda415fc8f9730e",
+    "rules/BR-RC17-art-9-par-2-inc-I-steps.yaml": "82fe02a46f00b3cb9ab32c0b74428c7e148bd8ff146c292b0eee0e283953932d",
+    "rules/BR-RC17-art-9-par-2-inc-II-base.yaml": "ab760bd7c553634590620e4774477d8b99ec65efbc4cd66b71c5bd4581ebb231",
+    "rules/BR-RC17-art-9-par-2-inc-II-prepare.yaml": "e98307ec574687a5f253cd04fdcc38e27850b6b6ae6feb6f8ada3fcc178eacee",
+    "rules/BR-RC17-art-9-par-2-inc-II-submit.yaml": "ddc9d3671a07e9186a6ffd333b3336d984514ffb12915ff67c31d34cda8edf24",
+    "rules/BR-RC17-art-9-par-3-base.yaml": "988031799e0c3fbc4209ed073c78a324c4322c10b9aa4b92f657bc0246202347",
+    "rules/BR-RC17-art-9-par-5-base.yaml": "599ee78f4aef7af966f00842c47be039d1925ee198ee7b8c9127e50ace6b14d1",
+    "rules/BR-RC17-R01.yaml": "9fe4320a6375d9d8a3cedb8a4e3982f5db17b6ddba19ea3e11b49d1fd4c5e068",
+    "rules/BR-RC17-R02.yaml": "56b1949764a84ba95b7a7e8b55cc57215331d1a00e618c00aa5601eaaae44e52",
+    "rules/BR-RC17-R03.yaml": "42f7a8e4f6ba1f9b19379e36775405907bda3128f0717432b5e53392a09184f5",
+    "rules/BR-RC17-R04.yaml": "e9bd681c76d81a41060dcf8055e9a73eccbe685e4037bf3286704dda0063b1c1",
+    "rules/BR-RC17-R05.yaml": "0a74b5a2c707f5b495e9ff7b53a11c6d0570b5f591066a744ee85807b9e67c44",
+    "rules/BR-RC17-R06.yaml": "c7a41ba10ac9ea60f593fd52fffb015cbc2b0b515928a87ae3e387ee405d623a",
+    "rules/BR-RC17-R07.yaml": "2a1d50ab3a64e0f77cf1d330931d4ab594fb0b61472f0a0d41d83675664bf375",
+    "rules/BR-RC17-R08.yaml": "0586b77b72558da275b640880f8d4489b39d540c9fde93b0462d4b5a0af04dec",
+    "rules/BR-RC17-R09.yaml": "28f85d54fc1b0082827f6eddab07c33fece7de55fabf07a12719756ed96cc95c",
+    "rules/BR-RC17-R10.yaml": "fedf16c9f3f3c72890374aadd0ea386155550cfd68705631d6e14442c6443b15",
+    "rules/BR-RC17-R11.yaml": "0469558152b64b6b1fac9ee77974812b15341b2ff7b85a853b5775624245ffa1",
+    "rules/BR-RC17-R12.yaml": "611c17e65fa61d54b19bd0d8afb471052a68a1a0bb037792c8199653223fd8cb",
+    "rules/BR-RC17-R13.yaml": "903c2e35a88c8a5f912d46f4c847d234e773173b13011f0b2ddf6048c11723ec",
+    "rules/BR-RC17-R14.yaml": "efa34a89dcfa6c0bd23448636736cd050351e40058058f3a26df98b77a353f32",
+    "rules/BR-RC17-R15.yaml": "bd2e866e430a3dbfce73bf8863da549dfbee313f802f8984ad30c0a6b4374de7",
+    "rules/BR-RC17-R16.yaml": "203062d0d84f709f21eab28e79dbbc4ce6c66013e4a00eb0e0c4368b2e81fc77",
+    "rules/BR-RC17-R17.yaml": "e291cd53d9fcfe1e4e097b8ba1d17798d7399ad1c270c733e77c151a2c284407",
+    "rules/BR-RC17-R18.yaml": "439d57787c7c5c0db5e8854c71e9880295813d892572507255d2d6c85d9a80bc",
+    "rules/BR-RC17-R19.yaml": "d2415c97e0d25390484d66803be95d9f51a35499e9be222dba0d2597ad7c5e54",
+    "rules/BR-RC17-R20.yaml": "0508516fa4bcb31123ebc0f15d0b94aea8ffbe7ba577f760ff07d4554b0b8f35",
+    "rules/BR-RC17-R21.yaml": "08c239b11344d2a5f7fd1a4375c990c0843dbc0ae1c8e7dfe55c3d77f158d35d",
+    "rules/BR-RC17-R22.yaml": "4e9c1166e6ac8c3c0ad9744fdc2e17705fc458d43aa8c8bafc1b45e3381d0486",
+    "rules/BR-RC17-R23.yaml": "b42ddafc15ab1874a38df487253a952967513695e0ff0d95d87cf1bddda416f0",
+    "rules/BR-RC17-R24.yaml": "d1db75dca9c14739f39a31c3fabc2167ee8d624a6f09dfbcad6c428687141087",
+    "rules/BR-RC17-R25.yaml": "b43c174e563e95d3b1aeb981f01f83d24a218bcda32ff4517b4af8c5f5c4b9ba",
+    "rules/BR-RC17-R26.yaml": "02707ce37e9c6e4e766bcd12356a4054102a082fec4a7dbe0a1b7c722dfe87b5",
+    "rules/BR-RC17-R27.yaml": "c88cfccff64ed6973a8fa897a8e4923536303dabd77c21f59ea4896397c7e962",
+    "rules/BR-RC17-R28.yaml": "7de755af41b1862ceadfe33e95065a76d70db61834c887074ee21e68373b8f5b",
+    "rules/BR-RC17-R29.yaml": "98477863dcb2f45ef9d463d1519cf3c0e6b253a2dd562f2b04d8c733cb7e366d",
+    "rules/BR-RC17-R30.yaml": "0e32805242c0e9b112dfdc2b051aab4491f92fff098829429d8acbb1a05b3335",
+    "rules/BR-RC17-R31.yaml": "7e1753b944165dd233ecdbee606520cd048f24768ab8b792dd4e53b8c6d43afd",
+    "rules/BR-RC17-R32.yaml": "4028b15b739059fe39226e4904c065a0e20b3a4b471cf7f62fabb296c9e1a673",
+    "rules/BR-RC17-R33.yaml": "8aca7335ac7a5cbfa760d0eab643d5382317c8f9d98d054e0227a174a25e1cbf",
+    "rules/BR-RC17-R34.yaml": "24cf6ffc6d533dbb9cd964fe6041f48ac5d9e448fb7ca0e7983aa054090110ea",
+    "rules/BR-RC17-R35.yaml": "221375839e95325549ab258d05c06b6e4bee8c59253efcd7344cbeddf313fb6a",
+    "rules/BR-RC17-R36.yaml": "cb0c1ee36d14a1e449b6d1cef87558bdd476996c42cab393582d221a164b16a7",
+    "vocabulary/FACT-RC17-F-ALTERA-INSTRUMENTO.yaml": "4b19f7a471d61b5282980fd0e95429b9de831d9a9dc5b20ca99277825ecf0682",
+    "vocabulary/FACT-RC17-F-ALTERACAO-SOCIAL-EXCLUSIVA.yaml": "9a81b82c688f5f0920dd933b9627576e902e3c58ffc19cb3268c4cbc3ff31f23",
+    "vocabulary/FACT-RC17-F-ALTERACAO-UNICA.yaml": "ff2528fddc7476ec9a62c203cb3d3d20ca68c17243962d38dc1c9e4af225ee1e",
+    "vocabulary/FACT-RC17-F-APRESENTA-PLANO.yaml": "91c36170afa04606a9f0721a316a4bae7aba67a1d143b30676ad8e4cba496542",
+    "vocabulary/FACT-RC17-F-APRESENTA-TERMO.yaml": "ad774c4090b002d5971bba0e7b8505ae09056d0f77bc6a28083140165b2b440c",
+    "vocabulary/FACT-RC17-F-APRESENTACAO-CONGLOMERADO.yaml": "153b486c786cd573699fbbaa7849de39eede1bc40fb7c3b21f3c69566982cc54",
+    "vocabulary/FACT-RC17-F-ATIVIDADE-AUTORIZADA.yaml": "9d9e7e35d7aa8c36ce96505886e0d8f8bdec3595c43aae6b290f1be5747f5786",
+    "vocabulary/FACT-RC17-F-AUTORIZADA-OBJETO.yaml": "91ce0548d4d0bddf3c6a5159ccd18c8c2d48d5c2b236829f575652b93736150b",
+    "vocabulary/FACT-RC17-F-AVALIA-ADERENCIA.yaml": "645f2c72c2a0fba5d1670e06e71b0828bfb87d26486be719cf0e189df57ba798",
+    "vocabulary/FACT-RC17-F-BAIXA-OU-ADOTA-ATO.yaml": "fdd8109e21936b74de9d288ad08ddd7766a86b23ce722e91017ab6c529f0ccf3",
+    "vocabulary/FACT-RC17-F-CLAREZA-TIPO.yaml": "3c03839102d72a732918018a96497aefa9fed153cbe657c2624b4cc4522b1e82",
+    "vocabulary/FACT-RC17-F-COMUNICA-CONDICAO.yaml": "c58ba06b21804067b73f28381dca644d3ca26b693507bf26fbd8dff5340c2f86",
+    "vocabulary/FACT-RC17-F-COMUNICA-NOME.yaml": "de193cd63785340929cb28e220fd27d1842a52cbf1ae500e01c0ce5a9617d8af",
+    "vocabulary/FACT-RC17-F-CONCEDIDA.yaml": "1e3ed910ce80e626fe9522b546a589dba9176717bf18c162edf5676c3cc0d757",
+    "vocabulary/FACT-RC17-F-CONDICAO-ADERENTE.yaml": "86ce561fb2cbb3d99d8bde193aa39f05ab0fb65076dbd0af6020a04cbb4dc674",
+    "vocabulary/FACT-RC17-F-CONDICAO-SO-NOME.yaml": "0af01b2bc56f8bca622da298cec98bac48cb6a7f15e13e7025cf3246584758b2",
+    "vocabulary/FACT-RC17-F-DESACORDO.yaml": "d1698b2c48710a2f5d2d489326727f264c5ab84ec2da11156b385229f4bd8c33",
+    "vocabulary/FACT-RC17-F-DIVULGA-ATIVIDADE.yaml": "b5136ad4405f45ff8f40ce752cab54fee5b4b4ef5e188a8378f83fabddfa5b4a",
+    "vocabulary/FACT-RC17-F-DIVULGA-FILIACAO.yaml": "2c3afc868dd942a4f59e680cfa47b85c4409bbf30e3e1fa88b60cad9581940ff",
+    "vocabulary/FACT-RC17-F-DIVULGA-INFO.yaml": "8fa2100ef975309a2a9f282d3256a4c9d6aba158d3a2e533e9fab1b1b78e6e08",
+    "vocabulary/FACT-RC17-F-DIVULGA-SERVICO.yaml": "eea19a3bb73a83e2df20f5435bdb97b136c6d8fd26ad5a6adbfe6721b49252a5",
+    "vocabulary/FACT-RC17-F-DOMINIO-PROPRIO.yaml": "a4e523616de936f06910743783abbaa02998d851e37792a46af60d34139a4916",
+    "vocabulary/FACT-RC17-F-EFETIVA-NOME.yaml": "f7b22dc15f281dcf1a03ce6b4e7cd794fbc889e595794cff334b6661706d722e",
+    "vocabulary/FACT-RC17-F-ELABORA-PLANO.yaml": "f5a6c0e407eae6fdcdcd3e230a6a67888ef6d22a2be912f248275c377e9a124c",
+    "vocabulary/FACT-RC17-F-EMAIL-COMUNICACAO.yaml": "8452c79d1f9f15332247d6b71e00961edce7ab67c83eed24362b965a855afe6a",
+    "vocabulary/FACT-RC17-F-EMAIL-DOMINIO.yaml": "5b153baba23def27ccb51927317086ed4f20a490b85e29512d2e3685cccb4d0f",
+    "vocabulary/FACT-RC17-F-EMAIL-PUBLICO.yaml": "cebbe07870ae28783217c2efedf364355eea2001ce89f5168157485bf53537cd",
+    "vocabulary/FACT-RC17-F-ETAPA-BASE.yaml": "bf7fdf304e38e0f856c52fb94d63b5e78f58346814c194ec6766cd1e331028a6",
+    "vocabulary/FACT-RC17-F-FILIACAO-INST.yaml": "7df65e14ee9e292a6aa0cdbcf861fdf6431eb5aafbf94c308febdfd94d6daaed",
+    "vocabulary/FACT-RC17-F-INFO-APLICAVEL.yaml": "b14f2f6708b54bef44e128f0346ab0105ecda824a8258a3dfa8805cbb824be97",
+    "vocabulary/FACT-RC17-F-INSTRUMENTO-INST.yaml": "8b87863d5d367c3df8a411771052279d32e75c5e47907826facbfa848360a28d",
+    "vocabulary/FACT-RC17-F-ITEM-COMUNICACAO.yaml": "3394bfc2ef865953c4efe8a4b61c4cf39b61d450b5a1d61ef50fc3818ae7155a",
+    "vocabulary/FACT-RC17-F-ITEM-DOMINIO.yaml": "1b8ff6faad9921b6ce4be73fc5fd2e2d68abe8ba0b4afa9b5464f1f8140ec7b6",
+    "vocabulary/FACT-RC17-F-ITEM-PUBLICO.yaml": "37b861e450c123fa08ac4bd81559521983167e2d6581b903694cdaaafb532d84",
+    "vocabulary/FACT-RC17-F-LINK-COMUNICACAO.yaml": "4c089aab1bc9e8251641731eda6433f2b3f48208ec809ef257b89d6390ec9b83",
+    "vocabulary/FACT-RC17-F-LINK-DOMINIO.yaml": "d877b0b63d1e383130017d78d7cdc115d7be71b63dbf63cbb19f80c8d7c05ab6",
+    "vocabulary/FACT-RC17-F-LINK-PUBLICO.yaml": "44c4da2f3ef93e93a36b51e9d124c4a640e20aa0822c421648387907ef9abac4",
+    "vocabulary/FACT-RC17-F-MEDIDAS-ADEQUACAO-VINCULO.yaml": "0c912010a2137c4baca96c58a98fd6c5acf2a10f3bb2a8ea55a3ec446d3e1f64",
+    "vocabulary/FACT-RC17-F-MEMBRO-CONGLOMERADO.yaml": "53155f33b78d66a456a08ae76e289c464f392df45f142997e2d7d53cbb8ae577",
+    "vocabulary/FACT-RC17-F-MEMBRO-SISTEMA.yaml": "a3a6785cb5ad9ad137bce477bcba788ff388da92c9892cea641b2453d48546c3",
+    "vocabulary/FACT-RC17-F-NOME-CONGLOMERADO.yaml": "6543d70ce6291037d645aab0559e5be0f34ea98a2be535fa870862e160d83bb4",
+    "vocabulary/FACT-RC17-F-NOME-TERMO.yaml": "b3c2a811571893eb0307ee25868a7a1351b42c7d99c7c0a33b187fb0380d0416",
+    "vocabulary/FACT-RC17-F-NOMENCLATURA-TERMO.yaml": "c6ecf497a8473324fce98b787e95907dc56a25ec63d1fe036d7c9ff450a9917f",
+    "vocabulary/FACT-RC17-F-PLANO-ETAPA.yaml": "eae221118922ed6588a0e956be59f02ee64362e2de1047cdd4b19a6cc9e96c05",
+    "vocabulary/FACT-RC17-F-PLANO-PRAZO.yaml": "b0ff2f5982a11b176c769b5a1250c55586dac26a092cd2adb754ca8580c9745e",
+    "vocabulary/FACT-RC17-F-PLANO-PROCEDIMENTO.yaml": "28fe4dd7cfc44a51703588a47ad866dab6e6d069fb4382087479873e2a91ca0f",
+    "vocabulary/FACT-RC17-F-PRAZO-ATE-ANO.yaml": "3e0ae9d63ac0155ec7c77bd1eed5bfe5503ed06391f40bf978fc0e5cec7658b7",
+    "vocabulary/FACT-RC17-F-PRAZO-BASE.yaml": "29028b6d0698b788f5b9cf47b024d2c95285b0f2a0479ad0198ec7643afaf349",
+    "vocabulary/FACT-RC17-F-PROCEDIMENTO-BASE.yaml": "ef72256fed0c6d101972b39be5b2f9c4ce0863faa0d24dd2d8d1ca7492e65420",
+    "vocabulary/FACT-RC17-F-REFERENCIA-CLARA.yaml": "05ff81e4143f09193c5cf624ab31a60ba9a86e2d1f98a080f65823e61e002e90",
+    "vocabulary/FACT-RC17-F-SERVICO-AUTORIZADO.yaml": "a802cdaa4d54ee7b72bc09bf6fe530dd3858031d788455411ef47587b727cd44",
+    "vocabulary/FACT-RC17-F-SUGERE-OBJETO.yaml": "f5e8cce482d0c3ed05cbacf04f0116d368785bcb58fc85a33bf56be8aaa03341",
+    "vocabulary/FACT-RC17-F-TERMO-ATIVIDADE-TIPO-NOME.yaml": "0ff40e256c9f43379fa6744dbc54a231cfed8cac0e05a33bd06a92d72ae19bbc",
+    "vocabulary/FACT-RC17-F-TERMO-OU-NOME-INST.yaml": "553d31b4d0d0163c0d09042e2f1767d4ad8ada94c2e5563912258b946bd24b73",
+    "vocabulary/FACT-RC17-F-TERMO-SISTEMA.yaml": "49621caee5abe1d29164b952c936905b9b0c5550d422bd3d77884068bc65dcf6",
+    "vocabulary/FACT-RC17-F-TIPO-AUTORIZADO.yaml": "4f01e65182fba1eec1cd25554c3163e05601b6c452520c61c8d1a5b4b44d2504",
+    "vocabulary/FACT-RC17-F-VINCULO-ANTERIOR.yaml": "bd3a1f18f7129e2ed21386f9377e70ad3a243a34284cd334a138c822b117ce1c",
+    "vocabulary/FACT-RC17-F-VINCULO-INST.yaml": "328d368f87a882359cdf8515c9a32612220311489600b85ca52b1e76ddad242d",
+    "vocabulary/TERM-RC17-APRESENTACAO.yaml": "a77e1bb453222e930e85db291441494806b4a8fac0a1d34a76a90ddee7b9edf0",
+    "vocabulary/TERM-RC17-C-ALTERACAO.yaml": "7d1ba19a678273585df7624b328b055200993f712a06a831fd2bcb6cee5f6254",
+    "vocabulary/TERM-RC17-C-ATIVIDADE.yaml": "b03bbecc9a4afce30213c42ba504381b0ec492cbf84162f7797fc88cb247c260",
+    "vocabulary/TERM-RC17-C-ATO-EXECUCAO.yaml": "4bc921f3dff74d3792d935f337176c37aa5f048522b505651235202d3a56c726",
+    "vocabulary/TERM-RC17-C-AUTORIZACAO.yaml": "26aefb7c0cb505df6ec74d597c4c9930a398d8d462576b18db12b96f55139d98",
+    "vocabulary/TERM-RC17-C-BCB.yaml": "16ff4ba8bb0639c8535194d29c30eb94096d01c5c20b4d79927eb02c316a0159",
+    "vocabulary/TERM-RC17-C-COMPLEXIDADE.yaml": "ab72955fbdfc7790e3950f8eb0cd8b54fc9b86dec425dfd7eaaaf7326d0efd62",
+    "vocabulary/TERM-RC17-C-CONDICAO.yaml": "1593b6c98887f3bbe4cf8caf78d7f95a5cfcf565177f07ed7e80576fbdfaa6bc",
+    "vocabulary/TERM-RC17-C-CONGLOMERADO.yaml": "856dc692494ce39aa1db77dac5ef1e28310abbe6739b26c44c3b401dc0856b9a",
+    "vocabulary/TERM-RC17-C-DOMINIO.yaml": "485ca1d023445563d2f99bd0c786354a70dd927223e033c5ed161e3240de088a",
+    "vocabulary/TERM-RC17-C-EMAIL.yaml": "1b23e932ba1cf3584062e25c9d204d0aa9095bdff542692cc523ab4acf86e317",
+    "vocabulary/TERM-RC17-C-ETAPA.yaml": "d772d4dcb74392794b222c1179365a6428ca36ff38bb793e44f773b1777dd6e3",
+    "vocabulary/TERM-RC17-C-FILIACAO.yaml": "d84214f369d5f9a0dcbd48380fb8af1cd8d372026ce10979e238602bbde403d9",
+    "vocabulary/TERM-RC17-C-INFO-DIVULGACAO.yaml": "8a41f55ba355a83f71dd49e731c6aee1d816f62757bb42ea1e64af949f8b62e6",
+    "vocabulary/TERM-RC17-C-INST.yaml": "b77a368b6ceedfc7e2a1899ea2905833977838c63abf169e42c6402ae330572e",
+    "vocabulary/TERM-RC17-C-INSTRUMENTO.yaml": "f50b9ec94b50ba0c5da491afc82b6d03bd8ab9ddad3f763b30377ebdd9e24107",
+    "vocabulary/TERM-RC17-C-ITEM-ELETRONICO.yaml": "cc709b8751fdb0ff4a2350ee8a0203ad85e52f0299700d8a13f4045d93013209",
+    "vocabulary/TERM-RC17-C-LINK.yaml": "a5b5bcc3316c9b64b3d552f76e9779a1b7ce2f20bf943bb47571ac4c85db69c9",
+    "vocabulary/TERM-RC17-C-OBJETO.yaml": "a45aa4686452d4dbb09feb551026892903e75159f89c970945eddb7a47ad2938",
+    "vocabulary/TERM-RC17-C-PLANO.yaml": "3153ba94d0c8137b4a9c552415d10a55f8b2d2e9f3be09a77715c79fb14081bc",
+    "vocabulary/TERM-RC17-C-PRAZO.yaml": "85807d419eb2cba0bfd81391174560bb029705ceba1ff59a5fb6f846ef009953",
+    "vocabulary/TERM-RC17-C-PROCEDIMENTO.yaml": "7eaf2f87fa050bfed605741a6b50565dd97517f0d58c8ab91dba081c0b987936",
+    "vocabulary/TERM-RC17-C-SERVICO.yaml": "3a9f861617bbd3630360322200a81011a55b2e11f1485fdeddc9e6d39c4d668d",
+    "vocabulary/TERM-RC17-C-SISTEMA.yaml": "e68944364deb77c06ca95ec8db62bae92ec5ca510ca2db460ff0d0a81857420d",
+    "vocabulary/TERM-RC17-C-TERMO.yaml": "bcf00a6b894eaf454121e4da290d1851298e90a95f3ac95d39c256c18cc46bfd",
+    "vocabulary/TERM-RC17-C-TIPO.yaml": "b9532ed0ecc87efec552dc636f18ba5e6c1d5e1df4ef2bd5964261a78c0e00fa",
+    "vocabulary/TERM-RC17-C-VINCULO.yaml": "b6f69d22a3ed1e611e1b2a92077b435763e873028fd8f908d80b2cfacf1a6583",
+    "vocabulary/TERM-RC17-NOMENCLATURA.yaml": "2782a76f30a730605f6937d4a0c196f21a478609682b0047ef589829691aa985",
+    "vocabulary/TERM-RC17-TERMO.yaml": "62f1a321058e0aab14d432aee063b8636066601613b9111725a76b8de132e952"
+  },
+  "candidates": [
+    {
+      "id": "BR-RC17-art-2-caput-base",
+      "candidateId": "RC17-art-2-caput-base",
+      "sourceFragment": "art-2-caput",
+      "contextRefs": [],
+      "legacyRuleIds": [
+        "bcb-rc-17-r02"
+      ],
+      "granularity": "leaf-candidate",
+      "scopeKind": "normative-candidate",
+      "condition": {
+        "text": null,
+        "refs": [],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [
+        "RC17-A-01"
+      ],
+      "temporal": [],
+      "formalizationStatus": "partial",
+      "domain": "nomenclatura",
+      "chapter": {
+        "id": "II",
+        "title": "DA NOMENCLATURA"
+      }
+    },
+    {
+      "id": "BR-RC17-art-3-caput-base",
+      "candidateId": "RC17-art-3-caput-base",
+      "sourceFragment": "art-3-caput",
+      "contextRefs": [],
+      "legacyRuleIds": [
+        "bcb-rc-17-r03"
+      ],
+      "granularity": "compound-candidate",
+      "scopeKind": "normative-candidate",
+      "condition": {
+        "text": "literalmente ou por semelhança morfológica/fonética",
+        "refs": [],
+        "exceptionRefs": [
+          "art-3-par-1",
+          "art-3-par-2"
+        ]
+      },
+      "ambiguityRefs": [
+        "RC17-A-02"
+      ],
+      "temporal": [],
+      "formalizationStatus": "partial",
+      "domain": "nomenclatura",
+      "chapter": {
+        "id": "II",
+        "title": "DA NOMENCLATURA"
+      }
+    },
+    {
+      "id": "BR-RC17-art-3-par-1-base",
+      "candidateId": "RC17-art-3-par-1-base",
+      "sourceFragment": "art-3-par-1",
+      "contextRefs": [
+        "art-3-caput"
+      ],
+      "legacyRuleIds": [],
+      "granularity": "group-scope",
+      "scopeKind": "governing-context",
+      "condition": {
+        "text": "desde que satisfeitas as condições dos incisos",
+        "refs": [
+          "art-3-par-1-inc-I",
+          "art-3-par-1-inc-II"
+        ],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [
+        "RC17-A-10"
+      ],
+      "temporal": [],
+      "formalizationStatus": "partial",
+      "domain": "nomenclatura",
+      "chapter": {
+        "id": "II",
+        "title": "DA NOMENCLATURA"
+      }
+    },
+    {
+      "id": "BR-RC17-art-3-par-2-base",
+      "candidateId": "RC17-art-3-par-2-base",
+      "sourceFragment": "art-3-par-2",
+      "contextRefs": [
+        "art-3-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r06"
+      ],
+      "granularity": "leaf-candidate",
+      "scopeKind": "normative-candidate",
+      "condition": {
+        "text": null,
+        "refs": [],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [],
+      "temporal": [],
+      "formalizationStatus": "structured-draft",
+      "domain": "nomenclatura",
+      "chapter": {
+        "id": "II",
+        "title": "DA NOMENCLATURA"
+      }
+    },
+    {
+      "id": "BR-RC17-art-4-caput-base",
+      "candidateId": "RC17-art-4-caput-base",
+      "sourceFragment": "art-4-caput",
+      "contextRefs": [],
+      "legacyRuleIds": [
+        "bcb-rc-17-r07"
+      ],
+      "granularity": "leaf-candidate",
+      "scopeKind": "normative-candidate",
+      "condition": {
+        "text": null,
+        "refs": [],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [
+        "RC17-A-01",
+        "RC17-A-04"
+      ],
+      "temporal": [],
+      "formalizationStatus": "partial",
+      "domain": "apresentacao",
+      "chapter": {
+        "id": "III",
+        "title": "DA APRESENTAÇÃO AO PÚBLICO"
+      }
+    },
+    {
+      "id": "BR-RC17-art-5-caput-base",
+      "candidateId": "RC17-art-5-caput-base",
+      "sourceFragment": "art-5-caput",
+      "contextRefs": [],
+      "legacyRuleIds": [
+        "bcb-rc-17-r08"
+      ],
+      "granularity": "compound-candidate",
+      "scopeKind": "normative-candidate",
+      "condition": {
+        "text": null,
+        "refs": [],
+        "exceptionRefs": [
+          "art-5-par-1",
+          "art-5-par-2",
+          "art-5-par-3"
+        ]
+      },
+      "ambiguityRefs": [
+        "RC17-A-04",
+        "RC17-A-12"
+      ],
+      "temporal": [],
+      "formalizationStatus": "partial",
+      "domain": "apresentacao",
+      "chapter": {
+        "id": "III",
+        "title": "DA APRESENTAÇÃO AO PÚBLICO"
+      }
+    },
+    {
+      "id": "BR-RC17-art-5-par-1-base",
+      "candidateId": "RC17-art-5-par-1-base",
+      "sourceFragment": "art-5-par-1",
+      "contextRefs": [
+        "art-5-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r09"
+      ],
+      "granularity": "leaf-candidate",
+      "scopeKind": "normative-candidate",
+      "condition": {
+        "text": null,
+        "refs": [],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [
+        "RC17-A-04",
+        "RC17-A-12"
+      ],
+      "temporal": [],
+      "formalizationStatus": "partial",
+      "domain": "apresentacao",
+      "chapter": {
+        "id": "III",
+        "title": "DA APRESENTAÇÃO AO PÚBLICO"
+      }
+    },
+    {
+      "id": "BR-RC17-art-5-par-2-base",
+      "candidateId": "RC17-art-5-par-2-base",
+      "sourceFragment": "art-5-par-2",
+      "contextRefs": [
+        "art-5-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r10"
+      ],
+      "granularity": "leaf-candidate",
+      "scopeKind": "normative-candidate",
+      "condition": {
+        "text": null,
+        "refs": [],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [
+        "RC17-A-04",
+        "RC17-A-12"
+      ],
+      "temporal": [],
+      "formalizationStatus": "partial",
+      "domain": "apresentacao",
+      "chapter": {
+        "id": "III",
+        "title": "DA APRESENTAÇÃO AO PÚBLICO"
+      }
+    },
+    {
+      "id": "BR-RC17-art-5-par-3-base",
+      "candidateId": "RC17-art-5-par-3-base",
+      "sourceFragment": "art-5-par-3",
+      "contextRefs": [
+        "art-5-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r11"
+      ],
+      "granularity": "leaf-candidate",
+      "scopeKind": "normative-candidate",
+      "condition": {
+        "text": null,
+        "refs": [],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [
+        "RC17-A-04",
+        "RC17-A-12"
+      ],
+      "temporal": [],
+      "formalizationStatus": "partial",
+      "domain": "apresentacao",
+      "chapter": {
+        "id": "III",
+        "title": "DA APRESENTAÇÃO AO PÚBLICO"
+      }
+    },
+    {
+      "id": "BR-RC17-art-6-caput-base",
+      "candidateId": "RC17-art-6-caput-base",
+      "sourceFragment": "art-6-caput",
+      "contextRefs": [],
+      "legacyRuleIds": [
+        "bcb-rc-17-r12"
+      ],
+      "granularity": "compound-candidate",
+      "scopeKind": "normative-candidate",
+      "condition": {
+        "text": "apresentação e comunicação eletrônica",
+        "refs": [],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [
+        "RC17-A-03",
+        "RC17-A-04"
+      ],
+      "temporal": [],
+      "formalizationStatus": "partial",
+      "domain": "dominio",
+      "chapter": {
+        "id": "III",
+        "title": "DA APRESENTAÇÃO AO PÚBLICO"
+      }
+    },
+    {
+      "id": "BR-RC17-art-6-caput-email",
+      "candidateId": "RC17-art-6-caput-email",
+      "sourceFragment": "art-6-caput",
+      "contextRefs": [],
+      "legacyRuleIds": [
+        "bcb-rc-17-r12"
+      ],
+      "granularity": "leaf-candidate",
+      "scopeKind": "decomposition-candidate",
+      "condition": {
+        "text": "comunicações eletrônicas e apresentação pública",
+        "refs": [],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [
+        "RC17-A-03",
+        "RC17-A-04"
+      ],
+      "temporal": [],
+      "formalizationStatus": "partial",
+      "domain": "dominio",
+      "chapter": {
+        "id": "III",
+        "title": "DA APRESENTAÇÃO AO PÚBLICO"
+      }
+    },
+    {
+      "id": "BR-RC17-art-6-caput-link",
+      "candidateId": "RC17-art-6-caput-link",
+      "sourceFragment": "art-6-caput",
+      "contextRefs": [],
+      "legacyRuleIds": [
+        "bcb-rc-17-r12"
+      ],
+      "granularity": "leaf-candidate",
+      "scopeKind": "decomposition-candidate",
+      "condition": {
+        "text": "comunicações eletrônicas e apresentação pública",
+        "refs": [],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [
+        "RC17-A-03",
+        "RC17-A-04"
+      ],
+      "temporal": [],
+      "formalizationStatus": "partial",
+      "domain": "dominio",
+      "chapter": {
+        "id": "III",
+        "title": "DA APRESENTAÇÃO AO PÚBLICO"
+      }
+    },
+    {
+      "id": "BR-RC17-art-7-caput-base",
+      "candidateId": "RC17-art-7-caput-base",
+      "sourceFragment": "art-7-caput",
+      "contextRefs": [],
+      "legacyRuleIds": [],
+      "granularity": "group-scope",
+      "scopeKind": "governing-context",
+      "condition": {
+        "text": null,
+        "refs": [],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [],
+      "temporal": [],
+      "formalizationStatus": "partial",
+      "domain": "apresentacao",
+      "chapter": {
+        "id": "III",
+        "title": "DA APRESENTAÇÃO AO PÚBLICO"
+      }
+    },
+    {
+      "id": "BR-RC17-art-7-inc-I-base",
+      "candidateId": "RC17-art-7-inc-I-base",
+      "sourceFragment": "art-7-inc-I",
+      "contextRefs": [
+        "art-7-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r13"
+      ],
+      "granularity": "leaf-candidate",
+      "scopeKind": "normative-candidate",
+      "condition": {
+        "text": null,
+        "refs": [],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [
+        "RC17-A-01",
+        "RC17-A-04"
+      ],
+      "temporal": [],
+      "formalizationStatus": "partial",
+      "domain": "apresentacao",
+      "chapter": {
+        "id": "III",
+        "title": "DA APRESENTAÇÃO AO PÚBLICO"
+      }
+    },
+    {
+      "id": "BR-RC17-art-7-inc-II-base",
+      "candidateId": "RC17-art-7-inc-II-base",
+      "sourceFragment": "art-7-inc-II",
+      "contextRefs": [
+        "art-7-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r14"
+      ],
+      "granularity": "leaf-candidate",
+      "scopeKind": "normative-candidate",
+      "condition": {
+        "text": null,
+        "refs": [],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [
+        "RC17-A-01",
+        "RC17-A-04"
+      ],
+      "temporal": [],
+      "formalizationStatus": "partial",
+      "domain": "apresentacao",
+      "chapter": {
+        "id": "III",
+        "title": "DA APRESENTAÇÃO AO PÚBLICO"
+      }
+    },
+    {
+      "id": "BR-RC17-art-7-inc-III-base",
+      "candidateId": "RC17-art-7-inc-III-base",
+      "sourceFragment": "art-7-inc-III",
+      "contextRefs": [
+        "art-7-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r15"
+      ],
+      "granularity": "leaf-candidate",
+      "scopeKind": "normative-candidate",
+      "condition": {
+        "text": "quando aplicável",
+        "refs": [],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [
+        "RC17-A-01",
+        "RC17-A-04"
+      ],
+      "temporal": [],
+      "formalizationStatus": "partial",
+      "domain": "apresentacao",
+      "chapter": {
+        "id": "III",
+        "title": "DA APRESENTAÇÃO AO PÚBLICO"
+      }
+    },
+    {
+      "id": "BR-RC17-art-8-caput-base",
+      "candidateId": "RC17-art-8-caput-base",
+      "sourceFragment": "art-8-caput",
+      "contextRefs": [],
+      "legacyRuleIds": [],
+      "granularity": "group-scope",
+      "scopeKind": "governing-context",
+      "condition": {
+        "text": "atividades ligadas à oferta financeira e de pagamento",
+        "refs": [
+          "art-8-inc-I",
+          "art-8-inc-II"
+        ],
+        "exceptionRefs": [
+          "art-8-par-2-inc-I",
+          "art-8-par-2-inc-II"
+        ]
+      },
+      "ambiguityRefs": [
+        "RC17-A-11"
+      ],
+      "temporal": [],
+      "formalizationStatus": "review-required",
+      "domain": "contratacao",
+      "chapter": {
+        "id": "IV",
+        "title": "DOS CONTRATOS E PARCERIAS"
+      }
+    },
+    {
+      "id": "BR-RC17-art-8-par-1-base",
+      "candidateId": "RC17-art-8-par-1-base",
+      "sourceFragment": "art-8-par-1",
+      "contextRefs": [
+        "art-8-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r19"
+      ],
+      "granularity": "leaf-candidate",
+      "scopeKind": "normative-candidate",
+      "condition": {
+        "text": "um ano da entrada em vigor",
+        "refs": [],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [],
+      "temporal": [
+        {
+          "relation": "deadline",
+          "amount": "P1Y",
+          "event": "Entrada em vigor da RC 17; adoção de medidas para adequar vínculos anteriores.",
+          "date": null,
+          "evidenceFragment": "art-8-par-1",
+          "note": "Um ano contado da vigência; incidência e contagem ainda sujeitas a revisão."
+        },
+        {
+          "relation": "effective",
+          "amount": null,
+          "event": "Publicação no DOU; entrada em vigor da RC 17.",
+          "date": "2025-12-01",
+          "evidenceFragment": "art-14-caput",
+          "note": "Data documentada de publicação e vigência (catálogo de origem); não é data de vencimento."
+        }
+      ],
+      "formalizationStatus": "partial",
+      "domain": "contratacao",
+      "chapter": {
+        "id": "IV",
+        "title": "DOS CONTRATOS E PARCERIAS"
+      }
+    },
+    {
+      "id": "BR-RC17-art-9-caput-base",
+      "candidateId": "RC17-art-9-caput-base",
+      "sourceFragment": "art-9-caput",
+      "contextRefs": [],
+      "legacyRuleIds": [
+        "bcb-rc-17-r22"
+      ],
+      "granularity": "compound-candidate",
+      "scopeKind": "normative-candidate",
+      "condition": {
+        "text": null,
+        "refs": [],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [],
+      "temporal": [],
+      "formalizationStatus": "partial",
+      "domain": "adequacao",
+      "chapter": {
+        "id": "V",
+        "title": "DO PLANO DE ADEQUAÇÃO"
+      }
+    },
+    {
+      "id": "BR-RC17-art-9-par-1-base",
+      "candidateId": "RC17-art-9-par-1-base",
+      "sourceFragment": "art-9-par-1",
+      "contextRefs": [
+        "art-9-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r23"
+      ],
+      "granularity": "leaf-candidate",
+      "scopeKind": "normative-candidate",
+      "condition": {
+        "text": "em desacordo com a resolução",
+        "refs": [],
+        "exceptionRefs": [
+          "art-9-par-4-inc-I",
+          "art-9-par-4-inc-II"
+        ]
+      },
+      "ambiguityRefs": [],
+      "temporal": [],
+      "formalizationStatus": "partial",
+      "domain": "adequacao",
+      "chapter": {
+        "id": "V",
+        "title": "DO PLANO DE ADEQUAÇÃO"
+      }
+    },
+    {
+      "id": "BR-RC17-art-9-par-2-base",
+      "candidateId": "RC17-art-9-par-2-base",
+      "sourceFragment": "art-9-par-2",
+      "contextRefs": [
+        "art-9-caput"
+      ],
+      "legacyRuleIds": [],
+      "granularity": "group-scope",
+      "scopeKind": "governing-context",
+      "condition": {
+        "text": null,
+        "refs": [],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [],
+      "temporal": [
+        {
+          "relation": "maximum",
+          "amount": "P1Y",
+          "event": "Prazo previsto no plano referido no art. 9 §2 I.",
+          "date": null,
+          "evidenceFragment": "art-9-par-3",
+          "note": "Limite de duração de um ano; o dispositivo não fixa termo inicial específico para a contagem."
+        },
+        {
+          "relation": "deadline",
+          "amount": "P120D",
+          "event": "Entrada em vigor da RC 17; elaboração e apresentação do plano ao BCB.",
+          "date": null,
+          "evidenceFragment": "art-9-par-2-inc-II",
+          "note": "Prazo de 120 dias; distinguir elaboração de apresentação e verificar aplicabilidade e forma de contagem."
+        },
+        {
+          "relation": "effective",
+          "amount": null,
+          "event": "Publicação no DOU; entrada em vigor da RC 17.",
+          "date": "2025-12-01",
+          "evidenceFragment": "art-14-caput",
+          "note": "Data documentada de publicação e vigência (catálogo de origem); não é data de vencimento."
+        }
+      ],
+      "formalizationStatus": "partial",
+      "domain": "adequacao",
+      "chapter": {
+        "id": "V",
+        "title": "DO PLANO DE ADEQUAÇÃO"
+      }
+    },
+    {
+      "id": "BR-RC17-art-9-par-2-inc-I-base",
+      "candidateId": "RC17-art-9-par-2-inc-I-base",
+      "sourceFragment": "art-9-par-2-inc-I",
+      "contextRefs": [
+        "art-9-caput",
+        "art-9-par-2"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r24"
+      ],
+      "granularity": "compound-candidate",
+      "scopeKind": "normative-candidate",
+      "condition": {
+        "text": "baseado na complexidade da adequação",
+        "refs": [],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [
+        "RC17-A-07"
+      ],
+      "temporal": [
+        {
+          "relation": "maximum",
+          "amount": "P1Y",
+          "event": "Prazo previsto no plano referido no art. 9 §2 I.",
+          "date": null,
+          "evidenceFragment": "art-9-par-3",
+          "note": "Limite de duração de um ano; o dispositivo não fixa termo inicial específico para a contagem."
+        }
+      ],
+      "formalizationStatus": "partial",
+      "domain": "adequacao",
+      "chapter": {
+        "id": "V",
+        "title": "DO PLANO DE ADEQUAÇÃO"
+      }
+    },
+    {
+      "id": "BR-RC17-art-9-par-2-inc-I-steps",
+      "candidateId": "RC17-art-9-par-2-inc-I-steps",
+      "sourceFragment": "art-9-par-2-inc-I",
+      "contextRefs": [
+        "art-9-caput",
+        "art-9-par-2"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r24"
+      ],
+      "granularity": "leaf-candidate",
+      "scopeKind": "decomposition-candidate",
+      "condition": {
+        "text": "com base na complexidade da adequação",
+        "refs": [],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [
+        "RC17-A-07"
+      ],
+      "temporal": [],
+      "formalizationStatus": "partial",
+      "domain": "adequacao",
+      "chapter": {
+        "id": "V",
+        "title": "DO PLANO DE ADEQUAÇÃO"
+      }
+    },
+    {
+      "id": "BR-RC17-art-9-par-2-inc-I-procedures",
+      "candidateId": "RC17-art-9-par-2-inc-I-procedures",
+      "sourceFragment": "art-9-par-2-inc-I",
+      "contextRefs": [
+        "art-9-caput",
+        "art-9-par-2"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r24"
+      ],
+      "granularity": "leaf-candidate",
+      "scopeKind": "decomposition-candidate",
+      "condition": {
+        "text": "com base na complexidade da adequação",
+        "refs": [],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [
+        "RC17-A-07"
+      ],
+      "temporal": [],
+      "formalizationStatus": "partial",
+      "domain": "adequacao",
+      "chapter": {
+        "id": "V",
+        "title": "DO PLANO DE ADEQUAÇÃO"
+      }
+    },
+    {
+      "id": "BR-RC17-art-9-par-2-inc-I-duration",
+      "candidateId": "RC17-art-9-par-2-inc-I-duration",
+      "sourceFragment": "art-9-par-2-inc-I",
+      "contextRefs": [
+        "art-9-caput",
+        "art-9-par-2"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r24"
+      ],
+      "granularity": "leaf-candidate",
+      "scopeKind": "decomposition-candidate",
+      "condition": {
+        "text": "com base na complexidade da adequação; art. 9 §3",
+        "refs": [],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [
+        "RC17-A-07"
+      ],
+      "temporal": [
+        {
+          "relation": "maximum",
+          "amount": "P1Y",
+          "event": "Prazo previsto no plano referido no art. 9 §2 I.",
+          "date": null,
+          "evidenceFragment": "art-9-par-3",
+          "note": "Limite de duração de um ano; o dispositivo não fixa termo inicial específico para a contagem."
+        }
+      ],
+      "formalizationStatus": "partial",
+      "domain": "adequacao",
+      "chapter": {
+        "id": "V",
+        "title": "DO PLANO DE ADEQUAÇÃO"
+      }
+    },
+    {
+      "id": "BR-RC17-art-9-par-2-inc-II-base",
+      "candidateId": "RC17-art-9-par-2-inc-II-base",
+      "sourceFragment": "art-9-par-2-inc-II",
+      "contextRefs": [
+        "art-9-caput",
+        "art-9-par-2"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r25"
+      ],
+      "granularity": "compound-candidate",
+      "scopeKind": "normative-candidate",
+      "condition": {
+        "text": "120 dias da entrada em vigor",
+        "refs": [],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [
+        "RC17-A-13"
+      ],
+      "temporal": [
+        {
+          "relation": "deadline",
+          "amount": "P120D",
+          "event": "Entrada em vigor da RC 17; elaboração e apresentação do plano ao BCB.",
+          "date": null,
+          "evidenceFragment": "art-9-par-2-inc-II",
+          "note": "Prazo de 120 dias; distinguir elaboração de apresentação e verificar aplicabilidade e forma de contagem."
+        },
+        {
+          "relation": "effective",
+          "amount": null,
+          "event": "Publicação no DOU; entrada em vigor da RC 17.",
+          "date": "2025-12-01",
+          "evidenceFragment": "art-14-caput",
+          "note": "Data documentada de publicação e vigência (catálogo de origem); não é data de vencimento."
+        }
+      ],
+      "formalizationStatus": "partial",
+      "domain": "reporte",
+      "chapter": {
+        "id": "V",
+        "title": "DO PLANO DE ADEQUAÇÃO"
+      }
+    },
+    {
+      "id": "BR-RC17-art-9-par-2-inc-II-prepare",
+      "candidateId": "RC17-art-9-par-2-inc-II-prepare",
+      "sourceFragment": "art-9-par-2-inc-II",
+      "contextRefs": [
+        "art-9-caput",
+        "art-9-par-2"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r25"
+      ],
+      "granularity": "leaf-candidate",
+      "scopeKind": "decomposition-candidate",
+      "condition": {
+        "text": "120 dias da entrada em vigor",
+        "refs": [],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [
+        "RC17-A-13"
+      ],
+      "temporal": [
+        {
+          "relation": "deadline",
+          "amount": "P120D",
+          "event": "Entrada em vigor da RC 17; elaboração e apresentação do plano ao BCB.",
+          "date": null,
+          "evidenceFragment": "art-9-par-2-inc-II",
+          "note": "Prazo de 120 dias; distinguir elaboração de apresentação e verificar aplicabilidade e forma de contagem."
+        },
+        {
+          "relation": "effective",
+          "amount": null,
+          "event": "Publicação no DOU; entrada em vigor da RC 17.",
+          "date": "2025-12-01",
+          "evidenceFragment": "art-14-caput",
+          "note": "Data documentada de publicação e vigência (catálogo de origem); não é data de vencimento."
+        }
+      ],
+      "formalizationStatus": "partial",
+      "domain": "reporte",
+      "chapter": {
+        "id": "V",
+        "title": "DO PLANO DE ADEQUAÇÃO"
+      }
+    },
+    {
+      "id": "BR-RC17-art-9-par-2-inc-II-submit",
+      "candidateId": "RC17-art-9-par-2-inc-II-submit",
+      "sourceFragment": "art-9-par-2-inc-II",
+      "contextRefs": [
+        "art-9-caput",
+        "art-9-par-2"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r25"
+      ],
+      "granularity": "leaf-candidate",
+      "scopeKind": "decomposition-candidate",
+      "condition": {
+        "text": "120 dias da entrada em vigor",
+        "refs": [],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [
+        "RC17-A-13"
+      ],
+      "temporal": [
+        {
+          "relation": "deadline",
+          "amount": "P120D",
+          "event": "Entrada em vigor da RC 17; elaboração e apresentação do plano ao BCB.",
+          "date": null,
+          "evidenceFragment": "art-9-par-2-inc-II",
+          "note": "Prazo de 120 dias; distinguir elaboração de apresentação e verificar aplicabilidade e forma de contagem."
+        },
+        {
+          "relation": "effective",
+          "amount": null,
+          "event": "Publicação no DOU; entrada em vigor da RC 17.",
+          "date": "2025-12-01",
+          "evidenceFragment": "art-14-caput",
+          "note": "Data documentada de publicação e vigência (catálogo de origem); não é data de vencimento."
+        }
+      ],
+      "formalizationStatus": "partial",
+      "domain": "reporte",
+      "chapter": {
+        "id": "V",
+        "title": "DO PLANO DE ADEQUAÇÃO"
+      }
+    },
+    {
+      "id": "BR-RC17-art-9-par-3-base",
+      "candidateId": "RC17-art-9-par-3-base",
+      "sourceFragment": "art-9-par-3",
+      "contextRefs": [
+        "art-9-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r26"
+      ],
+      "granularity": "leaf-candidate",
+      "scopeKind": "normative-candidate",
+      "condition": {
+        "text": "prazo do inciso I §2",
+        "refs": [],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [
+        "RC17-A-13"
+      ],
+      "temporal": [
+        {
+          "relation": "maximum",
+          "amount": "P1Y",
+          "event": "Prazo previsto no plano referido no art. 9 §2 I.",
+          "date": null,
+          "evidenceFragment": "art-9-par-3",
+          "note": "Limite de duração de um ano; o dispositivo não fixa termo inicial específico para a contagem."
+        }
+      ],
+      "formalizationStatus": "partial",
+      "domain": "adequacao",
+      "chapter": {
+        "id": "V",
+        "title": "DO PLANO DE ADEQUAÇÃO"
+      }
+    },
+    {
+      "id": "BR-RC17-art-9-par-5-base",
+      "candidateId": "RC17-art-9-par-5-base",
+      "sourceFragment": "art-9-par-5",
+      "contextRefs": [
+        "art-9-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r29"
+      ],
+      "granularity": "leaf-candidate",
+      "scopeKind": "normative-candidate",
+      "condition": {
+        "text": "90 dias da entrada em vigor; forma específica",
+        "refs": [],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [
+        "RC17-A-08",
+        "RC17-A-13"
+      ],
+      "temporal": [
+        {
+          "relation": "deadline",
+          "amount": "P90D",
+          "event": "Entrada em vigor da RC 17; comunicação da condição de aderência ou alteração exclusiva do nome.",
+          "date": null,
+          "evidenceFragment": "art-9-par-5",
+          "note": "Prazo de 90 dias a partir da vigência, forma da regulamentação específica; não se confunde com comunicação após efetivação."
+        },
+        {
+          "relation": "effective",
+          "amount": null,
+          "event": "Publicação no DOU; entrada em vigor da RC 17.",
+          "date": "2025-12-01",
+          "evidenceFragment": "art-14-caput",
+          "note": "Data documentada de publicação e vigência (catálogo de origem); não é data de vencimento."
+        }
+      ],
+      "formalizationStatus": "partial",
+      "domain": "reporte",
+      "chapter": {
+        "id": "V",
+        "title": "DO PLANO DE ADEQUAÇÃO"
+      }
+    },
+    {
+      "id": "BR-RC17-art-10-caput-base",
+      "candidateId": "RC17-art-10-caput-base",
+      "sourceFragment": "art-10-caput",
+      "contextRefs": [],
+      "legacyRuleIds": [],
+      "granularity": "group-scope",
+      "scopeKind": "governing-context",
+      "condition": {
+        "text": "única alteração necessária",
+        "refs": [],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [],
+      "temporal": [
+        {
+          "relation": "deadline",
+          "amount": "P1Y",
+          "event": "Entrada em vigor da RC 17; efetivação da alteração exclusiva de nome empresarial.",
+          "date": null,
+          "evidenceFragment": "art-10-inc-I",
+          "note": "Um ano contado da vigência; não calcula data final."
+        },
+        {
+          "relation": "effective",
+          "amount": null,
+          "event": "Publicação no DOU; entrada em vigor da RC 17.",
+          "date": "2025-12-01",
+          "evidenceFragment": "art-14-caput",
+          "note": "Data documentada de publicação e vigência (catálogo de origem); não é data de vencimento."
+        },
+        {
+          "relation": "deadline",
+          "amount": "P90D",
+          "event": "Efetivação da alteração do nome empresarial; comunicação ao BCB.",
+          "date": null,
+          "evidenceFragment": "art-10-inc-II",
+          "note": "Prazo de 90 dias a partir da efetivação; data do evento não consta no ato, distinta da vigência."
+        }
+      ],
+      "formalizationStatus": "partial",
+      "domain": "adequacao",
+      "chapter": {
+        "id": "V",
+        "title": "DO PLANO DE ADEQUAÇÃO"
+      }
+    },
+    {
+      "id": "BR-RC17-art-10-inc-I-base",
+      "candidateId": "RC17-art-10-inc-I-base",
+      "sourceFragment": "art-10-inc-I",
+      "contextRefs": [
+        "art-10-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r30"
+      ],
+      "granularity": "leaf-candidate",
+      "scopeKind": "normative-candidate",
+      "condition": {
+        "text": "um ano da entrada em vigor",
+        "refs": [
+          "art-10-inc-II"
+        ],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [
+        "RC17-A-13"
+      ],
+      "temporal": [
+        {
+          "relation": "deadline",
+          "amount": "P1Y",
+          "event": "Entrada em vigor da RC 17; efetivação da alteração exclusiva de nome empresarial.",
+          "date": null,
+          "evidenceFragment": "art-10-inc-I",
+          "note": "Um ano contado da vigência; não calcula data final."
+        },
+        {
+          "relation": "effective",
+          "amount": null,
+          "event": "Publicação no DOU; entrada em vigor da RC 17.",
+          "date": "2025-12-01",
+          "evidenceFragment": "art-14-caput",
+          "note": "Data documentada de publicação e vigência (catálogo de origem); não é data de vencimento."
+        }
+      ],
+      "formalizationStatus": "partial",
+      "domain": "adequacao",
+      "chapter": {
+        "id": "V",
+        "title": "DO PLANO DE ADEQUAÇÃO"
+      }
+    },
+    {
+      "id": "BR-RC17-art-10-inc-II-base",
+      "candidateId": "RC17-art-10-inc-II-base",
+      "sourceFragment": "art-10-inc-II",
+      "contextRefs": [
+        "art-10-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r31"
+      ],
+      "granularity": "leaf-candidate",
+      "scopeKind": "normative-candidate",
+      "condition": {
+        "text": "90 dias após efetivação",
+        "refs": [],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [
+        "RC17-A-08",
+        "RC17-A-13"
+      ],
+      "temporal": [
+        {
+          "relation": "deadline",
+          "amount": "P90D",
+          "event": "Efetivação da alteração do nome empresarial; comunicação ao BCB.",
+          "date": null,
+          "evidenceFragment": "art-10-inc-II",
+          "note": "Prazo de 90 dias a partir da efetivação; data do evento não consta no ato, distinta da vigência."
+        }
+      ],
+      "formalizationStatus": "partial",
+      "domain": "reporte",
+      "chapter": {
+        "id": "V",
+        "title": "DO PLANO DE ADEQUAÇÃO"
+      }
+    },
+    {
+      "id": "BR-RC17-art-10-par-unico-base",
+      "candidateId": "RC17-art-10-par-unico-base",
+      "sourceFragment": "art-10-par-unico",
+      "contextRefs": [
+        "art-10-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r32"
+      ],
+      "granularity": "leaf-candidate",
+      "scopeKind": "normative-candidate",
+      "condition": {
+        "text": "exclusivamente mudança de nome para adequação",
+        "refs": [],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [],
+      "temporal": [],
+      "formalizationStatus": "structured-draft",
+      "domain": "adequacao",
+      "chapter": {
+        "id": "V",
+        "title": "DO PLANO DE ADEQUAÇÃO"
+      }
+    },
+    {
+      "id": "BR-RC17-art-12-caput-base",
+      "candidateId": "RC17-art-12-caput-base",
+      "sourceFragment": "art-12-caput",
+      "contextRefs": [],
+      "legacyRuleIds": [
+        "bcb-rc-17-r34"
+      ],
+      "granularity": "leaf-candidate",
+      "scopeKind": "normative-candidate",
+      "condition": {
+        "text": null,
+        "refs": [],
+        "exceptionRefs": []
+      },
+      "ambiguityRefs": [],
+      "temporal": [],
+      "formalizationStatus": "partial",
+      "domain": "supervisao",
+      "chapter": {
+        "id": "VII",
+        "title": "DISPOSIÇÕES FINAIS"
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-RC17-R02",
+      "category": "functional",
+      "rationale": "Relacionar nome empresarial e autorização e registrar avaliação de clareza é comportamento observável do produto; clareza normativa não foi convertida em métrica de qualidade.",
+      "domains": [
+        "nomenclatura"
+      ],
+      "sourceFragments": [
+        "art-2-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r02"
+      ],
+      "candidateIds": [
+        "RC17-art-2-caput-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-01"
+      ],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-2-caput-base",
+          "text": null,
+          "refs": [],
+          "exceptionRefs": []
+        }
+      ],
+      "contextRelations": [
+        {
+          "from": "art-3-par-1-inc-I",
+          "relation": "depends-on",
+          "to": [
+            "art-2-caput"
+          ],
+          "interpretation": "Observado art. 2",
+          "reviewStatus": "pending"
+        },
+        {
+          "from": "art-11-caput",
+          "relation": "extends-scope",
+          "to": [
+            "art-1-caput",
+            "art-2-caput",
+            "art-3-caput",
+            "art-4-caput",
+            "art-5-caput",
+            "art-6-caput",
+            "art-7-caput",
+            "art-8-caput"
+          ],
+          "interpretation": "Capítulos I-IV, incluindo todos os seus dispositivos, para pedidos já protocolizados",
+          "reviewStatus": "pending"
+        }
+      ],
+      "mapping": "direct-candidate"
+    },
+    {
+      "id": "REQ-RC17-R03",
+      "category": "functional",
+      "rationale": "Registrar avaliação e encaminhar indícios ou insuficiência à revisão é função de triagem; não autorizar publicação é limite desse resultado, não requisito de qualidade separado.",
+      "domains": [
+        "nomenclatura"
+      ],
+      "sourceFragments": [
+        "art-3-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r03"
+      ],
+      "candidateIds": [
+        "RC17-art-3-caput-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-02"
+      ],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-3-caput-base",
+          "text": "literalmente ou por semelhança morfológica/fonética",
+          "refs": [],
+          "exceptionRefs": [
+            "art-3-par-1",
+            "art-3-par-2"
+          ]
+        }
+      ],
+      "contextRelations": [
+        {
+          "from": "art-3-par-1",
+          "relation": "exception-to",
+          "to": [
+            "art-3-caput"
+          ],
+          "interpretation": "Hipótese de utilização de nome do conglomerado com condições",
+          "reviewStatus": "pending"
+        },
+        {
+          "from": "art-3-par-2",
+          "relation": "exception-to",
+          "to": [
+            "art-3-caput"
+          ],
+          "interpretation": "Hipótese de sistema cooperativo",
+          "reviewStatus": "pending"
+        },
+        {
+          "from": "art-11-caput",
+          "relation": "extends-scope",
+          "to": [
+            "art-1-caput",
+            "art-2-caput",
+            "art-3-caput",
+            "art-4-caput",
+            "art-5-caput",
+            "art-6-caput",
+            "art-7-caput",
+            "art-8-caput"
+          ],
+          "interpretation": "Capítulos I-IV, incluindo todos os seus dispositivos, para pedidos já protocolizados",
+          "reviewStatus": "pending"
+        }
+      ],
+      "mapping": "direct-candidate"
+    },
+    {
+      "id": "REQ-RC17-R04",
+      "category": "functional",
+      "rationale": "Cadastrar evidência de filiação e avaliação do tipo institucional apresentado ao cliente é função de revisão de nomenclatura contextualizada.",
+      "domains": [
+        "nomenclatura",
+        "apresentacao"
+      ],
+      "sourceFragments": [
+        "art-3-par-1-inc-I"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r04"
+      ],
+      "candidateIds": [],
+      "ambiguityRefs": [
+        "RC17-A-01",
+        "RC17-A-10"
+      ],
+      "conditions": [],
+      "contextRelations": [
+        {
+          "from": "art-3-par-1",
+          "relation": "permission-with-condition",
+          "to": [
+            "art-3-par-1-inc-I",
+            "art-3-par-1-inc-II"
+          ],
+          "interpretation": "Desde que; conectivo e literal; composição cumulativa candidata pendente de revisão A-10",
+          "reviewStatus": "pending"
+        },
+        {
+          "from": "art-3-par-1-inc-I",
+          "relation": "depends-on",
+          "to": [
+            "art-2-caput"
+          ],
+          "interpretation": "Observado art. 2",
+          "reviewStatus": "pending"
+        }
+      ],
+      "mapping": "context-only-legacy"
+    },
+    {
+      "id": "REQ-RC17-R05",
+      "category": "functional",
+      "rationale": "Cruzar termos, composição do conglomerado e evidências de autorização descreve função de análise; não altera o caráter proibitivo da regra de origem.",
+      "domains": [
+        "nomenclatura"
+      ],
+      "sourceFragments": [
+        "art-3-par-1-inc-II"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r05"
+      ],
+      "candidateIds": [],
+      "ambiguityRefs": [
+        "RC17-A-10"
+      ],
+      "conditions": [],
+      "contextRelations": [
+        {
+          "from": "art-3-par-1",
+          "relation": "permission-with-condition",
+          "to": [
+            "art-3-par-1-inc-I",
+            "art-3-par-1-inc-II"
+          ],
+          "interpretation": "Desde que; conectivo e literal; composição cumulativa candidata pendente de revisão A-10",
+          "reviewStatus": "pending"
+        }
+      ],
+      "mapping": "context-only-legacy"
+    },
+    {
+      "id": "REQ-RC17-R06",
+      "category": "functional",
+      "rationale": "Registrar termo identificador e comprovação de filiação ao sistema cooperativo é funcionalidade de documentação da hipótese de permissão, não obrigação de usar o termo.",
+      "domains": [
+        "nomenclatura"
+      ],
+      "sourceFragments": [
+        "art-3-par-2"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r06"
+      ],
+      "candidateIds": [
+        "RC17-art-3-par-2-base"
+      ],
+      "ambiguityRefs": [],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-3-par-2-base",
+          "text": null,
+          "refs": [],
+          "exceptionRefs": []
+        }
+      ],
+      "contextRelations": [
+        {
+          "from": "art-3-par-2",
+          "relation": "exception-to",
+          "to": [
+            "art-3-caput"
+          ],
+          "interpretation": "Hipótese de sistema cooperativo",
+          "reviewStatus": "pending"
+        }
+      ],
+      "mapping": "direct-candidate"
+    },
+    {
+      "id": "REQ-RC17-R07",
+      "category": "functional",
+      "rationale": "Inventariar peças públicas, vincular identificação ao tipo autorizado e registrar revisão humana são operações do produto; não definem limiar técnico de clareza.",
+      "domains": [
+        "apresentacao"
+      ],
+      "sourceFragments": [
+        "art-4-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r07"
+      ],
+      "candidateIds": [
+        "RC17-art-4-caput-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-01",
+        "RC17-A-04"
+      ],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-4-caput-base",
+          "text": null,
+          "refs": [],
+          "exceptionRefs": []
+        }
+      ],
+      "contextRelations": [
+        {
+          "from": "art-11-caput",
+          "relation": "extends-scope",
+          "to": [
+            "art-1-caput",
+            "art-2-caput",
+            "art-3-caput",
+            "art-4-caput",
+            "art-5-caput",
+            "art-6-caput",
+            "art-7-caput",
+            "art-8-caput"
+          ],
+          "interpretation": "Capítulos I-IV, incluindo todos os seus dispositivos, para pedidos já protocolizados",
+          "reviewStatus": "pending"
+        }
+      ],
+      "mapping": "direct-candidate"
+    },
+    {
+      "id": "REQ-RC17-R08",
+      "category": "functional",
+      "rationale": "Preservar material de apresentação e encaminhar termos sugestivos para análise com exceções é fluxo de triagem, não proibição técnica automática de publicação.",
+      "domains": [
+        "apresentacao"
+      ],
+      "sourceFragments": [
+        "art-5-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r08"
+      ],
+      "candidateIds": [
+        "RC17-art-5-caput-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-04",
+        "RC17-A-12"
+      ],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-5-caput-base",
+          "text": null,
+          "refs": [],
+          "exceptionRefs": [
+            "art-5-par-1",
+            "art-5-par-2",
+            "art-5-par-3"
+          ]
+        }
+      ],
+      "contextRelations": [
+        {
+          "from": "art-5-par-1",
+          "relation": "exception-to",
+          "to": [
+            "art-5-caput"
+          ],
+          "interpretation": "Instituição integrante de conglomerado",
+          "reviewStatus": "pending"
+        },
+        {
+          "from": "art-5-par-2",
+          "relation": "exception-to",
+          "to": [
+            "art-5-caput"
+          ],
+          "interpretation": "Conglomerado prudencial",
+          "reviewStatus": "pending"
+        },
+        {
+          "from": "art-5-par-3",
+          "relation": "exception-to",
+          "to": [
+            "art-5-caput"
+          ],
+          "interpretation": "Sistema cooperativo",
+          "reviewStatus": "pending"
+        },
+        {
+          "from": "art-11-caput",
+          "relation": "extends-scope",
+          "to": [
+            "art-1-caput",
+            "art-2-caput",
+            "art-3-caput",
+            "art-4-caput",
+            "art-5-caput",
+            "art-6-caput",
+            "art-7-caput",
+            "art-8-caput"
+          ],
+          "interpretation": "Capítulos I-IV, incluindo todos os seus dispositivos, para pedidos já protocolizados",
+          "reviewStatus": "pending"
+        }
+      ],
+      "mapping": "direct-candidate"
+    },
+    {
+      "id": "REQ-RC17-R09",
+      "category": "functional",
+      "rationale": "Documentar uso público e vincular instituição referida, autorização e composição do conglomerado é funcionalidade de registro de hipótese de permissão.",
+      "domains": [
+        "apresentacao"
+      ],
+      "sourceFragments": [
+        "art-5-par-1"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r09"
+      ],
+      "candidateIds": [
+        "RC17-art-5-par-1-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-04",
+        "RC17-A-12"
+      ],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-5-par-1-base",
+          "text": null,
+          "refs": [],
+          "exceptionRefs": []
+        }
+      ],
+      "contextRelations": [
+        {
+          "from": "art-5-par-1",
+          "relation": "exception-to",
+          "to": [
+            "art-5-caput"
+          ],
+          "interpretation": "Instituição integrante de conglomerado",
+          "reviewStatus": "pending"
+        }
+      ],
+      "mapping": "direct-candidate"
+    },
+    {
+      "id": "REQ-RC17-R10",
+      "category": "functional",
+      "rationale": "Identificar o conglomerado como agente da apresentação e relacionar termos às instituições integrantes é função de documentação, não obrigação de apresentação.",
+      "domains": [
+        "apresentacao"
+      ],
+      "sourceFragments": [
+        "art-5-par-2"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r10"
+      ],
+      "candidateIds": [
+        "RC17-art-5-par-2-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-04",
+        "RC17-A-12"
+      ],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-5-par-2-base",
+          "text": null,
+          "refs": [],
+          "exceptionRefs": []
+        }
+      ],
+      "contextRelations": [
+        {
+          "from": "art-5-par-2",
+          "relation": "exception-to",
+          "to": [
+            "art-5-caput"
+          ],
+          "interpretation": "Conglomerado prudencial",
+          "reviewStatus": "pending"
+        }
+      ],
+      "mapping": "direct-candidate"
+    },
+    {
+      "id": "REQ-RC17-R11",
+      "category": "functional",
+      "rationale": "Registrar termo de identificação do sistema cooperativo na apresentação e evidências de filiação é função de registro e revisão de aplicabilidade.",
+      "domains": [
+        "apresentacao"
+      ],
+      "sourceFragments": [
+        "art-5-par-3"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r11"
+      ],
+      "candidateIds": [
+        "RC17-art-5-par-3-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-04",
+        "RC17-A-12"
+      ],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-5-par-3-base",
+          "text": null,
+          "refs": [],
+          "exceptionRefs": []
+        }
+      ],
+      "contextRelations": [
+        {
+          "from": "art-5-par-3",
+          "relation": "exception-to",
+          "to": [
+            "art-5-caput"
+          ],
+          "interpretation": "Sistema cooperativo",
+          "reviewStatus": "pending"
+        }
+      ],
+      "mapping": "direct-candidate"
+    },
+    {
+      "id": "REQ-RC17-R12",
+      "category": "functional",
+      "rationale": "Inventariar e-mails, links e domínios e registrar evidências de domínio próprio é comportamento funcional; o texto não exige uma tecnologia específica de domínio.",
+      "domains": [
+        "dominio",
+        "apresentacao"
+      ],
+      "sourceFragments": [
+        "art-6-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r12"
+      ],
+      "candidateIds": [
+        "RC17-art-6-caput-base",
+        "RC17-art-6-caput-email",
+        "RC17-art-6-caput-link"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-03",
+        "RC17-A-04"
+      ],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-6-caput-base",
+          "text": "apresentação e comunicação eletrônica",
+          "refs": [],
+          "exceptionRefs": []
+        },
+        {
+          "candidateId": "RC17-art-6-caput-email",
+          "text": "comunicações eletrônicas e apresentação pública",
+          "refs": [],
+          "exceptionRefs": []
+        },
+        {
+          "candidateId": "RC17-art-6-caput-link",
+          "text": "comunicações eletrônicas e apresentação pública",
+          "refs": [],
+          "exceptionRefs": []
+        }
+      ],
+      "contextRelations": [
+        {
+          "from": "art-11-caput",
+          "relation": "extends-scope",
+          "to": [
+            "art-1-caput",
+            "art-2-caput",
+            "art-3-caput",
+            "art-4-caput",
+            "art-5-caput",
+            "art-6-caput",
+            "art-7-caput",
+            "art-8-caput"
+          ],
+          "interpretation": "Capítulos I-IV, incluindo todos os seus dispositivos, para pedidos já protocolizados",
+          "reviewStatus": "pending"
+        }
+      ],
+      "mapping": "direct-candidate"
+    },
+    {
+      "id": "REQ-RC17-R13",
+      "category": "functional",
+      "rationale": "Comparar atividades autorizadas com divulgação, apontar lacunas e registrar revisão de clareza são funções verificáveis do produto.",
+      "domains": [
+        "apresentacao"
+      ],
+      "sourceFragments": [
+        "art-7-inc-I"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r13"
+      ],
+      "candidateIds": [
+        "RC17-art-7-inc-I-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-01",
+        "RC17-A-04"
+      ],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-7-inc-I-base",
+          "text": null,
+          "refs": [],
+          "exceptionRefs": []
+        }
+      ],
+      "contextRelations": [],
+      "mapping": "direct-candidate"
+    },
+    {
+      "id": "REQ-RC17-R14",
+      "category": "functional",
+      "rationale": "Relacionar serviços autorizados a conteúdos publicados e identificar divergências é função de comparação de divulgação.",
+      "domains": [
+        "apresentacao"
+      ],
+      "sourceFragments": [
+        "art-7-inc-II"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r14"
+      ],
+      "candidateIds": [
+        "RC17-art-7-inc-II-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-01",
+        "RC17-A-04"
+      ],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-7-inc-II-base",
+          "text": null,
+          "refs": [],
+          "exceptionRefs": []
+        }
+      ],
+      "contextRelations": [],
+      "mapping": "direct-candidate"
+    },
+    {
+      "id": "REQ-RC17-R15",
+      "category": "functional",
+      "rationale": "Determinar aplicabilidade da filiação com evidência e conferir sua divulgação é função de avaliação contextual.",
+      "domains": [
+        "apresentacao"
+      ],
+      "sourceFragments": [
+        "art-7-inc-III"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r15"
+      ],
+      "candidateIds": [
+        "RC17-art-7-inc-III-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-01",
+        "RC17-A-04"
+      ],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-7-inc-III-base",
+          "text": "quando aplicável",
+          "refs": [],
+          "exceptionRefs": []
+        }
+      ],
+      "contextRelations": [],
+      "mapping": "direct-candidate"
+    },
+    {
+      "id": "REQ-RC17-R16",
+      "category": "functional",
+      "rationale": "Associar conteúdo público de terceiros ao contrato e aos incisos aplicáveis é rastreamento funcional de cobertura.",
+      "domains": [
+        "apresentacao",
+        "contratacao"
+      ],
+      "sourceFragments": [
+        "art-7-par-unico"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r16"
+      ],
+      "candidateIds": [],
+      "ambiguityRefs": [
+        "RC17-A-04"
+      ],
+      "conditions": [],
+      "contextRelations": [
+        {
+          "from": "art-7-par-unico",
+          "relation": "extends-scope",
+          "to": [
+            "art-7-caput"
+          ],
+          "interpretation": "Correspondentes e parcerias",
+          "reviewStatus": "pending"
+        }
+      ],
+      "mapping": "context-only-legacy"
+    },
+    {
+      "id": "REQ-RC17-R17",
+      "category": "functional",
+      "rationale": "Identificar entidade abrangida e encaminhar indício em sua nomenclatura à revisão é função de análise contratual, sem concluir incidência automaticamente.",
+      "domains": [
+        "contratacao",
+        "nomenclatura"
+      ],
+      "sourceFragments": [
+        "art-8-inc-I"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r17"
+      ],
+      "candidateIds": [],
+      "ambiguityRefs": [
+        "RC17-A-05",
+        "RC17-A-11"
+      ],
+      "conditions": [],
+      "contextRelations": [
+        {
+          "from": "art-8-caput",
+          "relation": "composition-review",
+          "to": [
+            "art-8-inc-I",
+            "art-8-inc-II"
+          ],
+          "interpretation": "Conectivo e literal; incidência conjunta ou independente pendente A-11",
+          "reviewStatus": "pending"
+        }
+      ],
+      "mapping": "context-only-legacy"
+    },
+    {
+      "id": "REQ-RC17-R18",
+      "category": "functional",
+      "rationale": "Registrar condição da entidade contratada ou parceira nas peças públicas e encaminhar dúvidas é função de análise contratual e apresentação.",
+      "domains": [
+        "contratacao",
+        "apresentacao"
+      ],
+      "sourceFragments": [
+        "art-8-inc-II"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r18"
+      ],
+      "candidateIds": [],
+      "ambiguityRefs": [
+        "RC17-A-05",
+        "RC17-A-11"
+      ],
+      "conditions": [],
+      "contextRelations": [
+        {
+          "from": "art-8-caput",
+          "relation": "composition-review",
+          "to": [
+            "art-8-inc-I",
+            "art-8-inc-II"
+          ],
+          "interpretation": "Conectivo e literal; incidência conjunta ou independente pendente A-11",
+          "reviewStatus": "pending"
+        }
+      ],
+      "mapping": "context-only-legacy"
+    },
+    {
+      "id": "REQ-RC17-R19",
+      "category": "functional",
+      "rationale": "Identificar vínculos anteriores, acompanhar medidas e alertar prazo documentado são funções de fluxo contratual; um ano é janela normativa acompanhada, não latência de software.",
+      "domains": [
+        "contratacao",
+        "adequacao",
+        "vigencia"
+      ],
+      "sourceFragments": [
+        "art-8-par-1"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r19"
+      ],
+      "candidateIds": [
+        "RC17-art-8-par-1-base"
+      ],
+      "ambiguityRefs": [],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-8-par-1-base",
+          "text": "um ano da entrada em vigor",
+          "refs": [],
+          "exceptionRefs": []
+        }
+      ],
+      "contextRelations": [
+        {
+          "from": "art-8-par-1",
+          "relation": "transition-for",
+          "to": [
+            "art-8-caput"
+          ],
+          "interpretation": "Contratos e parcerias anteriores à vigência",
+          "reviewStatus": "pending"
+        },
+        {
+          "from": "art-9-par-4-inc-II",
+          "relation": "depends-on",
+          "to": [
+            "art-8-par-1"
+          ],
+          "interpretation": "Observar prazo de adequação de contrato",
+          "reviewStatus": "pending"
+        }
+      ],
+      "mapping": "direct-candidate"
+    },
+    {
+      "id": "REQ-RC17-R20",
+      "category": "functional",
+      "rationale": "Registrar análise da hipótese de exceção, entidade e fundamento legal é função de documentação, não imposição de contrato ou confirmação automática da exceção.",
+      "domains": [
+        "contratacao"
+      ],
+      "sourceFragments": [
+        "art-8-par-2-inc-I"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r20"
+      ],
+      "candidateIds": [],
+      "ambiguityRefs": [],
+      "conditions": [],
+      "contextRelations": [
+        {
+          "from": "art-8-par-2-inc-I",
+          "relation": "exception-to",
+          "to": [
+            "art-8-caput"
+          ],
+          "interpretation": "Microcrédito nas hipóteses legais indicadas",
+          "reviewStatus": "pending"
+        }
+      ],
+      "mapping": "context-only-legacy"
+    },
+    {
+      "id": "REQ-RC17-R21",
+      "category": "functional",
+      "rationale": "Documentar objeto e função do serviço acessório para avaliação de exceção é função de classificação assistida, sem tornar rol exemplificativo exaustivo.",
+      "domains": [
+        "contratacao"
+      ],
+      "sourceFragments": [
+        "art-8-par-2-inc-II"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r21"
+      ],
+      "candidateIds": [],
+      "ambiguityRefs": [
+        "RC17-A-06"
+      ],
+      "conditions": [],
+      "contextRelations": [
+        {
+          "from": "art-8-par-2-inc-II",
+          "relation": "exception-to",
+          "to": [
+            "art-8-caput"
+          ],
+          "interpretation": "Serviços acessórios ou operacionais",
+          "reviewStatus": "pending"
+        }
+      ],
+      "mapping": "context-only-legacy"
+    },
+    {
+      "id": "REQ-RC17-R22",
+      "category": "functional",
+      "rationale": "Relacionar dispositivos, aplicabilidade, evidências e resultado de avaliação de aderência é função de governança do produto, sem certificação automática.",
+      "domains": [
+        "adequacao"
+      ],
+      "sourceFragments": [
+        "art-9-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r22"
+      ],
+      "candidateIds": [
+        "RC17-art-9-caput-base"
+      ],
+      "ambiguityRefs": [],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-9-caput-base",
+          "text": null,
+          "refs": [],
+          "exceptionRefs": []
+        }
+      ],
+      "contextRelations": [],
+      "mapping": "direct-candidate"
+    },
+    {
+      "id": "REQ-RC17-R23",
+      "category": "functional",
+      "rationale": "Abrir ou vincular plano após desacordo documentado e registrar eventual exceção constitui transição de fluxo observável.",
+      "domains": [
+        "adequacao"
+      ],
+      "sourceFragments": [
+        "art-9-par-1"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r23"
+      ],
+      "candidateIds": [
+        "RC17-art-9-par-1-base"
+      ],
+      "ambiguityRefs": [],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-9-par-1-base",
+          "text": "em desacordo com a resolução",
+          "refs": [],
+          "exceptionRefs": [
+            "art-9-par-4-inc-I",
+            "art-9-par-4-inc-II"
+          ]
+        }
+      ],
+      "contextRelations": [
+        {
+          "from": "art-9-par-2",
+          "relation": "elaborates",
+          "to": [
+            "art-9-par-1"
+          ],
+          "interpretation": "Conteúdo e apresentação do plano",
+          "reviewStatus": "pending"
+        },
+        {
+          "from": "art-9-par-4-inc-I",
+          "relation": "exception-to",
+          "to": [
+            "art-9-par-1"
+          ],
+          "interpretation": "Somente mudança de nome",
+          "reviewStatus": "pending"
+        },
+        {
+          "from": "art-9-par-4-inc-II",
+          "relation": "exception-to",
+          "to": [
+            "art-9-par-1"
+          ],
+          "interpretation": "Adequação de contratos e parcerias",
+          "reviewStatus": "pending"
+        },
+        {
+          "from": "art-9-par-2",
+          "relation": "depends-on",
+          "to": [
+            "art-9-par-1"
+          ],
+          "interpretation": "Conteúdo e prazo vinculados à obrigação de elaborar plano; revisar aplicabilidade do §4",
+          "reviewStatus": "pending"
+        },
+        {
+          "from": "art-9-par-2-inc-I",
+          "relation": "depends-on",
+          "to": [
+            "art-9-par-1"
+          ],
+          "interpretation": "Plano exigível no âmbito do §1; revisão de exceções do §4",
+          "reviewStatus": "pending"
+        },
+        {
+          "from": "art-9-par-2-inc-II",
+          "relation": "depends-on",
+          "to": [
+            "art-9-par-1"
+          ],
+          "interpretation": "Apresentação do plano exigível no âmbito do §1; revisão de exceções do §4",
+          "reviewStatus": "pending"
+        }
+      ],
+      "mapping": "direct-candidate"
+    },
+    {
+      "id": "REQ-RC17-R24",
+      "category": "functional",
+      "rationale": "Permitir registro de procedimentos, etapas e prazo justificado constitui função de gestão do plano; não define métrica de qualidade ou complexidade.",
+      "domains": [
+        "adequacao"
+      ],
+      "sourceFragments": [
+        "art-9-par-2-inc-I"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r24"
+      ],
+      "candidateIds": [
+        "RC17-art-9-par-2-inc-I-base",
+        "RC17-art-9-par-2-inc-I-steps",
+        "RC17-art-9-par-2-inc-I-procedures",
+        "RC17-art-9-par-2-inc-I-duration"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-07"
+      ],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-9-par-2-inc-I-base",
+          "text": "baseado na complexidade da adequação",
+          "refs": [],
+          "exceptionRefs": []
+        },
+        {
+          "candidateId": "RC17-art-9-par-2-inc-I-steps",
+          "text": "com base na complexidade da adequação",
+          "refs": [],
+          "exceptionRefs": []
+        },
+        {
+          "candidateId": "RC17-art-9-par-2-inc-I-procedures",
+          "text": "com base na complexidade da adequação",
+          "refs": [],
+          "exceptionRefs": []
+        },
+        {
+          "candidateId": "RC17-art-9-par-2-inc-I-duration",
+          "text": "com base na complexidade da adequação; art. 9 §3",
+          "refs": [],
+          "exceptionRefs": []
+        }
+      ],
+      "contextRelations": [
+        {
+          "from": "art-9-par-3",
+          "relation": "constrains",
+          "to": [
+            "art-9-par-2-inc-I"
+          ],
+          "interpretation": "Duração máxima do plano, não prazo de apresentação",
+          "reviewStatus": "pending"
+        },
+        {
+          "from": "art-9-par-2-inc-I",
+          "relation": "depends-on",
+          "to": [
+            "art-9-par-1"
+          ],
+          "interpretation": "Plano exigível no âmbito do §1; revisão de exceções do §4",
+          "reviewStatus": "pending"
+        }
+      ],
+      "mapping": "direct-candidate"
+    },
+    {
+      "id": "REQ-RC17-R25",
+      "category": "functional",
+      "rationale": "Acompanhar elaboração e apresentação com comprovante e avaliação do prazo de 120 dias é função de acompanhamento de reporte, não limite temporal de execução do software.",
+      "domains": [
+        "reporte",
+        "adequacao",
+        "vigencia"
+      ],
+      "sourceFragments": [
+        "art-9-par-2-inc-II"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r25"
+      ],
+      "candidateIds": [
+        "RC17-art-9-par-2-inc-II-base",
+        "RC17-art-9-par-2-inc-II-prepare",
+        "RC17-art-9-par-2-inc-II-submit"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-13"
+      ],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-9-par-2-inc-II-base",
+          "text": "120 dias da entrada em vigor",
+          "refs": [],
+          "exceptionRefs": []
+        },
+        {
+          "candidateId": "RC17-art-9-par-2-inc-II-prepare",
+          "text": "120 dias da entrada em vigor",
+          "refs": [],
+          "exceptionRefs": []
+        },
+        {
+          "candidateId": "RC17-art-9-par-2-inc-II-submit",
+          "text": "120 dias da entrada em vigor",
+          "refs": [],
+          "exceptionRefs": []
+        }
+      ],
+      "contextRelations": [
+        {
+          "from": "art-9-par-2-inc-II",
+          "relation": "depends-on",
+          "to": [
+            "art-9-par-1"
+          ],
+          "interpretation": "Apresentação do plano exigível no âmbito do §1; revisão de exceções do §4",
+          "reviewStatus": "pending"
+        }
+      ],
+      "mapping": "direct-candidate"
+    },
+    {
+      "id": "REQ-RC17-R26",
+      "category": "functional",
+      "rationale": "Registrar prazo do plano e sinalizar avaliação acima de um ano é função de monitoramento; o máximo legal é parâmetro de negócio, não restrição de implementação.",
+      "domains": [
+        "adequacao"
+      ],
+      "sourceFragments": [
+        "art-9-par-3"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r26"
+      ],
+      "candidateIds": [
+        "RC17-art-9-par-3-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-13"
+      ],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-9-par-3-base",
+          "text": "prazo do inciso I §2",
+          "refs": [],
+          "exceptionRefs": []
+        }
+      ],
+      "contextRelations": [
+        {
+          "from": "art-9-par-3",
+          "relation": "constrains",
+          "to": [
+            "art-9-par-2-inc-I"
+          ],
+          "interpretation": "Duração máxima do plano, não prazo de apresentação",
+          "reviewStatus": "pending"
+        }
+      ],
+      "mapping": "direct-candidate"
+    },
+    {
+      "id": "REQ-RC17-R27",
+      "category": "functional",
+      "rationale": "Registrar e revisar a hipótese de dispensa do plano para alteração exclusiva de nome é função de fluxo e documentação, sem dispensar outras verificações.",
+      "domains": [
+        "adequacao",
+        "nomenclatura"
+      ],
+      "sourceFragments": [
+        "art-9-par-4-inc-I"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r27"
+      ],
+      "candidateIds": [],
+      "ambiguityRefs": [],
+      "conditions": [],
+      "contextRelations": [
+        {
+          "from": "art-9-par-4-inc-I",
+          "relation": "exception-to",
+          "to": [
+            "art-9-par-1"
+          ],
+          "interpretation": "Somente mudança de nome",
+          "reviewStatus": "pending"
+        },
+        {
+          "from": "art-9-par-5",
+          "relation": "depends-on",
+          "to": [
+            "art-9-par-4-inc-I"
+          ],
+          "interpretation": "Comunicar condição de aderência ou alteração exclusiva",
+          "reviewStatus": "pending"
+        },
+        {
+          "from": "art-10-caput",
+          "relation": "elaborates",
+          "to": [
+            "art-9-par-4-inc-I"
+          ],
+          "interpretation": "Alteração exclusivamente do nome empresarial",
+          "reviewStatus": "pending"
+        }
+      ],
+      "mapping": "context-only-legacy"
+    },
+    {
+      "id": "REQ-RC17-R28",
+      "category": "functional",
+      "rationale": "Documentar tratamento separado e vincular acompanhamento de contratos é função de fluxo de adequação; não extingue demais lacunas.",
+      "domains": [
+        "adequacao",
+        "contratacao"
+      ],
+      "sourceFragments": [
+        "art-9-par-4-inc-II"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r28"
+      ],
+      "candidateIds": [],
+      "ambiguityRefs": [],
+      "conditions": [],
+      "contextRelations": [
+        {
+          "from": "art-9-par-4-inc-II",
+          "relation": "exception-to",
+          "to": [
+            "art-9-par-1"
+          ],
+          "interpretation": "Adequação de contratos e parcerias",
+          "reviewStatus": "pending"
+        },
+        {
+          "from": "art-9-par-4-inc-II",
+          "relation": "depends-on",
+          "to": [
+            "art-8-par-1"
+          ],
+          "interpretation": "Observar prazo de adequação de contrato",
+          "reviewStatus": "pending"
+        }
+      ],
+      "mapping": "context-only-legacy"
+    },
+    {
+      "id": "REQ-RC17-R29",
+      "category": "functional",
+      "rationale": "Acompanhar a comunicação da condição ao BCB com marco de vigência e evidência é função de reporte; 90 dias pertence à obrigação regulatória, não a desempenho do software.",
+      "domains": [
+        "reporte",
+        "adequacao",
+        "vigencia",
+        "nomenclatura"
+      ],
+      "sourceFragments": [
+        "art-9-par-5"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r29"
+      ],
+      "candidateIds": [
+        "RC17-art-9-par-5-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-08",
+        "RC17-A-13"
+      ],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-9-par-5-base",
+          "text": "90 dias da entrada em vigor; forma específica",
+          "refs": [],
+          "exceptionRefs": []
+        }
+      ],
+      "contextRelations": [
+        {
+          "from": "art-9-par-5",
+          "relation": "depends-on",
+          "to": [
+            "art-9-par-4-inc-I"
+          ],
+          "interpretation": "Comunicar condição de aderência ou alteração exclusiva",
+          "reviewStatus": "pending"
+        }
+      ],
+      "mapping": "direct-candidate"
+    },
+    {
+      "id": "REQ-RC17-R30",
+      "category": "functional",
+      "rationale": "Acompanhar a efetivação da mudança exclusiva de nome e a avaliação do prazo anual é função de gestão de adequação.",
+      "domains": [
+        "adequacao",
+        "nomenclatura",
+        "vigencia"
+      ],
+      "sourceFragments": [
+        "art-10-inc-I"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r30"
+      ],
+      "candidateIds": [
+        "RC17-art-10-inc-I-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-13"
+      ],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-10-inc-I-base",
+          "text": "um ano da entrada em vigor",
+          "refs": [
+            "art-10-inc-II"
+          ],
+          "exceptionRefs": []
+        }
+      ],
+      "contextRelations": [
+        {
+          "from": "art-10-inc-II",
+          "relation": "condition-of",
+          "to": [
+            "art-10-inc-I"
+          ],
+          "interpretation": "Comunicação após efetivação, não a comunicação inicial de art. 9 §5",
+          "reviewStatus": "pending"
+        }
+      ],
+      "mapping": "direct-candidate"
+    },
+    {
+      "id": "REQ-RC17-R31",
+      "category": "functional",
+      "rationale": "Associar efetivação e comunicação ao BCB, preservar marcos diferentes e registrar evidência é função de acompanhamento de reporte; o prazo não é latência do sistema.",
+      "domains": [
+        "reporte",
+        "nomenclatura",
+        "adequacao"
+      ],
+      "sourceFragments": [
+        "art-10-inc-II"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r31"
+      ],
+      "candidateIds": [
+        "RC17-art-10-inc-II-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-08",
+        "RC17-A-13"
+      ],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-10-inc-II-base",
+          "text": "90 dias após efetivação",
+          "refs": [],
+          "exceptionRefs": []
+        }
+      ],
+      "contextRelations": [
+        {
+          "from": "art-10-inc-II",
+          "relation": "condition-of",
+          "to": [
+            "art-10-inc-I"
+          ],
+          "interpretation": "Comunicação após efetivação, não a comunicação inicial de art. 9 §5",
+          "reviewStatus": "pending"
+        }
+      ],
+      "mapping": "direct-candidate"
+    },
+    {
+      "id": "REQ-RC17-R32",
+      "category": "functional",
+      "rationale": "Registrar análise de alteração do instrumento social, comparação e versões é função de documentação; não obriga alteração do instrumento.",
+      "domains": [
+        "adequacao",
+        "nomenclatura"
+      ],
+      "sourceFragments": [
+        "art-10-par-unico"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r32"
+      ],
+      "candidateIds": [
+        "RC17-art-10-par-unico-base"
+      ],
+      "ambiguityRefs": [],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-10-par-unico-base",
+          "text": "exclusivamente mudança de nome para adequação",
+          "refs": [],
+          "exceptionRefs": []
+        }
+      ],
+      "contextRelations": [],
+      "mapping": "direct-candidate"
+    },
+    {
+      "id": "REQ-RC17-R33",
+      "category": "functional",
+      "rationale": "Identificar pedidos já protocolizados e vincular análise de aplicabilidade dos capítulos é função de gestão de escopo, não determinação automática de marco processual.",
+      "domains": [
+        "escopo"
+      ],
+      "sourceFragments": [
+        "art-11-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r33"
+      ],
+      "candidateIds": [],
+      "ambiguityRefs": [
+        "RC17-A-09"
+      ],
+      "conditions": [],
+      "contextRelations": [
+        {
+          "from": "art-11-caput",
+          "relation": "extends-scope",
+          "to": [
+            "art-1-caput",
+            "art-2-caput",
+            "art-3-caput",
+            "art-4-caput",
+            "art-5-caput",
+            "art-6-caput",
+            "art-7-caput",
+            "art-8-caput"
+          ],
+          "interpretation": "Capítulos I-IV, incluindo todos os seus dispositivos, para pedidos já protocolizados",
+          "reviewStatus": "pending"
+        }
+      ],
+      "mapping": "context-only-legacy"
+    },
+    {
+      "id": "REQ-RC17-R35",
+      "category": "functional",
+      "rationale": "Cadastrar revogação pontual e encaminhar dependências para revisão de impacto é função de governança do catálogo, não revogação automática da norma inteira.",
+      "domains": [
+        "revogacao"
+      ],
+      "sourceFragments": [
+        "art-13-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r35"
+      ],
+      "candidateIds": [],
+      "ambiguityRefs": [],
+      "conditions": [],
+      "contextRelations": [],
+      "mapping": "context-only-legacy"
+    },
+    {
+      "id": "REQ-RC17-R36",
+      "category": "functional",
+      "rationale": "Registrar publicação e vigência com fonte versionada e associar o marco aos acompanhamentos é função do catálogo; não fixa prazo de desempenho do produto.",
+      "domains": [
+        "vigencia"
+      ],
+      "sourceFragments": [
+        "art-14-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r36"
+      ],
+      "candidateIds": [],
+      "ambiguityRefs": [],
+      "conditions": [],
+      "contextRelations": [],
+      "mapping": "context-only-legacy"
+    },
+    {
+      "id": "REQ-RC17-art-4-caput-base-QUALITY",
+      "category": "quality",
+      "rationale": "Atributo de qualidade do serviço/informação regulado, não do catálogo.",
+      "domains": [
+        "apresentacao"
+      ],
+      "sourceFragments": [
+        "art-4-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r07"
+      ],
+      "candidateIds": [
+        "RC17-art-4-caput-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-01",
+        "RC17-A-04"
+      ],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-4-caput-base",
+          "text": null,
+          "refs": [],
+          "exceptionRefs": []
+        }
+      ],
+      "mapping": "derived-regulated-service",
+      "legacyRequirementIds": [
+        "REQ-RC17-R07"
+      ]
+    },
+    {
+      "id": "REQ-RC17-art-7-caput-base-QUALITY",
+      "category": "quality",
+      "rationale": "Atributo de qualidade do serviço/informação regulado, não do catálogo.",
+      "domains": [
+        "apresentacao"
+      ],
+      "sourceFragments": [
+        "art-7-caput"
+      ],
+      "legacyRuleIds": [],
+      "candidateIds": [
+        "RC17-art-7-caput-base"
+      ],
+      "ambiguityRefs": [],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-7-caput-base",
+          "text": null,
+          "refs": [],
+          "exceptionRefs": []
+        }
+      ],
+      "mapping": "derived-regulated-service",
+      "legacyRequirementIds": []
+    },
+    {
+      "id": "REQ-RC17-art-6-caput-email-CONSTRAINT",
+      "category": "constraint",
+      "rationale": "Restrição explícita do serviço ou processo regulado, não prazo de execução do catálogo.",
+      "domains": [
+        "dominio"
+      ],
+      "sourceFragments": [
+        "art-6-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r12"
+      ],
+      "candidateIds": [
+        "RC17-art-6-caput-email"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-03",
+        "RC17-A-04"
+      ],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-6-caput-email",
+          "text": "comunicações eletrônicas e apresentação pública",
+          "refs": [],
+          "exceptionRefs": []
+        }
+      ],
+      "mapping": "derived-regulated-service",
+      "legacyRequirementIds": [
+        "REQ-RC17-R12"
+      ]
+    },
+    {
+      "id": "REQ-RC17-art-6-caput-link-CONSTRAINT",
+      "category": "constraint",
+      "rationale": "Restrição explícita do serviço ou processo regulado, não prazo de execução do catálogo.",
+      "domains": [
+        "dominio"
+      ],
+      "sourceFragments": [
+        "art-6-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r12"
+      ],
+      "candidateIds": [
+        "RC17-art-6-caput-link"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-03",
+        "RC17-A-04"
+      ],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-6-caput-link",
+          "text": "comunicações eletrônicas e apresentação pública",
+          "refs": [],
+          "exceptionRefs": []
+        }
+      ],
+      "mapping": "derived-regulated-service",
+      "legacyRequirementIds": [
+        "REQ-RC17-R12"
+      ]
+    },
+    {
+      "id": "REQ-RC17-art-8-par-1-base-CONSTRAINT",
+      "category": "constraint",
+      "rationale": "Restrição explícita do serviço ou processo regulado, não prazo de execução do catálogo.",
+      "domains": [
+        "contratacao"
+      ],
+      "sourceFragments": [
+        "art-8-par-1"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r19"
+      ],
+      "candidateIds": [
+        "RC17-art-8-par-1-base"
+      ],
+      "ambiguityRefs": [],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-8-par-1-base",
+          "text": "um ano da entrada em vigor",
+          "refs": [],
+          "exceptionRefs": []
+        }
+      ],
+      "mapping": "derived-regulated-service",
+      "legacyRequirementIds": [
+        "REQ-RC17-R19"
+      ]
+    },
+    {
+      "id": "REQ-RC17-art-9-par-2-inc-II-base-CONSTRAINT",
+      "category": "constraint",
+      "rationale": "Restrição explícita do serviço ou processo regulado, não prazo de execução do catálogo.",
+      "domains": [
+        "reporte"
+      ],
+      "sourceFragments": [
+        "art-9-par-2-inc-II"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r25"
+      ],
+      "candidateIds": [
+        "RC17-art-9-par-2-inc-II-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-13"
+      ],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-9-par-2-inc-II-base",
+          "text": "120 dias da entrada em vigor",
+          "refs": [],
+          "exceptionRefs": []
+        }
+      ],
+      "mapping": "derived-regulated-service",
+      "legacyRequirementIds": [
+        "REQ-RC17-R25"
+      ]
+    },
+    {
+      "id": "REQ-RC17-art-9-par-3-base-CONSTRAINT",
+      "category": "constraint",
+      "rationale": "Restrição explícita do serviço ou processo regulado, não prazo de execução do catálogo.",
+      "domains": [
+        "adequacao"
+      ],
+      "sourceFragments": [
+        "art-9-par-3"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r26"
+      ],
+      "candidateIds": [
+        "RC17-art-9-par-3-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-13"
+      ],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-9-par-3-base",
+          "text": "prazo do inciso I §2",
+          "refs": [],
+          "exceptionRefs": []
+        }
+      ],
+      "mapping": "derived-regulated-service",
+      "legacyRequirementIds": [
+        "REQ-RC17-R26"
+      ]
+    },
+    {
+      "id": "REQ-RC17-art-9-par-5-base-CONSTRAINT",
+      "category": "constraint",
+      "rationale": "Restrição explícita do serviço ou processo regulado, não prazo de execução do catálogo.",
+      "domains": [
+        "reporte"
+      ],
+      "sourceFragments": [
+        "art-9-par-5"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r29"
+      ],
+      "candidateIds": [
+        "RC17-art-9-par-5-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-08",
+        "RC17-A-13"
+      ],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-9-par-5-base",
+          "text": "90 dias da entrada em vigor; forma específica",
+          "refs": [],
+          "exceptionRefs": []
+        }
+      ],
+      "mapping": "derived-regulated-service",
+      "legacyRequirementIds": [
+        "REQ-RC17-R29"
+      ]
+    },
+    {
+      "id": "REQ-RC17-art-10-inc-I-base-CONSTRAINT",
+      "category": "constraint",
+      "rationale": "Restrição explícita do serviço ou processo regulado, não prazo de execução do catálogo.",
+      "domains": [
+        "adequacao"
+      ],
+      "sourceFragments": [
+        "art-10-inc-I"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r30"
+      ],
+      "candidateIds": [
+        "RC17-art-10-inc-I-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-13"
+      ],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-10-inc-I-base",
+          "text": "um ano da entrada em vigor",
+          "refs": [
+            "art-10-inc-II"
+          ],
+          "exceptionRefs": []
+        }
+      ],
+      "mapping": "derived-regulated-service",
+      "legacyRequirementIds": [
+        "REQ-RC17-R30"
+      ]
+    },
+    {
+      "id": "REQ-RC17-art-10-inc-II-base-CONSTRAINT",
+      "category": "constraint",
+      "rationale": "Restrição explícita do serviço ou processo regulado, não prazo de execução do catálogo.",
+      "domains": [
+        "reporte"
+      ],
+      "sourceFragments": [
+        "art-10-inc-II"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r31"
+      ],
+      "candidateIds": [
+        "RC17-art-10-inc-II-base"
+      ],
+      "ambiguityRefs": [
+        "RC17-A-08",
+        "RC17-A-13"
+      ],
+      "conditions": [
+        {
+          "candidateId": "RC17-art-10-inc-II-base",
+          "text": "90 dias após efetivação",
+          "refs": [],
+          "exceptionRefs": []
+        }
+      ],
+      "mapping": "derived-regulated-service",
+      "legacyRequirementIds": [
+        "REQ-RC17-R31"
+      ]
+    }
+  ],
+  "ambiguities": [
+    {
+      "id": "RC17-A-01",
+      "legacyId": "A-01",
+      "origin": "lexflow-existing",
+      "question": "Como comprovar clareza da referência ao objeto autorizado e tipo institucional?",
+      "reviewAlternatives": [
+        "Avaliação humana do nome e peças por contexto",
+        "Avaliação de compreensão com evidência por canal"
+      ],
+      "impact": "Nomenclatura e apresentação",
+      "fragmentRefs": [
+        "art-2-caput",
+        "art-3-par-1-inc-I",
+        "art-4-caput",
+        "art-7-inc-I",
+        "art-7-inc-II",
+        "art-7-inc-III"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r02",
+        "bcb-rc-17-r04",
+        "bcb-rc-17-r07",
+        "bcb-rc-17-r13",
+        "bcb-rc-17-r14",
+        "bcb-rc-17-r15"
+      ],
+      "sourceOccurrences": [
+        {
+          "legacyRuleId": "bcb-rc-17-r02",
+          "title": "Criterio de \"referencia clara\" e \"deixar claro\"",
+          "description": "nao ha metrica objetiva de clareza (linguagem minima, destaque, teste de compreensao)."
+        },
+        {
+          "legacyRuleId": "bcb-rc-17-r04",
+          "title": "Criterio de \"referencia clara\" e \"deixar claro\"",
+          "description": "nao ha metrica objetiva de clareza (linguagem minima, destaque, teste de compreensao)."
+        },
+        {
+          "legacyRuleId": "bcb-rc-17-r07",
+          "title": "Criterio de \"referencia clara\" e \"deixar claro\"",
+          "description": "nao ha metrica objetiva de clareza (linguagem minima, destaque, teste de compreensao)."
+        },
+        {
+          "legacyRuleId": "bcb-rc-17-r13",
+          "title": "Criterio de \"referencia clara\" e \"deixar claro\"",
+          "description": "nao ha metrica objetiva de clareza (linguagem minima, destaque, teste de compreensao)."
+        },
+        {
+          "legacyRuleId": "bcb-rc-17-r14",
+          "title": "Criterio de \"referencia clara\" e \"deixar claro\"",
+          "description": "nao ha metrica objetiva de clareza (linguagem minima, destaque, teste de compreensao)."
+        },
+        {
+          "legacyRuleId": "bcb-rc-17-r15",
+          "title": "Criterio de \"referencia clara\" e \"deixar claro\"",
+          "description": "nao ha metrica objetiva de clareza (linguagem minima, destaque, teste de compreensao)."
+        }
+      ],
+      "reviewRole": "Compliance/Jurídico com responsável de Produto",
+      "assignedReviewer": null,
+      "reviewStatus": "pending",
+      "blockingReview": true,
+      "resolution": null,
+      "prdId": "Q-RC17-A01"
+    },
+    {
+      "id": "RC17-A-02",
+      "legacyId": "A-02",
+      "origin": "lexflow-existing",
+      "question": "Como aferir semelhança morfológica ou fonética sem limiar normativo explícito?",
+      "reviewAlternatives": [
+        "Triagem linguística com revisão de casos",
+        "Avaliação contextual dos termos por especialistas"
+      ],
+      "impact": "Vedação de nomenclatura",
+      "fragmentRefs": [
+        "art-3-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r03"
+      ],
+      "sourceOccurrences": [
+        {
+          "legacyRuleId": "bcb-rc-17-r03",
+          "title": "\"Sugestao\" por semelhanca morfologica ou fonetica",
+          "description": "falta metodo formal para afericao de semelhanca e limiar de aceitacao."
+        }
+      ],
+      "reviewRole": "Compliance/Jurídico com responsável de Produto",
+      "assignedReviewer": null,
+      "reviewStatus": "pending",
+      "blockingReview": true,
+      "resolution": null,
+      "prdId": "Q-RC17-A02"
+    },
+    {
+      "id": "RC17-A-03",
+      "legacyId": "A-03",
+      "origin": "lexflow-existing",
+      "question": "Como definir domínio próprio diante de terceiros, subdomínios e redirecionamentos?",
+      "reviewAlternatives": [
+        "Evidência de titularidade e administração",
+        "Evidência de controle efetivo, com enquadramento revisado"
+      ],
+      "impact": "Comunicações digitais",
+      "fragmentRefs": [
+        "art-6-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r12"
+      ],
+      "sourceOccurrences": [
+        {
+          "legacyRuleId": "bcb-rc-17-r12",
+          "title": "Limites de \"dominio de internet proprio\"",
+          "description": "duvida sobre subdominios de terceiros, links encurtados, redirecionamentos e dominios compartilhados."
+        }
+      ],
+      "reviewRole": "Compliance/Jurídico com responsável de Produto",
+      "assignedReviewer": null,
+      "reviewStatus": "pending",
+      "blockingReview": true,
+      "resolution": null,
+      "prdId": "Q-RC17-A03"
+    },
+    {
+      "id": "RC17-A-04",
+      "legacyId": "A-04",
+      "origin": "lexflow-existing",
+      "question": "Como delimitar canais físicos, digitais e híbridos de apresentação?",
+      "reviewAlternatives": [
+        "Inventário de canais e conteúdos por instituição",
+        "Revisão de jornadas e peças efetivamente exibidas"
+      ],
+      "impact": "Apresentação ao público",
+      "fragmentRefs": [
+        "art-4-caput",
+        "art-5-caput",
+        "art-5-par-1",
+        "art-5-par-2",
+        "art-5-par-3",
+        "art-6-caput",
+        "art-7-inc-I",
+        "art-7-inc-II",
+        "art-7-inc-III",
+        "art-7-par-unico"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r07",
+        "bcb-rc-17-r08",
+        "bcb-rc-17-r09",
+        "bcb-rc-17-r10",
+        "bcb-rc-17-r11",
+        "bcb-rc-17-r12",
+        "bcb-rc-17-r13",
+        "bcb-rc-17-r14",
+        "bcb-rc-17-r15",
+        "bcb-rc-17-r16"
+      ],
+      "sourceOccurrences": [
+        {
+          "legacyRuleId": "bcb-rc-17-r07",
+          "title": "Escopo de \"apresentacao ao publico\"",
+          "description": "nao ha lista taxativa de canais digitais e fisicos/hibridos."
+        },
+        {
+          "legacyRuleId": "bcb-rc-17-r08",
+          "title": "Escopo de \"apresentacao ao publico\"",
+          "description": "nao ha lista taxativa de canais digitais e fisicos/hibridos."
+        },
+        {
+          "legacyRuleId": "bcb-rc-17-r09",
+          "title": "Escopo de \"apresentacao ao publico\"",
+          "description": "nao ha lista taxativa de canais digitais e fisicos/hibridos."
+        },
+        {
+          "legacyRuleId": "bcb-rc-17-r10",
+          "title": "Escopo de \"apresentacao ao publico\"",
+          "description": "nao ha lista taxativa de canais digitais e fisicos/hibridos."
+        },
+        {
+          "legacyRuleId": "bcb-rc-17-r11",
+          "title": "Escopo de \"apresentacao ao publico\"",
+          "description": "nao ha lista taxativa de canais digitais e fisicos/hibridos."
+        },
+        {
+          "legacyRuleId": "bcb-rc-17-r12",
+          "title": "Escopo de \"apresentacao ao publico\"",
+          "description": "nao ha lista taxativa de canais digitais e fisicos/hibridos."
+        },
+        {
+          "legacyRuleId": "bcb-rc-17-r13",
+          "title": "Escopo de \"apresentacao ao publico\"",
+          "description": "nao ha lista taxativa de canais digitais e fisicos/hibridos."
+        },
+        {
+          "legacyRuleId": "bcb-rc-17-r14",
+          "title": "Escopo de \"apresentacao ao publico\"",
+          "description": "nao ha lista taxativa de canais digitais e fisicos/hibridos."
+        },
+        {
+          "legacyRuleId": "bcb-rc-17-r15",
+          "title": "Escopo de \"apresentacao ao publico\"",
+          "description": "nao ha lista taxativa de canais digitais e fisicos/hibridos."
+        },
+        {
+          "legacyRuleId": "bcb-rc-17-r16",
+          "title": "Escopo de \"apresentacao ao publico\"",
+          "description": "nao ha lista taxativa de canais digitais e fisicos/hibridos."
+        }
+      ],
+      "reviewRole": "Compliance/Jurídico com responsável de Produto",
+      "assignedReviewer": null,
+      "reviewStatus": "pending",
+      "blockingReview": true,
+      "resolution": null,
+      "prdId": "Q-RC17-A04"
+    },
+    {
+      "id": "RC17-A-05",
+      "legacyId": "A-05",
+      "origin": "lexflow-existing",
+      "question": "Como distinguir atividade relacionada à oferta de serviço acessório?",
+      "reviewAlternatives": [
+        "Avaliar objeto e papel na cadeia de oferta",
+        "Avaliar função efetiva e risco de confusão ao cliente"
+      ],
+      "impact": "Contratos e parcerias",
+      "fragmentRefs": [
+        "art-8-inc-I",
+        "art-8-inc-II"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r17",
+        "bcb-rc-17-r18"
+      ],
+      "sourceOccurrences": [
+        {
+          "legacyRuleId": "bcb-rc-17-r17",
+          "title": "Fronteira de \"atividades relacionadas a oferta\"",
+          "description": "classificacao entre atividade principal e atividade acessoria pode variar por modelo de negocio."
+        },
+        {
+          "legacyRuleId": "bcb-rc-17-r18",
+          "title": "Fronteira de \"atividades relacionadas a oferta\"",
+          "description": "classificacao entre atividade principal e atividade acessoria pode variar por modelo de negocio."
+        }
+      ],
+      "reviewRole": "Compliance/Jurídico com responsável de Produto",
+      "assignedReviewer": null,
+      "reviewStatus": "pending",
+      "blockingReview": true,
+      "resolution": null,
+      "prdId": "Q-RC17-A05"
+    },
+    {
+      "id": "RC17-A-06",
+      "legacyId": "A-06",
+      "origin": "lexflow-existing",
+      "question": "Como aplicar exceção de serviços acessórios ou operacionais em rol exemplificativo?",
+      "reviewAlternatives": [
+        "Avaliar analogia funcional com exemplos do texto",
+        "Avaliar cada contrato com fundamentação de papel acessório"
+      ],
+      "impact": "Exceções de contratação",
+      "fragmentRefs": [
+        "art-8-par-2-inc-II"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r21"
+      ],
+      "sourceOccurrences": [
+        {
+          "legacyRuleId": "bcb-rc-17-r21",
+          "title": "Excecao de servicos acessorios e operacionais",
+          "description": "expressao \"a exemplo\" indica rol aberto, sem criterio fechado de enquadramento."
+        }
+      ],
+      "reviewRole": "Compliance/Jurídico com responsável de Produto",
+      "assignedReviewer": null,
+      "reviewStatus": "pending",
+      "blockingReview": true,
+      "resolution": null,
+      "prdId": "Q-RC17-A06"
+    },
+    {
+      "id": "RC17-A-07",
+      "legacyId": "A-07",
+      "origin": "lexflow-existing",
+      "question": "Como justificar complexidade, procedimentos, etapas e prazo do plano?",
+      "reviewAlternatives": [
+        "Avaliação individual de dependências e marcos",
+        "Plano documentado com revisão de complexidade e evidências"
+      ],
+      "impact": "Plano de adequação",
+      "fragmentRefs": [
+        "art-9-par-2-inc-I"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r24"
+      ],
+      "sourceOccurrences": [
+        {
+          "legacyRuleId": "bcb-rc-17-r24",
+          "title": "Parametro de \"complexidade da adequacao\"",
+          "description": "sem parametro objetivo para graduar complexidade, ha margem para interpretacao divergente."
+        }
+      ],
+      "reviewRole": "Compliance/Jurídico com responsável de Produto",
+      "assignedReviewer": null,
+      "reviewStatus": "pending",
+      "blockingReview": true,
+      "resolution": null,
+      "prdId": "Q-RC17-A07"
+    },
+    {
+      "id": "RC17-A-08",
+      "legacyId": "A-08",
+      "origin": "lexflow-existing",
+      "question": "Como coordenar comunicações de 90 dias com marcos distintos?",
+      "reviewAlternatives": [
+        "Eventos e evidências separados por obrigação",
+        "Linha do tempo por instituição com revisão de cada marco"
+      ],
+      "impact": "Comunicações ao BCB",
+      "fragmentRefs": [
+        "art-9-par-5",
+        "art-10-inc-II"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r29",
+        "bcb-rc-17-r31"
+      ],
+      "sourceOccurrences": [
+        {
+          "legacyRuleId": "bcb-rc-17-r29",
+          "title": "Coordenacao entre comunicacoes de 90 dias",
+          "description": "pode haver sobreposicao de reportes conforme o momento da efetivacao do nome empresarial."
+        },
+        {
+          "legacyRuleId": "bcb-rc-17-r31",
+          "title": "Coordenacao entre comunicacoes de 90 dias",
+          "description": "pode haver sobreposicao de reportes conforme o momento da efetivacao do nome empresarial."
+        }
+      ],
+      "reviewRole": "Compliance/Jurídico com responsável de Produto",
+      "assignedReviewer": null,
+      "reviewStatus": "pending",
+      "blockingReview": true,
+      "resolution": null,
+      "prdId": "Q-RC17-A08"
+    },
+    {
+      "id": "RC17-A-09",
+      "legacyId": "A-09",
+      "origin": "lexflow-existing",
+      "question": "Como tratar pedidos já protocolizados sem marco processual específico?",
+      "reviewAlternatives": [
+        "Avaliar por fase do pedido",
+        "Obter orientação sobre adequação e complementação documental"
+      ],
+      "impact": "Pedidos de autorização",
+      "fragmentRefs": [
+        "art-11-caput"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r33"
+      ],
+      "sourceOccurrences": [
+        {
+          "legacyRuleId": "bcb-rc-17-r33",
+          "title": "Pedidos ja protocolizados",
+          "description": "nao define marco processual detalhado para exigencias complementares em processos em andamento."
+        }
+      ],
+      "reviewRole": "Compliance/Jurídico com responsável de Produto",
+      "assignedReviewer": null,
+      "reviewStatus": "pending",
+      "blockingReview": true,
+      "resolution": null,
+      "prdId": "Q-RC17-A09"
+    },
+    {
+      "id": "RC17-A-10",
+      "legacyId": null,
+      "origin": "reg03-review-candidate",
+      "question": "Como provar simultaneamente as condições do art. 3 §1 sem transformar uma evidência isolada em permissão?",
+      "reviewAlternatives": [
+        "Composição cumulativa como Conjunto de condições a revisar",
+        "Registrar verificações separadas e só avaliar permissão após validação jurídica da composição"
+      ],
+      "impact": "Uso do nome de conglomerado",
+      "fragmentRefs": [
+        "art-3-par-1",
+        "art-3-par-1-inc-I",
+        "art-3-par-1-inc-II"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r04",
+        "bcb-rc-17-r05"
+      ],
+      "sourceOccurrences": [],
+      "reviewRole": "Compliance/Jurídico com responsável de Produto",
+      "assignedReviewer": null,
+      "reviewStatus": "pending",
+      "blockingReview": true,
+      "resolution": null,
+      "prdId": "Q-RC17-A10"
+    },
+    {
+      "id": "RC17-A-11",
+      "legacyId": null,
+      "origin": "reg03-review-candidate",
+      "question": "Como interpretar a relação entre incisos I e II do art. 8 caput?",
+      "reviewAlternatives": [
+        "Avaliar incidência conjunta das duas condições",
+        "Avaliar incidência independente de cada condição, sem automatizar até revisão"
+      ],
+      "impact": "Escopo da vedação de contratos",
+      "fragmentRefs": [
+        "art-8-caput",
+        "art-8-inc-I",
+        "art-8-inc-II"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r17",
+        "bcb-rc-17-r18"
+      ],
+      "sourceOccurrences": [],
+      "reviewRole": "Compliance/Jurídico com responsável de Produto",
+      "assignedReviewer": null,
+      "reviewStatus": "pending",
+      "blockingReview": true,
+      "resolution": null,
+      "prdId": "Q-RC17-A11"
+    },
+    {
+      "id": "RC17-A-12",
+      "legacyId": null,
+      "origin": "reg03-review-candidate",
+      "question": "Como avaliar termos sugestivos na apresentação pública e aplicar cada exceção correta?",
+      "reviewAlternatives": [
+        "Triagem contextual por atividade e tipo",
+        "Revisão do conteúdo, pertencimento e hipótese específica"
+      ],
+      "impact": "Apresentação pública e exceções",
+      "fragmentRefs": [
+        "art-5-caput",
+        "art-5-par-1",
+        "art-5-par-2",
+        "art-5-par-3"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r08",
+        "bcb-rc-17-r09",
+        "bcb-rc-17-r10",
+        "bcb-rc-17-r11"
+      ],
+      "sourceOccurrences": [],
+      "reviewRole": "Compliance/Jurídico com responsável de Produto",
+      "assignedReviewer": null,
+      "reviewStatus": "pending",
+      "blockingReview": true,
+      "resolution": null,
+      "prdId": "Q-RC17-A12"
+    },
+    {
+      "id": "RC17-A-13",
+      "legacyId": null,
+      "origin": "reg03-review-candidate",
+      "question": "Como comprovar os eventos e contagem dos prazos de plano, adequação e comunicação?",
+      "reviewAlternatives": [
+        "Eventos separados com cálculo revisado",
+        "Linha do tempo auditável e revisão de casos controversos"
+      ],
+      "impact": "Prazos e reporte",
+      "fragmentRefs": [
+        "art-9-par-2-inc-II",
+        "art-9-par-3",
+        "art-9-par-5",
+        "art-10-inc-I",
+        "art-10-inc-II"
+      ],
+      "legacyRuleIds": [
+        "bcb-rc-17-r25",
+        "bcb-rc-17-r26",
+        "bcb-rc-17-r29",
+        "bcb-rc-17-r30",
+        "bcb-rc-17-r31"
+      ],
+      "sourceOccurrences": [],
+      "reviewRole": "Compliance/Jurídico com responsável de Produto",
+      "assignedReviewer": null,
+      "reviewStatus": "pending",
+      "blockingReview": true,
+      "resolution": null,
+      "prdId": "Q-RC17-A13"
+    }
+  ],
+  "vocabulary": {
+    "terms": [
+      "TERM-RC17-C-INST",
+      "TERM-RC17-C-TERMO",
+      "TERM-RC17-C-OBJETO",
+      "TERM-RC17-C-AUTORIZACAO",
+      "TERM-RC17-C-TIPO",
+      "TERM-RC17-C-CONGLOMERADO",
+      "TERM-RC17-C-SISTEMA",
+      "TERM-RC17-C-EMAIL",
+      "TERM-RC17-C-LINK",
+      "TERM-RC17-C-DOMINIO",
+      "TERM-RC17-C-ATIVIDADE",
+      "TERM-RC17-C-SERVICO",
+      "TERM-RC17-C-VINCULO",
+      "TERM-RC17-C-PLANO",
+      "TERM-RC17-C-PROCEDIMENTO",
+      "TERM-RC17-C-ETAPA",
+      "TERM-RC17-C-PRAZO",
+      "TERM-RC17-C-COMPLEXIDADE",
+      "TERM-RC17-C-ALTERACAO",
+      "TERM-RC17-C-INSTRUMENTO",
+      "TERM-RC17-C-CONDICAO",
+      "TERM-RC17-C-BCB",
+      "TERM-RC17-C-ITEM-ELETRONICO",
+      "TERM-RC17-C-INFO-DIVULGACAO",
+      "TERM-RC17-C-FILIACAO",
+      "TERM-RC17-C-ATO-EXECUCAO"
+    ],
+    "facts": [
+      "FACT-RC17-F-CONCEDIDA",
+      "FACT-RC17-F-NOME-TERMO",
+      "FACT-RC17-F-REFERENCIA-CLARA",
+      "FACT-RC17-F-NOMENCLATURA-TERMO",
+      "FACT-RC17-F-SUGERE-OBJETO",
+      "FACT-RC17-F-AUTORIZADA-OBJETO",
+      "FACT-RC17-F-MEMBRO-CONGLOMERADO",
+      "FACT-RC17-F-NOME-CONGLOMERADO",
+      "FACT-RC17-F-MEMBRO-SISTEMA",
+      "FACT-RC17-F-TERMO-SISTEMA",
+      "FACT-RC17-F-TIPO-AUTORIZADO",
+      "FACT-RC17-F-APRESENTA-TERMO",
+      "FACT-RC17-F-CLAREZA-TIPO",
+      "FACT-RC17-F-TERMO-ATIVIDADE-TIPO-NOME",
+      "FACT-RC17-F-TERMO-OU-NOME-INST",
+      "FACT-RC17-F-APRESENTACAO-CONGLOMERADO",
+      "FACT-RC17-F-DOMINIO-PROPRIO",
+      "FACT-RC17-F-EMAIL-PUBLICO",
+      "FACT-RC17-F-EMAIL-COMUNICACAO",
+      "FACT-RC17-F-EMAIL-DOMINIO",
+      "FACT-RC17-F-LINK-PUBLICO",
+      "FACT-RC17-F-LINK-COMUNICACAO",
+      "FACT-RC17-F-LINK-DOMINIO",
+      "FACT-RC17-F-ATIVIDADE-AUTORIZADA",
+      "FACT-RC17-F-DIVULGA-ATIVIDADE",
+      "FACT-RC17-F-SERVICO-AUTORIZADO",
+      "FACT-RC17-F-DIVULGA-SERVICO",
+      "FACT-RC17-F-VINCULO-INST",
+      "FACT-RC17-F-VINCULO-ANTERIOR",
+      "FACT-RC17-F-MEDIDAS-ADEQUACAO-VINCULO",
+      "FACT-RC17-F-AVALIA-ADERENCIA",
+      "FACT-RC17-F-DESACORDO",
+      "FACT-RC17-F-ELABORA-PLANO",
+      "FACT-RC17-F-APRESENTA-PLANO",
+      "FACT-RC17-F-PLANO-PROCEDIMENTO",
+      "FACT-RC17-F-PLANO-ETAPA",
+      "FACT-RC17-F-PLANO-PRAZO",
+      "FACT-RC17-F-PROCEDIMENTO-BASE",
+      "FACT-RC17-F-ETAPA-BASE",
+      "FACT-RC17-F-PRAZO-BASE",
+      "FACT-RC17-F-PRAZO-ATE-ANO",
+      "FACT-RC17-F-CONDICAO-ADERENTE",
+      "FACT-RC17-F-CONDICAO-SO-NOME",
+      "FACT-RC17-F-COMUNICA-CONDICAO",
+      "FACT-RC17-F-ALTERACAO-UNICA",
+      "FACT-RC17-F-EFETIVA-NOME",
+      "FACT-RC17-F-COMUNICA-NOME",
+      "FACT-RC17-F-ALTERA-INSTRUMENTO",
+      "FACT-RC17-F-ALTERACAO-SOCIAL-EXCLUSIVA",
+      "FACT-RC17-F-ITEM-PUBLICO",
+      "FACT-RC17-F-ITEM-COMUNICACAO",
+      "FACT-RC17-F-ITEM-DOMINIO",
+      "FACT-RC17-F-INFO-APLICAVEL",
+      "FACT-RC17-F-DIVULGA-INFO",
+      "FACT-RC17-F-FILIACAO-INST",
+      "FACT-RC17-F-DIVULGA-FILIACAO",
+      "FACT-RC17-F-INSTRUMENTO-INST",
+      "FACT-RC17-F-BAIXA-OU-ADOTA-ATO"
+    ]
+  },
+  "scenarios": [
+    {
+      "file": "rc-17-r12.feature",
+      "sha256": "507074a0a82f02acbff55914974e8f68bbb45b1da9ad1da1b18b8b64cca48836"
+    },
+    {
+      "file": "rc-17-r25.feature",
+      "sha256": "f7ad48dc27660af5a46f86980c006c7ee4ec919dd1471dcb4d7e0ba21f19943f"
+    },
+    {
+      "file": "rc-17.feature",
+      "sha256": "4b005ce991da2bd58543bbe9a39a0d1bd27ee7ea91d2236a0af279214bb8f2f8"
+    }
+  ]
+}

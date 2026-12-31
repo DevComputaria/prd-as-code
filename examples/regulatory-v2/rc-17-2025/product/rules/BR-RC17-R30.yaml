@@ -1,0 +1,14 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R30
+  title: Acompanhar mudança exclusiva de nome no prazo
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio efetuar, em ate um ano da entrada em vigor, a alteracao do nome empresarial quando ela for a unica alteracao necessaria para adequacao.
+links:
+- relation: related-to
+  target: BR-RC17-R27
+- relation: related-to
+  target: BR-RC17-R36

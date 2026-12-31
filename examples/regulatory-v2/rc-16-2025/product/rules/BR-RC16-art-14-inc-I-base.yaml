@@ -1,0 +1,60 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-14-inc-I-base
+  title: RC16-art-14-inc-I-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "prestadora: assegurar identificação informações acessíveis e visíveis nas superfícies do cliente"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Não define métrica de acessibilidade ou visibilidade; precisa de evidência por superfície.
+      - "Revisão obrigatória das ambiguidades de origem: RC16-A-14."
+    questionRefs:
+      - Q-RC16-A14
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-14-inc-I-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-14-inc-I
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 270620fca7b3db54ee77951c40b7d0a0891253a3ce356dc5464343098dfbc8d5
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+      - kind: forall
+        variable: s
+        conceptRef: TERM-RC16-C-SERVICO
+      - kind: forall
+        variable: z
+        conceptRef: TERM-RC16-C-CANAL
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-PRESTADORA-IDENTIFICADA
+      bindings:
+        canal: z
+        prestadora: p
+    when:
+      op: fact
+      factRef: FACT-RC16-F-CANAL-SERVICO
+      bindings:
+        canal: z
+        prestadora: p
+        servico: s
+links:
+  - relation: related-to
+    target: BR-RC16-R59

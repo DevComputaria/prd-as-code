@@ -1,0 +1,72 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-22-caput-base
+  title: RC16-art-22-caput-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "instituicao: adequar-se regulamentação"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - O prazo expresso não demonstra conteúdo adequado; a entrada em vigor decorre do art. 25 e publicação DOU; alcance material precisa de revisão.
+    questionRefs: []
+  applicability:
+    conditionText: contrato vigente na entrada em vigor; até 31/12/2026
+    conditionRefs: []
+    exceptionRefs: []
+  temporal:
+    - relation: deadline
+      amount: null
+      event: Adequação das instituições com contrato abrangido vigente na entrada em vigor
+      date: 2026-12-31
+      evidenceFragment: art-22-caput
+      note: Prazo expresso da resolução de referência; não comprova adequação ou vigência atual.
+    - relation: effective
+      amount: null
+      event: Entrada em vigor na data da publicação, contexto para selecionar contratos vigentes
+      date: 2025-12-01
+      evidenceFragment: art-25-caput
+      note: Art.25 estabelece vigência na publicação; data da publicação DOU consta no manifesto de origem do catálogo, não da data de assinatura.
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-22-caput-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-22-caput
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: 82529ed0d1bb367cb7fcb19c2fc4997fd602cea84a12622fcf64836737a37e22
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: i
+        conceptRef: TERM-RC16-C-INSTITUICAO
+      - kind: forall
+        variable: c
+        conceptRef: TERM-RC16-C-CONTRATO
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-INSTITUICAO-ADEQUADA-PRAZO
+      bindings:
+        instituicao: i
+        contrato: c
+    when:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-INSTITUICAO-CONTRATO
+          bindings:
+            instituicao: i
+            contrato: c
+        - op: fact
+          factRef: FACT-RC16-F-CONTRATO-VIGENTE-ENTRADA
+          bindings:
+            contrato: c
+links:
+  - relation: related-to
+    target: BR-RC16-R76

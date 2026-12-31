@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC17-A08
+  title: Coordenação de comunicações
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como coordenar comunicações de 90 dias com marcos distintos?
+  blocking: true
+  suggestions:
+    - Eventos e evidências separados por obrigação
+    - Linha do tempo por instituição com revisão de cada marco
+links:
+  - relation: related-to
+    target: BR-RC17-R29
+  - relation: related-to
+    target: BR-RC17-R31
+  - relation: related-to
+    target: BR-RC17-art-9-par-5-base
+  - relation: related-to
+    target: BR-RC17-art-10-inc-II-base

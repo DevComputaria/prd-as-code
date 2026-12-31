@@ -1,0 +1,14 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Term
+metadata:
+  id: TERM-RC16-PRESTADORA
+  title: Instituição prestadora de serviços de BaaS
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  definition: Instituição do art. 1º que firma contrato com entidade tomadora para prestar ao cliente os serviços do art. 4º.
+  designations:
+  - Instituição prestadora de serviços de BaaS
+links:
+- relation: derived-from
+  target: BR-RC16-R04

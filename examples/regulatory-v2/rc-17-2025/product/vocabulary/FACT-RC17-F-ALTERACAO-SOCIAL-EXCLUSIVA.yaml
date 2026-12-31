@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-ALTERACAO-SOCIAL-EXCLUSIVA
+  title: A alteração do instrumento social consiste exclusivamente na alteração de nome empresarial para adequação à RC 17.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: A alteração do instrumento social consiste exclusivamente na alteração de nome empresarial para adequação à RC 17.
+  roles:
+    - name: instrumento
+      conceptRef: TERM-RC17-C-INSTRUMENTO
+    - name: alteracao
+      conceptRef: TERM-RC17-C-ALTERACAO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-ALTERACAO-SOCIAL-EXCLUSIVA
+    revision: 68ef83008526d670380c155743282383bf5099f4

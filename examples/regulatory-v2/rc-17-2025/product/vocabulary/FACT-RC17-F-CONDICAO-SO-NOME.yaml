@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-CONDICAO-SO-NOME
+  title: A condição a comunicar corresponde à situação de alteração exclusiva de nome empresarial da instituição.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: A condição a comunicar corresponde à situação de alteração exclusiva de nome empresarial da instituição.
+  roles:
+    - name: instituicao
+      conceptRef: TERM-RC17-C-INST
+    - name: condicao
+      conceptRef: TERM-RC17-C-CONDICAO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-CONDICAO-SO-NOME
+    revision: 68ef83008526d670380c155743282383bf5099f4

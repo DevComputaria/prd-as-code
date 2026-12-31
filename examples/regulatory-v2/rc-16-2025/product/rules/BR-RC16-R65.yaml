@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R65
+  title: Acompanhar demandas do cliente
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que a prestadora responda pelo atendimento das demandas de seus clientes no ambito dos servicos do art. 4o.

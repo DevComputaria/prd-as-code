@@ -1,0 +1,14 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R28
+  title: Registrar tratamento separado de contratos e parcerias
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E permitido nao elaborar plano de adequacao para adequacao de contratos de correspondentes no pais ou de parcerias, observando o Art. 8o, paragrafo 1o.
+links:
+- relation: related-to
+  target: BR-RC17-R23
+- relation: related-to
+  target: BR-RC17-R19

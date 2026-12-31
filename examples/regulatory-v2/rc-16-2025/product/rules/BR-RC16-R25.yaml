@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R25
+  title: Revisar finalidade de correspondente
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E proibido formalizar contrato de BaaS para a tomadora atuar em nome da prestadora na forma de correspondente no pais.
+links:
+- relation: related-to
+  target: BR-RC16-R41

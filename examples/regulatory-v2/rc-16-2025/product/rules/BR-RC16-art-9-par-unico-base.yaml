@@ -1,0 +1,66 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-9-par-unico-base
+  title: RC16-art-9-par-unico-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "tomadora autorizada: assumir responsabilidade aplicação do caput no que couber, inclusive ambientes próprios"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - O alcance de no que couber e os ambientes próprios precisam de revisão por responsabilidade.
+      - "Revisão obrigatória das ambiguidades de origem: RC16-A-12."
+    questionRefs:
+      - Q-RC16-A12
+  applicability:
+    conditionText: tomadora autorizada
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-9-par-unico-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-9-par-unico
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: ee4aa1a152adbe64850f443fb17d4227737727736a779aca3b0a7dca0f773f40
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+      - kind: forall
+        variable: t
+        conceptRef: TERM-RC16-C-TOMADORA
+      - kind: forall
+        variable: s
+        conceptRef: TERM-RC16-C-SERVICO
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-RESP-TOMADORA-ART9
+      bindings:
+        tomadora: t
+        servico: s
+    when:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-SERVICO-PARTES
+          bindings:
+            prestadora: p
+            tomadora: t
+            servico: s
+        - op: fact
+          factRef: FACT-RC16-F-REGULADA-TOMADORA
+          bindings:
+            tomadora: t
+links:
+  - relation: related-to
+    target: BR-RC16-R50

@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC16-A04
+  title: Definicao operacional de "atuar em nome" (correspondente x BaaS)
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como distinguir atuar em nome da prestadora de disponibilizar serviços BaaS?
+  blocking: true
+  suggestions:
+    - Analisar deveres e fluxos de atendimento contratados
+    - Analisar comportamento efetivo dos canais e interface com clientes
+links:
+  - relation: related-to
+    target: BR-RC16-R25
+  - relation: related-to
+    target: BR-RC16-R41
+  - relation: related-to
+    target: BR-RC16-art-6-inc-I-base
+  - relation: related-to
+    target: BR-RC16-art-8-par-1-base

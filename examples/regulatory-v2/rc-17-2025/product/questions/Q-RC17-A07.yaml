@@ -1,0 +1,24 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC17-A07
+  title: Complexidade da adequação
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como justificar complexidade, procedimentos, etapas e prazo do plano?
+  blocking: true
+  suggestions:
+    - Avaliação individual de dependências e marcos
+    - Plano documentado com revisão de complexidade e evidências
+links:
+  - relation: related-to
+    target: BR-RC17-R24
+  - relation: related-to
+    target: BR-RC17-art-9-par-2-inc-I-base
+  - relation: related-to
+    target: BR-RC17-art-9-par-2-inc-I-steps
+  - relation: related-to
+    target: BR-RC17-art-9-par-2-inc-I-procedures
+  - relation: related-to
+    target: BR-RC17-art-9-par-2-inc-I-duration

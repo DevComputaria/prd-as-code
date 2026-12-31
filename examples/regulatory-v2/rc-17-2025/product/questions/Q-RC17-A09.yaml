@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC17-A09
+  title: Pedidos já protocolizados
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como tratar pedidos já protocolizados sem marco processual específico?
+  blocking: true
+  suggestions:
+    - Avaliar por fase do pedido
+    - Obter orientação sobre adequação e complementação documental
+links:
+  - relation: related-to
+    target: BR-RC17-R33

@@ -1,0 +1,20 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-ORIGEM-CONTA-CLIENTE
+  title: origem da transação é conta de titularidade do cliente na prestadora
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: origem da transação é conta de titularidade do cliente na prestadora
+  roles:
+    - name: transacao
+      conceptRef: TERM-RC16-C-TRANSACAO
+    - name: cliente
+      conceptRef: TERM-RC16-C-CLIENTE
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-ORIGEM-CONTA-CLIENTE
+    revision: 68ef83008526d670380c155743282383bf5099f4

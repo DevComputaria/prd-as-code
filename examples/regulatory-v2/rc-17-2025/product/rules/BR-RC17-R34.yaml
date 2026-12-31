@@ -1,0 +1,9 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R34
+  title: Competência normativa e executiva do BCB
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E permitido ao BCB baixar normas e adotar medidas necessarias para executar o disposto na resolucao.

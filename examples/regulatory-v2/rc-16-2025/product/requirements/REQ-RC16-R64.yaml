@@ -1,0 +1,31 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R64
+  title: Fornecer informação tarifária à tomadora
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: quality
+  statement: Manter informação atualizada de tarifas da prestadora disponibilizada à tomadora, registrando valor, serviço, condição e revisão de clareza e precisão.
+  acceptance:
+    - Registrar versão e transmissão da informação
+    - divergência entre versões é sinalizada
+    - critério de clareza não é inventado, permanece sob revisão A-09.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r64
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-15-par-unico
+  attributes:
+    classificationRationale: Atualização, clareza e precisão da informação de tarifas são características qualitativas a evidenciar; nenhuma métrica de clareza é criada.
+    domains: tarifas;qualidade
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R64
+  - relation: governed-by
+    target: BR-RC16-art-15-par-unico-base
+  - relation: related-to
+    target: Q-RC16-A09

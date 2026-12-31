@@ -1,0 +1,70 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-8-inc-VI-embedded
+  title: RC16-art-8-inc-VI-embedded
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "tomadora: notificar previamente à prestadora contratação de terceiro para processar ou armazenar dados relevantes"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Obrigação a prever em contrato, modelada separadamente da presença da cláusula; relevância depende da avaliação da prestadora e art. 8º, §4º.
+    questionRefs: []
+  applicability:
+    conditionText: relevância considerada pela prestadora
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: embedded-contract-term
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-8-inc-VI-embedded
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-8-inc-VI
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: ddb8dcf4d0dfb79f14d1d596f1e9473460931feb7d1c589f79325476cbf25b09
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: t
+        conceptRef: TERM-RC16-C-TOMADORA
+      - kind: forall
+        variable: p
+        conceptRef: TERM-RC16-C-PRESTADORA
+      - kind: forall
+        variable: c
+        conceptRef: TERM-RC16-C-CONTRATO
+      - kind: forall
+        variable: z
+        conceptRef: TERM-RC16-C-TERCEIRIZACAO
+    assertion:
+      op: fact
+      factRef: FACT-RC16-F-NOTIFICADO-PREVIAMENTE
+      bindings:
+        tomadora: t
+        prestadora: p
+        terceiro: z
+    when:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC16-F-TERCEIRO-CONTEXTO
+          bindings:
+            terceiro: z
+            tomadora: t
+            prestadora: p
+            contrato: c
+        - op: fact
+          factRef: FACT-RC16-F-TERCEIRO-PROCESSA-DADOS-RELEVANTES
+          bindings:
+            terceiro: z
+            prestadora: p
+links:
+  - relation: related-to
+    target: BR-RC16-R40

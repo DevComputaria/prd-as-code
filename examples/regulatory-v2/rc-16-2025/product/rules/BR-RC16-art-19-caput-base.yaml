@@ -1,0 +1,30 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-art-19-caput-base
+  title: RC16-art-19-caput-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "ato: vedar papéis institucionais enumerados"
+  modality: prohibition
+  review:
+    status: pending
+    completeness: review-required
+    limitations:
+      - Sem formulação lógica tipada aprovada para este candidato; preservar escopo, condições, exceções e sujeito antes da formalização.
+    questionRefs: []
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: governing-context
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16-art-19-caput-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-19-caput
+    snapshotSha256: c67577fad810d225d1feb0c269b17fc69ef01665c650b146bfa76fcb2ccefa77
+    sourceTextSha256: e8666c83e2f83ba41e92f0f2be547341a51ae04f3c88ecef3f0f40954d236698
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98

@@ -1,0 +1,20 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-TARIFA-CONTEXTO
+  title: tarifa refere-se a serviço do art. 4º prestado pela instituição no âmbito de contrato de BaaS
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: tarifa refere-se a serviço do art. 4º prestado pela instituição no âmbito de contrato de BaaS
+  roles:
+    - name: tarifa
+      conceptRef: TERM-RC16-C-TARIFA
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+    - name: servico
+      conceptRef: TERM-RC16-C-SERVICO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-TARIFA-CONTEXTO
+    revision: 68ef83008526d670380c155743282383bf5099f4

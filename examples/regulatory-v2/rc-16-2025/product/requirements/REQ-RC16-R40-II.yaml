@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R40-II
+  title: Cláusula II — Papéis e responsabilidades
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Identificar papéis e responsabilidades contratuais de prestadora e tomadora, considerando os deveres do § 2º.
+  acceptance:
+    - As partes e responsabilidades têm cláusulas rastreáveis, inclusive os deveres específicos de informação e compartilhamento.
+    - Cláusula ausente ou inconclusiva fica pendente de revisão.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r40
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-8-inc-II
+  parentRef: REQ-RC16-R40
+  attributes:
+    classificationRationale: Define registro de papéis e responsabilidades das partes e de suas referências contratuais.
+    domains: contratacao;responsabilidades
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R40
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-II-base

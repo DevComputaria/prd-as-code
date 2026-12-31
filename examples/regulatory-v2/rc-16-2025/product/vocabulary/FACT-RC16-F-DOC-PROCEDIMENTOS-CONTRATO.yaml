@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-DOC-PROCEDIMENTOS-CONTRATO
+  title: documentação dos procedimentos refere-se ao contrato
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: documentação dos procedimentos refere-se ao contrato
+  roles:
+    - name: documentacao
+      conceptRef: TERM-RC16-C-DOCUMENTACAO-PROCEDIMENTOS
+    - name: contrato
+      conceptRef: TERM-RC16-C-CONTRATO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-DOC-PROCEDIMENTOS-CONTRATO
+    revision: 68ef83008526d670380c155743282383bf5099f4

@@ -1,0 +1,75 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-art-5-par-1-base
+  title: RC17-art-5-par-1-base
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "instituicao integrante de conglomerado: utilizar termo de atividade, tipo ou nomenclatura de instituição autorizada integrante"
+  modality: permission
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Recorte da referência à instituição autorizada integrante; sem critérios de identificação de termos sugestivos ou dos canais.
+      - "Ambiguidades pendentes: RC17-A-04, RC17-A-12."
+    questionRefs:
+      - Q-RC17-A04
+      - Q-RC17-A12
+  applicability:
+    conditionText: null
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: normative-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17-art-5-par-1-base
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52767#art-5-par-1
+    snapshotSha256: c007bc4de5fba5a8153375b018201cb73c1e1ba382357070d9c69257a989cd9d
+    sourceTextSha256: 6c29240f1c0848a59bdc09a0e7f7aad4cba3cec43cd62b6e535f37f18da9e68d
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: permission
+    quantifiers:
+      - kind: forall
+        variable: i
+        conceptRef: TERM-RC17-C-INST
+      - kind: forall
+        variable: j
+        conceptRef: TERM-RC17-C-INST
+      - kind: forall
+        variable: g
+        conceptRef: TERM-RC17-C-CONGLOMERADO
+      - kind: forall
+        variable: t
+        conceptRef: TERM-RC17-C-TERMO
+    assertion:
+      op: fact
+      factRef: FACT-RC17-F-APRESENTA-TERMO
+      bindings:
+        instituicao: i
+        termo: t
+    when:
+      op: all
+      operands:
+        - op: fact
+          factRef: FACT-RC17-F-MEMBRO-CONGLOMERADO
+          bindings:
+            instituicao: i
+            conglomerado: g
+        - op: fact
+          factRef: FACT-RC17-F-MEMBRO-CONGLOMERADO
+          bindings:
+            instituicao: j
+            conglomerado: g
+        - op: fact
+          factRef: FACT-RC17-F-TERMO-ATIVIDADE-TIPO-NOME
+          bindings:
+            termo: t
+            referida: j
+links:
+  - relation: related-to
+    target: BR-RC17-R09

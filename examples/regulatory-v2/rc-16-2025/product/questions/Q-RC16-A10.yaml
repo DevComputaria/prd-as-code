@@ -1,0 +1,22 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: OpenQuestion
+metadata:
+  id: Q-RC16-A10
+  title: Higidez do SFN/SPB para medidas de veto, restricao, suspensao ou encerramento
+  status: draft
+spec:
+  profile: product-core/v1
+  question: Como documentar critérios de segurança e higidez SFN/SPB para medidas do BCB?
+  blocking: true
+  suggestions:
+    - Registrar fundamentação específica de ato supervisor
+    - Manter sinais de risco como insumos sem concluir a competência discricionária
+links:
+  - relation: related-to
+    target: BR-RC16-R79
+  - relation: related-to
+    target: BR-RC16-art-24-caput-base
+  - relation: related-to
+    target: BR-RC16-art-24-inc-I-base
+  - relation: related-to
+    target: BR-RC16-art-24-inc-II-base

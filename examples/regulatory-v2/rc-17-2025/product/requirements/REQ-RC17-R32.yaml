@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R32
+  title: Documentar alteração exclusivamente de nome no instrumento social
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O produto deve permitir registrar a análise de alteração do estatuto ou contrato social exclusivamente para mudança do nome empresarial destinada à adequação, preservando versões dos documentos.
+  acceptance:
+    - As versões anterior e proposta do instrumento social e o motivo da alteração são referenciados.
+    - A revisão documenta se a alteração compreende exclusivamente mudança do nome para adequação.
+    - Alteração adicional identificada ou comparação inconclusiva impede confirmação desta hipótese específica.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-17-r32
+    - system: bacen-navigator
+      identifier: 2025/normativos_52767#art-10-par-unico
+  attributes:
+    classificationRationale: Registrar análise de alteração do instrumento social, comparação e versões é função de documentação; não obriga alteração do instrumento.
+    domains: adequacao;nomenclatura
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC17-R32
+  - relation: governed-by
+    target: BR-RC17-art-10-par-unico-base

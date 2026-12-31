@@ -1,0 +1,31 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R17
+  title: Triar nomenclatura de entidade não sujeita à autorização
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O fluxo de análise de contratos de correspondentes e parcerias para oferta de produtos ou serviços financeiros e de pagamento deve identificar entidades não sujeitas à autorização e avaliar sua nomenclatura quanto a termos que caracterizem tipo sujeito à autorização.
+  acceptance:
+    - A análise registra objeto contratual, situação regulatória da entidade e versão de sua nomenclatura.
+    - Indício de termo vedado em entidade abrangida gera alerta antes da conclusão do fluxo, com revisão das exceções do § 2º.
+    - Vínculo entre a atividade e a oferta ou situação regulatória inconclusivos são submetidos à revisão humana.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-17-r17
+    - system: bacen-navigator
+      identifier: 2025/normativos_52767#art-8-inc-I
+  attributes:
+    classificationRationale: Identificar entidade abrangida e encaminhar indício em sua nomenclatura à revisão é função de análise contratual, sem concluir incidência automaticamente.
+    domains: contratacao;nomenclatura
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC17-R17
+  - relation: related-to
+    target: Q-RC17-A05
+  - relation: related-to
+    target: Q-RC17-A11

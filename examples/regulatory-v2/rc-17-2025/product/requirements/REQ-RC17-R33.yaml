@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC17-R33
+  title: Incluir pedidos de autorização anteriormente protocolizados
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: O produto deve identificar pedidos de autorização já protocolizados e acompanhar a análise de aplicabilidade dos capítulos I a IV da RC 17 aos pedidos em curso.
+  acceptance:
+    - O pedido inclui data/protocolo, conteúdo submetido e situação processual documentada.
+    - A análise vincula os capítulos I a IV e registra eventuais lacunas nos documentos do pedido.
+    - Não se presume um marco processual para exigência complementar; o procedimento permanece sujeito à revisão.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-17-r33
+    - system: bacen-navigator
+      identifier: 2025/normativos_52767#art-11-caput
+  attributes:
+    classificationRationale: Identificar pedidos já protocolizados e vincular análise de aplicabilidade dos capítulos é função de gestão de escopo, não determinação automática de marco processual.
+    domains: escopo
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC17-R33
+  - relation: related-to
+    target: Q-RC17-A09

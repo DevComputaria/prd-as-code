@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-INFO-APLICAVEL
+  title: A informação enumerada diz respeito a atividade autorizada, serviço autorizado ou filiação institucional aplicável.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: A informação enumerada diz respeito a atividade autorizada, serviço autorizado ou filiação institucional aplicável.
+  roles:
+    - name: instituicao
+      conceptRef: TERM-RC17-C-INST
+    - name: informacao
+      conceptRef: TERM-RC17-C-INFO-DIVULGACAO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-INFO-APLICAVEL
+    revision: 68ef83008526d670380c155743282383bf5099f4

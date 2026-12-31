@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R80
+  title: Registrar manifestação da prestadora
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio que decisao do BCB no art. 24 seja precedida de manifestacao da prestadora parte no contrato.
+links:
+- relation: related-to
+  target: BR-RC16-R79

@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-CONTROLE-QUALIDADE-CONTRATUAL
+  title: mecanismos de controle da qualidade são formalizados no contrato de BaaS
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: mecanismos de controle da qualidade são formalizados no contrato de BaaS
+  roles:
+    - name: contrato
+      conceptRef: TERM-RC16-C-CONTRATO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-CONTROLE-QUALIDADE-CONTRATUAL
+    revision: 68ef83008526d670380c155743282383bf5099f4

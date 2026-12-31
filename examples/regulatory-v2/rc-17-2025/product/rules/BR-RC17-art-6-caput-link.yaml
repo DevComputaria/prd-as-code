@@ -1,0 +1,74 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-art-6-caput-link
+  title: RC17-art-6-caput-link
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  statement: "instituicao autorizada: utilizar domínio próprio todos os hiperlinks"
+  modality: obligation
+  review:
+    status: pending
+    completeness: partial
+    limitations:
+      - Somente hiperlinks observados no escopo e com domínio associado; redirecionamentos e encurtadores não são aceitos nem rejeitados automaticamente.
+      - "Ambiguidades pendentes: RC17-A-03, RC17-A-04."
+    questionRefs:
+      - Q-RC17-A03
+      - Q-RC17-A04
+  applicability:
+    conditionText: comunicações eletrônicas e apresentação pública
+    conditionRefs: []
+    exceptionRefs: []
+  temporal: []
+  scopeKind: decomposition-candidate
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17-art-6-caput-link
+    revision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52767#art-6-caput
+    snapshotSha256: c007bc4de5fba5a8153375b018201cb73c1e1ba382357070d9c69257a989cd9d
+    sourceTextSha256: d1213ecf64d158c4cabaf1314ea951614e52de654fff0b7ac862b32763f64fa1
+    navigatorRevision: d90a70467029428b11d4e0d101d40e6b4a8b9c98
+  formulation:
+    modality: obligation
+    quantifiers:
+      - kind: forall
+        variable: i
+        conceptRef: TERM-RC17-C-INST
+      - kind: forall
+        variable: h
+        conceptRef: TERM-RC17-C-LINK
+      - kind: forall
+        variable: d
+        conceptRef: TERM-RC17-C-DOMINIO
+    assertion:
+      op: fact
+      factRef: FACT-RC17-F-DOMINIO-PROPRIO
+      bindings:
+        instituicao: i
+        dominio: d
+    when:
+      op: all
+      operands:
+        - op: any
+          operands:
+            - op: fact
+              factRef: FACT-RC17-F-LINK-PUBLICO
+              bindings:
+                instituicao: i
+                link: h
+            - op: fact
+              factRef: FACT-RC17-F-LINK-COMUNICACAO
+              bindings:
+                instituicao: i
+                link: h
+        - op: fact
+          factRef: FACT-RC17-F-LINK-DOMINIO
+          bindings:
+            link: h
+            dominio: d
+links:
+  - relation: related-to
+    target: BR-RC17-R12

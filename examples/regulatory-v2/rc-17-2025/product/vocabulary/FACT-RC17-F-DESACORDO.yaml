@@ -1,0 +1,16 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-DESACORDO
+  title: A instituição está em desacordo com disposição da RC 17.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: A instituição está em desacordo com disposição da RC 17.
+  roles:
+    - name: instituicao
+      conceptRef: TERM-RC17-C-INST
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-DESACORDO
+    revision: 68ef83008526d670380c155743282383bf5099f4

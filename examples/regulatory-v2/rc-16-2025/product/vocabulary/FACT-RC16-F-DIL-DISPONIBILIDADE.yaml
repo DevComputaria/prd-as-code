@@ -1,0 +1,20 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-DIL-DISPONIBILIDADE
+  title: prestadora verifica na avaliação capacidade da tomadora de assegurar disponibilidade de dados e informações dos serviços
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: prestadora verifica na avaliação capacidade da tomadora de assegurar disponibilidade de dados e informações dos serviços
+  roles:
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+    - name: tomadora
+      conceptRef: TERM-RC16-C-TOMADORA
+    - name: avaliacao
+      conceptRef: TERM-RC16-C-DILIGENCIA
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-DIL-DISPONIBILIDADE
+    revision: 68ef83008526d670380c155743282383bf5099f4

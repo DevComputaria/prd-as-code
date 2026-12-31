@@ -1,0 +1,14 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R21
+  title: Evitar oferta indevidamente rotulada como BaaS
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E proibido ofertar a clientes, como BaaS, contratos para servicos nao previstos no art. 4o, I a V.
+links:
+- relation: related-to
+  target: BR-RC16-R08
+- relation: related-to
+  target: BR-RC16-R20

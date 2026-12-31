@@ -1,0 +1,29 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Requirement
+metadata:
+  id: REQ-RC16-R36
+  title: Disponibilizar dados de disponibilidade
+  status: draft
+spec:
+  profile: reqif-core/v1
+  category: functional
+  statement: Permitir acesso da prestadora a dados e informações de disponibilidade dos serviços por plataforma ou sistema eletrônico disponibilizado pela tomadora.
+  acceptance:
+    - Identificar serviço, fonte e período da informação
+    - distinguir indisponibilidade de ausência de dado
+    - demonstrar acesso da prestadora, sem impor métrica ou SLO não previsto.
+  externalRefs:
+    - system: lexflow
+      identifier: bcb-rc-16-r36
+    - system: bacen-navigator
+      identifier: 2025/normativos_52766#art-7-par-2
+  attributes:
+    classificationRationale: A capacidade requerida é o acesso da prestadora aos dados de disponibilidade via sistema da tomadora, não uma disponibilidade mínima do produto.
+    domains: monitoramento
+    projectionVersion: regulatory-v2
+    target: catalog-or-control
+links:
+  - relation: governed-by
+    target: BR-RC16-R36
+  - relation: governed-by
+    target: BR-RC16-art-7-par-2-base

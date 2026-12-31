@@ -1,0 +1,14 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC16-R54
+  title: Proibir acesso ou fornecimento de dados SCR
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E proibido disponibilizar acesso ao SCR ou fornecer informacoes do SCR a tomadora em tarefas acessorias de credito, observado sigilo bancario.
+links:
+- relation: related-to
+  target: BR-RC16-R52
+- relation: related-to
+  target: BR-RC16-R53

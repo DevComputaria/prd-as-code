@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-EMAIL-PUBLICO
+  title: O e-mail é usado pela instituição na apresentação ao público.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: O e-mail é usado pela instituição na apresentação ao público.
+  roles:
+    - name: instituicao
+      conceptRef: TERM-RC17-C-INST
+    - name: email
+      conceptRef: TERM-RC17-C-EMAIL
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-EMAIL-PUBLICO
+    revision: 68ef83008526d670380c155743282383bf5099f4

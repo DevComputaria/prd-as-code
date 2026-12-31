@@ -1,0 +1,12 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: BusinessRule
+metadata:
+  id: BR-RC17-R02
+  title: Verificar referência no nome empresarial
+  status: draft
+spec:
+  profile: sbvr-core/v1
+  statement: E obrigatorio usar, no nome empresarial, termos com referencia clara ao objeto da autorizacao de funcionamento concedida pelo BCB.
+links:
+- relation: related-to
+  target: TERM-RC17-NOMENCLATURA

@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Term
+metadata:
+  id: TERM-RC16-C-CANAL
+  title: superfície de relacionamento
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  definition: Canal, interface, contrato, documento ou instrumento de pagamento relacionado aos serviços BaaS.
+  designations:
+    - superfície de relacionamento
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/C-CANAL
+    revision: 68ef83008526d670380c155743282383bf5099f4

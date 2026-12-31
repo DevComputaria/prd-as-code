@@ -1,0 +1,20 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC16-F-PROVE-FERRAMENTAS
+  title: prestadora provê à tomadora procedimentos, mecanismos e ferramentas para a tarefa acessória
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: prestadora provê à tomadora procedimentos, mecanismos e ferramentas para a tarefa acessória
+  roles:
+    - name: prestadora
+      conceptRef: TERM-RC16-C-PRESTADORA
+    - name: tomadora
+      conceptRef: TERM-RC16-C-TOMADORA
+    - name: tarefa
+      conceptRef: TERM-RC16-C-TAREFA-ACESSORIA
+  sourceIdentity:
+    system: lexflow
+    identifier: RC16/F-PROVE-FERRAMENTAS
+    revision: 68ef83008526d670380c155743282383bf5099f4

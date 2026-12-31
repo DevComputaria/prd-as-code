@@ -1,0 +1,18 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: FactType
+metadata:
+  id: FACT-RC17-F-EMAIL-DOMINIO
+  title: O e-mail utiliza o domínio de internet.
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  reading: O e-mail utiliza o domínio de internet.
+  roles:
+    - name: email
+      conceptRef: TERM-RC17-C-EMAIL
+    - name: dominio
+      conceptRef: TERM-RC17-C-DOMINIO
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/F-EMAIL-DOMINIO
+    revision: 68ef83008526d670380c155743282383bf5099f4

@@ -1,0 +1,15 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Term
+metadata:
+  id: TERM-RC17-C-FILIACAO
+  title: Conglomerado ou sistema cooperativo
+  status: draft
+spec:
+  profile: sbvr-typed/v2
+  definition: Conglomerado prudencial ou sistema cooperativo a que a instituição pertença, quando aplicável.
+  designations:
+    - Conglomerado ou sistema cooperativo
+  sourceIdentity:
+    system: lexflow
+    identifier: RC17/C-FILIACAO
+    revision: 68ef83008526d670380c155743282383bf5099f4
