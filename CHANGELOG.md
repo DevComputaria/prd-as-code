@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- REG-07: gate executável de projeção regulatória e relatório JSON com
+  âncora do lock, inventário/hash de todos os artefatos, cobertura,
+  condições/exceções, tempo, revisão, resultados executados do motor
+  de decisão e lacunas explícitas. Verificação opcional byte a byte dos
+  repositórios de origem; contrato de submissão de resultados externos
+  com digest, revisão de identidade e integridade (não atestação).
+  Testes de mutação e cenários positivos/negativos/inconclusivos;
+  strict bloqueado, sem evidência operacional fabricada.
+
 - REG-06: projeções regulatórias v2 independentes RC 16 e RC 17, fixadas nos
   commits Navigator e LexFlow aprovados. 220 fragmentos, 200 candidatos
   tipados, 57 termos, 249 fatos, 29 questões bloqueantes; os 120 requisitos

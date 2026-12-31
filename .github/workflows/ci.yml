@@ -21,6 +21,17 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm test
+      - name: Generate regulatory model gate report
+        run: |
+          mkdir -p reports
+          node examples/regulatory-v2/check.mjs > reports/regulatory-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regulatory-gate-report-node-${{ matrix.node }}
+          path: reports/regulatory-report.json
+          if-no-files-found: ignore
+          retention-days: 14
       - run: npm run intent:validate
       - run: npm run intent:test
       - run: npm pack
