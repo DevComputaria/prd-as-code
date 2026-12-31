@@ -73,3 +73,75 @@ executam código de serviço nem comprovam conformidade. O SBVR v2 é um
 subconjunto tipado, 172 fórmulas e 28 candidatas que exigem revisão antes
 de formulação. Nenhuma regra, decisão ou requisito foi ativado; 29
 questões continuam bloqueantes. A revisão técnica não encerra ambiguidades.
+
+## REG-07: quality gate e evidências
+
+```sh
+npm run build
+node examples/regulatory-v2/check.mjs > regulatory-report.json
+# Além da âncora offline: verifica as fontes fixadas por regeneração.
+node examples/regulatory-v2/check.mjs --lexflow ../LexFlow --navigator ../bacen-navigator > regulatory-report.json
+# Gate de aceitação jurídica/operacional propositalmente bloqueado:
+node examples/regulatory-v2/check.mjs --require-compliance
+# Opcional: integrar resultados DE FATO gerados por testes de serviço.
+node examples/regulatory-v2/check.mjs --evidence ./execution-package > regulatory-report.json
+```
+
+`npm run regulatory:check` também executa o gate. Códigos de saída: 0
+significa que os gates de modelo passaram (não conformidade); 1 significa
+falha de integridade, fonte, modelo, submissão ou falha relatada em
+resultado de execução; 2 significa que o modelo passou, mas foi exigida
+conformidade e a revisão continua bloqueada. O relatório em JSON é
+produzido mesmo quando um gate de verificação falha. Sem os dois clones,
+o relatório marca `externalSources: not-checked`, e **não** declara
+verificação externa. A âncora SHA-256 do lock da REG-06 impede que uma
+mudança simultânea no YAML e nos hashes do lock seja aceita sem revisão
+de uma nova projeção. Não atualizar a âncora no CI.
+
+O relatório discrimina contagem por capítulo/classificação, categorias,
+formalizações, condições, exceções, temporais, fila de 29 ambiguidades,
+erros/diagnósticos, hash da projeção, digest do modelo e resultados
+realmente produzidos pelo motor de decisões (entrada, esperado, obtido,
+regra, digest da decisão, cenário e vínculos). Vínculos de cenário legado
+não significam execução da candidata SBVR v2. Nos módulos atuais os 30
+casos modelados cobrem diretamente 9 dos 141 requisitos (6 RC16, 3 RC17);
+132 não possuem cobertura direta desses casos. Nenhuma das 200
+candidatas foi executada como regra de serviço; 0 evidências operacionais
+foram fornecidas. Cada decisão inclui resultados de recorte favorável,
+divergência/prioridade e inconclusivo/revisão. Não confundir a saída
+favorável do recorte com autorização de operação/publicação.
+
+### Contrato de submissão externa (opcional)
+
+O diretório de evidências tem `evidence.json` com `schemaVersion:
+regulatory-evidence-submission/v1` e `records` (lista não vazia). Cada
+registro contém **todos** estes campos, sem campos extras:
+
+| Campo | Conteúdo |
+|---|---|
+| resolution | 16 ou 17 |
+| subjectRef | ID Requirement ou BusinessRule |
+| subjectDigest | digest nativo SHA-256 do artefato vigente no produto |
+| sourceCommit | SHA Git de 40 caracteres do código testado |
+| producer | identificador do executor/adaptador real |
+| runId / testId | identificadores reais da execução e teste |
+| executedAt | instante UTC ISO canônico, com milissegundos |
+| outcome | passed, failed ou inconclusive |
+| resultFile | caminho relativo dentro do pacote |
+| resultSha256 | SHA-256 dos bytes do arquivo de resultado |
+
+O arquivo `resultFile` deve ser emitido pelo adaptador do executor após
+observar a execução. É JSON com `schemaVersion: regulatory-test-result/v1`,
+todos os mesmos campos do registro *exceto* resultFile/resultSha256, e
+`observation` (observação não vazia do resultado). O adaptador é
+responsabilidade do repositório consumidor: Newman, tSQLt, .NET etc.
+Não criar registros estáticos de sucesso. O gate verifica identidade,
+digest vigente, correspondência dos campos, integridade de bytes, IDs
+duplicados, caminho contido e status. Uma falha relatada retorna 1.
+Inconclusivo permanece inconclusivo. Não há autenticação de produtor,
+atestado de execução independente, autorização jurídica ou garantia de
+cobertura operacional; mesmo um pacote com todos os registros declarados
+passed **não** permite strict. Evidências do modelo são registradas
+separadamente no relatório, nunca transformadas em artefatos Evidence
+de conformidade. Fixtures sintéticas existem apenas nos testes do
+validador de contrato.
