@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--regra--elaborar-e-apresentar-o-mesmo-plano--ec7b5457039d",
+    "digest": "sha256:0205ed170d8354a708e2871c8f5dfe243c16c817b3db5f44e39b11aed80a6b0e"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC17-C-INST": {
+        "members": [
+          "I"
+        ],
+        "complete": true
+      },
+      "TERM-RC17-C-PLANO": {
+        "members": [
+          "P1",
+          "P2"
+        ],
+        "complete": true
+      },
+      "TERM-RC17-C-BCB": {
+        "members": [
+          "BCB"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC17-F-DESACORDO",
+        "bindings": {
+          "instituicao": "I"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC17-F-ELABORA-PLANO",
+        "bindings": {
+          "instituicao": "I",
+          "plano": "P2"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC17-F-APRESENTA-PLANO",
+        "bindings": {
+          "instituicao": "I",
+          "plano": "P2",
+          "autoridade": "BCB"
+        },
+        "value": "T"
+      }
+    ],
+    "events": []
+  }
+}

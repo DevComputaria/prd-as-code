@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "regulatory-native-03-lock/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "catalogSha256": {
+      "16": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "17": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d"
+    },
+    "reg15LockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "pins": {
+    "merge": "05665c446b7959ad3793eb7e81e6831fa05b2044",
+    "nativeLocks": {
+      "16": "341d9c6d24d78f728017055cffcf3b169dd1e9abc11c0cf7393b453beb52abee",
+      "17": "caa0386ca6f78d1cb90616847d3f443978cd705a571bfbf460a3b924b66e7d8c"
+    },
+    "compositionLocks": {
+      "16": "2f049b76a138bbf91cb35beb8560e274d21504b1ce2960b0b1ca1df8552e93c5",
+      "17": "d0c414b44b260fa1141783980ba9906c74b34b756672098197124b2506405ef9"
+    },
+    "experimentalLocks": {
+      "16": "70ba5bcad842a3de4b73a687464e0998351411292e3e6d58d131a6cfa81318f4",
+      "17": "88331f38a667d3a6cc385f11ab8192cbb672a83d777d90c56126c3b500840fa7"
+    }
+  },
+  "resolution": 17,
+  "reportSha256": "0ef69b1323ee062a0c97fca32fac06a6a70d801a2a57f7be3c5070f18dd340c2",
+  "correctedCasesSha256": "ff27f76425d19e379ae236ee1ede025ce01bde08f358fdef330a638ddb6a2b27",
+  "snapshots": {
+    "snapshots/br-bcb-cmn-rc-2025-017--art-008-caput--cenario--snapshot-sintetico-rc17-art-8-caput-base-guard-comprovad--a8006d26d1b7.json": "5a1d8117f4dbe1bc45956a4aac0b7f4195fb0b7a0f21cb0b67e5de7cb10864f2",
+    "snapshots/br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--cenario--snapshot-sintetico-rc17-art-9-par-2-inc-ii-base-mesmo-pl--756c47f6bd71.json": "7244cb942e766eba1599b6fead07a6c947c78e40735f242666b1f34730c30316",
+    "snapshots/br-bcb-cmn-rc-2025-017--art-010-caput--cenario--snapshot-sintetico-rc17-art-10-caput-base-native-efetiva--b75472cdcaa5.json": "adcacf5abb41d78156ef8c40d27a4f75dbdcbf12bc218331aed634d95e65b3d3"
+  }
+}

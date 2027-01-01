@@ -1,10 +1,11 @@
-# Perfil sbvr-typed/v3 — NATIVE-01: representação candidata
+# Perfil sbvr-typed/v3 — representação e observação candidata
 
 O kind nativo `RuleFormalization` (prefixo `RFORM-`) está implementado
-somente para armazenar, resolver e validar representação candidata em
+para armazenar, resolver e validar representação candidata em
 um produto PRD. Referencia um `BusinessRule` v2, parcial e pendente,
-por ID e digest exato. **Não substitui a regra, não executa a fórmula,
-não declara conformidade SBVR integral e não é evidência operacional.**
+por ID e digest exato. **Não substitui a regra. A execução factual é
+separada (NATIVE-03), não declara conformidade SBVR integral e não é
+evidência operacional.**
 
 ## Contrato inicial
 
@@ -30,7 +31,7 @@ não declara conformidade SBVR integral e não é evidência operacional.**
   `RFORM_PENDING` impede `validate --strict` e aprovação/aplicação strict.
 - Não inclui política temporal ou cálculo de datas, exclusividade de
   predicados, validação material de aplicabilidade, prova de equivalência,
-  inferência deontológica ou avaliação factual nativa.
+  inferência deontológica dentro da validação estática inicial.
 
 Veja [fixtures RC16/RC17](../../examples/regulatory-native-v3/README.md)
 para quatro representações derivadas de recortes experimentais com
@@ -56,7 +57,17 @@ origem, IDs, digests e nomenclatura canônica. Os módulos v2 são preservados.
 - Ver [composição RC16/RC17](../../examples/regulatory-native-composition/README.md).
   Mantém o formato e as quatro fixtures da NATIVE-01 intactos.
 
-Próximas etapas REG18: NATIVE-03 observação T/F/U sobre inventário
-explícito; NATIVE-04 tempo/vocabulário; NATIVE-05 migração versionada
+## NATIVE-03: observação factual open-world
+
+O comando `prd observe <RFORM-ID> --describe` deriva o contrato de
+snapshot da formalização compilada. `--snapshot <arquivo.json>`
+avalia inventários explícitos, fatos T/F/U e quantificadores locais
+pelo avaliador de referência. O snapshot sintético deve fixar o ID e
+digest atual; um resultado factual é apenas uma observação, sem pass/fail
+de compliance. Nenhum artifact ou Evidence é criado, strict não muda.
+Não suporta eventos temporais ou inferência de exclusividade nativa.
+Veja [observação factual RC16/17](../../examples/regulatory-native-observation/README.md).
+
+Próximas etapas REG18: NATIVE-04 tempo/vocabulário; NATIVE-05 migração versionada
 condicionada a evidências e revisão competente. Nenhuma etapa futura é
 declarada implementada neste incremento.

@@ -12,3 +12,5 @@ export * from './application/decision-conformance.js';
 export * from './infrastructure/reference/reference-decision-runtime.js';
 export * from './infrastructure/opa/rego-generator.js';
 export * from './infrastructure/opa/opa-decision-runtime.js';
+
+export { OBSERVATION_SCHEMA, describeObservation, observeCandidate } from './domain/sbvr-native-observation.js';

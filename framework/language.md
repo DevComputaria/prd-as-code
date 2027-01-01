@@ -65,5 +65,6 @@ e permanece incompatível com strict enquanto pendente. Veja
 
 `RuleFormalization` (`sbvr-typed/v3`, prefixo RFORM) é a representação
 candidata aditiva NATIVE-01 vinculada a um BusinessRule parcial por ID e
-digest. Não substitui a regra, não executa a AST, não é Evidence e mantém
+digest. Não substitui a regra; a observação factual é separada e sintética,
+não é Evidence e mantém
 strict bloqueado. Veja [perfil v3](profiles/sbvr-typed-v3.md).

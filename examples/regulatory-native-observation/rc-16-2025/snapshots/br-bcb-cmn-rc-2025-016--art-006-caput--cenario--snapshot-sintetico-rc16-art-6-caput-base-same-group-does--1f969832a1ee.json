@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-caput--regra--art-6o-caput-seis-hipoteses-com-excecoes-locais--29faf4029bc4",
+    "digest": "sha256:92a0b368d4976f1827bce6d90ad896400cf17cbe7cd3088064e13c84ffb51ea2"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC16-C-PROPOSTA": {
+        "members": [
+          "c1"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-PRESTADORA": {
+        "members": [
+          "p1"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-TOMADORA": {
+        "members": [
+          "t1"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC16-F-PARTES-PROPOSTA",
+        "bindings": {
+          "proposta": "c1",
+          "prestadora": "p1",
+          "tomadora": "t1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-FINALIDADE-CORRESPONDENTE",
+        "bindings": {
+          "proposta": "c1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-VIGENTE-OUTRA-VISTA",
+        "bindings": {
+          "tomadora": "t1",
+          "prestadora": "p1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-VIGENTE-OUTRA-POUPANCA",
+        "bindings": {
+          "tomadora": "t1",
+          "prestadora": "p1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-VIGENTE-OUTRA-PREPAGA",
+        "bindings": {
+          "tomadora": "t1",
+          "prestadora": "p1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-VIGENTE-OUTRA-POSPAGA",
+        "bindings": {
+          "tomadora": "t1",
+          "prestadora": "p1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-TOMADORA-ART1",
+        "bindings": {
+          "tomadora": "t1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-MESMO-CONGLOMERADO",
+        "bindings": {
+          "prestadora": "p1",
+          "tomadora": "t1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-TERMO-SFN-SPB",
+        "bindings": {
+          "tomadora": "t1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-REGULADA-TOMADORA",
+        "bindings": {
+          "tomadora": "t1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-NOMENCLATURA-REGRA-ESPECIFICA",
+        "bindings": {
+          "tomadora": "t1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-FORMALIZA-PROPOSTA",
+        "bindings": {
+          "prestadora": "p1",
+          "proposta": "c1"
+        },
+        "value": "T"
+      }
+    ],
+    "events": []
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "regulatory-native-03-lock/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "catalogSha256": {
+      "16": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "17": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d"
+    },
+    "reg15LockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "pins": {
+    "merge": "05665c446b7959ad3793eb7e81e6831fa05b2044",
+    "nativeLocks": {
+      "16": "341d9c6d24d78f728017055cffcf3b169dd1e9abc11c0cf7393b453beb52abee",
+      "17": "caa0386ca6f78d1cb90616847d3f443978cd705a571bfbf460a3b924b66e7d8c"
+    },
+    "compositionLocks": {
+      "16": "2f049b76a138bbf91cb35beb8560e274d21504b1ce2960b0b1ca1df8552e93c5",
+      "17": "d0c414b44b260fa1141783980ba9906c74b34b756672098197124b2506405ef9"
+    },
+    "experimentalLocks": {
+      "16": "70ba5bcad842a3de4b73a687464e0998351411292e3e6d58d131a6cfa81318f4",
+      "17": "88331f38a667d3a6cc385f11ab8192cbb672a83d777d90c56126c3b500840fa7"
+    }
+  },
+  "resolution": 16,
+  "reportSha256": "cce8b16957385c35dda8bcd056052bd798d39337c7405c08a3e9dba7182f2ae8",
+  "correctedCasesSha256": "ff27f76425d19e379ae236ee1ede025ce01bde08f358fdef330a638ddb6a2b27",
+  "snapshots": {
+    "snapshots/br-bcb-cmn-rc-2025-016--art-006-caput--cenario--snapshot-sintetico-rc16-art-6-caput-base-same-group-does--1f969832a1ee.json": "74c6f1f7bdfa3bf21ec12c2ec9e5d6e6cc53a4cc5eb263ce728c31591a27e099",
+    "snapshots/br-bcb-cmn-rc-2025-016--art-006-inc-iii--cenario--snapshot-sintetico-rc16-art-6-inc-iii-base-exception-bot--ec9e89332387.json": "15c680baddb8bbf7fe461233245c8367a0ebdf3a897b058fc8b1fd3f2e071116",
+    "snapshots/br-bcb-cmn-rc-2025-016--art-006-inc-iv--cenario--snapshot-sintetico-rc16-art-6-inc-iv-base-exception-both--80272d529717.json": "35969f926459a33892df0477d9c82ddc06bb4cb078a1d03187fdd0c417ed9df2"
+  }
+}

@@ -1,0 +1,614 @@
+[
+  {
+    "id": "NATIVE_EFETIVACAO_NEGADA_MESMO_COM_FATO_COMUNICACAO",
+    "domains": {
+      "C-INST": {
+        "members": [
+          "I-NATIVE"
+        ],
+        "complete": true
+      },
+      "C-ALTERACAO": {
+        "members": [
+          "A-NATIVE"
+        ],
+        "complete": true
+      },
+      "C-BCB": {
+        "members": [
+          "BCB-1"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "F-ALTERACAO-UNICA",
+        "bindings": {
+          "instituicao": "I-NATIVE",
+          "alteracao": "A-NATIVE"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "F-EFETIVA-NOME",
+        "bindings": {
+          "instituicao": "I-NATIVE",
+          "alteracao": "A-NATIVE"
+        },
+        "value": "F"
+      },
+      {
+        "fact": "F-COMUNICA-NOME",
+        "bindings": {
+          "instituicao": "I-NATIVE",
+          "alteracao": "A-NATIVE",
+          "autoridade": "BCB-1"
+        },
+        "value": "T"
+      }
+    ],
+    "events": [],
+    "expected": [
+      {
+        "branchId": "B-EFETIVA",
+        "bindings": {
+          "i": "I-NATIVE",
+          "a": "A-NATIVE"
+        },
+        "scope": "applicable",
+        "assertion": "F"
+      },
+      {
+        "branchId": "B-COMUNICA",
+        "bindings": {
+          "i": "I-NATIVE",
+          "a": "A-NATIVE"
+        },
+        "scope": "outside-slice",
+        "assertion": "U"
+      }
+    ],
+    "expectedIncompleteBranches": []
+  },
+  {
+    "id": "NATIVE_EFETIVACAO_AUSENTE_MESMO_COM_FATO_COMUNICACAO",
+    "domains": {
+      "C-INST": {
+        "members": [
+          "I-NATIVE"
+        ],
+        "complete": true
+      },
+      "C-ALTERACAO": {
+        "members": [
+          "A-NATIVE"
+        ],
+        "complete": true
+      },
+      "C-BCB": {
+        "members": [
+          "BCB-1"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "F-ALTERACAO-UNICA",
+        "bindings": {
+          "instituicao": "I-NATIVE",
+          "alteracao": "A-NATIVE"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "F-COMUNICA-NOME",
+        "bindings": {
+          "instituicao": "I-NATIVE",
+          "alteracao": "A-NATIVE",
+          "autoridade": "BCB-1"
+        },
+        "value": "T"
+      }
+    ],
+    "events": [],
+    "expected": [
+      {
+        "branchId": "B-EFETIVA",
+        "bindings": {
+          "i": "I-NATIVE",
+          "a": "A-NATIVE"
+        },
+        "scope": "applicable",
+        "assertion": "U"
+      },
+      {
+        "branchId": "B-COMUNICA",
+        "bindings": {
+          "i": "I-NATIVE",
+          "a": "A-NATIVE"
+        },
+        "scope": "unknown",
+        "assertion": "U"
+      }
+    ],
+    "expectedIncompleteBranches": []
+  },
+  {
+    "id": "NATIVE_TESTEMUNHA_COMUNICACAO_ENTRE_DUAS_AUTORIDADES",
+    "domains": {
+      "C-INST": {
+        "members": [
+          "I-NATIVE"
+        ],
+        "complete": true
+      },
+      "C-ALTERACAO": {
+        "members": [
+          "A-NATIVE"
+        ],
+        "complete": true
+      },
+      "C-BCB": {
+        "members": [
+          "BCB-1",
+          "BCB-2"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "F-ALTERACAO-UNICA",
+        "bindings": {
+          "instituicao": "I-NATIVE",
+          "alteracao": "A-NATIVE"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "F-EFETIVA-NOME",
+        "bindings": {
+          "instituicao": "I-NATIVE",
+          "alteracao": "A-NATIVE"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "F-COMUNICA-NOME",
+        "bindings": {
+          "instituicao": "I-NATIVE",
+          "alteracao": "A-NATIVE",
+          "autoridade": "BCB-1"
+        },
+        "value": "F"
+      },
+      {
+        "fact": "F-COMUNICA-NOME",
+        "bindings": {
+          "instituicao": "I-NATIVE",
+          "alteracao": "A-NATIVE",
+          "autoridade": "BCB-2"
+        },
+        "value": "T"
+      }
+    ],
+    "events": [],
+    "expected": [
+      {
+        "branchId": "B-EFETIVA",
+        "bindings": {
+          "i": "I-NATIVE",
+          "a": "A-NATIVE"
+        },
+        "scope": "applicable",
+        "assertion": "T"
+      },
+      {
+        "branchId": "B-COMUNICA",
+        "bindings": {
+          "i": "I-NATIVE",
+          "a": "A-NATIVE"
+        },
+        "scope": "applicable",
+        "assertion": "T"
+      }
+    ],
+    "expectedIncompleteBranches": []
+  },
+  {
+    "id": "NATIVE_TODAS_TESTEMUNHAS_NEGADAS_DOMINIO_COMPLETO",
+    "domains": {
+      "C-INST": {
+        "members": [
+          "I-NATIVE"
+        ],
+        "complete": true
+      },
+      "C-ALTERACAO": {
+        "members": [
+          "A-NATIVE"
+        ],
+        "complete": true
+      },
+      "C-BCB": {
+        "members": [
+          "BCB-1",
+          "BCB-2"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "F-ALTERACAO-UNICA",
+        "bindings": {
+          "instituicao": "I-NATIVE",
+          "alteracao": "A-NATIVE"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "F-EFETIVA-NOME",
+        "bindings": {
+          "instituicao": "I-NATIVE",
+          "alteracao": "A-NATIVE"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "F-COMUNICA-NOME",
+        "bindings": {
+          "instituicao": "I-NATIVE",
+          "alteracao": "A-NATIVE",
+          "autoridade": "BCB-1"
+        },
+        "value": "F"
+      },
+      {
+        "fact": "F-COMUNICA-NOME",
+        "bindings": {
+          "instituicao": "I-NATIVE",
+          "alteracao": "A-NATIVE",
+          "autoridade": "BCB-2"
+        },
+        "value": "F"
+      }
+    ],
+    "events": [],
+    "expected": [
+      {
+        "branchId": "B-EFETIVA",
+        "bindings": {
+          "i": "I-NATIVE",
+          "a": "A-NATIVE"
+        },
+        "scope": "applicable",
+        "assertion": "T"
+      },
+      {
+        "branchId": "B-COMUNICA",
+        "bindings": {
+          "i": "I-NATIVE",
+          "a": "A-NATIVE"
+        },
+        "scope": "applicable",
+        "assertion": "F"
+      }
+    ],
+    "expectedIncompleteBranches": []
+  },
+  {
+    "id": "NATIVE_TESTEMUNHAS_NEGADAS_DOMINIO_INCOMPLETO",
+    "domains": {
+      "C-INST": {
+        "members": [
+          "I-NATIVE"
+        ],
+        "complete": true
+      },
+      "C-ALTERACAO": {
+        "members": [
+          "A-NATIVE"
+        ],
+        "complete": true
+      },
+      "C-BCB": {
+        "members": [
+          "BCB-1",
+          "BCB-2"
+        ],
+        "complete": false
+      }
+    },
+    "facts": [
+      {
+        "fact": "F-ALTERACAO-UNICA",
+        "bindings": {
+          "instituicao": "I-NATIVE",
+          "alteracao": "A-NATIVE"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "F-EFETIVA-NOME",
+        "bindings": {
+          "instituicao": "I-NATIVE",
+          "alteracao": "A-NATIVE"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "F-COMUNICA-NOME",
+        "bindings": {
+          "instituicao": "I-NATIVE",
+          "alteracao": "A-NATIVE",
+          "autoridade": "BCB-1"
+        },
+        "value": "F"
+      },
+      {
+        "fact": "F-COMUNICA-NOME",
+        "bindings": {
+          "instituicao": "I-NATIVE",
+          "alteracao": "A-NATIVE",
+          "autoridade": "BCB-2"
+        },
+        "value": "F"
+      }
+    ],
+    "events": [],
+    "expected": [
+      {
+        "branchId": "B-EFETIVA",
+        "bindings": {
+          "i": "I-NATIVE",
+          "a": "A-NATIVE"
+        },
+        "scope": "applicable",
+        "assertion": "T"
+      },
+      {
+        "branchId": "B-COMUNICA",
+        "bindings": {
+          "i": "I-NATIVE",
+          "a": "A-NATIVE"
+        },
+        "scope": "applicable",
+        "assertion": "U"
+      }
+    ],
+    "expectedIncompleteBranches": []
+  },
+  {
+    "id": "NATIVE_EXCLUSIVIDADE_NEGADA_COM_EFETIVACAO_E_COMUNICACAO",
+    "domains": {
+      "C-INST": {
+        "members": [
+          "I-NATIVE"
+        ],
+        "complete": true
+      },
+      "C-ALTERACAO": {
+        "members": [
+          "A-NATIVE"
+        ],
+        "complete": true
+      },
+      "C-BCB": {
+        "members": [
+          "BCB-1",
+          "BCB-2"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "F-ALTERACAO-UNICA",
+        "bindings": {
+          "instituicao": "I-NATIVE",
+          "alteracao": "A-NATIVE"
+        },
+        "value": "F"
+      },
+      {
+        "fact": "F-EFETIVA-NOME",
+        "bindings": {
+          "instituicao": "I-NATIVE",
+          "alteracao": "A-NATIVE"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "F-COMUNICA-NOME",
+        "bindings": {
+          "instituicao": "I-NATIVE",
+          "alteracao": "A-NATIVE",
+          "autoridade": "BCB-1"
+        },
+        "value": "F"
+      },
+      {
+        "fact": "F-COMUNICA-NOME",
+        "bindings": {
+          "instituicao": "I-NATIVE",
+          "alteracao": "A-NATIVE",
+          "autoridade": "BCB-2"
+        },
+        "value": "T"
+      }
+    ],
+    "events": [],
+    "expected": [
+      {
+        "branchId": "B-EFETIVA",
+        "bindings": {
+          "i": "I-NATIVE",
+          "a": "A-NATIVE"
+        },
+        "scope": "outside-slice",
+        "assertion": "U"
+      },
+      {
+        "branchId": "B-COMUNICA",
+        "bindings": {
+          "i": "I-NATIVE",
+          "a": "A-NATIVE"
+        },
+        "scope": "outside-slice",
+        "assertion": "U"
+      }
+    ],
+    "expectedIncompleteBranches": []
+  },
+  {
+    "id": "NATIVE_DOMINIO_COMPLETO_MAS_FATO_COMUNICACAO_AUSENTE",
+    "domains": {
+      "C-INST": {
+        "members": [
+          "I-NATIVE"
+        ],
+        "complete": true
+      },
+      "C-ALTERACAO": {
+        "members": [
+          "A-NATIVE"
+        ],
+        "complete": true
+      },
+      "C-BCB": {
+        "members": [
+          "BCB-1",
+          "BCB-2"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "F-ALTERACAO-UNICA",
+        "bindings": {
+          "instituicao": "I-NATIVE",
+          "alteracao": "A-NATIVE"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "F-EFETIVA-NOME",
+        "bindings": {
+          "instituicao": "I-NATIVE",
+          "alteracao": "A-NATIVE"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "F-COMUNICA-NOME",
+        "bindings": {
+          "instituicao": "I-NATIVE",
+          "alteracao": "A-NATIVE",
+          "autoridade": "BCB-1"
+        },
+        "value": "F"
+      }
+    ],
+    "events": [],
+    "expected": [
+      {
+        "branchId": "B-EFETIVA",
+        "bindings": {
+          "i": "I-NATIVE",
+          "a": "A-NATIVE"
+        },
+        "scope": "applicable",
+        "assertion": "T"
+      },
+      {
+        "branchId": "B-COMUNICA",
+        "bindings": {
+          "i": "I-NATIVE",
+          "a": "A-NATIVE"
+        },
+        "scope": "applicable",
+        "assertion": "U"
+      }
+    ],
+    "expectedIncompleteBranches": []
+  },
+  {
+    "id": "NATIVE_TESTEMUNHA_POSITIVA_COM_DOMINIOS_INCOMPLETOS",
+    "domains": {
+      "C-INST": {
+        "members": [
+          "I-NATIVE"
+        ],
+        "complete": false
+      },
+      "C-ALTERACAO": {
+        "members": [
+          "A-NATIVE"
+        ],
+        "complete": true
+      },
+      "C-BCB": {
+        "members": [
+          "BCB-1"
+        ],
+        "complete": false
+      }
+    },
+    "facts": [
+      {
+        "fact": "F-ALTERACAO-UNICA",
+        "bindings": {
+          "instituicao": "I-NATIVE",
+          "alteracao": "A-NATIVE"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "F-EFETIVA-NOME",
+        "bindings": {
+          "instituicao": "I-NATIVE",
+          "alteracao": "A-NATIVE"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "F-COMUNICA-NOME",
+        "bindings": {
+          "instituicao": "I-NATIVE",
+          "alteracao": "A-NATIVE",
+          "autoridade": "BCB-1"
+        },
+        "value": "T"
+      }
+    ],
+    "events": [],
+    "expected": [
+      {
+        "branchId": "B-EFETIVA",
+        "bindings": {
+          "i": "I-NATIVE",
+          "a": "A-NATIVE"
+        },
+        "scope": "applicable",
+        "assertion": "T"
+      },
+      {
+        "branchId": "B-COMUNICA",
+        "bindings": {
+          "i": "I-NATIVE",
+          "a": "A-NATIVE"
+        },
+        "scope": "applicable",
+        "assertion": "T"
+      }
+    ],
+    "expectedIncompleteBranches": [
+      "B-EFETIVA",
+      "B-COMUNICA"
+    ]
+  }
+]

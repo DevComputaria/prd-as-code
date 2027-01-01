@@ -1,6 +1,7 @@
 import { IntentError, sortedJson } from '../domain/model.js';
 import type { Model, SourceFile } from '../domain/model.js';
 import { decisionTests } from '../domain/decisions.js';
+import { describeObservation, observeCandidate } from '../domain/sbvr-native-observation.js';
 import type { DecisionSpec } from '../domain/decisions.js';
 import { digest } from '../domain/digest.js';
 import { checkText, makeCitation, preserve } from './citations.js';
@@ -23,6 +24,8 @@ export class ProductService {
   assertValid(model: Model, strict = false) { if (model.diagnostics.some(d => d.severity === 'error' || (strict && d.severity === 'unsupported'))) throw new IntentError('VALIDATION_FAILED', 'Product validation failed.', model.diagnostics); }
   validate(strict = false) { this.noPending(); const model = this.compile(); return { valid: !model.diagnostics.some(d => d.severity === 'error' || (strict && d.severity === 'unsupported')), model }; }
   test() { return this.testModel(this.load()); }
+  describeObservation(id:string) { return describeObservation(this.load(),id); }
+  observe(id:string,snapshot:unknown) { return observeCandidate(this.load(),id,snapshot); }
   testModel(model: Model) {
     const results = model.artifacts.filter(s => s.artifact.kind === 'Decision').flatMap(s => decisionTests(s.artifact.spec as unknown as DecisionSpec).map(r => ({ decision: s.artifact.metadata.id, digest: s.digest, ...r })));
     const covered = new Set(results.map(r => r.scenario).filter(Boolean));

@@ -1,0 +1,2598 @@
+{
+  "schemaVersion": "regulatory-native-03-report/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "catalogSha256": {
+      "16": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "17": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d"
+    },
+    "reg15LockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "pins": {
+    "merge": "05665c446b7959ad3793eb7e81e6831fa05b2044",
+    "nativeLocks": {
+      "16": "341d9c6d24d78f728017055cffcf3b169dd1e9abc11c0cf7393b453beb52abee",
+      "17": "caa0386ca6f78d1cb90616847d3f443978cd705a571bfbf460a3b924b66e7d8c"
+    },
+    "compositionLocks": {
+      "16": "2f049b76a138bbf91cb35beb8560e274d21504b1ce2960b0b1ca1df8552e93c5",
+      "17": "d0c414b44b260fa1141783980ba9906c74b34b756672098197124b2506405ef9"
+    },
+    "experimentalLocks": {
+      "16": "70ba5bcad842a3de4b73a687464e0998351411292e3e6d58d131a6cfa81318f4",
+      "17": "88331f38a667d3a6cc385f11ab8192cbb672a83d777d90c56126c3b500840fa7"
+    }
+  },
+  "resolution": 16,
+  "stage": "NATIVE-03",
+  "formalizations": 3,
+  "priorCasesReexecuted": 15,
+  "newCorrectedCases": 0,
+  "observations": 42,
+  "preservedArtifacts": 715,
+  "reviewRecords": 0,
+  "historicalDecisionCases": 766,
+  "strictGate": "blocked",
+  "claim": "synthetic-factual-observation-only",
+  "operationalEvidence": "not-collected",
+  "candidates": [
+    {
+      "candidateId": "RC16-art-6-caput-base",
+      "formalization": {
+        "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-caput--regra--art-6o-caput-seis-hipoteses-com-excecoes-locais--29faf4029bc4",
+        "digest": "sha256:92a0b368d4976f1827bce6d90ad896400cf17cbe7cd3088064e13c84ffb51ea2"
+      },
+      "businessRule": {
+        "ref": "BR-RC16-art-6-caput-base",
+        "digest": "sha256:f5b55ba1c30f96f9508609798c67a10ce302dae851efb302d93ec84f3f1af974"
+      },
+      "caseOrigin": "prior-experimental-parity",
+      "experimentalReference": {
+        "file": "models/br-bcb-cmn-rc-2025-016--art-006-caput--regra--art-6o-caput-seis-hipoteses-com-excecoes-locais--2c0739bcd42a.yaml",
+        "digest": "4d46490b0488fa858f1271906d4d5d70d45815577fe237ddfcff65df304c4c7b",
+        "priorParity": true
+      },
+      "snapshotContract": {
+        "schemaVersion": "sbvr-observation/v1",
+        "formalization": {
+          "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-caput--regra--art-6o-caput-seis-hipoteses-com-excecoes-locais--29faf4029bc4",
+          "digest": "sha256:92a0b368d4976f1827bce6d90ad896400cf17cbe7cd3088064e13c84ffb51ea2"
+        },
+        "businessRule": {
+          "ref": "BR-RC16-art-6-caput-base",
+          "digest": "sha256:f5b55ba1c30f96f9508609798c67a10ce302dae851efb302d93ec84f3f1af974"
+        },
+        "datasetKind": "synthetic",
+        "types": [
+          "TERM-RC16-C-PRESTADORA",
+          "TERM-RC16-C-PROPOSTA",
+          "TERM-RC16-C-TOMADORA"
+        ],
+        "predicates": {
+          "FACT-RC16-F-FINALIDADE-CORRESPONDENTE": {
+            "proposta": "TERM-RC16-C-PROPOSTA"
+          },
+          "FACT-RC16-F-FORMALIZA-PROPOSTA": {
+            "prestadora": "TERM-RC16-C-PRESTADORA",
+            "proposta": "TERM-RC16-C-PROPOSTA"
+          },
+          "FACT-RC16-F-MESMO-CONGLOMERADO": {
+            "prestadora": "TERM-RC16-C-PRESTADORA",
+            "tomadora": "TERM-RC16-C-TOMADORA"
+          },
+          "FACT-RC16-F-NOMENCLATURA-REGRA-ESPECIFICA": {
+            "tomadora": "TERM-RC16-C-TOMADORA"
+          },
+          "FACT-RC16-F-PARTES-PROPOSTA": {
+            "proposta": "TERM-RC16-C-PROPOSTA",
+            "prestadora": "TERM-RC16-C-PRESTADORA",
+            "tomadora": "TERM-RC16-C-TOMADORA"
+          },
+          "FACT-RC16-F-REGULADA-TOMADORA": {
+            "tomadora": "TERM-RC16-C-TOMADORA"
+          },
+          "FACT-RC16-F-TERMO-SFN-SPB": {
+            "tomadora": "TERM-RC16-C-TOMADORA"
+          },
+          "FACT-RC16-F-TOMADORA-ART1": {
+            "tomadora": "TERM-RC16-C-TOMADORA"
+          },
+          "FACT-RC16-F-VIGENTE-OUTRA-POSPAGA": {
+            "tomadora": "TERM-RC16-C-TOMADORA",
+            "prestadora": "TERM-RC16-C-PRESTADORA"
+          },
+          "FACT-RC16-F-VIGENTE-OUTRA-POUPANCA": {
+            "tomadora": "TERM-RC16-C-TOMADORA",
+            "prestadora": "TERM-RC16-C-PRESTADORA"
+          },
+          "FACT-RC16-F-VIGENTE-OUTRA-PREPAGA": {
+            "tomadora": "TERM-RC16-C-TOMADORA",
+            "prestadora": "TERM-RC16-C-PRESTADORA"
+          },
+          "FACT-RC16-F-VIGENTE-OUTRA-VISTA": {
+            "tomadora": "TERM-RC16-C-TOMADORA",
+            "prestadora": "TERM-RC16-C-PRESTADORA"
+          }
+        },
+        "eventTypes": {},
+        "claim": "synthetic-factual-observation-only",
+        "strictGate": "blocked",
+        "operationalEvidence": "not-collected"
+      },
+      "examplePath": "snapshots/br-bcb-cmn-rc-2025-016--art-006-caput--cenario--snapshot-sintetico-rc16-art-6-caput-base-same-group-does--1f969832a1ee.json",
+      "cases": [
+        {
+          "id": "same-group-does-not-exempt-correspondent",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-caput--regra--art-6o-caput-seis-hipoteses-com-excecoes-locais--29faf4029bc4",
+              "digest": "sha256:92a0b368d4976f1827bce6d90ad896400cf17cbe7cd3088064e13c84ffb51ea2"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PROPOSTA": {
+                  "members": [
+                    "c1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-PARTES-PROPOSTA",
+                  "bindings": {
+                    "proposta": "c1",
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-FINALIDADE-CORRESPONDENTE",
+                  "bindings": {
+                    "proposta": "c1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-VISTA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-POUPANCA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-PREPAGA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-POSPAGA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-TOMADORA-ART1",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-MESMO-CONGLOMERADO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-TERMO-SFN-SPB",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-REGULADA-TOMADORA",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-NOMENCLATURA-REGRA-ESPECIFICA",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-FORMALIZA-PROPOSTA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "proposta": "c1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "inc-I",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "inc-II",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "exception-documented",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-III",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "exception-documented",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-IV",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "exception-documented",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-V",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "exception-documented",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-VI",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "exception-documented",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "inc-I",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "inc-II",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "exception-documented",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-III",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "exception-documented",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-IV",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "exception-documented",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-V",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "exception-documented",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-VI",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "exception-documented",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          }
+        },
+        {
+          "id": "nomenclature-exception-distinct",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-caput--regra--art-6o-caput-seis-hipoteses-com-excecoes-locais--29faf4029bc4",
+              "digest": "sha256:92a0b368d4976f1827bce6d90ad896400cf17cbe7cd3088064e13c84ffb51ea2"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PROPOSTA": {
+                  "members": [
+                    "c1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-PARTES-PROPOSTA",
+                  "bindings": {
+                    "proposta": "c1",
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-FINALIDADE-CORRESPONDENTE",
+                  "bindings": {
+                    "proposta": "c1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-VISTA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-POUPANCA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-PREPAGA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-POSPAGA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-TOMADORA-ART1",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-MESMO-CONGLOMERADO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-TERMO-SFN-SPB",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-REGULADA-TOMADORA",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-NOMENCLATURA-REGRA-ESPECIFICA",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-FORMALIZA-PROPOSTA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "proposta": "c1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "inc-I",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-II",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "exception-documented",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-III",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "exception-documented",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-IV",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "exception-documented",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-V",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "exception-documented",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-VI",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "inc-I",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-II",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "exception-documented",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-III",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "exception-documented",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-IV",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "exception-documented",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-V",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "exception-documented",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-VI",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": []
+          }
+        },
+        {
+          "id": "different-modalities-and-unknown-exception",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-caput--regra--art-6o-caput-seis-hipoteses-com-excecoes-locais--29faf4029bc4",
+              "digest": "sha256:92a0b368d4976f1827bce6d90ad896400cf17cbe7cd3088064e13c84ffb51ea2"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PROPOSTA": {
+                  "members": [
+                    "c1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-PARTES-PROPOSTA",
+                  "bindings": {
+                    "proposta": "c1",
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-FINALIDADE-CORRESPONDENTE",
+                  "bindings": {
+                    "proposta": "c1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-VISTA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-POUPANCA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-PREPAGA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-POSPAGA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-TOMADORA-ART1",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-TERMO-SFN-SPB",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-FORMALIZA-PROPOSTA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "proposta": "c1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "inc-I",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-II",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-III",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-IV",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-V",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-VI",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "inc-I",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-II",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-III",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-IV",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-V",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-VI",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          }
+        },
+        {
+          "id": "confirmed-counterpart-outside",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-caput--regra--art-6o-caput-seis-hipoteses-com-excecoes-locais--29faf4029bc4",
+              "digest": "sha256:92a0b368d4976f1827bce6d90ad896400cf17cbe7cd3088064e13c84ffb51ea2"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PROPOSTA": {
+                  "members": [
+                    "c1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-PARTES-PROPOSTA",
+                  "bindings": {
+                    "proposta": "c1",
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-FINALIDADE-CORRESPONDENTE",
+                  "bindings": {
+                    "proposta": "c1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-VISTA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-POUPANCA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-PREPAGA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-POSPAGA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-TOMADORA-ART1",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-MESMO-CONGLOMERADO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-TERMO-SFN-SPB",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-REGULADA-TOMADORA",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-NOMENCLATURA-REGRA-ESPECIFICA",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-FORMALIZA-PROPOSTA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "proposta": "c1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "inc-I",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-II",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-III",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-IV",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-V",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-VI",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "inc-I",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-II",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-III",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-IV",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-V",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-VI",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          }
+        },
+        {
+          "id": "formalization-negative-only-active-poupanca",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-caput--regra--art-6o-caput-seis-hipoteses-com-excecoes-locais--29faf4029bc4",
+              "digest": "sha256:92a0b368d4976f1827bce6d90ad896400cf17cbe7cd3088064e13c84ffb51ea2"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PROPOSTA": {
+                  "members": [
+                    "c1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-PARTES-PROPOSTA",
+                  "bindings": {
+                    "proposta": "c1",
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-FINALIDADE-CORRESPONDENTE",
+                  "bindings": {
+                    "proposta": "c1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-VISTA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-POUPANCA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-PREPAGA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-POSPAGA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-TOMADORA-ART1",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-TERMO-SFN-SPB",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-FORMALIZA-PROPOSTA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "proposta": "c1"
+                  },
+                  "value": "F"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "inc-I",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-II",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-III",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "applicable",
+                "assertion": "F"
+              },
+              {
+                "branchId": "inc-IV",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-V",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-VI",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "inc-I",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-II",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-III",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "applicable",
+                "assertion": "F"
+              },
+              {
+                "branchId": "inc-IV",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-V",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-VI",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          }
+        }
+      ]
+    },
+    {
+      "candidateId": "RC16-art-6-inc-III-base",
+      "formalization": {
+        "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-inc-iii--regra--art-6o-iii-ambito-de-depositos-de-poupanca--4c9effea6736",
+        "digest": "sha256:747a40c9b8e2bb4d8402837595f786b4a152963044b62d9e8c28796f4a88cf4f"
+      },
+      "businessRule": {
+        "ref": "BR-RC16-art-6-inc-III-base",
+        "digest": "sha256:636e584eb3e56d3846a7a3c62b49a73ee412cae3d1d1cc7e9e7dde8153f211d2"
+      },
+      "caseOrigin": "prior-experimental-parity",
+      "experimentalReference": {
+        "file": "models/br-bcb-cmn-rc-2025-016--art-006-inc-iii--regra--art-6o-iii-ambito-de-depositos-de-poupanca--2197d68c9d64.yaml",
+        "digest": "108c31130728070383c6b603025cf49bbf7f7aab4821fe22762d3b2555b96fcc",
+        "priorParity": true
+      },
+      "snapshotContract": {
+        "schemaVersion": "sbvr-observation/v1",
+        "formalization": {
+          "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-inc-iii--regra--art-6o-iii-ambito-de-depositos-de-poupanca--4c9effea6736",
+          "digest": "sha256:747a40c9b8e2bb4d8402837595f786b4a152963044b62d9e8c28796f4a88cf4f"
+        },
+        "businessRule": {
+          "ref": "BR-RC16-art-6-inc-III-base",
+          "digest": "sha256:636e584eb3e56d3846a7a3c62b49a73ee412cae3d1d1cc7e9e7dde8153f211d2"
+        },
+        "datasetKind": "synthetic",
+        "types": [
+          "TERM-RC16-C-PRESTADORA",
+          "TERM-RC16-C-PROPOSTA",
+          "TERM-RC16-C-TOMADORA"
+        ],
+        "predicates": {
+          "FACT-RC16-F-FORMALIZA-PROPOSTA": {
+            "prestadora": "TERM-RC16-C-PRESTADORA",
+            "proposta": "TERM-RC16-C-PROPOSTA"
+          },
+          "FACT-RC16-F-MESMO-CONGLOMERADO": {
+            "prestadora": "TERM-RC16-C-PRESTADORA",
+            "tomadora": "TERM-RC16-C-TOMADORA"
+          },
+          "FACT-RC16-F-PARTES-PROPOSTA": {
+            "proposta": "TERM-RC16-C-PROPOSTA",
+            "prestadora": "TERM-RC16-C-PRESTADORA",
+            "tomadora": "TERM-RC16-C-TOMADORA"
+          },
+          "FACT-RC16-F-TOMADORA-ART1": {
+            "tomadora": "TERM-RC16-C-TOMADORA"
+          },
+          "FACT-RC16-F-VIGENTE-OUTRA-POUPANCA": {
+            "tomadora": "TERM-RC16-C-TOMADORA",
+            "prestadora": "TERM-RC16-C-PRESTADORA"
+          }
+        },
+        "eventTypes": {},
+        "claim": "synthetic-factual-observation-only",
+        "strictGate": "blocked",
+        "operationalEvidence": "not-collected"
+      },
+      "examplePath": "snapshots/br-bcb-cmn-rc-2025-016--art-006-inc-iii--cenario--snapshot-sintetico-rc16-art-6-inc-iii-base-exception-bot--ec9e89332387.json",
+      "cases": [
+        {
+          "id": "exception-both-positive",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-inc-iii--regra--art-6o-iii-ambito-de-depositos-de-poupanca--4c9effea6736",
+              "digest": "sha256:747a40c9b8e2bb4d8402837595f786b4a152963044b62d9e8c28796f4a88cf4f"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PROPOSTA": {
+                  "members": [
+                    "c1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-PARTES-PROPOSTA",
+                  "bindings": {
+                    "proposta": "c1",
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-POUPANCA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-TOMADORA-ART1",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-MESMO-CONGLOMERADO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-FORMALIZA-PROPOSTA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "proposta": "c1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "inc-III",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "exception-documented",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "inc-III",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "exception-documented",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          }
+        },
+        {
+          "id": "exception-institution-not-proven",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-inc-iii--regra--art-6o-iii-ambito-de-depositos-de-poupanca--4c9effea6736",
+              "digest": "sha256:747a40c9b8e2bb4d8402837595f786b4a152963044b62d9e8c28796f4a88cf4f"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PROPOSTA": {
+                  "members": [
+                    "c1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-PARTES-PROPOSTA",
+                  "bindings": {
+                    "proposta": "c1",
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-POUPANCA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-MESMO-CONGLOMERADO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-FORMALIZA-PROPOSTA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "proposta": "c1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "inc-III",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "inc-III",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          }
+        },
+        {
+          "id": "conglomerate-false-formalization-false",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-inc-iii--regra--art-6o-iii-ambito-de-depositos-de-poupanca--4c9effea6736",
+              "digest": "sha256:747a40c9b8e2bb4d8402837595f786b4a152963044b62d9e8c28796f4a88cf4f"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PROPOSTA": {
+                  "members": [
+                    "c1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-PARTES-PROPOSTA",
+                  "bindings": {
+                    "proposta": "c1",
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-POUPANCA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-TOMADORA-ART1",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-MESMO-CONGLOMERADO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-FORMALIZA-PROPOSTA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "proposta": "c1"
+                  },
+                  "value": "F"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "inc-III",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "applicable",
+                "assertion": "F"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "inc-III",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "applicable",
+                "assertion": "F"
+              }
+            ],
+            "incompleteBranches": []
+          }
+        },
+        {
+          "id": "vigencia-fact-negative",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-inc-iii--regra--art-6o-iii-ambito-de-depositos-de-poupanca--4c9effea6736",
+              "digest": "sha256:747a40c9b8e2bb4d8402837595f786b4a152963044b62d9e8c28796f4a88cf4f"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PROPOSTA": {
+                  "members": [
+                    "c1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-PARTES-PROPOSTA",
+                  "bindings": {
+                    "proposta": "c1",
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-POUPANCA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-TOMADORA-ART1",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-MESMO-CONGLOMERADO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-FORMALIZA-PROPOSTA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "proposta": "c1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "inc-III",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "inc-III",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          }
+        },
+        {
+          "id": "second-prestadora-unrelated",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-inc-iii--regra--art-6o-iii-ambito-de-depositos-de-poupanca--4c9effea6736",
+              "digest": "sha256:747a40c9b8e2bb4d8402837595f786b4a152963044b62d9e8c28796f4a88cf4f"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PROPOSTA": {
+                  "members": [
+                    "c1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1",
+                    "p2"
+                  ],
+                  "complete": false
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-PARTES-PROPOSTA",
+                  "bindings": {
+                    "proposta": "c1",
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-POUPANCA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-TOMADORA-ART1",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-FORMALIZA-PROPOSTA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "proposta": "c1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-PARTES-PROPOSTA",
+                  "bindings": {
+                    "proposta": "c1",
+                    "prestadora": "p2",
+                    "tomadora": "t1"
+                  },
+                  "value": "F"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "inc-III",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "inc-III",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p2",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [
+              "inc-III"
+            ]
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "inc-III",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "inc-III",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p2",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [
+              "inc-III"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "candidateId": "RC16-art-6-inc-IV-base",
+      "formalization": {
+        "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-inc-iv--regra--art-6o-iv-ambito-de-contas-de-pagamento-pre-pagas--f93156aeae7f",
+        "digest": "sha256:dc0c55aaad15f1f32aca7c511d2d9594291e88fa2d6c586e9c1381d4d2d250c8"
+      },
+      "businessRule": {
+        "ref": "BR-RC16-art-6-inc-IV-base",
+        "digest": "sha256:430aee0d6610a2eaa4c1b75ee05208e0248503604d482b55ac8bf2be7513fd93"
+      },
+      "caseOrigin": "prior-experimental-parity",
+      "experimentalReference": {
+        "file": "models/br-bcb-cmn-rc-2025-016--art-006-inc-iv--regra--art-6o-iv-ambito-de-contas-de-pagamento-pre-pagas--d349db0acef5.yaml",
+        "digest": "a0136c58f3408b1c41c58574af0617b8eadfe6db54cb7d1e30f92eb85dc29e1f",
+        "priorParity": true
+      },
+      "snapshotContract": {
+        "schemaVersion": "sbvr-observation/v1",
+        "formalization": {
+          "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-inc-iv--regra--art-6o-iv-ambito-de-contas-de-pagamento-pre-pagas--f93156aeae7f",
+          "digest": "sha256:dc0c55aaad15f1f32aca7c511d2d9594291e88fa2d6c586e9c1381d4d2d250c8"
+        },
+        "businessRule": {
+          "ref": "BR-RC16-art-6-inc-IV-base",
+          "digest": "sha256:430aee0d6610a2eaa4c1b75ee05208e0248503604d482b55ac8bf2be7513fd93"
+        },
+        "datasetKind": "synthetic",
+        "types": [
+          "TERM-RC16-C-PRESTADORA",
+          "TERM-RC16-C-PROPOSTA",
+          "TERM-RC16-C-TOMADORA"
+        ],
+        "predicates": {
+          "FACT-RC16-F-FORMALIZA-PROPOSTA": {
+            "prestadora": "TERM-RC16-C-PRESTADORA",
+            "proposta": "TERM-RC16-C-PROPOSTA"
+          },
+          "FACT-RC16-F-MESMO-CONGLOMERADO": {
+            "prestadora": "TERM-RC16-C-PRESTADORA",
+            "tomadora": "TERM-RC16-C-TOMADORA"
+          },
+          "FACT-RC16-F-PARTES-PROPOSTA": {
+            "proposta": "TERM-RC16-C-PROPOSTA",
+            "prestadora": "TERM-RC16-C-PRESTADORA",
+            "tomadora": "TERM-RC16-C-TOMADORA"
+          },
+          "FACT-RC16-F-TOMADORA-ART1": {
+            "tomadora": "TERM-RC16-C-TOMADORA"
+          },
+          "FACT-RC16-F-VIGENTE-OUTRA-PREPAGA": {
+            "tomadora": "TERM-RC16-C-TOMADORA",
+            "prestadora": "TERM-RC16-C-PRESTADORA"
+          }
+        },
+        "eventTypes": {},
+        "claim": "synthetic-factual-observation-only",
+        "strictGate": "blocked",
+        "operationalEvidence": "not-collected"
+      },
+      "examplePath": "snapshots/br-bcb-cmn-rc-2025-016--art-006-inc-iv--cenario--snapshot-sintetico-rc16-art-6-inc-iv-base-exception-both--80272d529717.json",
+      "cases": [
+        {
+          "id": "exception-both-positive",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-inc-iv--regra--art-6o-iv-ambito-de-contas-de-pagamento-pre-pagas--f93156aeae7f",
+              "digest": "sha256:dc0c55aaad15f1f32aca7c511d2d9594291e88fa2d6c586e9c1381d4d2d250c8"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PROPOSTA": {
+                  "members": [
+                    "c1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-PARTES-PROPOSTA",
+                  "bindings": {
+                    "proposta": "c1",
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-PREPAGA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-TOMADORA-ART1",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-MESMO-CONGLOMERADO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-FORMALIZA-PROPOSTA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "proposta": "c1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "inc-IV",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "exception-documented",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "inc-IV",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "exception-documented",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          }
+        },
+        {
+          "id": "exception-institution-not-proven",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-inc-iv--regra--art-6o-iv-ambito-de-contas-de-pagamento-pre-pagas--f93156aeae7f",
+              "digest": "sha256:dc0c55aaad15f1f32aca7c511d2d9594291e88fa2d6c586e9c1381d4d2d250c8"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PROPOSTA": {
+                  "members": [
+                    "c1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-PARTES-PROPOSTA",
+                  "bindings": {
+                    "proposta": "c1",
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-PREPAGA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-MESMO-CONGLOMERADO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-FORMALIZA-PROPOSTA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "proposta": "c1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "inc-IV",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "inc-IV",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          }
+        },
+        {
+          "id": "conglomerate-false-formalization-false",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-inc-iv--regra--art-6o-iv-ambito-de-contas-de-pagamento-pre-pagas--f93156aeae7f",
+              "digest": "sha256:dc0c55aaad15f1f32aca7c511d2d9594291e88fa2d6c586e9c1381d4d2d250c8"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PROPOSTA": {
+                  "members": [
+                    "c1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-PARTES-PROPOSTA",
+                  "bindings": {
+                    "proposta": "c1",
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-PREPAGA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-TOMADORA-ART1",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-MESMO-CONGLOMERADO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-FORMALIZA-PROPOSTA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "proposta": "c1"
+                  },
+                  "value": "F"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "inc-IV",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "applicable",
+                "assertion": "F"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "inc-IV",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "applicable",
+                "assertion": "F"
+              }
+            ],
+            "incompleteBranches": []
+          }
+        },
+        {
+          "id": "vigencia-fact-negative",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-inc-iv--regra--art-6o-iv-ambito-de-contas-de-pagamento-pre-pagas--f93156aeae7f",
+              "digest": "sha256:dc0c55aaad15f1f32aca7c511d2d9594291e88fa2d6c586e9c1381d4d2d250c8"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PROPOSTA": {
+                  "members": [
+                    "c1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-PARTES-PROPOSTA",
+                  "bindings": {
+                    "proposta": "c1",
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-PREPAGA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-TOMADORA-ART1",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-MESMO-CONGLOMERADO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-FORMALIZA-PROPOSTA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "proposta": "c1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "inc-IV",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "inc-IV",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          }
+        },
+        {
+          "id": "second-prestadora-unrelated",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-inc-iv--regra--art-6o-iv-ambito-de-contas-de-pagamento-pre-pagas--f93156aeae7f",
+              "digest": "sha256:dc0c55aaad15f1f32aca7c511d2d9594291e88fa2d6c586e9c1381d4d2d250c8"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PROPOSTA": {
+                  "members": [
+                    "c1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1",
+                    "p2"
+                  ],
+                  "complete": false
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-PARTES-PROPOSTA",
+                  "bindings": {
+                    "proposta": "c1",
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-PREPAGA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-TOMADORA-ART1",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-FORMALIZA-PROPOSTA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "proposta": "c1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-PARTES-PROPOSTA",
+                  "bindings": {
+                    "proposta": "c1",
+                    "prestadora": "p2",
+                    "tomadora": "t1"
+                  },
+                  "value": "F"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "inc-IV",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "inc-IV",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p2",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [
+              "inc-IV"
+            ]
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "inc-IV",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "inc-IV",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p2",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [
+              "inc-IV"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
