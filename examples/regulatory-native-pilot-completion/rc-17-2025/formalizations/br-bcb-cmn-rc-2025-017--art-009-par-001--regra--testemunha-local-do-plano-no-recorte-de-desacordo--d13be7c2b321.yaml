@@ -1,0 +1,49 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: RuleFormalization
+metadata:
+  id: RFORM-br-bcb-cmn-rc-2025-017--art-009-par-001--regra--testemunha-local-do-plano-no-recorte-de-desacordo--d13be7c2b321
+  title: Testemunha local do plano no recorte de desacordo
+  status: draft
+spec:
+  profile: sbvr-typed/v3
+  target:
+    ref: BR-RC17-art-9-par-1-base
+    digest: sha256:4c188029b1d157de54fc06f019206a7eac64b8aa7500971b61a2f90939af6f9f
+  sourceIdentity:
+    candidateId: RC17-art-9-par-1-base
+    sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52767#art-9-par-1
+    sourceTextSha256: 6399498945e5c28d8f72e47d44508a80b6a75c7ae5d6315819e20daf5f79120f
+    canonicalCandidate: br-bcb-cmn-rc-2025-017--art-009-par-001--candidato--elaborar-plano-de-adequacao--c4ec023f05e9
+  branches:
+    - id: B-PLANO
+      sourceFragmentRef: art-9-par-1
+      modality: obligation
+      bind:
+        - variable: i
+          conceptRef: TERM-RC17-C-INST
+      when:
+        op: fact
+        factRef: FACT-RC17-F-DESACORDO
+        bindings:
+          instituicao: i
+      assertion:
+        op: exists
+        variable: p
+        conceptRef: TERM-RC17-C-PLANO
+        body:
+          op: fact
+          factRef: FACT-RC17-F-ELABORA-PLANO
+          bindings:
+            instituicao: i
+            plano: p
+  review:
+    status: pending
+  claim: candidate-factual-observation-only
+  strictGate: blocked
+  limitations:
+    - Exige determinação do desacordo, preserva as exceções §4 sem compor a dispensa de elaboração do plano.
+    - "Exceções a revisar no catálogo: art-9-par-4-inc-I, art-9-par-4-inc-II."
+    - O predicado institucional de desacordo não individualiza lacunas e as exceções §4 continuam sem composição. A ausência de unless neste experimento não nega exceção; resultado é apenas testemunha factual no recorte.
+    - "REG23: experimental recorte migrated to native candidate; own source fragment only, no additional legal interpretation or Evidence."
+  questionRefs: []

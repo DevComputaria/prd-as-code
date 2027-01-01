@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-inc-ii--regra--art-6o-ii-excecao-cumulativa-restrita-ao-inciso--1fa7dcfc6d4b",
+    "digest": "sha256:9f6a09c6fa0671d70649c0743a29e8a5372588e4dd808deccf0ce797f8963458"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC16-C-PROPOSTA": {
+        "members": [
+          "c1"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-PRESTADORA": {
+        "members": [
+          "p1"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-TOMADORA": {
+        "members": [
+          "t1"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC16-F-PARTES-PROPOSTA",
+        "bindings": {
+          "proposta": "c1",
+          "prestadora": "p1",
+          "tomadora": "t1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-VIGENTE-OUTRA-VISTA",
+        "bindings": {
+          "tomadora": "t1",
+          "prestadora": "p1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-TOMADORA-ART1",
+        "bindings": {
+          "tomadora": "t1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-MESMO-CONGLOMERADO",
+        "bindings": {
+          "prestadora": "p1",
+          "tomadora": "t1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-FORMALIZA-PROPOSTA",
+        "bindings": {
+          "prestadora": "p1",
+          "proposta": "c1"
+        },
+        "value": "T"
+      }
+    ],
+    "events": []
+  }
+}

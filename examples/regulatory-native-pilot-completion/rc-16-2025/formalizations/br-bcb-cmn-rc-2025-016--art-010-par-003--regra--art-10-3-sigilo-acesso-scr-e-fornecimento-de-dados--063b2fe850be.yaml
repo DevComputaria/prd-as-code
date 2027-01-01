@@ -1,0 +1,121 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: RuleFormalization
+metadata:
+  id: RFORM-br-bcb-cmn-rc-2025-016--art-010-par-003--regra--art-10-3-sigilo-acesso-scr-e-fornecimento-de-dados--063b2fe850be
+  title: Art. 10 §3 — sigilo, acesso SCR e fornecimento de dados
+  status: draft
+spec:
+  profile: sbvr-typed/v3
+  target:
+    ref: BR-RC16-art-10-par-3-base
+    digest: sha256:373200c8e4e009328bb6d75e7e6a8b0063d8b7bbbc8f4e507d35646e86458035
+  sourceIdentity:
+    candidateId: RC16-art-10-par-3-base
+    sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-10-par-3
+    sourceTextSha256: 1dd984df52361195e4fd99708ffb2a7f2c9e10ff41d292854671b16cf8903d13
+    canonicalCandidate: br-bcb-cmn-rc-2025-016--art-010-par-003--candidato--observar-sigilo-bancario-e-vedacao-de-acesso-forneciment--27f138136e12
+  branches:
+    - id: sigilo
+      sourceFragmentRef: art-10-par-3
+      modality: obligation
+      bind:
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: t
+          conceptRef: TERM-RC16-C-TOMADORA
+        - variable: x
+          conceptRef: TERM-RC16-C-TAREFA-ACESSORIA
+      when:
+        op: all
+        operands:
+          - op: fact
+            factRef: FACT-RC16-F-TAREFA-CONTEXTO
+            bindings:
+              tarefa: x
+              prestadora: p
+              tomadora: t
+          - op: fact
+            factRef: FACT-RC16-F-TAREFA-CREDITO
+            bindings:
+              tarefa: x
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-SIGILO-BANCARIO-LC105
+        bindings:
+          prestadora: p
+          tarefa: x
+    - id: acesso-scr
+      sourceFragmentRef: art-10-par-3
+      modality: obligation
+      bind:
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: t
+          conceptRef: TERM-RC16-C-TOMADORA
+        - variable: x
+          conceptRef: TERM-RC16-C-TAREFA-ACESSORIA
+      when:
+        op: all
+        operands:
+          - op: fact
+            factRef: FACT-RC16-F-TAREFA-CONTEXTO
+            bindings:
+              tarefa: x
+              prestadora: p
+              tomadora: t
+          - op: fact
+            factRef: FACT-RC16-F-TAREFA-CREDITO
+            bindings:
+              tarefa: x
+      assertion:
+        op: not
+        operand:
+          op: fact
+          factRef: FACT-RC16-F-DISPONIBILIZA-ACESSO-SCR
+          bindings:
+            prestadora: p
+            tomadora: t
+            tarefa: x
+    - id: dados-scr
+      sourceFragmentRef: art-10-par-3
+      modality: obligation
+      bind:
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: t
+          conceptRef: TERM-RC16-C-TOMADORA
+        - variable: x
+          conceptRef: TERM-RC16-C-TAREFA-ACESSORIA
+      when:
+        op: all
+        operands:
+          - op: fact
+            factRef: FACT-RC16-F-TAREFA-CONTEXTO
+            bindings:
+              tarefa: x
+              prestadora: p
+              tomadora: t
+          - op: fact
+            factRef: FACT-RC16-F-TAREFA-CREDITO
+            bindings:
+              tarefa: x
+      assertion:
+        op: not
+        operand:
+          op: fact
+          factRef: FACT-RC16-F-FORNECE-DADOS-SCR
+          bindings:
+            prestadora: p
+            tomadora: t
+            tarefa: x
+  review:
+    status: pending
+  claim: candidate-factual-observation-only
+  strictGate: blocked
+  limitations:
+    - Agregado obrigatório inclui não realização das condutas proibidas. A regulação de sigilo exige revisão.
+    - O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.
+    - Não determina atendimento à LC 105; fato de sigilo precisa evidência revisada. Ausência de acesso não prova ausência de fornecimento e vice-versa.
+    - "REG23: experimental recorte migrated to native candidate; own source fragment only, no additional legal interpretation or Evidence."
+  questionRefs: []

@@ -1,0 +1,3247 @@
+{
+  "schemaVersion": "regulatory-native-pilot-completion-report/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "catalogSha256": {
+      "16": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "17": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d"
+    },
+    "reg15LockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "pins": {
+    "merge": "c152949d5e76ba852d9007fb3aa6fd25ef65149f",
+    "reg16Locks": {
+      "16": "4f39f2d1b6867bac1a482d4136e1507c5ec46ad5bdcca66b91a23bbc2d6500bc",
+      "17": "8f43896bb1c938c2069fc807539c3b96af7911dde84fa42d1a3ae15b0fdf0eba"
+    },
+    "reg17Locks": {
+      "16": "70ba5bcad842a3de4b73a687464e0998351411292e3e6d58d131a6cfa81318f4",
+      "17": "88331f38a667d3a6cc385f11ab8192cbb672a83d777d90c56126c3b500840fa7"
+    },
+    "reg21Locks": {
+      "16": "b6643d7eb306326ee4a4a9fc69e6a4fdbb92547ae268b0be53b073f88e44a013",
+      "17": "b430f8b9c4977badf883a6c13b9986ea75cdd82b4f4597f1a19444e9d12b6935"
+    },
+    "reg22Locks": {
+      "16": "ac261c72378706f767518efcf03afebb60902d4839291d18ea55ed2b443f0e99",
+      "17": "1431056a7fadcc9db2f05c2a1aa0c4323f85e3af5b26bc87064193544602a868"
+    }
+  },
+  "resolution": 16,
+  "strictGate": "blocked",
+  "reviewStatus": "pending",
+  "operationalEvidence": "not-collected",
+  "preservedArtifacts": 716,
+  "reviewRecords": 0,
+  "historicalDecisionCases": 766,
+  "priorRform": 4,
+  "addedRform": 5,
+  "totalRform": 9,
+  "newPriorCases": 25,
+  "previousReexecuted": 20,
+  "totalCasesNative": 45,
+  "historicalExperimentalCases": 45,
+  "historicalParityCases": 45,
+  "historicalCasesNotClaimedParity": 0,
+  "newCorrectedCases": 0,
+  "observations": 95,
+  "expectedRejections": 1,
+  "candidates": [
+    {
+      "candidateId": "RC16-art-4-par-1-base",
+      "formalization": {
+        "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-004-par-001--regra--art-4o-1-escopos-locais-dos-incisos-i-e-ii--1fa3e0d74e03",
+        "digest": "sha256:4e3f3cd8ccc58c4652d24612fc40e452014882364d6ea9038a65b0ee77c89cb0"
+      },
+      "businessRule": {
+        "ref": "BR-RC16-art-4-par-1-base",
+        "digest": "sha256:b0d44706ad6980e8ba2be8cebdc6f5f5df5f3727abf6b7d08a03d984c3be7c36"
+      },
+      "prior": {
+        "phase": "REG16",
+        "file": "models/br-bcb-cmn-rc-2025-016--art-004-par-001--regra--art-4o-1-escopos-locais-dos-incisos-i-e-ii--844594412076.yaml",
+        "digest": "0e03673c4e5650191de743926a4b497ec0d838b89301494bd8a42ec91a2cef06"
+      },
+      "caseOrigin": "prior-experimental-parity",
+      "examplePath": "snapshots/br-bcb-cmn-rc-2025-016--art-004-par-001--cenario--snapshot-sintetico-rc16-art-4-par-1-base-local-escopes-c--73702f3ba581.json",
+      "cases": [
+        {
+          "id": "local-escopes-complete",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-004-par-001--regra--art-4o-1-escopos-locais-dos-incisos-i-e-ii--1fa3e0d74e03",
+              "digest": "sha256:4e3f3cd8ccc58c4652d24612fc40e452014882364d6ea9038a65b0ee77c89cb0"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-SERVICO": {
+                  "members": [
+                    "s1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-SERVICO-PRESTADORA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "servico": "s1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-PRESTADORA-INSTITUICAO-ART1",
+                  "bindings": {
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-AUTORIZACAO-SERVICO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "servico": "s1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-SEGMENTO-ROL-EXAUSTIVO",
+                  "bindings": {
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-SERVICO-ROL-SEGMENTO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "servico": "s1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-LEGISLACAO-SERVICO-OBSERVADA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "servico": "s1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-SERVICO-PARTES",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1",
+                    "servico": "s1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-CANAL-ELETRONICO-INTEGRADO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1",
+                    "servico": "s1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-PROCEDIMENTO-CONTRATUAL-OBSERVADO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1",
+                    "servico": "s1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "inc-I",
+                "bindings": {
+                  "p": "p1",
+                  "s": "s1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "inc-II",
+                "bindings": {
+                  "p": "p1",
+                  "s": "s1",
+                  "t": "t1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "inc-I",
+                "bindings": {
+                  "p": "p1",
+                  "s": "s1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "inc-II",
+                "bindings": {
+                  "p": "p1",
+                  "s": "s1",
+                  "t": "t1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:6e1442a56ade9467e63582a784ce3d9924e275aeb9070fa94776818c1274613b"
+          }
+        },
+        {
+          "id": "no-tomadora-enumerated",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-004-par-001--regra--art-4o-1-escopos-locais-dos-incisos-i-e-ii--1fa3e0d74e03",
+              "digest": "sha256:4e3f3cd8ccc58c4652d24612fc40e452014882364d6ea9038a65b0ee77c89cb0"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-SERVICO": {
+                  "members": [
+                    "s1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-SERVICO-PRESTADORA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "servico": "s1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-PRESTADORA-INSTITUICAO-ART1",
+                  "bindings": {
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-AUTORIZACAO-SERVICO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "servico": "s1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-SEGMENTO-ROL-EXAUSTIVO",
+                  "bindings": {
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-SERVICO-ROL-SEGMENTO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "servico": "s1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-LEGISLACAO-SERVICO-OBSERVADA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "servico": "s1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "inc-I",
+                "bindings": {
+                  "p": "p1",
+                  "s": "s1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "inc-I",
+                "bindings": {
+                  "p": "p1",
+                  "s": "s1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:0684e47f7a8ab5d66b2de9b69875df17b196a8461f73bc4b2c9f5858ca6637ad"
+          }
+        },
+        {
+          "id": "unknown-guard-incomplete-tomadora-domain",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-004-par-001--regra--art-4o-1-escopos-locais-dos-incisos-i-e-ii--1fa3e0d74e03",
+              "digest": "sha256:4e3f3cd8ccc58c4652d24612fc40e452014882364d6ea9038a65b0ee77c89cb0"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-SERVICO": {
+                  "members": [
+                    "s1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": false
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-SERVICO-PRESTADORA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "servico": "s1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-PRESTADORA-INSTITUICAO-ART1",
+                  "bindings": {
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-AUTORIZACAO-SERVICO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "servico": "s1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-SEGMENTO-ROL-EXAUSTIVO",
+                  "bindings": {
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-SERVICO-ROL-SEGMENTO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "servico": "s1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-LEGISLACAO-SERVICO-OBSERVADA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "servico": "s1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-CANAL-ELETRONICO-INTEGRADO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1",
+                    "servico": "s1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-PROCEDIMENTO-CONTRATUAL-OBSERVADO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1",
+                    "servico": "s1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "inc-I",
+                "bindings": {
+                  "p": "p1",
+                  "s": "s1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "inc-II",
+                "bindings": {
+                  "p": "p1",
+                  "s": "s1",
+                  "t": "t1"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [
+              "inc-II"
+            ]
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "inc-I",
+                "bindings": {
+                  "p": "p1",
+                  "s": "s1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "inc-II",
+                "bindings": {
+                  "p": "p1",
+                  "s": "s1",
+                  "t": "t1"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [
+              "inc-II"
+            ],
+            "snapshotDigest": "sha256:691c7b92f5eecdcd32233d8db1b0b3ef727789cd03b95b89d127cec6b6dfc941"
+          }
+        },
+        {
+          "id": "explicit-no-service-and-channel-false",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-004-par-001--regra--art-4o-1-escopos-locais-dos-incisos-i-e-ii--1fa3e0d74e03",
+              "digest": "sha256:4e3f3cd8ccc58c4652d24612fc40e452014882364d6ea9038a65b0ee77c89cb0"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-SERVICO": {
+                  "members": [
+                    "s1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-SERVICO-PRESTADORA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "servico": "s1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-PRESTADORA-INSTITUICAO-ART1",
+                  "bindings": {
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-AUTORIZACAO-SERVICO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "servico": "s1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-SEGMENTO-ROL-EXAUSTIVO",
+                  "bindings": {
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-SERVICO-ROL-SEGMENTO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "servico": "s1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-LEGISLACAO-SERVICO-OBSERVADA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "servico": "s1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-SERVICO-PARTES",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1",
+                    "servico": "s1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-CANAL-ELETRONICO-INTEGRADO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1",
+                    "servico": "s1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-PROCEDIMENTO-CONTRATUAL-OBSERVADO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1",
+                    "servico": "s1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "inc-I",
+                "bindings": {
+                  "p": "p1",
+                  "s": "s1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-II",
+                "bindings": {
+                  "p": "p1",
+                  "s": "s1",
+                  "t": "t1"
+                },
+                "scope": "applicable",
+                "assertion": "F"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "inc-I",
+                "bindings": {
+                  "p": "p1",
+                  "s": "s1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-II",
+                "bindings": {
+                  "p": "p1",
+                  "s": "s1",
+                  "t": "t1"
+                },
+                "scope": "applicable",
+                "assertion": "F"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:f0c046597e96e62a24a1cdf31bd503b3378b87499f2f29535fa92215efe109e3"
+          }
+        },
+        {
+          "id": "segment-guard-unknown",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-004-par-001--regra--art-4o-1-escopos-locais-dos-incisos-i-e-ii--1fa3e0d74e03",
+              "digest": "sha256:4e3f3cd8ccc58c4652d24612fc40e452014882364d6ea9038a65b0ee77c89cb0"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-SERVICO": {
+                  "members": [
+                    "s1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-SERVICO-PRESTADORA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "servico": "s1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-PRESTADORA-INSTITUICAO-ART1",
+                  "bindings": {
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-AUTORIZACAO-SERVICO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "servico": "s1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-LEGISLACAO-SERVICO-OBSERVADA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "servico": "s1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-SERVICO-PARTES",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1",
+                    "servico": "s1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-CANAL-ELETRONICO-INTEGRADO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1",
+                    "servico": "s1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-PROCEDIMENTO-CONTRATUAL-OBSERVADO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1",
+                    "servico": "s1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "inc-I",
+                "bindings": {
+                  "p": "p1",
+                  "s": "s1"
+                },
+                "scope": "applicable",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-II",
+                "bindings": {
+                  "p": "p1",
+                  "s": "s1",
+                  "t": "t1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "inc-I",
+                "bindings": {
+                  "p": "p1",
+                  "s": "s1"
+                },
+                "scope": "applicable",
+                "assertion": "U"
+              },
+              {
+                "branchId": "inc-II",
+                "bindings": {
+                  "p": "p1",
+                  "s": "s1",
+                  "t": "t1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:c24efa0ffab6011bd8a9fe6893350b9a6c01bb4eee65217c166e8f44c4e0ee68"
+          }
+        }
+      ]
+    },
+    {
+      "candidateId": "RC16-art-6-inc-II-base",
+      "formalization": {
+        "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-inc-ii--regra--art-6o-ii-excecao-cumulativa-restrita-ao-inciso--1fa7dcfc6d4b",
+        "digest": "sha256:9f6a09c6fa0671d70649c0743a29e8a5372588e4dd808deccf0ce797f8963458"
+      },
+      "businessRule": {
+        "ref": "BR-RC16-art-6-inc-II-base",
+        "digest": "sha256:1d68ae4e5b422a62172fa3af135fae046cdbd0bd760ab993c7f15902290844fc"
+      },
+      "prior": {
+        "phase": "REG16",
+        "file": "models/br-bcb-cmn-rc-2025-016--art-006-inc-ii--regra--art-6o-ii-excecao-cumulativa-restrita-ao-inciso--93c9c15f4ed1.yaml",
+        "digest": "dc4bc4c675d87d4fbc80e0ffa4ec7948ab71093b6c385cd6ebe7cdfbbbfec018"
+      },
+      "caseOrigin": "prior-experimental-parity",
+      "examplePath": "snapshots/br-bcb-cmn-rc-2025-016--art-006-inc-ii--cenario--snapshot-sintetico-rc16-art-6-inc-ii-base-exception-docu--955a6dc1bb77.json",
+      "cases": [
+        {
+          "id": "exception-documented",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-inc-ii--regra--art-6o-ii-excecao-cumulativa-restrita-ao-inciso--1fa7dcfc6d4b",
+              "digest": "sha256:9f6a09c6fa0671d70649c0743a29e8a5372588e4dd808deccf0ce797f8963458"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PROPOSTA": {
+                  "members": [
+                    "c1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-PARTES-PROPOSTA",
+                  "bindings": {
+                    "proposta": "c1",
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-VISTA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-TOMADORA-ART1",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-MESMO-CONGLOMERADO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-FORMALIZA-PROPOSTA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "proposta": "c1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "inc-II",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "exception-documented",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "inc-II",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "exception-documented",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:ebc91494d5577846b7a4f6d6da3fd1b1291215e82d3c1177ba78e4cab0ded45a"
+          }
+        },
+        {
+          "id": "exception-non-cumulative-formalization",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-inc-ii--regra--art-6o-ii-excecao-cumulativa-restrita-ao-inciso--1fa7dcfc6d4b",
+              "digest": "sha256:9f6a09c6fa0671d70649c0743a29e8a5372588e4dd808deccf0ce797f8963458"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PROPOSTA": {
+                  "members": [
+                    "c1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-PARTES-PROPOSTA",
+                  "bindings": {
+                    "proposta": "c1",
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-VISTA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-TOMADORA-ART1",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-MESMO-CONGLOMERADO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-FORMALIZA-PROPOSTA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "proposta": "c1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "inc-II",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "inc-II",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:3fa96101d3ae2cd6ee6891d7732bdf6decfc42c514294eb9e9ce8c8d6dbdaf6e"
+          }
+        },
+        {
+          "id": "exception-incomplete",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-inc-ii--regra--art-6o-ii-excecao-cumulativa-restrita-ao-inciso--1fa7dcfc6d4b",
+              "digest": "sha256:9f6a09c6fa0671d70649c0743a29e8a5372588e4dd808deccf0ce797f8963458"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PROPOSTA": {
+                  "members": [
+                    "c1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-PARTES-PROPOSTA",
+                  "bindings": {
+                    "proposta": "c1",
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-VISTA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-TOMADORA-ART1",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-FORMALIZA-PROPOSTA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "proposta": "c1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "inc-II",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "inc-II",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:eb4befa494cec1b3c55a27bfa74e426d7f5f7d3f9b51fe8056224635d51a349d"
+          }
+        },
+        {
+          "id": "missing-vigencia-guard",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-inc-ii--regra--art-6o-ii-excecao-cumulativa-restrita-ao-inciso--1fa7dcfc6d4b",
+              "digest": "sha256:9f6a09c6fa0671d70649c0743a29e8a5372588e4dd808deccf0ce797f8963458"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PROPOSTA": {
+                  "members": [
+                    "c1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-PARTES-PROPOSTA",
+                  "bindings": {
+                    "proposta": "c1",
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-TOMADORA-ART1",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-MESMO-CONGLOMERADO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-FORMALIZA-PROPOSTA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "proposta": "c1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "inc-II",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "inc-II",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:3d89727829f064dae90564ac354856de667253066fb5057803d88c739b1e4f96"
+          }
+        },
+        {
+          "id": "wrong-prestadora-explicitly-outside",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-inc-ii--regra--art-6o-ii-excecao-cumulativa-restrita-ao-inciso--1fa7dcfc6d4b",
+              "digest": "sha256:9f6a09c6fa0671d70649c0743a29e8a5372588e4dd808deccf0ce797f8963458"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PROPOSTA": {
+                  "members": [
+                    "c1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-PARTES-PROPOSTA",
+                  "bindings": {
+                    "proposta": "c1",
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-VISTA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-TOMADORA-ART1",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-MESMO-CONGLOMERADO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-FORMALIZA-PROPOSTA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "proposta": "c1"
+                  },
+                  "value": "F"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "inc-II",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "inc-II",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:dcfff62d926fb46be9d6221fc028c829ec8bb5f7a9f8063f1a9e398de723ea32"
+          }
+        }
+      ]
+    },
+    {
+      "candidateId": "RC16-art-6-inc-V-base",
+      "formalization": {
+        "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-inc-v--regra--art-6o-v-ambito-de-contas-de-pagamento-pos-pagas--742212ca3c8e",
+        "digest": "sha256:e4ff43ce377852a6a3c79a49bbbf0bb2fbec28598bd15e8c66dd446756a42e5a"
+      },
+      "businessRule": {
+        "ref": "BR-RC16-art-6-inc-V-base",
+        "digest": "sha256:c65349f94db23b1627e557a5a8c7ecf12d515006f2bf0506a665d4b225e8248e"
+      },
+      "prior": {
+        "phase": "REG17",
+        "file": "models/br-bcb-cmn-rc-2025-016--art-006-inc-v--regra--art-6o-v-ambito-de-contas-de-pagamento-pos-pagas--5d7f984bf9bd.yaml",
+        "digest": "d18130068a6c7e691b729d4db3a15b8375202d3ebf909cd6c3b63fa7344cb478"
+      },
+      "caseOrigin": "prior-experimental-parity",
+      "examplePath": "snapshots/br-bcb-cmn-rc-2025-016--art-006-inc-v--cenario--snapshot-sintetico-rc16-art-6-inc-v-base-exception-both--3b6d30539e61.json",
+      "cases": [
+        {
+          "id": "exception-both-positive",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-inc-v--regra--art-6o-v-ambito-de-contas-de-pagamento-pos-pagas--742212ca3c8e",
+              "digest": "sha256:e4ff43ce377852a6a3c79a49bbbf0bb2fbec28598bd15e8c66dd446756a42e5a"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PROPOSTA": {
+                  "members": [
+                    "c1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-PARTES-PROPOSTA",
+                  "bindings": {
+                    "proposta": "c1",
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-POSPAGA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-TOMADORA-ART1",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-MESMO-CONGLOMERADO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-FORMALIZA-PROPOSTA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "proposta": "c1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "inc-V",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "exception-documented",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "inc-V",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "exception-documented",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:ae9168a9c0ec82e8a0e33ca8ad89279f944fcc30b4e33ef3d850afee5de16cc1"
+          }
+        },
+        {
+          "id": "exception-institution-not-proven",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-inc-v--regra--art-6o-v-ambito-de-contas-de-pagamento-pos-pagas--742212ca3c8e",
+              "digest": "sha256:e4ff43ce377852a6a3c79a49bbbf0bb2fbec28598bd15e8c66dd446756a42e5a"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PROPOSTA": {
+                  "members": [
+                    "c1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-PARTES-PROPOSTA",
+                  "bindings": {
+                    "proposta": "c1",
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-POSPAGA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-MESMO-CONGLOMERADO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-FORMALIZA-PROPOSTA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "proposta": "c1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "inc-V",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "inc-V",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:8199dcd6c209c32a1cc3e98546f4aa3884c1c6570d761cbb9bdd6f942e9907ac"
+          }
+        },
+        {
+          "id": "conglomerate-false-formalization-false",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-inc-v--regra--art-6o-v-ambito-de-contas-de-pagamento-pos-pagas--742212ca3c8e",
+              "digest": "sha256:e4ff43ce377852a6a3c79a49bbbf0bb2fbec28598bd15e8c66dd446756a42e5a"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PROPOSTA": {
+                  "members": [
+                    "c1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-PARTES-PROPOSTA",
+                  "bindings": {
+                    "proposta": "c1",
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-POSPAGA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-TOMADORA-ART1",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-MESMO-CONGLOMERADO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-FORMALIZA-PROPOSTA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "proposta": "c1"
+                  },
+                  "value": "F"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "inc-V",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "applicable",
+                "assertion": "F"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "inc-V",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "applicable",
+                "assertion": "F"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:6f83ed8a960afa01713ae27080486cbfd03e3702523d2a47da570710e27676fd"
+          }
+        },
+        {
+          "id": "vigencia-fact-negative",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-inc-v--regra--art-6o-v-ambito-de-contas-de-pagamento-pos-pagas--742212ca3c8e",
+              "digest": "sha256:e4ff43ce377852a6a3c79a49bbbf0bb2fbec28598bd15e8c66dd446756a42e5a"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PROPOSTA": {
+                  "members": [
+                    "c1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-PARTES-PROPOSTA",
+                  "bindings": {
+                    "proposta": "c1",
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-POSPAGA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-TOMADORA-ART1",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-MESMO-CONGLOMERADO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-FORMALIZA-PROPOSTA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "proposta": "c1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "inc-V",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "inc-V",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:92af734d1324d3cc5fc48a8702b770c09774e728dc605e3d52c4ba1d8b4c0ceb"
+          }
+        },
+        {
+          "id": "second-prestadora-unrelated",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-006-inc-v--regra--art-6o-v-ambito-de-contas-de-pagamento-pos-pagas--742212ca3c8e",
+              "digest": "sha256:e4ff43ce377852a6a3c79a49bbbf0bb2fbec28598bd15e8c66dd446756a42e5a"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PROPOSTA": {
+                  "members": [
+                    "c1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1",
+                    "p2"
+                  ],
+                  "complete": false
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-PARTES-PROPOSTA",
+                  "bindings": {
+                    "proposta": "c1",
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-VIGENTE-OUTRA-POSPAGA",
+                  "bindings": {
+                    "tomadora": "t1",
+                    "prestadora": "p1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-TOMADORA-ART1",
+                  "bindings": {
+                    "tomadora": "t1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-FORMALIZA-PROPOSTA",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "proposta": "c1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-PARTES-PROPOSTA",
+                  "bindings": {
+                    "proposta": "c1",
+                    "prestadora": "p2",
+                    "tomadora": "t1"
+                  },
+                  "value": "F"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "inc-V",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "inc-V",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p2",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [
+              "inc-V"
+            ]
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "inc-V",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p1",
+                  "t": "t1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "inc-V",
+                "bindings": {
+                  "c": "c1",
+                  "p": "p2",
+                  "t": "t1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [
+              "inc-V"
+            ],
+            "snapshotDigest": "sha256:d25a9abae604df6e3d4a7f260139420328ad3cff17a59d5bd5274658ec798086"
+          }
+        }
+      ]
+    },
+    {
+      "candidateId": "RC16-art-10-par-3-base",
+      "formalization": {
+        "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-010-par-003--regra--art-10-3-sigilo-acesso-scr-e-fornecimento-de-dados--063b2fe850be",
+        "digest": "sha256:78c092849ba382de6bb856fe242140f288c88f58621ee7945634cc50bf7f1626"
+      },
+      "businessRule": {
+        "ref": "BR-RC16-art-10-par-3-base",
+        "digest": "sha256:373200c8e4e009328bb6d75e7e6a8b0063d8b7bbbc8f4e507d35646e86458035"
+      },
+      "prior": {
+        "phase": "REG17",
+        "file": "models/br-bcb-cmn-rc-2025-016--art-010-par-003--regra--art-10-3-sigilo-acesso-scr-e-fornecimento-de-dados--ad4a0daa1633.yaml",
+        "digest": "23e579a05bdc2d42866c2c9ba5fe6b4834268c98792b6e26441e288af45e8176"
+      },
+      "caseOrigin": "prior-experimental-parity",
+      "examplePath": "snapshots/br-bcb-cmn-rc-2025-016--art-010-par-003--cenario--snapshot-sintetico-rc16-art-10-par-3-base-all-three-fact--df6709be0ab7.json",
+      "cases": [
+        {
+          "id": "all-three-factual-observations",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-010-par-003--regra--art-10-3-sigilo-acesso-scr-e-fornecimento-de-dados--063b2fe850be",
+              "digest": "sha256:78c092849ba382de6bb856fe242140f288c88f58621ee7945634cc50bf7f1626"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TAREFA-ACESSORIA": {
+                  "members": [
+                    "x1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-TAREFA-CONTEXTO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1",
+                    "tarefa": "x1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-TAREFA-CREDITO",
+                  "bindings": {
+                    "tarefa": "x1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-SIGILO-BANCARIO-LC105",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tarefa": "x1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-DISPONIBILIZA-ACESSO-SCR",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1",
+                    "tarefa": "x1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-FORNECE-DADOS-SCR",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1",
+                    "tarefa": "x1"
+                  },
+                  "value": "F"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "sigilo",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "x": "x1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "acesso-scr",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "x": "x1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "dados-scr",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "x": "x1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "sigilo",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "x": "x1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "acesso-scr",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "x": "x1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "dados-scr",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "x": "x1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:040e0083d21e61fbb360c5505046bfd033cc45b69c9e4e0d89df08029b84825a"
+          }
+        },
+        {
+          "id": "access-without-data-supply",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-010-par-003--regra--art-10-3-sigilo-acesso-scr-e-fornecimento-de-dados--063b2fe850be",
+              "digest": "sha256:78c092849ba382de6bb856fe242140f288c88f58621ee7945634cc50bf7f1626"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TAREFA-ACESSORIA": {
+                  "members": [
+                    "x1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-TAREFA-CONTEXTO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1",
+                    "tarefa": "x1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-TAREFA-CREDITO",
+                  "bindings": {
+                    "tarefa": "x1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-SIGILO-BANCARIO-LC105",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tarefa": "x1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-DISPONIBILIZA-ACESSO-SCR",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1",
+                    "tarefa": "x1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-FORNECE-DADOS-SCR",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1",
+                    "tarefa": "x1"
+                  },
+                  "value": "F"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "sigilo",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "x": "x1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "acesso-scr",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "x": "x1"
+                },
+                "scope": "applicable",
+                "assertion": "F"
+              },
+              {
+                "branchId": "dados-scr",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "x": "x1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "sigilo",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "x": "x1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "acesso-scr",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "x": "x1"
+                },
+                "scope": "applicable",
+                "assertion": "F"
+              },
+              {
+                "branchId": "dados-scr",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "x": "x1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:b78329c1d1555355040d17db570f4811ae1cef17436528aaefb38678030036d6"
+          }
+        },
+        {
+          "id": "data-supply-without-access",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-010-par-003--regra--art-10-3-sigilo-acesso-scr-e-fornecimento-de-dados--063b2fe850be",
+              "digest": "sha256:78c092849ba382de6bb856fe242140f288c88f58621ee7945634cc50bf7f1626"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TAREFA-ACESSORIA": {
+                  "members": [
+                    "x1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-TAREFA-CONTEXTO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1",
+                    "tarefa": "x1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-TAREFA-CREDITO",
+                  "bindings": {
+                    "tarefa": "x1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-SIGILO-BANCARIO-LC105",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tarefa": "x1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-DISPONIBILIZA-ACESSO-SCR",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1",
+                    "tarefa": "x1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-FORNECE-DADOS-SCR",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1",
+                    "tarefa": "x1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "sigilo",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "x": "x1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "acesso-scr",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "x": "x1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "dados-scr",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "x": "x1"
+                },
+                "scope": "applicable",
+                "assertion": "F"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "sigilo",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "x": "x1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "acesso-scr",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "x": "x1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "dados-scr",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "x": "x1"
+                },
+                "scope": "applicable",
+                "assertion": "F"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:65b41a21725f2f0b6b59ffdb8371d75f99323b273f18b5386c90e2757e36d519"
+          }
+        },
+        {
+          "id": "missing-data-and-sigilo",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-010-par-003--regra--art-10-3-sigilo-acesso-scr-e-fornecimento-de-dados--063b2fe850be",
+              "digest": "sha256:78c092849ba382de6bb856fe242140f288c88f58621ee7945634cc50bf7f1626"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TAREFA-ACESSORIA": {
+                  "members": [
+                    "x1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-TAREFA-CONTEXTO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1",
+                    "tarefa": "x1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-TAREFA-CREDITO",
+                  "bindings": {
+                    "tarefa": "x1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-DISPONIBILIZA-ACESSO-SCR",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1",
+                    "tarefa": "x1"
+                  },
+                  "value": "F"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "sigilo",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "x": "x1"
+                },
+                "scope": "applicable",
+                "assertion": "U"
+              },
+              {
+                "branchId": "acesso-scr",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "x": "x1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "dados-scr",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "x": "x1"
+                },
+                "scope": "applicable",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "sigilo",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "x": "x1"
+                },
+                "scope": "applicable",
+                "assertion": "U"
+              },
+              {
+                "branchId": "acesso-scr",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "x": "x1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "dados-scr",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "x": "x1"
+                },
+                "scope": "applicable",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:ee25469ac1ae0ec003cfcb88effd74b8bdc18c4ed68861250d4e33ca1b9c53f9"
+          }
+        },
+        {
+          "id": "credit-scope-unknown",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-010-par-003--regra--art-10-3-sigilo-acesso-scr-e-fornecimento-de-dados--063b2fe850be",
+              "digest": "sha256:78c092849ba382de6bb856fe242140f288c88f58621ee7945634cc50bf7f1626"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TAREFA-ACESSORIA": {
+                  "members": [
+                    "x1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-TAREFA-CONTEXTO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1",
+                    "tarefa": "x1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-SIGILO-BANCARIO-LC105",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tarefa": "x1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-DISPONIBILIZA-ACESSO-SCR",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1",
+                    "tarefa": "x1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-FORNECE-DADOS-SCR",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1",
+                    "tarefa": "x1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "sigilo",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "x": "x1"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              },
+              {
+                "branchId": "acesso-scr",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "x": "x1"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              },
+              {
+                "branchId": "dados-scr",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "x": "x1"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "sigilo",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "x": "x1"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              },
+              {
+                "branchId": "acesso-scr",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "x": "x1"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              },
+              {
+                "branchId": "dados-scr",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "x": "x1"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:e3425e51fbdd3edb10b8e7b69a05a97668fd0ccade8d4e14d5ae025d2c923211"
+          }
+        }
+      ]
+    },
+    {
+      "candidateId": "RC16-art-20-caput-base",
+      "formalization": {
+        "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-020-caput--regra--art-20-caput-informacao-bcb-e-sitio-eletronico--f3a6e5b1a316",
+        "digest": "sha256:005921212b30511a491ab4c6e0d6f55c7111029a5e94059b4e7a272f384c18ab"
+      },
+      "businessRule": {
+        "ref": "BR-RC16-art-20-caput-base",
+        "digest": "sha256:19d45c8602a28c8abf2683669d73f60ca19f20ab4d93ed7700370fcf13b9530c"
+      },
+      "prior": {
+        "phase": "REG17",
+        "file": "models/br-bcb-cmn-rc-2025-016--art-020-caput--regra--art-20-caput-informacao-bcb-e-sitio-eletronico--9c2f4dba87a6.yaml",
+        "digest": "db7075fc403dd24c92129f9f5897d4d30b1b8aa19eb0561ee25e716db4fc9048"
+      },
+      "caseOrigin": "prior-experimental-parity",
+      "examplePath": "snapshots/br-bcb-cmn-rc-2025-016--art-020-caput--cenario--snapshot-sintetico-rc16-art-20-caput-base-both-destinati--101f81ae78cf.json",
+      "cases": [
+        {
+          "id": "both-destinations",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-020-caput--regra--art-20-caput-informacao-bcb-e-sitio-eletronico--f3a6e5b1a316",
+              "digest": "sha256:005921212b30511a491ab4c6e0d6f55c7111029a5e94059b4e7a272f384c18ab"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-CONTRATO": {
+                  "members": [
+                    "c1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-PARTES-CONTRATO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1",
+                    "contrato": "c1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-CONTRATO-VIGENTE",
+                  "bindings": {
+                    "contrato": "c1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-INFO-TOMADORA-BCB",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-INFO-TOMADORA-SITE",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "bcb",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "c": "c1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "site",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "c": "c1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "bcb",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "c": "c1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "site",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "c": "c1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:e9c23979d18886493e32b9483905450af83d750e5a1acd692b62cc5b9179d69f"
+          }
+        },
+        {
+          "id": "site-failed-bcb-observed",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-020-caput--regra--art-20-caput-informacao-bcb-e-sitio-eletronico--f3a6e5b1a316",
+              "digest": "sha256:005921212b30511a491ab4c6e0d6f55c7111029a5e94059b4e7a272f384c18ab"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-CONTRATO": {
+                  "members": [
+                    "c1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-PARTES-CONTRATO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1",
+                    "contrato": "c1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-CONTRATO-VIGENTE",
+                  "bindings": {
+                    "contrato": "c1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-INFO-TOMADORA-BCB",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-INFO-TOMADORA-SITE",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "F"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "bcb",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "c": "c1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "site",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "c": "c1"
+                },
+                "scope": "applicable",
+                "assertion": "F"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "bcb",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "c": "c1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "site",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "c": "c1"
+                },
+                "scope": "applicable",
+                "assertion": "F"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:91aab00ca0d58a95c19bbd06fd0c05d29f0f4187e2ac9313f9ad08380bbdfe6d"
+          }
+        },
+        {
+          "id": "site-observed-bcb-unknown",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-020-caput--regra--art-20-caput-informacao-bcb-e-sitio-eletronico--f3a6e5b1a316",
+              "digest": "sha256:005921212b30511a491ab4c6e0d6f55c7111029a5e94059b4e7a272f384c18ab"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-CONTRATO": {
+                  "members": [
+                    "c1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-PARTES-CONTRATO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1",
+                    "contrato": "c1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-CONTRATO-VIGENTE",
+                  "bindings": {
+                    "contrato": "c1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-INFO-TOMADORA-SITE",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "bcb",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "c": "c1"
+                },
+                "scope": "applicable",
+                "assertion": "U"
+              },
+              {
+                "branchId": "site",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "c": "c1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "bcb",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "c": "c1"
+                },
+                "scope": "applicable",
+                "assertion": "U"
+              },
+              {
+                "branchId": "site",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "c": "c1"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:7e0c6452942f930b2813d9a3888c27676265452b9bfbe14f8c20421a56a8e398"
+          }
+        },
+        {
+          "id": "contract-not-active",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-020-caput--regra--art-20-caput-informacao-bcb-e-sitio-eletronico--f3a6e5b1a316",
+              "digest": "sha256:005921212b30511a491ab4c6e0d6f55c7111029a5e94059b4e7a272f384c18ab"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-CONTRATO": {
+                  "members": [
+                    "c1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-PARTES-CONTRATO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1",
+                    "contrato": "c1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-CONTRATO-VIGENTE",
+                  "bindings": {
+                    "contrato": "c1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC16-F-INFO-TOMADORA-BCB",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-INFO-TOMADORA-SITE",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "bcb",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "c": "c1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "site",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "c": "c1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "bcb",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "c": "c1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "site",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "c": "c1"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:e92997c3c883644a5aa5fe726f26b09438c108af18c846105a98281ea516f69b"
+          }
+        },
+        {
+          "id": "contract-vigencia-unknown",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-020-caput--regra--art-20-caput-informacao-bcb-e-sitio-eletronico--f3a6e5b1a316",
+              "digest": "sha256:005921212b30511a491ab4c6e0d6f55c7111029a5e94059b4e7a272f384c18ab"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC16-C-PRESTADORA": {
+                  "members": [
+                    "p1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-TOMADORA": {
+                  "members": [
+                    "t1"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC16-C-CONTRATO": {
+                  "members": [
+                    "c1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC16-F-PARTES-CONTRATO",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1",
+                    "contrato": "c1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-INFO-TOMADORA-BCB",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC16-F-INFO-TOMADORA-SITE",
+                  "bindings": {
+                    "prestadora": "p1",
+                    "tomadora": "t1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "bcb",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "c": "c1"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              },
+              {
+                "branchId": "site",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "c": "c1"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "bcb",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "c": "c1"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              },
+              {
+                "branchId": "site",
+                "bindings": {
+                  "p": "p1",
+                  "t": "t1",
+                  "c": "c1"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:109a1961609ef8f03ab7305ef2cd44fb41954048b1b86a34599c2f9f47f24653"
+          }
+        }
+      ]
+    }
+  ]
+}

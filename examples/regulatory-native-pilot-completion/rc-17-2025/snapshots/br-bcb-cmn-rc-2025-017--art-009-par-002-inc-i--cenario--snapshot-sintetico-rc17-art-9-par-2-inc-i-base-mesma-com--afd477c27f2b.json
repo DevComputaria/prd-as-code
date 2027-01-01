@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-i--regra--composicao-do-conteudo-minimo-por-testemunhas-locais--5aa9ea7fb11d",
+    "digest": "sha256:3851a86b9a541659a5ee5a2aafc8c6d5c26e1a58c4e57514dacd778238bbec67"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC17-C-PLANO": {
+        "members": [
+          "P"
+        ],
+        "complete": true
+      },
+      "TERM-RC17-C-PROCEDIMENTO": {
+        "members": [
+          "R"
+        ],
+        "complete": true
+      },
+      "TERM-RC17-C-ETAPA": {
+        "members": [
+          "E"
+        ],
+        "complete": true
+      },
+      "TERM-RC17-C-PRAZO": {
+        "members": [
+          "Z"
+        ],
+        "complete": true
+      },
+      "TERM-RC17-C-COMPLEXIDADE": {
+        "members": [
+          "C1",
+          "C2"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC17-F-PLANO-PROCEDIMENTO",
+        "bindings": {
+          "plano": "P",
+          "procedimento": "R"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC17-F-PLANO-ETAPA",
+        "bindings": {
+          "plano": "P",
+          "etapa": "E"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC17-F-PLANO-PRAZO",
+        "bindings": {
+          "plano": "P",
+          "prazo": "Z"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC17-F-PROCEDIMENTO-BASE",
+        "bindings": {
+          "plano": "P",
+          "procedimento": "R",
+          "complexidade": "C1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC17-F-ETAPA-BASE",
+        "bindings": {
+          "plano": "P",
+          "etapa": "E",
+          "complexidade": "C1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC17-F-PRAZO-BASE",
+        "bindings": {
+          "plano": "P",
+          "prazo": "Z",
+          "complexidade": "C1"
+        },
+        "value": "T"
+      }
+    ],
+    "events": []
+  }
+}

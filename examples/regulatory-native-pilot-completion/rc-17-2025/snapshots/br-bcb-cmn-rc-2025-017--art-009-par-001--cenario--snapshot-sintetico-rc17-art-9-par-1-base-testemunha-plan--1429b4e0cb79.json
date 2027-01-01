@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-009-par-001--regra--testemunha-local-do-plano-no-recorte-de-desacordo--d13be7c2b321",
+    "digest": "sha256:e6df985a896234d9d59c76ccdbec19285d0be674fd80188a901f96f975e22219"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC17-C-INST": {
+        "members": [
+          "I"
+        ],
+        "complete": true
+      },
+      "TERM-RC17-C-PLANO": {
+        "members": [
+          "P1",
+          "P2"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC17-F-DESACORDO",
+        "bindings": {
+          "instituicao": "I"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC17-F-ELABORA-PLANO",
+        "bindings": {
+          "instituicao": "I",
+          "plano": "P1"
+        },
+        "value": "F"
+      },
+      {
+        "fact": "FACT-RC17-F-ELABORA-PLANO",
+        "bindings": {
+          "instituicao": "I",
+          "plano": "P2"
+        },
+        "value": "T"
+      }
+    ],
+    "events": []
+  }
+}

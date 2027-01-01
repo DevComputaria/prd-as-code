@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-010-par-003--regra--art-10-3-sigilo-acesso-scr-e-fornecimento-de-dados--063b2fe850be",
+    "digest": "sha256:78c092849ba382de6bb856fe242140f288c88f58621ee7945634cc50bf7f1626"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC16-C-PRESTADORA": {
+        "members": [
+          "p1"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-TOMADORA": {
+        "members": [
+          "t1"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-TAREFA-ACESSORIA": {
+        "members": [
+          "x1"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC16-F-TAREFA-CONTEXTO",
+        "bindings": {
+          "prestadora": "p1",
+          "tomadora": "t1",
+          "tarefa": "x1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-TAREFA-CREDITO",
+        "bindings": {
+          "tarefa": "x1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-SIGILO-BANCARIO-LC105",
+        "bindings": {
+          "prestadora": "p1",
+          "tarefa": "x1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-DISPONIBILIZA-ACESSO-SCR",
+        "bindings": {
+          "prestadora": "p1",
+          "tomadora": "t1",
+          "tarefa": "x1"
+        },
+        "value": "F"
+      },
+      {
+        "fact": "FACT-RC16-F-FORNECE-DADOS-SCR",
+        "bindings": {
+          "prestadora": "p1",
+          "tomadora": "t1",
+          "tarefa": "x1"
+        },
+        "value": "F"
+      }
+    ],
+    "events": []
+  }
+}

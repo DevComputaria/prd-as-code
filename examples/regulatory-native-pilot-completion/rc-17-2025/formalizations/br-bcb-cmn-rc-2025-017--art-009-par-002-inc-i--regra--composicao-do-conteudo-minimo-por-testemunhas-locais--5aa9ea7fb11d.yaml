@@ -1,0 +1,87 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: RuleFormalization
+metadata:
+  id: RFORM-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-i--regra--composicao-do-conteudo-minimo-por-testemunhas-locais--5aa9ea7fb11d
+  title: Composição do conteúdo mínimo por testemunhas locais
+  status: draft
+spec:
+  profile: sbvr-typed/v3
+  target:
+    ref: BR-RC17-art-9-par-2-inc-I-base
+    digest: sha256:ee5d6b1d56b73e67a89e3077c02b86ccbfc9e71bb5d023513e9c94a6df3faf59
+  sourceIdentity:
+    candidateId: RC17-art-9-par-2-inc-I-base
+    sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52767#art-9-par-2-inc-I
+    sourceTextSha256: 0b775aca590f30a4fe6ceab82c98ca8f4b2d506399209c5ab37a98a8a1bb9a41
+    canonicalCandidate: br-bcb-cmn-rc-2025-017--art-009-par-002-inc-i--candidato--compreender-procedimentos-etapas-e-prazo--78943f2a854e
+  branches:
+    - id: B-CONTEUDO
+      sourceFragmentRef: art-9-par-2-inc-I
+      modality: obligation
+      bind:
+        - variable: p
+          conceptRef: TERM-RC17-C-PLANO
+      assertion:
+        op: exists
+        variable: r
+        conceptRef: TERM-RC17-C-PROCEDIMENTO
+        body:
+          op: exists
+          variable: e
+          conceptRef: TERM-RC17-C-ETAPA
+          body:
+            op: exists
+            variable: z
+            conceptRef: TERM-RC17-C-PRAZO
+            body:
+              op: exists
+              variable: c
+              conceptRef: TERM-RC17-C-COMPLEXIDADE
+              body:
+                op: all
+                operands:
+                  - op: fact
+                    factRef: FACT-RC17-F-PLANO-PROCEDIMENTO
+                    bindings:
+                      plano: p
+                      procedimento: r
+                  - op: fact
+                    factRef: FACT-RC17-F-PLANO-ETAPA
+                    bindings:
+                      plano: p
+                      etapa: e
+                  - op: fact
+                    factRef: FACT-RC17-F-PLANO-PRAZO
+                    bindings:
+                      plano: p
+                      prazo: z
+                  - op: fact
+                    factRef: FACT-RC17-F-PROCEDIMENTO-BASE
+                    bindings:
+                      plano: p
+                      procedimento: r
+                      complexidade: c
+                  - op: fact
+                    factRef: FACT-RC17-F-ETAPA-BASE
+                    bindings:
+                      plano: p
+                      etapa: e
+                      complexidade: c
+                  - op: fact
+                    factRef: FACT-RC17-F-PRAZO-BASE
+                    bindings:
+                      plano: p
+                      prazo: z
+                      complexidade: c
+  review:
+    status: pending
+  claim: candidate-factual-observation-only
+  strictGate: blocked
+  limitations:
+    - Não quantifica complexidade ou comprova suficiência do procedimento, etapa ou prazo. Prazo máximo do §3 é restrição temporal distinta.
+    - "Ambiguidades pendentes: RC17-A-07."
+    - Modela somente existência de procedimento, etapa e prazo com fundamentação comum no modelo original; não garante suficiência dos conjuntos, complexidade adequada ou prazo jurídico.
+    - "REG23: experimental recorte migrated to native candidate; own source fragment only, no additional legal interpretation or Evidence."
+  questionRefs:
+    - Q-RC17-A07

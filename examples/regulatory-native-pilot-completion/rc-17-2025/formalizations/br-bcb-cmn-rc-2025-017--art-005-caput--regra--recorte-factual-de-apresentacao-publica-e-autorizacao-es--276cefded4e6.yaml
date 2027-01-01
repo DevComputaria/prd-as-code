@@ -1,0 +1,61 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: RuleFormalization
+metadata:
+  id: RFORM-br-bcb-cmn-rc-2025-017--art-005-caput--regra--recorte-factual-de-apresentacao-publica-e-autorizacao-es--276cefded4e6
+  title: Recorte factual de apresentação pública e autorização específica
+  status: draft
+spec:
+  profile: sbvr-typed/v3
+  target:
+    ref: BR-RC17-art-5-caput-base
+    digest: sha256:42350b9c2ffc6b1e2c6fb57fe15ce2fa989d76d6866d12ec90a9d5f27895e421
+  sourceIdentity:
+    candidateId: RC17-art-5-caput-base
+    sourceRevision: c9698f6bf740ad1c40be73cf776f67396bdbc9dd
+    sourceLocator: 2025/normativos_52767#art-5-caput
+    sourceTextSha256: f427cef72b96701e6c5ece9af01529a6cb89f8023502189b03f63d436e28353c
+    canonicalCandidate: br-bcb-cmn-rc-2025-017--art-005-caput--candidato--utilizar-termos-sugestivos-de-atividade-tipo-sem-autoriz--5e1d13c959f8
+  branches:
+    - id: B-RECORTE
+      sourceFragmentRef: art-5-caput
+      modality: prohibition
+      bind:
+        - variable: i
+          conceptRef: TERM-RC17-C-INST
+        - variable: t
+          conceptRef: TERM-RC17-C-TERMO
+        - variable: o
+          conceptRef: TERM-RC17-C-OBJETO
+      when:
+        op: all
+        operands:
+          - op: fact
+            factRef: FACT-RC17-F-SUGERE-OBJETO
+            bindings:
+              termo: t
+              objeto: o
+          - op: fact
+            factRef: FACT-RC17-F-SEM-AUSENCIA-AUTORIZACAO-ESPECIFICA-COMPROVADA
+            bindings:
+              instituicao: i
+              objeto: o
+      assertion:
+        op: fact
+        factRef: FACT-RC17-F-APRESENTA-TERMO
+        bindings:
+          instituicao: i
+          termo: t
+  review:
+    status: pending
+  claim: candidate-factual-observation-only
+  strictGate: blocked
+  limitations:
+    - A ausência de autorização específica é premissa fática comprovada. A sugestão na apresentação, o escopo de canais e as exceções §§1–3 continuam sem classificação ou composição automática.
+    - "Ambiguidades pendentes: RC17-A-04, RC17-A-12."
+    - "Exceções a revisar no catálogo: art-5-par-1, art-5-par-2, art-5-par-3."
+    - Recorte experimental dos predicados de REG12, sem decisão de vedação ou permissão. Exceções normativas continuam sem fórmula; ausência de ramo unless não implica exceção legal inexistente. Uma hipótese que dependa de exceção está fora da avaliação deste perfil.
+    - F na evidência de ausência de autorização apenas retira o recorte; não prova que a autorização existe. U não equivale a F.
+    - "REG23: experimental recorte migrated to native candidate; own source fragment only, no additional legal interpretation or Evidence."
+  questionRefs:
+    - Q-RC17-A04
+    - Q-RC17-A12

@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-004-par-001--regra--art-4o-1-escopos-locais-dos-incisos-i-e-ii--1fa3e0d74e03",
+    "digest": "sha256:4e3f3cd8ccc58c4652d24612fc40e452014882364d6ea9038a65b0ee77c89cb0"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC16-C-PRESTADORA": {
+        "members": [
+          "p1"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-SERVICO": {
+        "members": [
+          "s1"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-TOMADORA": {
+        "members": [
+          "t1"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC16-F-SERVICO-PRESTADORA",
+        "bindings": {
+          "prestadora": "p1",
+          "servico": "s1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-PRESTADORA-INSTITUICAO-ART1",
+        "bindings": {
+          "prestadora": "p1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-AUTORIZACAO-SERVICO",
+        "bindings": {
+          "prestadora": "p1",
+          "servico": "s1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-SEGMENTO-ROL-EXAUSTIVO",
+        "bindings": {
+          "prestadora": "p1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-SERVICO-ROL-SEGMENTO",
+        "bindings": {
+          "prestadora": "p1",
+          "servico": "s1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-LEGISLACAO-SERVICO-OBSERVADA",
+        "bindings": {
+          "prestadora": "p1",
+          "servico": "s1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-SERVICO-PARTES",
+        "bindings": {
+          "prestadora": "p1",
+          "tomadora": "t1",
+          "servico": "s1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-CANAL-ELETRONICO-INTEGRADO",
+        "bindings": {
+          "prestadora": "p1",
+          "tomadora": "t1",
+          "servico": "s1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-PROCEDIMENTO-CONTRATUAL-OBSERVADO",
+        "bindings": {
+          "prestadora": "p1",
+          "tomadora": "t1",
+          "servico": "s1"
+        },
+        "value": "T"
+      }
+    ],
+    "events": []
+  }
+}

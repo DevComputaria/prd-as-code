@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-020-caput--regra--art-20-caput-informacao-bcb-e-sitio-eletronico--f3a6e5b1a316",
+    "digest": "sha256:005921212b30511a491ab4c6e0d6f55c7111029a5e94059b4e7a272f384c18ab"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC16-C-PRESTADORA": {
+        "members": [
+          "p1"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-TOMADORA": {
+        "members": [
+          "t1"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-CONTRATO": {
+        "members": [
+          "c1"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC16-F-PARTES-CONTRATO",
+        "bindings": {
+          "prestadora": "p1",
+          "tomadora": "t1",
+          "contrato": "c1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-CONTRATO-VIGENTE",
+        "bindings": {
+          "contrato": "c1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-INFO-TOMADORA-BCB",
+        "bindings": {
+          "prestadora": "p1",
+          "tomadora": "t1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-INFO-TOMADORA-SITE",
+        "bindings": {
+          "prestadora": "p1",
+          "tomadora": "t1"
+        },
+        "value": "T"
+      }
+    ],
+    "events": []
+  }
+}

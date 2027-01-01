@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "regulatory-native-pilot-completion-lock/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "catalogSha256": {
+      "16": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "17": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d"
+    },
+    "reg15LockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "pins": {
+    "merge": "c152949d5e76ba852d9007fb3aa6fd25ef65149f",
+    "reg16Locks": {
+      "16": "4f39f2d1b6867bac1a482d4136e1507c5ec46ad5bdcca66b91a23bbc2d6500bc",
+      "17": "8f43896bb1c938c2069fc807539c3b96af7911dde84fa42d1a3ae15b0fdf0eba"
+    },
+    "reg17Locks": {
+      "16": "70ba5bcad842a3de4b73a687464e0998351411292e3e6d58d131a6cfa81318f4",
+      "17": "88331f38a667d3a6cc385f11ab8192cbb672a83d777d90c56126c3b500840fa7"
+    },
+    "reg21Locks": {
+      "16": "b6643d7eb306326ee4a4a9fc69e6a4fdbb92547ae268b0be53b073f88e44a013",
+      "17": "b430f8b9c4977badf883a6c13b9986ea75cdd82b4f4597f1a19444e9d12b6935"
+    },
+    "reg22Locks": {
+      "16": "ac261c72378706f767518efcf03afebb60902d4839291d18ea55ed2b443f0e99",
+      "17": "1431056a7fadcc9db2f05c2a1aa0c4323f85e3af5b26bc87064193544602a868"
+    }
+  },
+  "resolution": 16,
+  "reportSha256": "213f88b064cb1affdbe777225a42c48eba7183348d4e97b8e2e750b910ca9c77",
+  "artifacts": {
+    "formalizations/br-bcb-cmn-rc-2025-016--art-004-par-001--regra--art-4o-1-escopos-locais-dos-incisos-i-e-ii--1fa3e0d74e03.yaml": "757659391f32fcb511826a976a2ba6468c97b52bf300c57ee302a031d85e9a04",
+    "formalizations/br-bcb-cmn-rc-2025-016--art-006-inc-ii--regra--art-6o-ii-excecao-cumulativa-restrita-ao-inciso--1fa7dcfc6d4b.yaml": "ef1c8b68ae5c06ece36356155eb9ff74dfb10507e4f137dc931f804ff1649996",
+    "formalizations/br-bcb-cmn-rc-2025-016--art-006-inc-v--regra--art-6o-v-ambito-de-contas-de-pagamento-pos-pagas--742212ca3c8e.yaml": "711a75bf66a48ad918f0a5de36dd0e6165251f37bf3627e92deff88fda6635f7",
+    "formalizations/br-bcb-cmn-rc-2025-016--art-010-par-003--regra--art-10-3-sigilo-acesso-scr-e-fornecimento-de-dados--063b2fe850be.yaml": "e41c9a98b89c83f719284dd6c8724b9102a1f01e00de7c18133a36e2505b30e4",
+    "formalizations/br-bcb-cmn-rc-2025-016--art-020-caput--regra--art-20-caput-informacao-bcb-e-sitio-eletronico--f3a6e5b1a316.yaml": "acff87cc673fbb7edb16987d9d519dd6ca438c55d3a9065dee28cd1aaf94e986"
+  },
+  "snapshots": {
+    "snapshots/br-bcb-cmn-rc-2025-016--art-004-par-001--cenario--snapshot-sintetico-rc16-art-4-par-1-base-local-escopes-c--73702f3ba581.json": "611fadd86ccd369d887c83f6ac7ba6f4a04af780770636c55e4d08840d94fc96",
+    "snapshots/br-bcb-cmn-rc-2025-016--art-006-inc-ii--cenario--snapshot-sintetico-rc16-art-6-inc-ii-base-exception-docu--955a6dc1bb77.json": "d8d46d93094284cae5c9333090bf76d8e13859ff23c2448916bc35c10640a600",
+    "snapshots/br-bcb-cmn-rc-2025-016--art-006-inc-v--cenario--snapshot-sintetico-rc16-art-6-inc-v-base-exception-both--3b6d30539e61.json": "56a36bedd742bbb95fd3133d257ad95daca61157655d4f2619751751cf691611",
+    "snapshots/br-bcb-cmn-rc-2025-016--art-010-par-003--cenario--snapshot-sintetico-rc16-art-10-par-3-base-all-three-fact--df6709be0ab7.json": "a7e300c19588e6135aa8e17852a731c2212e2cc1e5b10613b7f42f339fb4cbe7",
+    "snapshots/br-bcb-cmn-rc-2025-016--art-020-caput--cenario--snapshot-sintetico-rc16-art-20-caput-base-both-destinati--101f81ae78cf.json": "8ed1b3d83e6be65e7cae6d31a43a1512242ce8683e9eee3d7ce57c2540826f87"
+  }
+}

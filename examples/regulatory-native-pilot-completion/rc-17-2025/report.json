@@ -1,0 +1,2099 @@
+{
+  "schemaVersion": "regulatory-native-pilot-completion-report/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "catalogSha256": {
+      "16": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "17": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d"
+    },
+    "reg15LockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "pins": {
+    "merge": "c152949d5e76ba852d9007fb3aa6fd25ef65149f",
+    "reg16Locks": {
+      "16": "4f39f2d1b6867bac1a482d4136e1507c5ec46ad5bdcca66b91a23bbc2d6500bc",
+      "17": "8f43896bb1c938c2069fc807539c3b96af7911dde84fa42d1a3ae15b0fdf0eba"
+    },
+    "reg17Locks": {
+      "16": "70ba5bcad842a3de4b73a687464e0998351411292e3e6d58d131a6cfa81318f4",
+      "17": "88331f38a667d3a6cc385f11ab8192cbb672a83d777d90c56126c3b500840fa7"
+    },
+    "reg21Locks": {
+      "16": "b6643d7eb306326ee4a4a9fc69e6a4fdbb92547ae268b0be53b073f88e44a013",
+      "17": "b430f8b9c4977badf883a6c13b9986ea75cdd82b4f4597f1a19444e9d12b6935"
+    },
+    "reg22Locks": {
+      "16": "ac261c72378706f767518efcf03afebb60902d4839291d18ea55ed2b443f0e99",
+      "17": "1431056a7fadcc9db2f05c2a1aa0c4323f85e3af5b26bc87064193544602a868"
+    }
+  },
+  "resolution": 17,
+  "strictGate": "blocked",
+  "reviewStatus": "pending",
+  "operationalEvidence": "not-collected",
+  "preservedArtifacts": 276,
+  "reviewRecords": 2,
+  "historicalDecisionCases": 215,
+  "priorRform": 4,
+  "addedRform": 4,
+  "totalRform": 8,
+  "newPriorCases": 20,
+  "previousReexecuted": 23,
+  "totalCasesNative": 43,
+  "historicalExperimentalCases": 40,
+  "historicalParityCases": 35,
+  "historicalCasesNotClaimedParity": 5,
+  "newCorrectedCases": 8,
+  "observations": 51,
+  "expectedRejections": 0,
+  "candidates": [
+    {
+      "candidateId": "RC17-art-3-caput-base",
+      "formalization": {
+        "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-003-caput--regra--recorte-factual-de-nomenclatura-e-autorizacao-especifica--ed382cf8a8bb",
+        "digest": "sha256:01f717c7ac979443fb0f3604d1a8a96498142cb4ed8a7ff05dad6dfd47b74ad2"
+      },
+      "businessRule": {
+        "ref": "BR-RC17-art-3-caput-base",
+        "digest": "sha256:c9e672ad819b2c3c2095a8f895ea0864dbe1a2294e49ceaa45502291bd5e374e"
+      },
+      "prior": {
+        "phase": "REG16",
+        "file": "models/br-bcb-cmn-rc-2025-017--art-003-caput--regra--recorte-factual-de-nomenclatura-e-autorizacao-especifica--476b80749deb.yaml",
+        "digest": "cb99c8fe186f9dee9076ef63b8d898ff6dd37b651b7dda4277578ac117669077"
+      },
+      "caseOrigin": "prior-experimental-parity",
+      "examplePath": "snapshots/br-bcb-cmn-rc-2025-017--art-003-caput--cenario--snapshot-sintetico-rc17-art-3-caput-base-ausencia-compro--0beb73523fdc.json",
+      "cases": [
+        {
+          "id": "AUSENCIA_COMPROVADA_CONDUTA_T",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-003-caput--regra--recorte-factual-de-nomenclatura-e-autorizacao-especifica--ed382cf8a8bb",
+              "digest": "sha256:01f717c7ac979443fb0f3604d1a8a96498142cb4ed8a7ff05dad6dfd47b74ad2"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "INST-A"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-TERMO": {
+                  "members": [
+                    "TERMO-A"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-OBJETO": {
+                  "members": [
+                    "OBJETO-A"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-SUGERE-OBJETO",
+                  "bindings": {
+                    "termo": "TERMO-A",
+                    "objeto": "OBJETO-A"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-SEM-AUSENCIA-AUTORIZACAO-ESPECIFICA-COMPROVADA",
+                  "bindings": {
+                    "instituicao": "INST-A",
+                    "objeto": "OBJETO-A"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-NOMENCLATURA-TERMO",
+                  "bindings": {
+                    "instituicao": "INST-A",
+                    "termo": "TERMO-A"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-RECORTE",
+                "bindings": {
+                  "i": "INST-A",
+                  "t": "TERMO-A",
+                  "o": "OBJETO-A"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-RECORTE",
+                "bindings": {
+                  "i": "INST-A",
+                  "t": "TERMO-A",
+                  "o": "OBJETO-A"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:6febe54ed91760e3855b33badab47a515f491ffab61310028c349ab8fad0725c"
+          }
+        },
+        {
+          "id": "AUSENCIA_COMPROVADA_CONDUTA_F",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-003-caput--regra--recorte-factual-de-nomenclatura-e-autorizacao-especifica--ed382cf8a8bb",
+              "digest": "sha256:01f717c7ac979443fb0f3604d1a8a96498142cb4ed8a7ff05dad6dfd47b74ad2"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "INST-A"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-TERMO": {
+                  "members": [
+                    "TERMO-A"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-OBJETO": {
+                  "members": [
+                    "OBJETO-A"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-SUGERE-OBJETO",
+                  "bindings": {
+                    "termo": "TERMO-A",
+                    "objeto": "OBJETO-A"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-SEM-AUSENCIA-AUTORIZACAO-ESPECIFICA-COMPROVADA",
+                  "bindings": {
+                    "instituicao": "INST-A",
+                    "objeto": "OBJETO-A"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-NOMENCLATURA-TERMO",
+                  "bindings": {
+                    "instituicao": "INST-A",
+                    "termo": "TERMO-A"
+                  },
+                  "value": "F"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-RECORTE",
+                "bindings": {
+                  "i": "INST-A",
+                  "t": "TERMO-A",
+                  "o": "OBJETO-A"
+                },
+                "scope": "applicable",
+                "assertion": "F"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-RECORTE",
+                "bindings": {
+                  "i": "INST-A",
+                  "t": "TERMO-A",
+                  "o": "OBJETO-A"
+                },
+                "scope": "applicable",
+                "assertion": "F"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:c7149c51f48414f91be54ff14a287a5e7167cf72f00591751c7bdcdb40e7795a"
+          }
+        },
+        {
+          "id": "SEM_PROVA_AUSENCIA",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-003-caput--regra--recorte-factual-de-nomenclatura-e-autorizacao-especifica--ed382cf8a8bb",
+              "digest": "sha256:01f717c7ac979443fb0f3604d1a8a96498142cb4ed8a7ff05dad6dfd47b74ad2"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "INST-A"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-TERMO": {
+                  "members": [
+                    "TERMO-A"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-OBJETO": {
+                  "members": [
+                    "OBJETO-A"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-SUGERE-OBJETO",
+                  "bindings": {
+                    "termo": "TERMO-A",
+                    "objeto": "OBJETO-A"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-NOMENCLATURA-TERMO",
+                  "bindings": {
+                    "instituicao": "INST-A",
+                    "termo": "TERMO-A"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-RECORTE",
+                "bindings": {
+                  "i": "INST-A",
+                  "t": "TERMO-A",
+                  "o": "OBJETO-A"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-RECORTE",
+                "bindings": {
+                  "i": "INST-A",
+                  "t": "TERMO-A",
+                  "o": "OBJETO-A"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:82dc06c60bdaff97420a92e3a4c6ef7f8109d4eb6a769df6b1e2b8ba5c47a7ca"
+          }
+        },
+        {
+          "id": "AUSENCIA_COMPROVADA_FACTO_F",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-003-caput--regra--recorte-factual-de-nomenclatura-e-autorizacao-especifica--ed382cf8a8bb",
+              "digest": "sha256:01f717c7ac979443fb0f3604d1a8a96498142cb4ed8a7ff05dad6dfd47b74ad2"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "INST-A"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-TERMO": {
+                  "members": [
+                    "TERMO-A"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-OBJETO": {
+                  "members": [
+                    "OBJETO-A"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-SUGERE-OBJETO",
+                  "bindings": {
+                    "termo": "TERMO-A",
+                    "objeto": "OBJETO-A"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-SEM-AUSENCIA-AUTORIZACAO-ESPECIFICA-COMPROVADA",
+                  "bindings": {
+                    "instituicao": "INST-A",
+                    "objeto": "OBJETO-A"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC17-F-NOMENCLATURA-TERMO",
+                  "bindings": {
+                    "instituicao": "INST-A",
+                    "termo": "TERMO-A"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-RECORTE",
+                "bindings": {
+                  "i": "INST-A",
+                  "t": "TERMO-A",
+                  "o": "OBJETO-A"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-RECORTE",
+                "bindings": {
+                  "i": "INST-A",
+                  "t": "TERMO-A",
+                  "o": "OBJETO-A"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:44b80d0175f37356ef057219042075392487b234d1b4302f7959a0cdd9ab87f8"
+          }
+        },
+        {
+          "id": "DOMINIO_INCOMPLETO_SEM_ASSOCIACAO_CONDUTA",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-003-caput--regra--recorte-factual-de-nomenclatura-e-autorizacao-especifica--ed382cf8a8bb",
+              "digest": "sha256:01f717c7ac979443fb0f3604d1a8a96498142cb4ed8a7ff05dad6dfd47b74ad2"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "INST-A"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-TERMO": {
+                  "members": [
+                    "TERMO-A"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-OBJETO": {
+                  "members": [
+                    "OBJETO-A"
+                  ],
+                  "complete": false
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-SUGERE-OBJETO",
+                  "bindings": {
+                    "termo": "TERMO-A",
+                    "objeto": "OBJETO-A"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-SEM-AUSENCIA-AUTORIZACAO-ESPECIFICA-COMPROVADA",
+                  "bindings": {
+                    "instituicao": "INST-A",
+                    "objeto": "OBJETO-A"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-RECORTE",
+                "bindings": {
+                  "i": "INST-A",
+                  "t": "TERMO-A",
+                  "o": "OBJETO-A"
+                },
+                "scope": "applicable",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [
+              "B-RECORTE"
+            ]
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-RECORTE",
+                "bindings": {
+                  "i": "INST-A",
+                  "t": "TERMO-A",
+                  "o": "OBJETO-A"
+                },
+                "scope": "applicable",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [
+              "B-RECORTE"
+            ],
+            "snapshotDigest": "sha256:01c48c7bf08615c8e51d0a104ed147be605835801d5bbf14848a8a5a1ac2661d"
+          }
+        }
+      ]
+    },
+    {
+      "candidateId": "RC17-art-5-caput-base",
+      "formalization": {
+        "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-005-caput--regra--recorte-factual-de-apresentacao-publica-e-autorizacao-es--276cefded4e6",
+        "digest": "sha256:842a5104c4210d6d35502500d6a2e8240e65a8b7d4bdda90ae021750998e2da9"
+      },
+      "businessRule": {
+        "ref": "BR-RC17-art-5-caput-base",
+        "digest": "sha256:42350b9c2ffc6b1e2c6fb57fe15ce2fa989d76d6866d12ec90a9d5f27895e421"
+      },
+      "prior": {
+        "phase": "REG16",
+        "file": "models/br-bcb-cmn-rc-2025-017--art-005-caput--regra--recorte-factual-de-apresentacao-publica-e-autorizacao-es--ef1af1766320.yaml",
+        "digest": "a6303bfb0997b98dfe20e92898bf5bb311dda6277811a9032c773ed56cb1b57b"
+      },
+      "caseOrigin": "prior-experimental-parity",
+      "examplePath": "snapshots/br-bcb-cmn-rc-2025-017--art-005-caput--cenario--snapshot-sintetico-rc17-art-5-caput-base-ausencia-compro--e0e42401c3fa.json",
+      "cases": [
+        {
+          "id": "AUSENCIA_COMPROVADA_CONDUTA_T",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-005-caput--regra--recorte-factual-de-apresentacao-publica-e-autorizacao-es--276cefded4e6",
+              "digest": "sha256:842a5104c4210d6d35502500d6a2e8240e65a8b7d4bdda90ae021750998e2da9"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "INST-A"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-TERMO": {
+                  "members": [
+                    "TERMO-A"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-OBJETO": {
+                  "members": [
+                    "OBJETO-A"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-SUGERE-OBJETO",
+                  "bindings": {
+                    "termo": "TERMO-A",
+                    "objeto": "OBJETO-A"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-SEM-AUSENCIA-AUTORIZACAO-ESPECIFICA-COMPROVADA",
+                  "bindings": {
+                    "instituicao": "INST-A",
+                    "objeto": "OBJETO-A"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-APRESENTA-TERMO",
+                  "bindings": {
+                    "instituicao": "INST-A",
+                    "termo": "TERMO-A"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-RECORTE",
+                "bindings": {
+                  "i": "INST-A",
+                  "t": "TERMO-A",
+                  "o": "OBJETO-A"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-RECORTE",
+                "bindings": {
+                  "i": "INST-A",
+                  "t": "TERMO-A",
+                  "o": "OBJETO-A"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:84cc82e30ad6f47396aa61085fbb7462b0cbb97676e69cf914a727238750e484"
+          }
+        },
+        {
+          "id": "AUSENCIA_COMPROVADA_CONDUTA_F",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-005-caput--regra--recorte-factual-de-apresentacao-publica-e-autorizacao-es--276cefded4e6",
+              "digest": "sha256:842a5104c4210d6d35502500d6a2e8240e65a8b7d4bdda90ae021750998e2da9"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "INST-A"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-TERMO": {
+                  "members": [
+                    "TERMO-A"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-OBJETO": {
+                  "members": [
+                    "OBJETO-A"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-SUGERE-OBJETO",
+                  "bindings": {
+                    "termo": "TERMO-A",
+                    "objeto": "OBJETO-A"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-SEM-AUSENCIA-AUTORIZACAO-ESPECIFICA-COMPROVADA",
+                  "bindings": {
+                    "instituicao": "INST-A",
+                    "objeto": "OBJETO-A"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-APRESENTA-TERMO",
+                  "bindings": {
+                    "instituicao": "INST-A",
+                    "termo": "TERMO-A"
+                  },
+                  "value": "F"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-RECORTE",
+                "bindings": {
+                  "i": "INST-A",
+                  "t": "TERMO-A",
+                  "o": "OBJETO-A"
+                },
+                "scope": "applicable",
+                "assertion": "F"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-RECORTE",
+                "bindings": {
+                  "i": "INST-A",
+                  "t": "TERMO-A",
+                  "o": "OBJETO-A"
+                },
+                "scope": "applicable",
+                "assertion": "F"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:c9622bbe1b49f36261c9fdc88aeccd4ec6d6dd7f802d6254ed7e16a0158670e8"
+          }
+        },
+        {
+          "id": "SEM_PROVA_AUSENCIA",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-005-caput--regra--recorte-factual-de-apresentacao-publica-e-autorizacao-es--276cefded4e6",
+              "digest": "sha256:842a5104c4210d6d35502500d6a2e8240e65a8b7d4bdda90ae021750998e2da9"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "INST-A"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-TERMO": {
+                  "members": [
+                    "TERMO-A"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-OBJETO": {
+                  "members": [
+                    "OBJETO-A"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-SUGERE-OBJETO",
+                  "bindings": {
+                    "termo": "TERMO-A",
+                    "objeto": "OBJETO-A"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-APRESENTA-TERMO",
+                  "bindings": {
+                    "instituicao": "INST-A",
+                    "termo": "TERMO-A"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-RECORTE",
+                "bindings": {
+                  "i": "INST-A",
+                  "t": "TERMO-A",
+                  "o": "OBJETO-A"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-RECORTE",
+                "bindings": {
+                  "i": "INST-A",
+                  "t": "TERMO-A",
+                  "o": "OBJETO-A"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:b4b2cfcad631133cde513a4ee2219044624128c95ed172f5e9e38a02836bf7cd"
+          }
+        },
+        {
+          "id": "AUSENCIA_COMPROVADA_FACTO_F",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-005-caput--regra--recorte-factual-de-apresentacao-publica-e-autorizacao-es--276cefded4e6",
+              "digest": "sha256:842a5104c4210d6d35502500d6a2e8240e65a8b7d4bdda90ae021750998e2da9"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "INST-A"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-TERMO": {
+                  "members": [
+                    "TERMO-A"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-OBJETO": {
+                  "members": [
+                    "OBJETO-A"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-SUGERE-OBJETO",
+                  "bindings": {
+                    "termo": "TERMO-A",
+                    "objeto": "OBJETO-A"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-SEM-AUSENCIA-AUTORIZACAO-ESPECIFICA-COMPROVADA",
+                  "bindings": {
+                    "instituicao": "INST-A",
+                    "objeto": "OBJETO-A"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC17-F-APRESENTA-TERMO",
+                  "bindings": {
+                    "instituicao": "INST-A",
+                    "termo": "TERMO-A"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-RECORTE",
+                "bindings": {
+                  "i": "INST-A",
+                  "t": "TERMO-A",
+                  "o": "OBJETO-A"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-RECORTE",
+                "bindings": {
+                  "i": "INST-A",
+                  "t": "TERMO-A",
+                  "o": "OBJETO-A"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:1a8d7047875edc627d98f1ce64d8b1888a169f3a69bc35b33cff37b61fee423c"
+          }
+        },
+        {
+          "id": "DOMINIO_INCOMPLETO_SEM_ASSOCIACAO_CONDUTA",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-005-caput--regra--recorte-factual-de-apresentacao-publica-e-autorizacao-es--276cefded4e6",
+              "digest": "sha256:842a5104c4210d6d35502500d6a2e8240e65a8b7d4bdda90ae021750998e2da9"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "INST-A"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-TERMO": {
+                  "members": [
+                    "TERMO-A"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-OBJETO": {
+                  "members": [
+                    "OBJETO-A"
+                  ],
+                  "complete": false
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-SUGERE-OBJETO",
+                  "bindings": {
+                    "termo": "TERMO-A",
+                    "objeto": "OBJETO-A"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-SEM-AUSENCIA-AUTORIZACAO-ESPECIFICA-COMPROVADA",
+                  "bindings": {
+                    "instituicao": "INST-A",
+                    "objeto": "OBJETO-A"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-RECORTE",
+                "bindings": {
+                  "i": "INST-A",
+                  "t": "TERMO-A",
+                  "o": "OBJETO-A"
+                },
+                "scope": "applicable",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [
+              "B-RECORTE"
+            ]
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-RECORTE",
+                "bindings": {
+                  "i": "INST-A",
+                  "t": "TERMO-A",
+                  "o": "OBJETO-A"
+                },
+                "scope": "applicable",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [
+              "B-RECORTE"
+            ],
+            "snapshotDigest": "sha256:05a113f23852e5244fac45e69cb9b60c2b7c272254c2faefe656cfc339f0165f"
+          }
+        }
+      ]
+    },
+    {
+      "candidateId": "RC17-art-9-par-1-base",
+      "formalization": {
+        "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-009-par-001--regra--testemunha-local-do-plano-no-recorte-de-desacordo--d13be7c2b321",
+        "digest": "sha256:e6df985a896234d9d59c76ccdbec19285d0be674fd80188a901f96f975e22219"
+      },
+      "businessRule": {
+        "ref": "BR-RC17-art-9-par-1-base",
+        "digest": "sha256:4c188029b1d157de54fc06f019206a7eac64b8aa7500971b61a2f90939af6f9f"
+      },
+      "prior": {
+        "phase": "REG17",
+        "file": "models/br-bcb-cmn-rc-2025-017--art-009-par-001--regra--testemunha-local-do-plano-no-recorte-de-desacordo--ac77d02d0ab8.yaml",
+        "digest": "e8e0c45efe3d648f5f6319f1ccd6f353659f2be0924e40f0b3f88a679196d359"
+      },
+      "caseOrigin": "prior-experimental-parity",
+      "examplePath": "snapshots/br-bcb-cmn-rc-2025-017--art-009-par-001--cenario--snapshot-sintetico-rc17-art-9-par-1-base-testemunha-plan--1429b4e0cb79.json",
+      "cases": [
+        {
+          "id": "TESTEMUNHA_PLANO_P2",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-009-par-001--regra--testemunha-local-do-plano-no-recorte-de-desacordo--d13be7c2b321",
+              "digest": "sha256:e6df985a896234d9d59c76ccdbec19285d0be674fd80188a901f96f975e22219"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "I"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-PLANO": {
+                  "members": [
+                    "P1",
+                    "P2"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-DESACORDO",
+                  "bindings": {
+                    "instituicao": "I"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-ELABORA-PLANO",
+                  "bindings": {
+                    "instituicao": "I",
+                    "plano": "P1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC17-F-ELABORA-PLANO",
+                  "bindings": {
+                    "instituicao": "I",
+                    "plano": "P2"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-PLANO",
+                "bindings": {
+                  "i": "I"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-PLANO",
+                "bindings": {
+                  "i": "I"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:662c8df6b397d3f21b0b73d23f6e24d1a85aebb065f3e53fb9a8ec9f28d2cc02"
+          }
+        },
+        {
+          "id": "NENHUM_PLANO_EM_DOMINIO_COMPLETO",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-009-par-001--regra--testemunha-local-do-plano-no-recorte-de-desacordo--d13be7c2b321",
+              "digest": "sha256:e6df985a896234d9d59c76ccdbec19285d0be674fd80188a901f96f975e22219"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "I"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-PLANO": {
+                  "members": [
+                    "P1",
+                    "P2"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-DESACORDO",
+                  "bindings": {
+                    "instituicao": "I"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-ELABORA-PLANO",
+                  "bindings": {
+                    "instituicao": "I",
+                    "plano": "P1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC17-F-ELABORA-PLANO",
+                  "bindings": {
+                    "instituicao": "I",
+                    "plano": "P2"
+                  },
+                  "value": "F"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-PLANO",
+                "bindings": {
+                  "i": "I"
+                },
+                "scope": "applicable",
+                "assertion": "F"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-PLANO",
+                "bindings": {
+                  "i": "I"
+                },
+                "scope": "applicable",
+                "assertion": "F"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:8033b556e1a85af6129a755d7f4652b5d14e881d3a7c463a2599f5a647b27bd3"
+          }
+        },
+        {
+          "id": "NENHUM_TESTEMUNHO_DOMINIO_INCOMPLETO",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-009-par-001--regra--testemunha-local-do-plano-no-recorte-de-desacordo--d13be7c2b321",
+              "digest": "sha256:e6df985a896234d9d59c76ccdbec19285d0be674fd80188a901f96f975e22219"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "I"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-PLANO": {
+                  "members": [
+                    "P1",
+                    "P2"
+                  ],
+                  "complete": false
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-DESACORDO",
+                  "bindings": {
+                    "instituicao": "I"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-ELABORA-PLANO",
+                  "bindings": {
+                    "instituicao": "I",
+                    "plano": "P1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC17-F-ELABORA-PLANO",
+                  "bindings": {
+                    "instituicao": "I",
+                    "plano": "P2"
+                  },
+                  "value": "F"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-PLANO",
+                "bindings": {
+                  "i": "I"
+                },
+                "scope": "applicable",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-PLANO",
+                "bindings": {
+                  "i": "I"
+                },
+                "scope": "applicable",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:783bdf8d3b70285e08c6a5f014b39a15d66185c8389bf7c7810aec80f9e230e0"
+          }
+        },
+        {
+          "id": "DESACORDO_NAO_DETERMINADO",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-009-par-001--regra--testemunha-local-do-plano-no-recorte-de-desacordo--d13be7c2b321",
+              "digest": "sha256:e6df985a896234d9d59c76ccdbec19285d0be674fd80188a901f96f975e22219"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "I"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-PLANO": {
+                  "members": [
+                    "P1",
+                    "P2"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-ELABORA-PLANO",
+                  "bindings": {
+                    "instituicao": "I",
+                    "plano": "P2"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-PLANO",
+                "bindings": {
+                  "i": "I"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-PLANO",
+                "bindings": {
+                  "i": "I"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:d233e9f13769c63931a32c9caf9a8c0bfd8e585e29ebdc46e29ac305194d9235"
+          }
+        },
+        {
+          "id": "DESACORDO_EXPLICITAMENTE_F",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-009-par-001--regra--testemunha-local-do-plano-no-recorte-de-desacordo--d13be7c2b321",
+              "digest": "sha256:e6df985a896234d9d59c76ccdbec19285d0be674fd80188a901f96f975e22219"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "I"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-PLANO": {
+                  "members": [
+                    "P1",
+                    "P2"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-DESACORDO",
+                  "bindings": {
+                    "instituicao": "I"
+                  },
+                  "value": "F"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-PLANO",
+                "bindings": {
+                  "i": "I"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-PLANO",
+                "bindings": {
+                  "i": "I"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:01e4ac609d6c9c7e8686f258792f7a1e8e40d0bd0f556eaf4577a132296e34e9"
+          }
+        }
+      ]
+    },
+    {
+      "candidateId": "RC17-art-9-par-2-inc-I-base",
+      "formalization": {
+        "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-i--regra--composicao-do-conteudo-minimo-por-testemunhas-locais--5aa9ea7fb11d",
+        "digest": "sha256:3851a86b9a541659a5ee5a2aafc8c6d5c26e1a58c4e57514dacd778238bbec67"
+      },
+      "businessRule": {
+        "ref": "BR-RC17-art-9-par-2-inc-I-base",
+        "digest": "sha256:ee5d6b1d56b73e67a89e3077c02b86ccbfc9e71bb5d023513e9c94a6df3faf59"
+      },
+      "prior": {
+        "phase": "REG17",
+        "file": "models/br-bcb-cmn-rc-2025-017--art-009-par-002-inc-i--regra--composicao-do-conteudo-minimo-por-testemunhas-locais--5a3b35474a1f.yaml",
+        "digest": "e2d01aeab96c171b4103c7e397aa6e57ddc5c710e52476efd0e0196613e97b33"
+      },
+      "caseOrigin": "prior-experimental-parity",
+      "examplePath": "snapshots/br-bcb-cmn-rc-2025-017--art-009-par-002-inc-i--cenario--snapshot-sintetico-rc17-art-9-par-2-inc-i-base-mesma-com--afd477c27f2b.json",
+      "cases": [
+        {
+          "id": "MESMA_COMPLEXIDADE_TESTEMUNHA",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-i--regra--composicao-do-conteudo-minimo-por-testemunhas-locais--5aa9ea7fb11d",
+              "digest": "sha256:3851a86b9a541659a5ee5a2aafc8c6d5c26e1a58c4e57514dacd778238bbec67"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-PLANO": {
+                  "members": [
+                    "P"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-PROCEDIMENTO": {
+                  "members": [
+                    "R"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-ETAPA": {
+                  "members": [
+                    "E"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-PRAZO": {
+                  "members": [
+                    "Z"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-COMPLEXIDADE": {
+                  "members": [
+                    "C1",
+                    "C2"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-PLANO-PROCEDIMENTO",
+                  "bindings": {
+                    "plano": "P",
+                    "procedimento": "R"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-PLANO-ETAPA",
+                  "bindings": {
+                    "plano": "P",
+                    "etapa": "E"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-PLANO-PRAZO",
+                  "bindings": {
+                    "plano": "P",
+                    "prazo": "Z"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-PROCEDIMENTO-BASE",
+                  "bindings": {
+                    "plano": "P",
+                    "procedimento": "R",
+                    "complexidade": "C1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-ETAPA-BASE",
+                  "bindings": {
+                    "plano": "P",
+                    "etapa": "E",
+                    "complexidade": "C1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-PRAZO-BASE",
+                  "bindings": {
+                    "plano": "P",
+                    "prazo": "Z",
+                    "complexidade": "C1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-CONTEUDO",
+                "bindings": {
+                  "p": "P"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-CONTEUDO",
+                "bindings": {
+                  "p": "P"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:4e9a52647a6a17e33dcc02fabd2a54fd05e306217b8438293d4d4d1306bde79b"
+          }
+        },
+        {
+          "id": "FUNDAMENTACAO_DISTRIBUIDA_SEM_TESTEMUNHA_UNICA",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-i--regra--composicao-do-conteudo-minimo-por-testemunhas-locais--5aa9ea7fb11d",
+              "digest": "sha256:3851a86b9a541659a5ee5a2aafc8c6d5c26e1a58c4e57514dacd778238bbec67"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-PLANO": {
+                  "members": [
+                    "P"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-PROCEDIMENTO": {
+                  "members": [
+                    "R"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-ETAPA": {
+                  "members": [
+                    "E"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-PRAZO": {
+                  "members": [
+                    "Z"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-COMPLEXIDADE": {
+                  "members": [
+                    "C1",
+                    "C2"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-PLANO-PROCEDIMENTO",
+                  "bindings": {
+                    "plano": "P",
+                    "procedimento": "R"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-PLANO-ETAPA",
+                  "bindings": {
+                    "plano": "P",
+                    "etapa": "E"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-PLANO-PRAZO",
+                  "bindings": {
+                    "plano": "P",
+                    "prazo": "Z"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-PROCEDIMENTO-BASE",
+                  "bindings": {
+                    "plano": "P",
+                    "procedimento": "R",
+                    "complexidade": "C1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-ETAPA-BASE",
+                  "bindings": {
+                    "plano": "P",
+                    "etapa": "E",
+                    "complexidade": "C1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC17-F-PRAZO-BASE",
+                  "bindings": {
+                    "plano": "P",
+                    "prazo": "Z",
+                    "complexidade": "C1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-PROCEDIMENTO-BASE",
+                  "bindings": {
+                    "plano": "P",
+                    "procedimento": "R",
+                    "complexidade": "C2"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC17-F-ETAPA-BASE",
+                  "bindings": {
+                    "plano": "P",
+                    "etapa": "E",
+                    "complexidade": "C2"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-PRAZO-BASE",
+                  "bindings": {
+                    "plano": "P",
+                    "prazo": "Z",
+                    "complexidade": "C2"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-CONTEUDO",
+                "bindings": {
+                  "p": "P"
+                },
+                "scope": "applicable",
+                "assertion": "F"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-CONTEUDO",
+                "bindings": {
+                  "p": "P"
+                },
+                "scope": "applicable",
+                "assertion": "F"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:13aaecc3dede6f72fb48e5d3689cb1e9f28e318b810f8271fd831ac8fb397c2d"
+          }
+        },
+        {
+          "id": "FUNDAMENTACAO_INCOMPLETA",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-i--regra--composicao-do-conteudo-minimo-por-testemunhas-locais--5aa9ea7fb11d",
+              "digest": "sha256:3851a86b9a541659a5ee5a2aafc8c6d5c26e1a58c4e57514dacd778238bbec67"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-PLANO": {
+                  "members": [
+                    "P"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-PROCEDIMENTO": {
+                  "members": [
+                    "R"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-ETAPA": {
+                  "members": [
+                    "E"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-PRAZO": {
+                  "members": [
+                    "Z"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-COMPLEXIDADE": {
+                  "members": [
+                    "C1",
+                    "C2"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-PLANO-PROCEDIMENTO",
+                  "bindings": {
+                    "plano": "P",
+                    "procedimento": "R"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-PLANO-ETAPA",
+                  "bindings": {
+                    "plano": "P",
+                    "etapa": "E"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-PLANO-PRAZO",
+                  "bindings": {
+                    "plano": "P",
+                    "prazo": "Z"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-PROCEDIMENTO-BASE",
+                  "bindings": {
+                    "plano": "P",
+                    "procedimento": "R",
+                    "complexidade": "C1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-PRAZO-BASE",
+                  "bindings": {
+                    "plano": "P",
+                    "prazo": "Z",
+                    "complexidade": "C1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-PROCEDIMENTO-BASE",
+                  "bindings": {
+                    "plano": "P",
+                    "procedimento": "R",
+                    "complexidade": "C2"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC17-F-ETAPA-BASE",
+                  "bindings": {
+                    "plano": "P",
+                    "etapa": "E",
+                    "complexidade": "C2"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-PRAZO-BASE",
+                  "bindings": {
+                    "plano": "P",
+                    "prazo": "Z",
+                    "complexidade": "C2"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-CONTEUDO",
+                "bindings": {
+                  "p": "P"
+                },
+                "scope": "applicable",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-CONTEUDO",
+                "bindings": {
+                  "p": "P"
+                },
+                "scope": "applicable",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:af5d5cddae4270e6346c4b52c2e89e02733c821e53e0154249138cdf5f1841d8"
+          }
+        },
+        {
+          "id": "BUSCA_INCOMPLETA_SEM_TESTEMUNHA",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-i--regra--composicao-do-conteudo-minimo-por-testemunhas-locais--5aa9ea7fb11d",
+              "digest": "sha256:3851a86b9a541659a5ee5a2aafc8c6d5c26e1a58c4e57514dacd778238bbec67"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-PLANO": {
+                  "members": [
+                    "P"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-PROCEDIMENTO": {
+                  "members": [
+                    "R"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-ETAPA": {
+                  "members": [
+                    "E"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-PRAZO": {
+                  "members": [
+                    "Z"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-COMPLEXIDADE": {
+                  "members": [
+                    "C1",
+                    "C2"
+                  ],
+                  "complete": false
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-PLANO-PROCEDIMENTO",
+                  "bindings": {
+                    "plano": "P",
+                    "procedimento": "R"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-PLANO-ETAPA",
+                  "bindings": {
+                    "plano": "P",
+                    "etapa": "E"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-PLANO-PRAZO",
+                  "bindings": {
+                    "plano": "P",
+                    "prazo": "Z"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-PROCEDIMENTO-BASE",
+                  "bindings": {
+                    "plano": "P",
+                    "procedimento": "R",
+                    "complexidade": "C1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-ETAPA-BASE",
+                  "bindings": {
+                    "plano": "P",
+                    "etapa": "E",
+                    "complexidade": "C1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC17-F-PRAZO-BASE",
+                  "bindings": {
+                    "plano": "P",
+                    "prazo": "Z",
+                    "complexidade": "C1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-PROCEDIMENTO-BASE",
+                  "bindings": {
+                    "plano": "P",
+                    "procedimento": "R",
+                    "complexidade": "C2"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC17-F-ETAPA-BASE",
+                  "bindings": {
+                    "plano": "P",
+                    "etapa": "E",
+                    "complexidade": "C2"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-PRAZO-BASE",
+                  "bindings": {
+                    "plano": "P",
+                    "prazo": "Z",
+                    "complexidade": "C2"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-CONTEUDO",
+                "bindings": {
+                  "p": "P"
+                },
+                "scope": "applicable",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-CONTEUDO",
+                "bindings": {
+                  "p": "P"
+                },
+                "scope": "applicable",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:5a400ac8354237598de8b1152ca2a5a409cfffc111b52acf8201a7135930c2c5"
+          }
+        },
+        {
+          "id": "TESTEMUNHA_ENCONTRADA_DOMINIO_INCOMPLETO",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-i--regra--composicao-do-conteudo-minimo-por-testemunhas-locais--5aa9ea7fb11d",
+              "digest": "sha256:3851a86b9a541659a5ee5a2aafc8c6d5c26e1a58c4e57514dacd778238bbec67"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-PLANO": {
+                  "members": [
+                    "P"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-PROCEDIMENTO": {
+                  "members": [
+                    "R"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-ETAPA": {
+                  "members": [
+                    "E"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-PRAZO": {
+                  "members": [
+                    "Z"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-COMPLEXIDADE": {
+                  "members": [
+                    "C1",
+                    "C2"
+                  ],
+                  "complete": false
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-PLANO-PROCEDIMENTO",
+                  "bindings": {
+                    "plano": "P",
+                    "procedimento": "R"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-PLANO-ETAPA",
+                  "bindings": {
+                    "plano": "P",
+                    "etapa": "E"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-PLANO-PRAZO",
+                  "bindings": {
+                    "plano": "P",
+                    "prazo": "Z"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-PROCEDIMENTO-BASE",
+                  "bindings": {
+                    "plano": "P",
+                    "procedimento": "R",
+                    "complexidade": "C2"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-ETAPA-BASE",
+                  "bindings": {
+                    "plano": "P",
+                    "etapa": "E",
+                    "complexidade": "C2"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-PRAZO-BASE",
+                  "bindings": {
+                    "plano": "P",
+                    "prazo": "Z",
+                    "complexidade": "C2"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-CONTEUDO",
+                "bindings": {
+                  "p": "P"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-CONTEUDO",
+                "bindings": {
+                  "p": "P"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": [],
+            "snapshotDigest": "sha256:f46d60ca025b317cf1dda336716d3e47935e4f4e65de6732b432255142accf3d"
+          }
+        }
+      ]
+    }
+  ]
+}
