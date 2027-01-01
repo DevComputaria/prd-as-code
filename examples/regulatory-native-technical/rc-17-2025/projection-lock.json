@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "regulatory-native-technical-lock/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "catalogSha256": {
+      "16": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "17": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d"
+    },
+    "reg15LockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "pins": {
+    "merge": "55928edf8a59817bf6faa03085f927ea7ee1b9d5",
+    "reg23Locks": {
+      "16": "2eafdbb8218af7a241a78448b00317a4efa6cc6b351486e2dcdb7a7817f7eeba",
+      "17": "8cd541500371b5394ed214869eca563e3832449f255eacd4e07235dd63ad1c48"
+    },
+    "reg18ReviewSha256": "b5ee437f1711e365a4933f0cac7ddb7b74eda4d7d3bdaf8cd858ef335740706a",
+    "reg18LockSha256": "4198ab18b13ffaf34148234c2075e0239716f7ee20561f1b2a6ef625c2b1d83e"
+  },
+  "resolution": 17,
+  "groupSha256": {
+    "a": "319bd22bf2a7b2e94275fa6f0c445c6eae52ce87357bb3590dc64978265dd570",
+    "b": "b65ad0306fb149ee0b42f971bb6046c2d8fa96924d7df2f66571d1b5042ba95c"
+  },
+  "reportSha256": "d3ec48df6b171ef5a67c6454aac3730252bc581d8bfa5ee5a6d79ee1a6070211",
+  "residualCoverageSha256": "7a72cde3574d909fd39f3043ea7a6435c05ba9d8cd23c8efd8f780687f199e7f",
+  "artifacts": {},
+  "snapshots": {}
+}

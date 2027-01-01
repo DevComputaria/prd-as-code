@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-013-caput--regra--art-13-designacao-individual-do-diretor--fb0f8cfdb3a2",
+    "digest": "sha256:be89f7d39c1919b96feb19b080d89f0e779d5afef42d5e649b1c264151fe4023"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC16-C-INSTITUICAO": {
+        "members": [
+          "i1"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC16-F-INSTITUICAO-PAPEL-BAAS",
+        "value": "T",
+        "bindings": {
+          "instituicao": "i1"
+        }
+      },
+      {
+        "fact": "FACT-RC16-F-DIRETOR-DESIGNADO",
+        "value": "T",
+        "bindings": {
+          "instituicao": "i1"
+        }
+      }
+    ],
+    "events": []
+  }
+}

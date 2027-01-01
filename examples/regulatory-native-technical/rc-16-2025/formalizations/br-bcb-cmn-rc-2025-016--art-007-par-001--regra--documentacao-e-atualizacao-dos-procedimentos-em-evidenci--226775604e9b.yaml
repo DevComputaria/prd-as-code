@@ -1,0 +1,50 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: RuleFormalization
+metadata:
+  id: RFORM-br-bcb-cmn-rc-2025-016--art-007-par-001--regra--documentacao-e-atualizacao-dos-procedimentos-em-evidenci--226775604e9b
+  title: Documentação e atualização dos procedimentos em evidências separadas
+  status: draft
+spec:
+  profile: sbvr-typed/v3
+  target:
+    ref: BR-RC16-art-7-par-1-base
+    digest: sha256:743c8061ed52c8321f34df85c7fdc3aa5dad63322fd8b14d627b231bdb0884b3
+  sourceIdentity:
+    candidateId: RC16-art-7-par-1-base
+    sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-7-par-1
+    sourceTextSha256: b9c29930340481f66dae4d560d92c70f247eaa3c18b775ca56ae2dc37fe015ec
+    canonicalCandidate: br-bcb-cmn-rc-2025-016--art-007-par-001--candidato--documentar-e-atualizar-procedimentos-e-informacoes-da-ve--8b5a10b0a495
+  branches:
+    - id: B-DOCUMENTADO
+      sourceFragmentRef: art-7-par-1
+      modality: obligation
+      bind:
+        - variable: x
+          conceptRef: TERM-RC16-C-PROCEDIMENTO
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-DOCUMENTADO
+        bindings:
+          procedimento: x
+    - id: B-ATUALIZADO-PERMANENTE
+      sourceFragmentRef: art-7-par-1
+      modality: obligation
+      bind:
+        - variable: x
+          conceptRef: TERM-RC16-C-PROCEDIMENTO
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-ATUALIZADO-PERMANENTE
+        bindings:
+          procedimento: x
+  review:
+    status: pending
+  claim: candidate-factual-observation-only
+  strictGate: blocked
+  limitations:
+    - Não se inventa intervalo periódico para a atualização permanente.
+    - "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: permanentemente."
+    - O fato F-ATUALIZADO-PERMANENTE é observação documental sintética de atualização, não prova continuidade, frequência ou periodicidade. A mesma documentação não implica atualização e nenhum intervalo é criado.
+    - "REG24: technical factual recorte only; underlying review, scope, evidence and legal limitations remain."
+  questionRefs: []

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-007-inc-ii-al-c--regra--art-7o-ii-c-verificacao-de-recuperacao--1863eab4304d",
+    "digest": "sha256:3bf2a4b782d0d0edca491a10b258131cf2814cbf370f2e0847dcbfb17f6445d6"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC16-C-DILIGENCIA": {
+        "members": [
+          "a1"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-CONTRATO": {
+        "members": [
+          "c1"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-PRESTADORA": {
+        "members": [
+          "p1"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-TOMADORA": {
+        "members": [
+          "t1"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC16-F-DILIGENCIA-CONTEXTO",
+        "value": "T",
+        "bindings": {
+          "avaliacao": "a1",
+          "contrato": "c1",
+          "prestadora": "p1",
+          "tomadora": "t1"
+        }
+      },
+      {
+        "fact": "FACT-RC16-F-DIL-RECUPERACAO",
+        "value": "T",
+        "bindings": {
+          "avaliacao": "a1",
+          "prestadora": "p1",
+          "tomadora": "t1"
+        }
+      }
+    ],
+    "events": []
+  }
+}

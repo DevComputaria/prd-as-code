@@ -1,0 +1,340 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: RuleFormalization
+metadata:
+  id: RFORM-br-bcb-cmn-rc-2025-016--art-007-inc-ii--regra--capacidade-verificada-por-dimensao-e-condicoes-documenta--e95814e43bc2
+  title: Capacidade verificada por dimensão e condições documentais
+  status: draft
+spec:
+  profile: sbvr-typed/v3
+  target:
+    ref: BR-RC16-art-7-inc-II-base
+    digest: sha256:98f235a2b5581c970d0cb467efa1fd7e674103d56111856605d214a79f206a1d
+  sourceIdentity:
+    candidateId: RC16-art-7-inc-II-base
+    sourceRevision: 8129ac2fece8fe04e83133f8525bfbf56719f734
+    sourceLocator: 2025/normativos_52766#art-7-inc-II
+    sourceTextSha256: 4068766c184714fd8ebead3228db49ecb79ca499e81189dbbc0c403eeeb2a707
+    canonicalCandidate: br-bcb-cmn-rc-2025-016--art-007-inc-ii--candidato--verificar-capacidade-da-tomadora-nas-dimensoes-enumerada--b7d1f2506be5
+  branches:
+    - id: B-DIL-CONF-CONTRATUAL
+      sourceFragmentRef: art-7-inc-II
+      modality: obligation
+      bind:
+        - variable: a
+          conceptRef: TERM-RC16-C-DILIGENCIA
+        - variable: c
+          conceptRef: TERM-RC16-C-CONTRATO
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: t
+          conceptRef: TERM-RC16-C-TOMADORA
+      when:
+        op: fact
+        factRef: FACT-RC16-F-DILIGENCIA-CONTEXTO
+        bindings:
+          avaliacao: a
+          contrato: c
+          prestadora: p
+          tomadora: t
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-DIL-CONF-CONTRATUAL
+        bindings:
+          prestadora: p
+          tomadora: t
+          avaliacao: a
+    - id: B-DIL-TRANSFERENCIA-DADOS
+      sourceFragmentRef: art-7-inc-II
+      modality: obligation
+      bind:
+        - variable: a
+          conceptRef: TERM-RC16-C-DILIGENCIA
+        - variable: c
+          conceptRef: TERM-RC16-C-CONTRATO
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: t
+          conceptRef: TERM-RC16-C-TOMADORA
+      when:
+        op: fact
+        factRef: FACT-RC16-F-DILIGENCIA-CONTEXTO
+        bindings:
+          avaliacao: a
+          contrato: c
+          prestadora: p
+          tomadora: t
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-DIL-TRANSFERENCIA-DADOS
+        bindings:
+          prestadora: p
+          tomadora: t
+          avaliacao: a
+    - id: B-DIL-CONFIDENCIALIDADE
+      sourceFragmentRef: art-7-inc-II
+      modality: obligation
+      bind:
+        - variable: a
+          conceptRef: TERM-RC16-C-DILIGENCIA
+        - variable: c
+          conceptRef: TERM-RC16-C-CONTRATO
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: t
+          conceptRef: TERM-RC16-C-TOMADORA
+      when:
+        op: fact
+        factRef: FACT-RC16-F-DILIGENCIA-CONTEXTO
+        bindings:
+          avaliacao: a
+          contrato: c
+          prestadora: p
+          tomadora: t
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-DIL-CONFIDENCIALIDADE
+        bindings:
+          prestadora: p
+          tomadora: t
+          avaliacao: a
+    - id: B-DIL-INTEGRIDADE
+      sourceFragmentRef: art-7-inc-II
+      modality: obligation
+      bind:
+        - variable: a
+          conceptRef: TERM-RC16-C-DILIGENCIA
+        - variable: c
+          conceptRef: TERM-RC16-C-CONTRATO
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: t
+          conceptRef: TERM-RC16-C-TOMADORA
+      when:
+        op: fact
+        factRef: FACT-RC16-F-DILIGENCIA-CONTEXTO
+        bindings:
+          avaliacao: a
+          contrato: c
+          prestadora: p
+          tomadora: t
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-DIL-INTEGRIDADE
+        bindings:
+          prestadora: p
+          tomadora: t
+          avaliacao: a
+    - id: B-DIL-DISPONIBILIDADE
+      sourceFragmentRef: art-7-inc-II
+      modality: obligation
+      bind:
+        - variable: a
+          conceptRef: TERM-RC16-C-DILIGENCIA
+        - variable: c
+          conceptRef: TERM-RC16-C-CONTRATO
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: t
+          conceptRef: TERM-RC16-C-TOMADORA
+      when:
+        op: fact
+        factRef: FACT-RC16-F-DILIGENCIA-CONTEXTO
+        bindings:
+          avaliacao: a
+          contrato: c
+          prestadora: p
+          tomadora: t
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-DIL-DISPONIBILIDADE
+        bindings:
+          prestadora: p
+          tomadora: t
+          avaliacao: a
+    - id: B-DIL-RECUPERACAO
+      sourceFragmentRef: art-7-inc-II
+      modality: obligation
+      bind:
+        - variable: a
+          conceptRef: TERM-RC16-C-DILIGENCIA
+        - variable: c
+          conceptRef: TERM-RC16-C-CONTRATO
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: t
+          conceptRef: TERM-RC16-C-TOMADORA
+      when:
+        op: fact
+        factRef: FACT-RC16-F-DILIGENCIA-CONTEXTO
+        bindings:
+          avaliacao: a
+          contrato: c
+          prestadora: p
+          tomadora: t
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-DIL-RECUPERACAO
+        bindings:
+          prestadora: p
+          tomadora: t
+          avaliacao: a
+    - id: B-DIL-CERTIFICACAO
+      sourceFragmentRef: art-7-inc-II
+      modality: obligation
+      bind:
+        - variable: a
+          conceptRef: TERM-RC16-C-DILIGENCIA
+        - variable: c
+          conceptRef: TERM-RC16-C-CONTRATO
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: t
+          conceptRef: TERM-RC16-C-TOMADORA
+      when:
+        op: all
+        operands:
+          - op: fact
+            factRef: FACT-RC16-F-DILIGENCIA-CONTEXTO
+            bindings:
+              avaliacao: a
+              contrato: c
+              prestadora: p
+              tomadora: t
+          - op: fact
+            factRef: FACT-RC16-F-EXIGE-CERTIFICACAO
+            bindings:
+              prestadora: p
+              tomadora: t
+              avaliacao: a
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-DIL-CERTIFICACAO
+        bindings:
+          prestadora: p
+          tomadora: t
+          avaliacao: a
+    - id: B-DIL-RELATORIOS
+      sourceFragmentRef: art-7-inc-II
+      modality: obligation
+      bind:
+        - variable: a
+          conceptRef: TERM-RC16-C-DILIGENCIA
+        - variable: c
+          conceptRef: TERM-RC16-C-CONTRATO
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: t
+          conceptRef: TERM-RC16-C-TOMADORA
+      when:
+        op: all
+        operands:
+          - op: fact
+            factRef: FACT-RC16-F-DILIGENCIA-CONTEXTO
+            bindings:
+              avaliacao: a
+              contrato: c
+              prestadora: p
+              tomadora: t
+          - op: fact
+            factRef: FACT-RC16-F-RELATORIO-EXISTENTE
+            bindings:
+              tomadora: t
+              avaliacao: a
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-DIL-RELATORIOS
+        bindings:
+          prestadora: p
+          tomadora: t
+          avaliacao: a
+    - id: B-DIL-RECURSOS-MONITORAMENTO
+      sourceFragmentRef: art-7-inc-II
+      modality: obligation
+      bind:
+        - variable: a
+          conceptRef: TERM-RC16-C-DILIGENCIA
+        - variable: c
+          conceptRef: TERM-RC16-C-CONTRATO
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: t
+          conceptRef: TERM-RC16-C-TOMADORA
+      when:
+        op: fact
+        factRef: FACT-RC16-F-DILIGENCIA-CONTEXTO
+        bindings:
+          avaliacao: a
+          contrato: c
+          prestadora: p
+          tomadora: t
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-DIL-RECURSOS-MONITORAMENTO
+        bindings:
+          prestadora: p
+          tomadora: t
+          avaliacao: a
+    - id: B-DIL-QUALIDADE-ACESSOS
+      sourceFragmentRef: art-7-inc-II
+      modality: obligation
+      bind:
+        - variable: a
+          conceptRef: TERM-RC16-C-DILIGENCIA
+        - variable: c
+          conceptRef: TERM-RC16-C-CONTRATO
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: t
+          conceptRef: TERM-RC16-C-TOMADORA
+      when:
+        op: fact
+        factRef: FACT-RC16-F-DILIGENCIA-CONTEXTO
+        bindings:
+          avaliacao: a
+          contrato: c
+          prestadora: p
+          tomadora: t
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-DIL-QUALIDADE-ACESSOS
+        bindings:
+          prestadora: p
+          tomadora: t
+          avaliacao: a
+    - id: B-DIL-CAPACIDADE-FIN-TECNICA
+      sourceFragmentRef: art-7-inc-II
+      modality: obligation
+      bind:
+        - variable: a
+          conceptRef: TERM-RC16-C-DILIGENCIA
+        - variable: c
+          conceptRef: TERM-RC16-C-CONTRATO
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: t
+          conceptRef: TERM-RC16-C-TOMADORA
+      when:
+        op: fact
+        factRef: FACT-RC16-F-DILIGENCIA-CONTEXTO
+        bindings:
+          avaliacao: a
+          contrato: c
+          prestadora: p
+          tomadora: t
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-DIL-CAPACIDADE-FIN-TECNICA
+        bindings:
+          prestadora: p
+          tomadora: t
+          avaliacao: a
+  review:
+    status: pending
+  claim: candidate-factual-observation-only
+  strictGate: blocked
+  limitations:
+    - As oito dimensões são predicados de verificação de capacidade da mesma avaliação, respeitando condições de certificação exigida e relatório existente; profundidade e suficiência continuam RC16-A-06.
+    - Separam-se as verificações de capacidade da mesma diligência sem inferir sua realização da ausência do antecedente; certificações exigidas e relatórios existentes são guardas factuais distintas. Nenhuma observação comprova profundidade, adequação ou capacidade real da tomadora.
+    - "REG24: technical factual recorte only; underlying review, scope, evidence and legal limitations remain."
+  questionRefs:
+    - Q-RC16-A06

@@ -1,0 +1,55 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: RuleFormalization
+metadata:
+  id: RFORM-br-bcb-cmn-rc-2025-016--art-008-par-004--regra--criterios-de-relevancia-e-consideracao-de-classificacao--ac01c5117520
+  title: Critérios de relevância e consideração de classificação existente
+  status: draft
+spec:
+  profile: sbvr-typed/v3
+  target:
+    ref: BR-RC16-art-8-par-4-base
+    digest: sha256:b9218ef27b4efa97d2e64d08ddd5934003e414d5b861993590a206f824af38b4
+  sourceIdentity:
+    candidateId: RC16-art-8-par-4-base
+    sourceRevision: 8129ac2fece8fe04e83133f8525bfbf56719f734
+    sourceLocator: 2025/normativos_52766#art-8-par-4
+    sourceTextSha256: 241569ef3759790604ee7259ed94f6c03e8f8234183a63fa67b4de0daa266136
+    canonicalCandidate: br-bcb-cmn-rc-2025-016--art-008-par-004--candidato--definir-parametros-de-relevancia-para-notificacao-do-inc--c783ed50fbc7
+  branches:
+    - id: B-PARAMETROS
+      sourceFragmentRef: art-8-par-4
+      modality: obligation
+      bind:
+        - variable: x
+          conceptRef: TERM-RC16-C-PRESTADORA
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-RELEVANCIA-CRITERIOS
+        bindings:
+          prestadora: x
+    - id: B-CLASSIFICACAO
+      sourceFragmentRef: art-8-par-4
+      modality: obligation
+      bind:
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+      when:
+        op: fact
+        factRef: FACT-RC16-F-CLASSIFICACAO-NUVEM-EXISTE
+        bindings:
+          prestadora: p
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-CLASSIFICACAO-NUVEM-CONSIDERADA
+        bindings:
+          prestadora: p
+  review:
+    status: pending
+  claim: candidate-factual-observation-only
+  strictGate: blocked
+  limitations:
+    - Preserva consideração da classificação existente de nuvem/processamento somente quando existente; relevância não é calculada por este perfil, RC16-A-07.
+    - As duas observações tratam parâmetros e classificação existente separadamente; não calculam relevância, definem parâmetros adequados, inferem incidência de notificação ou exigem criar classificação ausente. A avaliação da regulação externa e do inciso I permanece pendente.
+    - "REG24: technical factual recorte only; underlying review, scope, evidence and legal limitations remain."
+  questionRefs:
+    - Q-RC16-A07

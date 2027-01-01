@@ -1,0 +1,49 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: RuleFormalization
+metadata:
+  id: RFORM-br-bcb-cmn-rc-2025-016--art-009-caput--regra--responsabilidade-de-seguranca-no-servico-identificado--45c86458aa05
+  title: Responsabilidade de segurança no serviço identificado
+  status: draft
+spec:
+  profile: sbvr-typed/v3
+  target:
+    ref: BR-RC16-art-9-caput-security
+    digest: sha256:c86a13b12e3e5bca37ef18a9b067d9d588278d81126dc59a590a8a8e0b59367d
+  sourceIdentity:
+    candidateId: RC16-art-9-caput-security
+    sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-9-caput
+    sourceTextSha256: 32eddc58a71bfff2b5ae8d37543ed6880c0304027fd00f1303dbfc6ef61d4d03
+    canonicalCandidate: br-bcb-cmn-rc-2025-016--art-009-caput--candidato--garantir-seguranca-de-servicos--23b608537589
+  branches:
+    - id: B-SEGURANCA
+      sourceFragmentRef: art-9-caput
+      modality: obligation
+      bind:
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: s
+          conceptRef: TERM-RC16-C-SERVICO
+      when:
+        op: fact
+        factRef: FACT-RC16-F-SERVICO-PRESTADORA
+        bindings:
+          prestadora: p
+          servico: s
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-GARANTIA-SEGURANCA
+        bindings:
+          prestadora: p
+          servico: s
+  review:
+    status: pending
+  claim: candidate-factual-observation-only
+  strictGate: blocked
+  limitations:
+    - O predicado descreve a dimensão de responsabilidade; não define métrica ou critério suficiente para demonstrá-la.
+    - "Revisão obrigatória das ambiguidades de origem: RC16-A-12."
+    - O fato de garantia de segurança é uma entrada sintética de evidência da dimensão de responsabilidade. O recorte não define métrica, teste operacional, indicador, limiar, cobertura ou satisfação jurídica do dever; não substitui os demais predicados do caput.
+    - "REG24: technical factual recorte only; underlying review, scope, evidence and legal limitations remain."
+  questionRefs:
+    - Q-RC16-A12

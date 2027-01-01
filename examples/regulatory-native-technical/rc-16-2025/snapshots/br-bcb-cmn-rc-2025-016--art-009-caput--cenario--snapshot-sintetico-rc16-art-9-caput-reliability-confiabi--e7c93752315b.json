@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-009-caput--regra--responsabilidade-de-confiabilidade-no-servico-identifica--d7a22489f699",
+    "digest": "sha256:4fc68c47bc265b32aa38b3855b6314d716d24fda9c149dee3e592dfa7e6594dd"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC16-C-PRESTADORA": {
+        "members": [
+          "PREST"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-SERVICO": {
+        "members": [
+          "SERV"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC16-F-SERVICO-PRESTADORA",
+        "bindings": {
+          "prestadora": "PREST",
+          "servico": "SERV"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-GARANTIA-CONFIABILIDADE",
+        "bindings": {
+          "prestadora": "PREST",
+          "servico": "SERV"
+        },
+        "value": "T"
+      }
+    ],
+    "events": []
+  }
+}

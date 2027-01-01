@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-017-inc-iii--regra--art-17-iii-identificacao-e-correcao-de-deficiencia--5c71d833791e",
+    "digest": "sha256:da6586f9cb5d8e11311014d0639c4f7024b9f49e28f8b3fded5ad28c2b95b67e"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC16-C-INSTITUICAO": {
+        "members": [
+          "i1"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-MECANISMO": {
+        "members": [
+          "m1"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-DEFICIENCIA": {
+        "members": [
+          "d1"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC16-F-MECANISMO-INSTITUICAO",
+        "value": "T",
+        "bindings": {
+          "instituicao": "i1",
+          "mecanismo": "m1"
+        }
+      },
+      {
+        "fact": "FACT-RC16-F-DEFICIENCIA-MECANISMO",
+        "value": "T",
+        "bindings": {
+          "deficiencia": "d1",
+          "mecanismo": "m1"
+        }
+      },
+      {
+        "fact": "FACT-RC16-F-DEFICIENCIA-IDENTIFICADA",
+        "value": "T",
+        "bindings": {
+          "instituicao": "i1",
+          "deficiencia": "d1"
+        }
+      },
+      {
+        "fact": "FACT-RC16-F-DEFICIENCIA-CORRIGIDA",
+        "value": "T",
+        "bindings": {
+          "instituicao": "i1",
+          "deficiencia": "d1"
+        }
+      }
+    ],
+    "events": []
+  }
+}

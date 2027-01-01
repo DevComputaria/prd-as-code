@@ -1,0 +1,138 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: RuleFormalization
+metadata:
+  id: RFORM-br-bcb-cmn-rc-2025-016--art-007-inc-ii-al-c--regra--verificacoes-independentes-das-quatro-dimensoes-de-dados--833da62c77bd
+  title: Verificações independentes das quatro dimensões de dados
+  status: draft
+spec:
+  profile: sbvr-typed/v3
+  target:
+    ref: BR-RC16-art-7-inc-II-al-c-base
+    digest: sha256:d13e84aa6f7e843330fdb29bfe69da7175efd70490e17d8309577294e9617a32
+  sourceIdentity:
+    candidateId: RC16-art-7-inc-II-al-c-base
+    sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-7-inc-II-al-c
+    sourceTextSha256: 5fc6ace25a92f407edd284def0b85d9cfd123cc08129ac9661ec8f76b2c5eb29
+    canonicalCandidate: br-bcb-cmn-rc-2025-016--art-007-inc-ii-al-c--candidato--verificar-capacidade-confidencialidade-integridade-dispo--3ac488b5c8f1
+  branches:
+    - id: B-DIL-CONFIDENCIALIDADE
+      sourceFragmentRef: art-7-inc-II-al-c
+      modality: obligation
+      bind:
+        - variable: a
+          conceptRef: TERM-RC16-C-DILIGENCIA
+        - variable: c
+          conceptRef: TERM-RC16-C-CONTRATO
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: t
+          conceptRef: TERM-RC16-C-TOMADORA
+      when:
+        op: fact
+        factRef: FACT-RC16-F-DILIGENCIA-CONTEXTO
+        bindings:
+          avaliacao: a
+          contrato: c
+          prestadora: p
+          tomadora: t
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-DIL-CONFIDENCIALIDADE
+        bindings:
+          prestadora: p
+          tomadora: t
+          avaliacao: a
+    - id: B-DIL-INTEGRIDADE
+      sourceFragmentRef: art-7-inc-II-al-c
+      modality: obligation
+      bind:
+        - variable: a
+          conceptRef: TERM-RC16-C-DILIGENCIA
+        - variable: c
+          conceptRef: TERM-RC16-C-CONTRATO
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: t
+          conceptRef: TERM-RC16-C-TOMADORA
+      when:
+        op: fact
+        factRef: FACT-RC16-F-DILIGENCIA-CONTEXTO
+        bindings:
+          avaliacao: a
+          contrato: c
+          prestadora: p
+          tomadora: t
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-DIL-INTEGRIDADE
+        bindings:
+          prestadora: p
+          tomadora: t
+          avaliacao: a
+    - id: B-DIL-DISPONIBILIDADE
+      sourceFragmentRef: art-7-inc-II-al-c
+      modality: obligation
+      bind:
+        - variable: a
+          conceptRef: TERM-RC16-C-DILIGENCIA
+        - variable: c
+          conceptRef: TERM-RC16-C-CONTRATO
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: t
+          conceptRef: TERM-RC16-C-TOMADORA
+      when:
+        op: fact
+        factRef: FACT-RC16-F-DILIGENCIA-CONTEXTO
+        bindings:
+          avaliacao: a
+          contrato: c
+          prestadora: p
+          tomadora: t
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-DIL-DISPONIBILIDADE
+        bindings:
+          prestadora: p
+          tomadora: t
+          avaliacao: a
+    - id: B-DIL-RECUPERACAO
+      sourceFragmentRef: art-7-inc-II-al-c
+      modality: obligation
+      bind:
+        - variable: a
+          conceptRef: TERM-RC16-C-DILIGENCIA
+        - variable: c
+          conceptRef: TERM-RC16-C-CONTRATO
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: t
+          conceptRef: TERM-RC16-C-TOMADORA
+      when:
+        op: fact
+        factRef: FACT-RC16-F-DILIGENCIA-CONTEXTO
+        bindings:
+          avaliacao: a
+          contrato: c
+          prestadora: p
+          tomadora: t
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-DIL-RECUPERACAO
+        bindings:
+          prestadora: p
+          tomadora: t
+          avaliacao: a
+  review:
+    status: pending
+  claim: candidate-factual-observation-only
+  strictGate: blocked
+  limitations:
+    - As quatro dimensões precisam de evidências distintas e critérios revisados.
+    - "Revisão obrigatória das ambiguidades de origem: RC16-A-06."
+    - O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.
+    - O recorte separa fatos de verificação da capacidade de proteção e recuperação; observações não medem a capacidade real, não definem controles ou suficiência, nem demonstram a diligência exigida.
+    - "REG24: technical factual recorte only; underlying review, scope, evidence and legal limitations remain."
+  questionRefs:
+    - Q-RC16-A06

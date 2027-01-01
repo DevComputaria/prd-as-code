@@ -1,0 +1,88 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: RuleFormalization
+metadata:
+  id: RFORM-br-bcb-cmn-rc-2025-016--art-017-inc-iii--regra--art-17-iii-identificacao-e-correcao-de-deficiencia--5c71d833791e
+  title: Art. 17 III — identificação e correção de deficiência
+  status: draft
+spec:
+  profile: sbvr-typed/v3
+  target:
+    ref: BR-RC16-art-17-inc-III-base
+    digest: sha256:18b5e40c842b86c21d0a32f60f61243c12943c10620a8448738df167011a900d
+  sourceIdentity:
+    candidateId: RC16-art-17-inc-III-base
+    sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-17-inc-III
+    sourceTextSha256: 7a6d45374dcdcf8a0e8ed06aec2685b04df2efc283fc8312e6e6db5f05707793
+    canonicalCandidate: br-bcb-cmn-rc-2025-016--art-017-inc-iii--candidato--identificar-e-corrigir-eventuais-deficiencias--399e59ececb9
+  branches:
+    - id: identificacao
+      sourceFragmentRef: art-17-inc-III
+      modality: obligation
+      bind:
+        - variable: i
+          conceptRef: TERM-RC16-C-INSTITUICAO
+        - variable: m
+          conceptRef: TERM-RC16-C-MECANISMO
+        - variable: d
+          conceptRef: TERM-RC16-C-DEFICIENCIA
+      when:
+        op: all
+        operands:
+          - op: fact
+            factRef: FACT-RC16-F-MECANISMO-INSTITUICAO
+            bindings:
+              mecanismo: m
+              instituicao: i
+          - op: fact
+            factRef: FACT-RC16-F-DEFICIENCIA-MECANISMO
+            bindings:
+              deficiencia: d
+              mecanismo: m
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-DEFICIENCIA-IDENTIFICADA
+        bindings:
+          instituicao: i
+          deficiencia: d
+    - id: correcao
+      sourceFragmentRef: art-17-inc-III
+      modality: obligation
+      bind:
+        - variable: i
+          conceptRef: TERM-RC16-C-INSTITUICAO
+        - variable: m
+          conceptRef: TERM-RC16-C-MECANISMO
+        - variable: d
+          conceptRef: TERM-RC16-C-DEFICIENCIA
+      when:
+        op: all
+        operands:
+          - op: fact
+            factRef: FACT-RC16-F-MECANISMO-INSTITUICAO
+            bindings:
+              mecanismo: m
+              instituicao: i
+          - op: fact
+            factRef: FACT-RC16-F-DEFICIENCIA-MECANISMO
+            bindings:
+              deficiencia: d
+              mecanismo: m
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-DEFICIENCIA-CORRIGIDA
+        bindings:
+          instituicao: i
+          deficiencia: d
+  review:
+    status: pending
+  claim: candidate-factual-observation-only
+  strictGate: blocked
+  limitations:
+    - O agrupamento não fixa critério de efetividade nem prazos.
+    - "Revisão obrigatória das ambiguidades de origem: RC16-A-15."
+    - O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.
+    - A correção é observação sintética distinta da identificação; a suficiência e o prazo de correção não são estabelecidos e RC16-A-15 continua pendente.
+    - "REG24: technical factual recorte only; underlying review, scope, evidence and legal limitations remain."
+  questionRefs:
+    - Q-RC16-A15

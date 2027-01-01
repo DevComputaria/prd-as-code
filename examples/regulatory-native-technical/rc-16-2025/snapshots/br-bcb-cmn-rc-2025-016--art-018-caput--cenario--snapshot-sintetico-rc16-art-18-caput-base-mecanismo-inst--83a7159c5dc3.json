@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-018-caput--regra--art-18-instituicao-de-mecanismos-de-qualidade--c2d2bf51ed53",
+    "digest": "sha256:0f8d0011a0f1e94737db15bcc18b00cbebc67fc01dbc94563475e6b923f4b854"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC16-C-PRESTADORA": {
+        "members": [
+          "x1"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC16-F-CONTROLE-QUALIDADE",
+        "value": "T",
+        "bindings": {
+          "prestadora": "x1"
+        }
+      }
+    ],
+    "events": []
+  }
+}

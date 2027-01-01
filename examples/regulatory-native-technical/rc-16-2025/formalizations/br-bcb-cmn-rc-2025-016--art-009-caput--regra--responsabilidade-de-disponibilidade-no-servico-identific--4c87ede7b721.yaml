@@ -1,0 +1,49 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: RuleFormalization
+metadata:
+  id: RFORM-br-bcb-cmn-rc-2025-016--art-009-caput--regra--responsabilidade-de-disponibilidade-no-servico-identific--4c87ede7b721
+  title: Responsabilidade de disponibilidade no serviço identificado
+  status: draft
+spec:
+  profile: sbvr-typed/v3
+  target:
+    ref: BR-RC16-art-9-caput-availability
+    digest: sha256:df631d4cc666027be5d4d75f7b7926f07f0573fa95aab52e809c090ad01d4a5f
+  sourceIdentity:
+    candidateId: RC16-art-9-caput-availability
+    sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-9-caput
+    sourceTextSha256: 32eddc58a71bfff2b5ae8d37543ed6880c0304027fd00f1303dbfc6ef61d4d03
+    canonicalCandidate: br-bcb-cmn-rc-2025-016--art-009-caput--candidato--garantir-disponibilidade-de-servicos--a53ed7fdf1f8
+  branches:
+    - id: B-DISPONIBILIDADE
+      sourceFragmentRef: art-9-caput
+      modality: obligation
+      bind:
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: s
+          conceptRef: TERM-RC16-C-SERVICO
+      when:
+        op: fact
+        factRef: FACT-RC16-F-SERVICO-PRESTADORA
+        bindings:
+          prestadora: p
+          servico: s
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-GARANTIA-DISPONIBILIDADE
+        bindings:
+          prestadora: p
+          servico: s
+  review:
+    status: pending
+  claim: candidate-factual-observation-only
+  strictGate: blocked
+  limitations:
+    - O predicado descreve a dimensão de responsabilidade; não define métrica ou critério suficiente para demonstrá-la.
+    - "Revisão obrigatória das ambiguidades de origem: RC16-A-12."
+    - O fato de garantia de disponibilidade é uma entrada sintética de evidência da dimensão de responsabilidade. O recorte não define métrica, teste operacional, indicador, limiar, cobertura ou satisfação jurídica do dever; não substitui os demais predicados do caput.
+    - "REG24: technical factual recorte only; underlying review, scope, evidence and legal limitations remain."
+  questionRefs:
+    - Q-RC16-A12

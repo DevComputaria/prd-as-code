@@ -1,0 +1,165 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-007-inc-ii--regra--capacidade-verificada-por-dimensao-e-condicoes-documenta--e95814e43bc2",
+    "digest": "sha256:e85c64a388882108204428dcc4892c9865692ec0a9db87a15619f68657fd7b49"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC16-C-DILIGENCIA": {
+        "members": [
+          "AV"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-CONTRATO": {
+        "members": [
+          "CT"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-PRESTADORA": {
+        "members": [
+          "PREST"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-TOMADORA": {
+        "members": [
+          "TOMA"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC16-F-DILIGENCIA-CONTEXTO",
+        "bindings": {
+          "avaliacao": "AV",
+          "contrato": "CT",
+          "prestadora": "PREST",
+          "tomadora": "TOMA"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-EXIGE-CERTIFICACAO",
+        "bindings": {
+          "prestadora": "PREST",
+          "tomadora": "TOMA",
+          "avaliacao": "AV"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-RELATORIO-EXISTENTE",
+        "bindings": {
+          "tomadora": "TOMA",
+          "avaliacao": "AV"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-DIL-CONF-CONTRATUAL",
+        "bindings": {
+          "prestadora": "PREST",
+          "tomadora": "TOMA",
+          "avaliacao": "AV"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-DIL-TRANSFERENCIA-DADOS",
+        "bindings": {
+          "prestadora": "PREST",
+          "tomadora": "TOMA",
+          "avaliacao": "AV"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-DIL-CONFIDENCIALIDADE",
+        "bindings": {
+          "prestadora": "PREST",
+          "tomadora": "TOMA",
+          "avaliacao": "AV"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-DIL-INTEGRIDADE",
+        "bindings": {
+          "prestadora": "PREST",
+          "tomadora": "TOMA",
+          "avaliacao": "AV"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-DIL-DISPONIBILIDADE",
+        "bindings": {
+          "prestadora": "PREST",
+          "tomadora": "TOMA",
+          "avaliacao": "AV"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-DIL-RECUPERACAO",
+        "bindings": {
+          "prestadora": "PREST",
+          "tomadora": "TOMA",
+          "avaliacao": "AV"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-DIL-CERTIFICACAO",
+        "bindings": {
+          "prestadora": "PREST",
+          "tomadora": "TOMA",
+          "avaliacao": "AV"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-DIL-RELATORIOS",
+        "bindings": {
+          "prestadora": "PREST",
+          "tomadora": "TOMA",
+          "avaliacao": "AV"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-DIL-RECURSOS-MONITORAMENTO",
+        "bindings": {
+          "prestadora": "PREST",
+          "tomadora": "TOMA",
+          "avaliacao": "AV"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-DIL-QUALIDADE-ACESSOS",
+        "bindings": {
+          "prestadora": "PREST",
+          "tomadora": "TOMA",
+          "avaliacao": "AV"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-DIL-CAPACIDADE-FIN-TECNICA",
+        "bindings": {
+          "prestadora": "PREST",
+          "tomadora": "TOMA",
+          "avaliacao": "AV"
+        },
+        "value": "T"
+      }
+    ],
+    "events": []
+  }
+}

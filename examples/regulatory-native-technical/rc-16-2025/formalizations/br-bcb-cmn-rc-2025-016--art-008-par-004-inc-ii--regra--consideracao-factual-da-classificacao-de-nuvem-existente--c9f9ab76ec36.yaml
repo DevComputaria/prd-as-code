@@ -1,0 +1,45 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: RuleFormalization
+metadata:
+  id: RFORM-br-bcb-cmn-rc-2025-016--art-008-par-004-inc-ii--regra--consideracao-factual-da-classificacao-de-nuvem-existente--c9f9ab76ec36
+  title: Consideração factual da classificação de nuvem existente
+  status: draft
+spec:
+  profile: sbvr-typed/v3
+  target:
+    ref: BR-RC16-art-8-par-4-inc-II-base
+    digest: sha256:166093919e1bce3b3ae2b416dc1238f15f7665dc801da724d1f681bd1e514a9a
+  sourceIdentity:
+    candidateId: RC16-art-8-par-4-inc-II-base
+    sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-8-par-4-inc-II
+    sourceTextSha256: 4f16e49630f307ed76d1d2985ab146415127c63fea2eec4628345da750f825bc
+    canonicalCandidate: br-bcb-cmn-rc-2025-016--art-008-par-004-inc-ii--candidato--considerar-classificacao-de-relevancia-de-servicos-de-nu--f620a8285ca0
+  branches:
+    - id: B-CLASSIFICACAO
+      sourceFragmentRef: art-8-par-4-inc-II
+      modality: obligation
+      bind:
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+      when:
+        op: fact
+        factRef: FACT-RC16-F-CLASSIFICACAO-NUVEM-EXISTE
+        bindings:
+          prestadora: p
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-CLASSIFICACAO-NUVEM-CONSIDERADA
+        bindings:
+          prestadora: p
+  review:
+    status: pending
+  claim: candidate-factual-observation-only
+  strictGate: blocked
+  limitations:
+    - Não obriga criar classificação inexistente; critérios adotados dependem da regulamentação aplicável.
+    - "Revisão obrigatória das ambiguidades de origem: RC16-A-07."
+    - O recorte observa consideração de uma classificação cuja existência deve ser comprovada; não avalia seu teor, cálculo, adequação ou exigibilidade segundo a norma externa.
+    - "REG24: technical factual recorte only; underlying review, scope, evidence and legal limitations remain."
+  questionRefs:
+    - Q-RC16-A07
