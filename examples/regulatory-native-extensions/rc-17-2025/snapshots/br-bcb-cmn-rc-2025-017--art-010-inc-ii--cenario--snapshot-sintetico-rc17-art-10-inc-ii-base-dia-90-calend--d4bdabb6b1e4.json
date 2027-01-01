@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-010-inc-ii--regra--evento-de-efetivacao-e-comunicacao-prazo-sintetico-de-90--76c7bce433cb",
+    "digest": "sha256:5ecc0692baca423420d40f2104f750559e516704e9405057e8aea2b0ac825285"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC17-C-INST": {
+        "members": [
+          "INST-A"
+        ],
+        "complete": true
+      },
+      "TERM-RC17-C-ALTERACAO": {
+        "members": [
+          "ALT-A"
+        ],
+        "complete": true
+      },
+      "TERM-RC17-C-BCB": {
+        "members": [
+          "BCB-A"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC17-F-ALTERACAO-UNICA",
+        "bindings": {
+          "instituicao": "INST-A",
+          "alteracao": "ALT-A"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC17-F-EFETIVA-NOME",
+        "bindings": {
+          "instituicao": "INST-A",
+          "alteracao": "ALT-A"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC17-F-COMUNICA-NOME",
+        "bindings": {
+          "instituicao": "INST-A",
+          "alteracao": "ALT-A",
+          "autoridade": "BCB-A"
+        },
+        "value": "T"
+      }
+    ],
+    "events": [
+      {
+        "event": "EVENT-RC17-EFETIVACAO-NOME",
+        "bindings": {
+          "instituicao": "INST-A",
+          "alteracao": "ALT-A"
+        },
+        "date": "2026-01-01"
+      },
+      {
+        "event": "EVENT-RC17-COMUNICACAO-NOME",
+        "bindings": {
+          "instituicao": "INST-A",
+          "alteracao": "ALT-A",
+          "autoridade": "BCB-A"
+        },
+        "date": "2026-04-01"
+      }
+    ]
+  }
+}

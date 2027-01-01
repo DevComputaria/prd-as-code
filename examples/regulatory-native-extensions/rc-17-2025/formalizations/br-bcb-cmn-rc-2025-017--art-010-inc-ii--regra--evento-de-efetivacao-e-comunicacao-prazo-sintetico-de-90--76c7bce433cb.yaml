@@ -1,0 +1,99 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: RuleFormalization
+metadata:
+  id: RFORM-br-bcb-cmn-rc-2025-017--art-010-inc-ii--regra--evento-de-efetivacao-e-comunicacao-prazo-sintetico-de-90--76c7bce433cb
+  title: "Evento de efetivação e comunicação: prazo sintético de 90 dias"
+  status: draft
+spec:
+  profile: sbvr-typed/v3
+  target:
+    ref: BR-RC17-art-10-inc-II-base
+    digest: sha256:4f351d73b1540eb4256ccef44734f3ec5fd551e50cb68e07e5253ee8329d669b
+  sourceIdentity:
+    candidateId: RC17-art-10-inc-II-base
+    sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52767#art-10-inc-II
+    sourceTextSha256: 4333c042a4e003bde3cca607e78be4b396d2f92bd00c421b3f9d07a8d97157f3
+    canonicalCandidate: br-bcb-cmn-rc-2025-017--art-010-inc-ii--candidato--comunicar-ao-bcb-alteracao-do-nome-empresarial--2e71477ab22d
+  branches:
+    - id: B-COMUNICACAO
+      sourceFragmentRef: art-10-inc-II
+      modality: obligation
+      bind:
+        - variable: i
+          conceptRef: TERM-RC17-C-INST
+        - variable: a
+          conceptRef: TERM-RC17-C-ALTERACAO
+      when:
+        op: all
+        operands:
+          - op: fact
+            factRef: FACT-RC17-F-ALTERACAO-UNICA
+            bindings:
+              instituicao: i
+              alteracao: a
+          - op: fact
+            factRef: FACT-RC17-F-EFETIVA-NOME
+            bindings:
+              instituicao: i
+              alteracao: a
+      assertion:
+        op: exists
+        variable: b
+        conceptRef: TERM-RC17-C-BCB
+        body:
+          op: all
+          operands:
+            - op: fact
+              factRef: FACT-RC17-F-COMUNICA-NOME
+              bindings:
+                instituicao: i
+                alteracao: a
+                autoridade: b
+            - op: elapsedDays
+              constraintRef: SYNTHETIC-90D
+              start:
+                eventRef: EVENT-RC17-EFETIVACAO-NOME
+                bindings:
+                  instituicao: i
+                  alteracao: a
+              end:
+                eventRef: EVENT-RC17-COMUNICACAO-NOME
+                bindings:
+                  instituicao: i
+                  alteracao: a
+                  autoridade: b
+  review:
+    status: pending
+  claim: candidate-factual-observation-only
+  strictGate: blocked
+  limitations:
+    - Marco de 90 dias é a efetivação, não a vigência; não considera comunicação inicial do art. 9 §5 como prova desta.
+    - "Ambiguidades pendentes: RC17-A-08, RC17-A-13."
+    - "Política artificial de dias corridos synthetic-calendar-days-v1: diferença aritmética de datas ISO válidas, sem cálculo de prazo legal, feriados, marcos de regulamentação ou interpretação A-08/A-13. Data faltante ou intervalo negativo retorna U."
+    - A conjunção da comunicação factual e da diferença de datas é teste experimental de observações; não afirma adimplemento normativo nem substitui a revisão dos eventos e da incidência.
+    - "NATIVE-04: synthetic observations only; no legal deadline, approval or operational evidence."
+  questionRefs:
+    - Q-RC17-A08
+    - Q-RC17-A13
+  eventTypes:
+    - id: EVENT-RC17-EFETIVACAO-NOME
+      factRef: FACT-RC17-F-EFETIVA-NOME
+      sourceFragmentRef: art-10-inc-II
+    - id: EVENT-RC17-COMUNICACAO-NOME
+      factRef: FACT-RC17-F-COMUNICA-NOME
+      sourceFragmentRef: art-10-inc-II
+  temporalTests:
+    - id: SYNTHETIC-90D
+      policy: synthetic-calendar-days-v1
+      maxDays: 90
+      sourceFragmentRef: art-10-inc-II
+      documentary:
+        relation: deadline
+        amount: P90D
+        event: Efetivação da alteração do nome empresarial; comunicação ao BCB.
+        date: null
+        evidenceFragment: art-10-inc-II
+        note: Prazo de 90 dias a partir da efetivação; data do evento não consta no ato, distinta da vigência.
+      startEventRef: EVENT-RC17-EFETIVACAO-NOME
+      endEventRef: EVENT-RC17-COMUNICACAO-NOME

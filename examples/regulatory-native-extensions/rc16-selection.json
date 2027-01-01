@@ -1,0 +1,15 @@
+{
+  "candidateId": "RC16-art-5-par-2-base",
+  "phase": "reg16",
+  "exclusiveGroups": [
+    {
+      "facts": [
+        "F-REG12-CONSELHO-EXISTE",
+        "F-REG12-CONSELHO-INEXISTENTE"
+      ],
+      "sourceFragmentRef": "art-5-par-2",
+      "rationale": "A escolha expressa entre aprovação pelo conselho de administração e, na sua inexistência, pela diretoria exige que existência e inexistência do mesmo conselho na mesma instituição e no mesmo instantâneo não sejam simultaneamente verdadeiras. Os dois fatos têm assinatura idêntica instituicao:C-INSTITUICAO. Exclusividade não equivale a completude: ausência de evidência não prova inexistência e não ativa a diretoria."
+    }
+  ],
+  "rationale": "O candidato RC16-art-5-par-2-base preserva dois ramos distintos para conselho e diretoria no modelo REG16 e o fragmento art-5-par-2 é a âncora normativa expressa. A extensão rejeita contradição factual T/T entre os dois predicados de existência para a mesma instituição, sem inferir F a partir de U, sem considerar atos de aprovação mutuamente exclusivos e sem aprovar políticas, estratégias ou estruturas. Não altera o status pendente do candidato nem afirma validade jurídica."
+}

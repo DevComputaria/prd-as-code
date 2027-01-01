@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "regulatory-native-04-lock/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "catalogSha256": {
+      "16": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "17": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d"
+    },
+    "reg15LockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "pins": {
+    "merge": "bc269aaf47771ac522b1a06d727912476c8bc5cb",
+    "nativeObservationLocks": {
+      "16": "b6643d7eb306326ee4a4a9fc69e6a4fdbb92547ae268b0be53b073f88e44a013",
+      "17": "b430f8b9c4977badf883a6c13b9986ea75cdd82b4f4597f1a19444e9d12b6935"
+    },
+    "experimentalLocks": {
+      "16": "4f39f2d1b6867bac1a482d4136e1507c5ec46ad5bdcca66b91a23bbc2d6500bc",
+      "17": "8f43896bb1c938c2069fc807539c3b96af7911dde84fa42d1a3ae15b0fdf0eba"
+    }
+  },
+  "resolution": 16,
+  "selectionSha256": "955853f91ddcec1463575600bf859cddcd4cab4a279d16ec0128aa58ea2e33b2",
+  "reportSha256": "a32fa55ff4057fb708b78cdc509ffd91533027c9bd6e1ba26f00bfbc11a6e73b",
+  "artifacts": {
+    "formalizations/br-bcb-cmn-rc-2025-016--art-005-par-002--regra--art-5o-2-conselho-e-diretoria-como-fatos-distintos--a60e6dfeda49.yaml": "695e4cd62108707ed038e92da4c4555e55453a19b764749b504b367c22b5ab29"
+  },
+  "snapshots": {
+    "snapshots/br-bcb-cmn-rc-2025-016--art-005-par-002--cenario--snapshot-sintetico-rc16-art-5-par-2-base-board-exists--0a7e6ef0f6b4.json": "12cd1baa4a991d471f2615fcd2c7786eefd52b5c19255926d498100862636a84"
+  }
+}

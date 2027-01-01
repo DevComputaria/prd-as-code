@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "regulatory-native-04-lock/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "catalogSha256": {
+      "16": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "17": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d"
+    },
+    "reg15LockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "pins": {
+    "merge": "bc269aaf47771ac522b1a06d727912476c8bc5cb",
+    "nativeObservationLocks": {
+      "16": "b6643d7eb306326ee4a4a9fc69e6a4fdbb92547ae268b0be53b073f88e44a013",
+      "17": "b430f8b9c4977badf883a6c13b9986ea75cdd82b4f4597f1a19444e9d12b6935"
+    },
+    "experimentalLocks": {
+      "16": "4f39f2d1b6867bac1a482d4136e1507c5ec46ad5bdcca66b91a23bbc2d6500bc",
+      "17": "8f43896bb1c938c2069fc807539c3b96af7911dde84fa42d1a3ae15b0fdf0eba"
+    }
+  },
+  "resolution": 17,
+  "selectionSha256": "dcc0b5a756e1ba8a4ee60a39aa63a8dc890450ede421ae906ebf8f049e69e9b7",
+  "reportSha256": "f97b2730ef2b743204b0bfbfe08f2ce293e3b216b8edbe8b493b17328c0e0461",
+  "artifacts": {
+    "formalizations/br-bcb-cmn-rc-2025-017--art-010-inc-ii--regra--evento-de-efetivacao-e-comunicacao-prazo-sintetico-de-90--76c7bce433cb.yaml": "46d8861da33a7860e09d4a79a2de06a8d475b3d25d1c0f8e4deeed7e3e123dab"
+  },
+  "snapshots": {
+    "snapshots/br-bcb-cmn-rc-2025-017--art-010-inc-ii--cenario--snapshot-sintetico-rc17-art-10-inc-ii-base-dia-90-calend--d4bdabb6b1e4.json": "f4085ddfe6b866d905993206473065797825d9f8d3e29c9ec0bbf2c98d1683cc"
+  }
+}

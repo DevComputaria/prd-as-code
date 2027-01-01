@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-005-par-002--regra--art-5o-2-conselho-e-diretoria-como-fatos-distintos--a60e6dfeda49",
+    "digest": "sha256:c1284ace785bd5e3e495b7dcdcfddb502d620fac7e10de8ef93b05036af58538"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC16-C-INSTITUICAO": {
+        "members": [
+          "i1"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC16-F-REG12-CONSELHO-EXISTE",
+        "bindings": {
+          "instituicao": "i1"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-REG12-CONSELHO-INEXISTENTE",
+        "bindings": {
+          "instituicao": "i1"
+        },
+        "value": "F"
+      },
+      {
+        "fact": "FACT-RC16-F-REG12-CONSELHO-APROVA",
+        "bindings": {
+          "instituicao": "i1"
+        },
+        "value": "T"
+      }
+    ],
+    "events": []
+  }
+}

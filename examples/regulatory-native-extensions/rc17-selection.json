@@ -1,0 +1,25 @@
+{
+  "candidateId": "RC17-art-10-inc-II-base",
+  "phase": "reg16",
+  "eventFacts": {
+    "EFETIVACAO-NOME": "F-EFETIVA-NOME",
+    "COMUNICACAO-NOME": "F-COMUNICA-NOME"
+  },
+  "temporal": {
+    "id": "SYNTHETIC-90D",
+    "policy": "synthetic-calendar-days-v1",
+    "maxDays": 90,
+    "sourceFragmentRef": "art-10-inc-II",
+    "documentary": {
+      "relation": "deadline",
+      "amount": "P90D",
+      "event": "Efetivação da alteração do nome empresarial; comunicação ao BCB.",
+      "date": null,
+      "evidenceFragment": "art-10-inc-II",
+      "note": "Prazo de 90 dias a partir da efetivação; data do evento não consta no ato, distinta da vigência."
+    },
+    "startEvent": "EFETIVACAO-NOME",
+    "endEvent": "COMUNICACAO-NOME"
+  },
+  "rationale": "O recorte do inciso II do art. 10 usa como marco inicial a efetivação da alteração do nome, não a entrada em vigor nem a comunicação inicial do art. 9º §5º. Os eventos usam os mesmos papéis dos FactTypes F-EFETIVA-NOME e F-COMUNICA-NOME, incluindo a mesma instituição e alteração, com autoridade na comunicação; datas são evidências sintéticas independentes dos fatos. Conserva o registro documental P90D sem data final e a guarda factual de alteração exclusiva e efetivação. synthetic-calendar-days-v1 apenas subtrai datas ISO em dias corridos artificiais: intervalo negativo ou data ausente é U, 90 dias T e 91 F no recorte aplicável, sem afirmar calendário legal, vigência, adimplemento ou conformidade. Q-RC17-A08 e Q-RC17-A13 permanecem pendentes; revisão e gate estrito bloqueados."
+}

@@ -1,0 +1,495 @@
+{
+  "schemaVersion": "regulatory-native-04-report/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "catalogSha256": {
+      "16": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "17": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d"
+    },
+    "reg15LockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "pins": {
+    "merge": "bc269aaf47771ac522b1a06d727912476c8bc5cb",
+    "nativeObservationLocks": {
+      "16": "b6643d7eb306326ee4a4a9fc69e6a4fdbb92547ae268b0be53b073f88e44a013",
+      "17": "b430f8b9c4977badf883a6c13b9986ea75cdd82b4f4597f1a19444e9d12b6935"
+    },
+    "experimentalLocks": {
+      "16": "4f39f2d1b6867bac1a482d4136e1507c5ec46ad5bdcca66b91a23bbc2d6500bc",
+      "17": "8f43896bb1c938c2069fc807539c3b96af7911dde84fa42d1a3ae15b0fdf0eba"
+    }
+  },
+  "resolution": 16,
+  "stage": "NATIVE-04",
+  "strictGate": "blocked",
+  "claim": "synthetic-factual-observation-only",
+  "nativeExtensions": "explicit-exclusivity",
+  "priorArtifacts": 715,
+  "added": 1,
+  "reviewRecords": 0,
+  "historicalDecisionCases": 766,
+  "priorCasesReexecuted": 5,
+  "observations": 8,
+  "expectedRejections": 1,
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-005-par-002--regra--art-5o-2-conselho-e-diretoria-como-fatos-distintos--a60e6dfeda49",
+    "digest": "sha256:c1284ace785bd5e3e495b7dcdcfddb502d620fac7e10de8ef93b05036af58538"
+  },
+  "target": {
+    "ref": "BR-RC16-art-5-par-2-base",
+    "digest": "sha256:9b8951347672d3528bc4841f848789ecc5dc3db107896071d34e8546a252d829"
+  },
+  "experimental": {
+    "file": "models/br-bcb-cmn-rc-2025-016--art-005-par-002--regra--art-5o-2-conselho-e-diretoria-como-fatos-distintos--9c67ba3b276a.yaml",
+    "digest": "db74975cde9297cd0527caaa84ad78569059397acc7842d5f845b3cd912bb11f"
+  },
+  "rationale": "O candidato RC16-art-5-par-2-base preserva dois ramos distintos para conselho e diretoria no modelo REG16 e o fragmento art-5-par-2 é a âncora normativa expressa. A extensão rejeita contradição factual T/T entre os dois predicados de existência para a mesma instituição, sem inferir F a partir de U, sem considerar atos de aprovação mutuamente exclusivos e sem aprovar políticas, estratégias ou estruturas. Não altera o status pendente do candidato nem afirma validade jurídica.",
+  "snapshotContract": {
+    "schemaVersion": "sbvr-observation/v1",
+    "formalization": {
+      "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-005-par-002--regra--art-5o-2-conselho-e-diretoria-como-fatos-distintos--a60e6dfeda49",
+      "digest": "sha256:c1284ace785bd5e3e495b7dcdcfddb502d620fac7e10de8ef93b05036af58538"
+    },
+    "businessRule": {
+      "ref": "BR-RC16-art-5-par-2-base",
+      "digest": "sha256:9b8951347672d3528bc4841f848789ecc5dc3db107896071d34e8546a252d829"
+    },
+    "datasetKind": "synthetic",
+    "types": [
+      "TERM-RC16-C-INSTITUICAO"
+    ],
+    "predicates": {
+      "FACT-RC16-F-REG12-CONSELHO-APROVA": {
+        "instituicao": "TERM-RC16-C-INSTITUICAO"
+      },
+      "FACT-RC16-F-REG12-CONSELHO-EXISTE": {
+        "instituicao": "TERM-RC16-C-INSTITUICAO"
+      },
+      "FACT-RC16-F-REG12-CONSELHO-INEXISTENTE": {
+        "instituicao": "TERM-RC16-C-INSTITUICAO"
+      },
+      "FACT-RC16-F-REG12-DIRETORIA-APROVA": {
+        "instituicao": "TERM-RC16-C-INSTITUICAO"
+      }
+    },
+    "eventTypes": {},
+    "exclusiveGroups": [
+      {
+        "facts": [
+          "FACT-RC16-F-REG12-CONSELHO-EXISTE",
+          "FACT-RC16-F-REG12-CONSELHO-INEXISTENTE"
+        ],
+        "sourceFragmentRef": "art-5-par-2",
+        "rationale": "A escolha expressa entre aprovação pelo conselho de administração e, na sua inexistência, pela diretoria exige que existência e inexistência do mesmo conselho na mesma instituição e no mesmo instantâneo não sejam simultaneamente verdadeiras. Os dois fatos têm assinatura idêntica instituicao:C-INSTITUICAO. Exclusividade não equivale a completude: ausência de evidência não prova inexistência e não ativa a diretoria."
+      }
+    ],
+    "claim": "synthetic-factual-observation-only",
+    "strictGate": "blocked",
+    "operationalEvidence": "not-collected"
+  },
+  "example": "snapshots/br-bcb-cmn-rc-2025-016--art-005-par-002--cenario--snapshot-sintetico-rc16-art-5-par-2-base-board-exists--0a7e6ef0f6b4.json",
+  "cases": [
+    {
+      "id": "board-exists",
+      "input": {
+        "schemaVersion": "sbvr-observation/v1",
+        "formalization": {
+          "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-005-par-002--regra--art-5o-2-conselho-e-diretoria-como-fatos-distintos--a60e6dfeda49",
+          "digest": "sha256:c1284ace785bd5e3e495b7dcdcfddb502d620fac7e10de8ef93b05036af58538"
+        },
+        "datasetKind": "synthetic",
+        "snapshot": {
+          "domains": {
+            "TERM-RC16-C-INSTITUICAO": {
+              "members": [
+                "i1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "FACT-RC16-F-REG12-CONSELHO-EXISTE",
+              "bindings": {
+                "instituicao": "i1"
+              },
+              "value": "T"
+            },
+            {
+              "fact": "FACT-RC16-F-REG12-CONSELHO-INEXISTENTE",
+              "bindings": {
+                "instituicao": "i1"
+              },
+              "value": "F"
+            },
+            {
+              "fact": "FACT-RC16-F-REG12-CONSELHO-APROVA",
+              "bindings": {
+                "instituicao": "i1"
+              },
+              "value": "T"
+            }
+          ],
+          "events": []
+        }
+      },
+      "expected": {
+        "observations": [
+          {
+            "branchId": "conselho",
+            "bindings": {
+              "x": "i1"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          },
+          {
+            "branchId": "diretoria",
+            "bindings": {
+              "x": "i1"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          }
+        ],
+        "incompleteBranches": []
+      },
+      "observed": {
+        "observations": [
+          {
+            "branchId": "conselho",
+            "bindings": {
+              "x": "i1"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          },
+          {
+            "branchId": "diretoria",
+            "bindings": {
+              "x": "i1"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          }
+        ],
+        "incompleteBranches": []
+      }
+    },
+    {
+      "id": "board-absent-directors",
+      "input": {
+        "schemaVersion": "sbvr-observation/v1",
+        "formalization": {
+          "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-005-par-002--regra--art-5o-2-conselho-e-diretoria-como-fatos-distintos--a60e6dfeda49",
+          "digest": "sha256:c1284ace785bd5e3e495b7dcdcfddb502d620fac7e10de8ef93b05036af58538"
+        },
+        "datasetKind": "synthetic",
+        "snapshot": {
+          "domains": {
+            "TERM-RC16-C-INSTITUICAO": {
+              "members": [
+                "i1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "FACT-RC16-F-REG12-CONSELHO-EXISTE",
+              "bindings": {
+                "instituicao": "i1"
+              },
+              "value": "F"
+            },
+            {
+              "fact": "FACT-RC16-F-REG12-CONSELHO-INEXISTENTE",
+              "bindings": {
+                "instituicao": "i1"
+              },
+              "value": "T"
+            },
+            {
+              "fact": "FACT-RC16-F-REG12-DIRETORIA-APROVA",
+              "bindings": {
+                "instituicao": "i1"
+              },
+              "value": "T"
+            }
+          ],
+          "events": []
+        }
+      },
+      "expected": {
+        "observations": [
+          {
+            "branchId": "conselho",
+            "bindings": {
+              "x": "i1"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          },
+          {
+            "branchId": "diretoria",
+            "bindings": {
+              "x": "i1"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          }
+        ],
+        "incompleteBranches": []
+      },
+      "observed": {
+        "observations": [
+          {
+            "branchId": "conselho",
+            "bindings": {
+              "x": "i1"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          },
+          {
+            "branchId": "diretoria",
+            "bindings": {
+              "x": "i1"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          }
+        ],
+        "incompleteBranches": []
+      }
+    },
+    {
+      "id": "director-wrong-actor",
+      "input": {
+        "schemaVersion": "sbvr-observation/v1",
+        "formalization": {
+          "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-005-par-002--regra--art-5o-2-conselho-e-diretoria-como-fatos-distintos--a60e6dfeda49",
+          "digest": "sha256:c1284ace785bd5e3e495b7dcdcfddb502d620fac7e10de8ef93b05036af58538"
+        },
+        "datasetKind": "synthetic",
+        "snapshot": {
+          "domains": {
+            "TERM-RC16-C-INSTITUICAO": {
+              "members": [
+                "i1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "FACT-RC16-F-REG12-CONSELHO-EXISTE",
+              "bindings": {
+                "instituicao": "i1"
+              },
+              "value": "T"
+            },
+            {
+              "fact": "FACT-RC16-F-REG12-CONSELHO-INEXISTENTE",
+              "bindings": {
+                "instituicao": "i1"
+              },
+              "value": "F"
+            },
+            {
+              "fact": "FACT-RC16-F-REG12-DIRETORIA-APROVA",
+              "bindings": {
+                "instituicao": "i1"
+              },
+              "value": "T"
+            },
+            {
+              "fact": "FACT-RC16-F-REG12-CONSELHO-APROVA",
+              "bindings": {
+                "instituicao": "i1"
+              },
+              "value": "F"
+            }
+          ],
+          "events": []
+        }
+      },
+      "expected": {
+        "observations": [
+          {
+            "branchId": "conselho",
+            "bindings": {
+              "x": "i1"
+            },
+            "scope": "applicable",
+            "assertion": "F"
+          },
+          {
+            "branchId": "diretoria",
+            "bindings": {
+              "x": "i1"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          }
+        ],
+        "incompleteBranches": []
+      },
+      "observed": {
+        "observations": [
+          {
+            "branchId": "conselho",
+            "bindings": {
+              "x": "i1"
+            },
+            "scope": "applicable",
+            "assertion": "F"
+          },
+          {
+            "branchId": "diretoria",
+            "bindings": {
+              "x": "i1"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          }
+        ],
+        "incompleteBranches": []
+      }
+    },
+    {
+      "id": "absence-not-proven",
+      "input": {
+        "schemaVersion": "sbvr-observation/v1",
+        "formalization": {
+          "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-005-par-002--regra--art-5o-2-conselho-e-diretoria-como-fatos-distintos--a60e6dfeda49",
+          "digest": "sha256:c1284ace785bd5e3e495b7dcdcfddb502d620fac7e10de8ef93b05036af58538"
+        },
+        "datasetKind": "synthetic",
+        "snapshot": {
+          "domains": {
+            "TERM-RC16-C-INSTITUICAO": {
+              "members": [
+                "i1"
+              ],
+              "complete": false
+            }
+          },
+          "facts": [
+            {
+              "fact": "FACT-RC16-F-REG12-DIRETORIA-APROVA",
+              "bindings": {
+                "instituicao": "i1"
+              },
+              "value": "T"
+            }
+          ],
+          "events": []
+        }
+      },
+      "expected": {
+        "observations": [
+          {
+            "branchId": "conselho",
+            "bindings": {
+              "x": "i1"
+            },
+            "scope": "unknown",
+            "assertion": "U"
+          },
+          {
+            "branchId": "diretoria",
+            "bindings": {
+              "x": "i1"
+            },
+            "scope": "unknown",
+            "assertion": "U"
+          }
+        ],
+        "incompleteBranches": [
+          "conselho",
+          "diretoria"
+        ]
+      },
+      "observed": {
+        "observations": [
+          {
+            "branchId": "conselho",
+            "bindings": {
+              "x": "i1"
+            },
+            "scope": "unknown",
+            "assertion": "U"
+          },
+          {
+            "branchId": "diretoria",
+            "bindings": {
+              "x": "i1"
+            },
+            "scope": "unknown",
+            "assertion": "U"
+          }
+        ],
+        "incompleteBranches": [
+          "conselho",
+          "diretoria"
+        ]
+      }
+    },
+    {
+      "id": "contradictory-guards-not-resolved",
+      "input": {
+        "schemaVersion": "sbvr-observation/v1",
+        "formalization": {
+          "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-005-par-002--regra--art-5o-2-conselho-e-diretoria-como-fatos-distintos--a60e6dfeda49",
+          "digest": "sha256:c1284ace785bd5e3e495b7dcdcfddb502d620fac7e10de8ef93b05036af58538"
+        },
+        "datasetKind": "synthetic",
+        "snapshot": {
+          "domains": {
+            "TERM-RC16-C-INSTITUICAO": {
+              "members": [
+                "i1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "FACT-RC16-F-REG12-CONSELHO-EXISTE",
+              "bindings": {
+                "instituicao": "i1"
+              },
+              "value": "T"
+            },
+            {
+              "fact": "FACT-RC16-F-REG12-CONSELHO-INEXISTENTE",
+              "bindings": {
+                "instituicao": "i1"
+              },
+              "value": "T"
+            },
+            {
+              "fact": "FACT-RC16-F-REG12-CONSELHO-APROVA",
+              "bindings": {
+                "instituicao": "i1"
+              },
+              "value": "U"
+            },
+            {
+              "fact": "FACT-RC16-F-REG12-DIRETORIA-APROVA",
+              "bindings": {
+                "instituicao": "i1"
+              },
+              "value": "T"
+            }
+          ],
+          "events": []
+        }
+      },
+      "expectedRejection": "mutually exclusive facts both observed true",
+      "observedRejection": "INVALID_OBSERVATION_SNAPSHOT"
+    }
+  ]
+}

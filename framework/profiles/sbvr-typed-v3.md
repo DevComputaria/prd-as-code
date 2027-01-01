@@ -29,9 +29,10 @@ evidência operacional.**
   Evidence não pode promover uma RuleFormalization candidata.
   Validação não estrita aceita representação candidata válida;
   `RFORM_PENDING` impede `validate --strict` e aprovação/aplicação strict.
-- Não inclui política temporal ou cálculo de datas, exclusividade de
-  predicados, validação material de aplicabilidade, prova de equivalência,
-  inferência deontológica dentro da validação estática inicial.
+- O contrato inicial não interpreta prazo jurídico, declarações de
+  exclusividade ou aplicabilidade material. NATIVE-04 acrescenta
+  somente restrições sintéticas explícitas. Não há prova de equivalência
+  nem inferência deontológica.
 
 Veja [fixtures RC16/RC17](../../examples/regulatory-native-v3/README.md)
 para quatro representações derivadas de recortes experimentais com
@@ -65,9 +66,29 @@ avalia inventários explícitos, fatos T/F/U e quantificadores locais
 pelo avaliador de referência. O snapshot sintético deve fixar o ID e
 digest atual; um resultado factual é apenas uma observação, sem pass/fail
 de compliance. Nenhum artifact ou Evidence é criado, strict não muda.
-Não suporta eventos temporais ou inferência de exclusividade nativa.
+NATIVE-04 acrescenta as declarações sintéticas explícitas abaixo;
+não suporta calendário jurídico nem inferência de exclusividade.
 Veja [observação factual RC16/17](../../examples/regulatory-native-observation/README.md).
 
-Próximas etapas REG18: NATIVE-04 tempo/vocabulário; NATIVE-05 migração versionada
+## NATIVE-04: exclusividade explícita e temporalidade sintética
+
+- `exclusiveGroups` referencia fatos nativos de mesma assinatura,
+  com fragmento de origem e justificativa. Somente T/T para a mesma
+  vinculação viola a exclusividade declarada; U nunca vira F.
+- `eventTypes` declara IDs de eventos sintéticos vinculados a FactType
+  do alvo; tipos dos papéis são derivados. `temporalTests` exige
+  referência documental exata do BusinessRule, PnD sem data final,
+  política `synthetic-calendar-days-v1`, início/fim distintos e papéis
+  correlacionados. `elapsedDays` aponta para essa declaração; admite-se
+  apenas no recorte assertivo, não em guardas/exceções jurídicas.
+- O evaluador usa datas ISO válidas, 90/91 testam diferença aritmética
+  em dias; falta/reversão retorna U e duplicação é rejeitada.
+  A existência de data não deduz verdade de FactType: observações
+  factuais e temporais são entradas separadas. Não computa prazo
+  jurídico, feriados, meses/anos ou tolerâncias.
+- Ver [extensões sintéticas RC16/17](../../examples/regulatory-native-extensions/README.md).
+  As declarações são candidatas, não aprovação legal.
+
+Próxima etapa REG18: NATIVE-05 migração versionada
 condicionada a evidências e revisão competente. Nenhuma etapa futura é
 declarada implementada neste incremento.

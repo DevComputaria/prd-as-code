@@ -5,13 +5,18 @@ export type LocalExpression=
   | {op:'all'|'any';operands:LocalExpression[]}
   | {op:'not';operand:LocalExpression}
   | {op:'implies';antecedent:LocalExpression;consequent:LocalExpression}
-  | {op:'forall'|'exists';variable:string;conceptRef:string;body:LocalExpression};
+  | {op:'forall'|'exists';variable:string;conceptRef:string;body:LocalExpression}
+  | {op:'elapsedDays';constraintRef:string;start:{eventRef:string;bindings:Record<string,string>};end:{eventRef:string;bindings:Record<string,string>}};
 export interface LocalBranch {bind:LocalBinding[];when?:LocalExpression;unless?:LocalExpression;assertion:LocalExpression}
 type NormalExpr=LocalExpression;
 const MAX_ATOMS=12;
 function normalize(e:LocalExpression,scope:Map<string,string>,depth:number):NormalExpr{
   switch(e.op){
     case 'fact':return {op:'fact',factRef:e.factRef,bindings:Object.fromEntries(Object.entries(e.bindings).map(([r,v])=>[r,scope.get(v)??'free:'+v]))};
+    case 'elapsedDays':{
+      const normalizeEvent=(v:typeof e.start)=>({eventRef:v.eventRef,bindings:Object.fromEntries(Object.entries(v.bindings).map(([r,x])=>[r,scope.get(x)??'free:'+x]))});
+      return {op:'elapsedDays',constraintRef:e.constraintRef,start:normalizeEvent(e.start),end:normalizeEvent(e.end)};
+    }
     case 'not':return {op:'not',operand:normalize(e.operand,scope,depth)};
     case 'all':case 'any':return {op:e.op,operands:e.operands.map(x=>normalize(x,scope,depth)).sort((a,b)=>sortedJson(a)<sortedJson(b)?-1:sortedJson(a)>sortedJson(b)?1:0)};
     case 'implies':return {op:'implies',antecedent:normalize(e.antecedent,scope,depth),consequent:normalize(e.consequent,scope,depth)};
@@ -33,7 +38,7 @@ function collect(e:NormalExpr|undefined,atoms:Set<string>):boolean{
     case 'not':return collect(e.operand,atoms);
     case 'all':case 'any':return e.operands.map(x=>collect(x,atoms)).every(Boolean);
     case 'implies':{const a=collect(e.antecedent,atoms),b=collect(e.consequent,atoms);return a&&b;}
-    case 'forall':case 'exists':return false;
+    case 'forall':case 'exists':case 'elapsedDays':return false;
   }
 }
 function evalBool(e:NormalExpr,values:Map<string,boolean>):boolean{
@@ -43,12 +48,12 @@ function evalBool(e:NormalExpr,values:Map<string,boolean>):boolean{
     case 'all':return e.operands.every(x=>evalBool(x,values));
     case 'any':return e.operands.some(x=>evalBool(x,values));
     case 'implies':return !evalBool(e.antecedent,values)||evalBool(e.consequent,values);
-    case 'forall':case 'exists':throw new Error('Quantified expressions must not be reduced to propositional truth.');
+    case 'forall':case 'exists':case 'elapsedDays':throw new Error('Non-propositional expressions must not be reduced to propositional truth.');
   }
 }
 type Scope='possible-abstraction'|'impossible-abstraction'|'inconclusive';
 type Assertion='contingent-abstraction'|'tautology-abstraction'|'contradiction-abstraction'|'inconclusive'|'not-analyzed';
-export interface BranchAnalysis {scope:Scope;assertion:Assertion;scopeAtoms:number;totalAtoms:number;reason?:'quantified-scope'|'quantified-assertion'|'atom-limit';claim:'propositional-abstraction-only'}
+export interface BranchAnalysis {scope:Scope;assertion:Assertion;scopeAtoms:number;totalAtoms:number;reason?:'quantified-scope'|'quantified-assertion'|'temporal-assertion'|'atom-limit';claim:'propositional-abstraction-only'}
 /** Static, per-branch analysis over Boolean completions; never a factual or deontic evaluation. */
 export function analyzeLocalBranch(branch:LocalBranch):BranchAnalysis{
   const b=normalizeLocalBranch(branch),scopeAtoms=new Set<string>(),scopeKnownWhen=collect(b.when,scopeAtoms),scopeKnownUnless=collect(b.unless,scopeAtoms);
@@ -65,7 +70,7 @@ export function analyzeLocalBranch(branch:LocalBranch):BranchAnalysis{
     if(evaluable){if(evalBool(b.assertion,values))yes++;else no++;}
   }
   if(!applicable)return {...common,scope:'impossible-abstraction',assertion:'not-analyzed'};
-  if(!evaluable)return {...common,scope:'possible-abstraction',assertion:'inconclusive',reason:assertionKnown?'atom-limit':'quantified-assertion'};
+  if(!evaluable)return {...common,scope:'possible-abstraction',assertion:'inconclusive',reason:assertionKnown?'atom-limit':b.assertion.op==='elapsedDays'?'temporal-assertion':'quantified-assertion'};
   return {...common,scope:'possible-abstraction',assertion:yes&&no?'contingent-abstraction':yes?'tautology-abstraction':'contradiction-abstraction'};
 }
 /** Supported structural lift: flat forall prefix, trailing exists absent from guards. */
@@ -80,6 +85,7 @@ export function liftChildFormula(f:{quantifiers:{kind:'forall'|'exists';variable
     if(!e)return false;
     switch(e.op){
       case 'fact':return Object.values(e.bindings).includes(v);
+      case 'elapsedDays':return Object.values(e.start.bindings).includes(v)||Object.values(e.end.bindings).includes(v);
       case 'not':return references(e.operand,v);
       case 'all':case 'any':return e.operands.some(x=>references(x,v));
       case 'implies':return references(e.antecedent,v)||references(e.consequent,v);
