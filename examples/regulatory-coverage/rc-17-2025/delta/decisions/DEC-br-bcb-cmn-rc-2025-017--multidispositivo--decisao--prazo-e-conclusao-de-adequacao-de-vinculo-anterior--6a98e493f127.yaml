@@ -1,0 +1,91 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--multidispositivo--decisao--prazo-e-conclusao-de-adequacao-de-vinculo-anterior--6a98e493f127
+  title: Prazo e conclusão de adequação de vínculo anterior
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: vinculoPrazo
+      type: string
+      values:
+        - ANTERIOR_MARCO_E_CONTAGEM_DOCUMENTADOS
+        - VINCULO_POSTERIOR_OU_EXCECAO_DOCUMENTADA
+        - DATAS_OU_CONTAGEM_INDETERMINADAS
+    - name: conclusaoAdequacao
+      type: string
+      values:
+        - MEDIDAS_CONCLUIDAS_NO_PRAZO_COM_EVIDENCIA
+        - SEM_CONCLUSAO_NO_PRAZO_VENCIDO
+        - CONCLUSAO_OU_PRAZO_NAO_DETERMINADO
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--prazo-e-conclusao-de-adequacao-de-vinculo-anterior-anter--8f429539adec
+      when:
+        vinculoPrazo: ANTERIOR_MARCO_E_CONTAGEM_DOCUMENTADOS
+        conclusaoAdequacao: MEDIDAS_CONCLUIDAS_NO_PRAZO_COM_EVIDENCIA
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--prazo-e-conclusao-de-adequacao-de-vinculo-anterior-anter--c8405bf53a4f
+      when:
+        vinculoPrazo: ANTERIOR_MARCO_E_CONTAGEM_DOCUMENTADOS
+        conclusaoAdequacao: SEM_CONCLUSAO_NO_PRAZO_VENCIDO
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--prazo-e-conclusao-de-adequacao-de-vinculo-anterior-anter--fb326be3d128
+      when:
+        vinculoPrazo: ANTERIOR_MARCO_E_CONTAGEM_DOCUMENTADOS
+        conclusaoAdequacao: CONCLUSAO_OU_PRAZO_NAO_DETERMINADO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--prazo-e-conclusao-de-adequacao-de-vinculo-anterior-vincu--6806499ac8e9
+      when:
+        vinculoPrazo: VINCULO_POSTERIOR_OU_EXCECAO_DOCUMENTADA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--prazo-e-conclusao-de-adequacao-de-vinculo-anterior-datas--428869c9fd5d
+      when:
+        vinculoPrazo: DATAS_OU_CONTAGEM_INDETERMINADAS
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--medidas-concluidas-no-prazo-avaliado--2d91cb122e9c
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--medidas-concluidas-no-prazo-avaliado--4be469a54f60
+      input:
+        vinculoPrazo: ANTERIOR_MARCO_E_CONTAGEM_DOCUMENTADOS
+        conclusaoAdequacao: MEDIDAS_CONCLUIDAS_NO_PRAZO_COM_EVIDENCIA
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--vencimento-sem-conclusao--3a2aaff28196
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--vencimento-sem-conclusao--fbf491db7c15
+      input:
+        vinculoPrazo: ANTERIOR_MARCO_E_CONTAGEM_DOCUMENTADOS
+        conclusaoAdequacao: SEM_CONCLUSAO_NO_PRAZO_VENCIDO
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--conclusao-sem-prova--2aad0a35c7fb
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--conclusao-sem-prova--fce44b167acc
+      input:
+        vinculoPrazo: ANTERIOR_MARCO_E_CONTAGEM_DOCUMENTADOS
+        conclusaoAdequacao: CONCLUSAO_OU_PRAZO_NAO_DETERMINADO
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--fora-de-escopo-requer-revisao-propria--df3b151fe20c
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--fora-de-escopo-requer-revisao-propria--eb16dfdf4b02
+      input:
+        vinculoPrazo: VINCULO_POSTERIOR_OU_EXCECAO_DOCUMENTADA
+        conclusaoAdequacao: MEDIDAS_CONCLUIDAS_NO_PRAZO_COM_EVIDENCIA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--contagem-nao-determinada--f6b5c6354cad
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--contagem-nao-determinada--9de1f59622eb
+      input:
+        vinculoPrazo: DATAS_OU_CONTAGEM_INDETERMINADAS
+        conclusaoAdequacao: SEM_CONCLUSAO_NO_PRAZO_VENCIDO
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R19
+  - relation: governed-by
+    target: BR-RC17-R19
+  - relation: governed-by
+    target: BR-RC17-art-8-par-1-base

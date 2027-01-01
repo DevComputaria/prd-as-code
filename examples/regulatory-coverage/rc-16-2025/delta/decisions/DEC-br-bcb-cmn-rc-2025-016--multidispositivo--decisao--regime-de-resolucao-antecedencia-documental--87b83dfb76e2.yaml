@@ -1,0 +1,97 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--multidispositivo--decisao--regime-de-resolucao-antecedencia-documental--87b83dfb76e2
+  title: "Regime de resolução: antecedência documental"
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: antecedencia
+      type: string
+      values:
+        - PELO_MENOS_30D
+        - MENOR_30D
+        - NAO_DEMONSTRADA
+    - name: extensao
+      type: string
+      values:
+        - PREVISTA
+        - EXPLICITAMENTE_AFASTADA
+        - NAO_LOCALIZADA
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--regime-de-resolucao-antecedencia-documental-menor-30d-re--8dc32bf37f74
+      when:
+        antecedencia: MENOR_30D
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--regime-de-resolucao-antecedencia-documental-nao-demonstr--3dea3cfc0eaa
+      when:
+        antecedencia: NAO_DEMONSTRADA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--regime-de-resolucao-antecedencia-documental-pelo-menos-3--fdfada40c6be
+      when:
+        antecedencia: PELO_MENOS_30D
+        extensao: PREVISTA
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--regime-de-resolucao-antecedencia-documental-pelo-menos-3--b9e0819dcf8c
+      when:
+        antecedencia: PELO_MENOS_30D
+        extensao: EXPLICITAMENTE_AFASTADA
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--regime-de-resolucao-antecedencia-documental-pelo-menos-3--db7ac7f4d156
+      when:
+        antecedencia: PELO_MENOS_30D
+        extensao: NAO_LOCALIZADA
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--prazo-minimo-documentado-e-clausula-de-extensao-prevista--44b3a1f2383f
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--prazo-minimo-documentado-e-clausula-de-extensao-prevista--a863519800d0
+      input:
+        antecedencia: PELO_MENOS_30D
+        extensao: PREVISTA
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--notificacao-com-antecedencia-menor-que-30-dias--8ba1b7b29965
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--notificacao-com-antecedencia-menor-que-30-dias--5a1bacd6bbb5
+      input:
+        antecedencia: MENOR_30D
+        extensao: PREVISTA
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--clausula-exclui-extensao-solicitada--5d456425e3da
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--clausula-exclui-extensao-solicitada--93c6b161617b
+      input:
+        antecedencia: PELO_MENOS_30D
+        extensao: EXPLICITAMENTE_AFASTADA
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--antecedencia-nao-demonstrada--6b589a0258ce
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--antecedencia-nao-demonstrada--2a13362b6241
+      input:
+        antecedencia: NAO_DEMONSTRADA
+        extensao: PREVISTA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--previsao-de-extensao-nao-localizada--b9fadb1a54f6
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--previsao-de-extensao-nao-localizada--77df006ad089
+      input:
+        antecedencia: PELO_MENOS_30D
+        extensao: NAO_LOCALIZADA
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R47
+  - relation: governed-by
+    target: BR-RC16-R47
+  - relation: governed-by
+    target: BR-RC16-art-8-par-6-inc-I-al-a-base
+  - relation: governed-by
+    target: BR-RC16-art-8-par-6-inc-I-al-b-base
+  - relation: governed-by
+    target: BR-RC16-art-8-par-6-inc-I-al-b-item-1-base
+  - relation: governed-by
+    target: BR-RC16-art-8-par-6-inc-I-al-b-item-2-base

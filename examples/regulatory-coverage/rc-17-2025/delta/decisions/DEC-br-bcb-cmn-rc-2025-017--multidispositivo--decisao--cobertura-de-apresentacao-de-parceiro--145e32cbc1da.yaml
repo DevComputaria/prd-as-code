@@ -1,0 +1,89 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--multidispositivo--decisao--cobertura-de-apresentacao-de-parceiro--145e32cbc1da
+  title: Cobertura de apresentação de parceiro
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: vinculoCanal
+      type: string
+      values:
+        - CONTRATO_INSTITUICAO_CANAL_IDENTIFICADOS
+        - CONTRATO_INDETERMINADO
+        - CONTEUDO_INACESSIVEL
+    - name: referenciasIncisos
+      type: string
+      values:
+        - TRES_RESULTADOS_REFERENCIADOS
+        - RESULTADO_OMITIDO_COMPROVADO
+        - AVALIACAO_INCOMPLETA
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--cobertura-de-apresentacao-de-parceiro-contrato-instituic--cfd148be8834
+      when:
+        vinculoCanal: CONTRATO_INSTITUICAO_CANAL_IDENTIFICADOS
+        referenciasIncisos: TRES_RESULTADOS_REFERENCIADOS
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--cobertura-de-apresentacao-de-parceiro-contrato-instituic--5826442c4a71
+      when:
+        vinculoCanal: CONTRATO_INSTITUICAO_CANAL_IDENTIFICADOS
+        referenciasIncisos: RESULTADO_OMITIDO_COMPROVADO
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--cobertura-de-apresentacao-de-parceiro-contrato-instituic--b4117d376558
+      when:
+        vinculoCanal: CONTRATO_INSTITUICAO_CANAL_IDENTIFICADOS
+        referenciasIncisos: AVALIACAO_INCOMPLETA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--cobertura-de-apresentacao-de-parceiro-contrato-indetermi--35e3088e72cf
+      when:
+        vinculoCanal: CONTRATO_INDETERMINADO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--cobertura-de-apresentacao-de-parceiro-conteudo-inacessiv--1391a49fee9e
+      when:
+        vinculoCanal: CONTEUDO_INACESSIVEL
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--tres-referencias-com-vinculo-identificado--42deb9ee3d1f
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--tres-referencias-com-vinculo-identificado--c0ba47cc1b41
+      input:
+        vinculoCanal: CONTRATO_INSTITUICAO_CANAL_IDENTIFICADOS
+        referenciasIncisos: TRES_RESULTADOS_REFERENCIADOS
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--resultado-de-inciso-omitido--cbe85de435b5
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--resultado-de-inciso-omitido--1ae0246e475d
+      input:
+        vinculoCanal: CONTRATO_INSTITUICAO_CANAL_IDENTIFICADOS
+        referenciasIncisos: RESULTADO_OMITIDO_COMPROVADO
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--avaliacao-incompleta--f9c5affff43b
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--avaliacao-incompleta--4c79cbee3a9f
+      input:
+        vinculoCanal: CONTRATO_INSTITUICAO_CANAL_IDENTIFICADOS
+        referenciasIncisos: AVALIACAO_INCOMPLETA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--vinculo-contratual-incerto--b4af9acfb6fb
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--vinculo-contratual-incerto--4fbd2e8f8027
+      input:
+        vinculoCanal: CONTRATO_INDETERMINADO
+        referenciasIncisos: TRES_RESULTADOS_REFERENCIADOS
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--conteudo-inacessivel--94f08f2c43cd
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--conteudo-inacessivel--65617ddd9803
+      input:
+        vinculoCanal: CONTEUDO_INACESSIVEL
+        referenciasIncisos: RESULTADO_OMITIDO_COMPROVADO
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R16
+  - relation: governed-by
+    target: BR-RC17-R16

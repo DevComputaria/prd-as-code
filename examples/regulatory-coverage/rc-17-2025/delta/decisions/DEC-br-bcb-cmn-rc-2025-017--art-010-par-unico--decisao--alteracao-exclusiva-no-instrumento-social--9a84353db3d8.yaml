@@ -1,0 +1,91 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--art-010-par-unico--decisao--alteracao-exclusiva-no-instrumento-social--9a84353db3d8
+  title: Alteração exclusiva no instrumento social
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: versoesInstrumento
+      type: string
+      values:
+        - ANTERIOR_PROPOSTA_E_MOTIVO_IDENTIFICADOS
+        - VERSAO_AUSENTE
+        - MOTIVO_NAO_DOCUMENTADO
+    - name: diferencaInstrumento
+      type: string
+      values:
+        - SOMENTE_NOME_IDENTIFICADO
+        - ALTERACAO_ADICIONAL_IDENTIFICADA
+        - COMPARACAO_INCONCLUSIVA
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-010-par-unico--linha-decisao--alteracao-exclusiva-no-instrumento-social-anterior-propo--e7c7cbc20974
+      when:
+        versoesInstrumento: ANTERIOR_PROPOSTA_E_MOTIVO_IDENTIFICADOS
+        diferencaInstrumento: SOMENTE_NOME_IDENTIFICADO
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-010-par-unico--linha-decisao--alteracao-exclusiva-no-instrumento-social-anterior-propo--206cb6387084
+      when:
+        versoesInstrumento: ANTERIOR_PROPOSTA_E_MOTIVO_IDENTIFICADOS
+        diferencaInstrumento: ALTERACAO_ADICIONAL_IDENTIFICADA
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-010-par-unico--linha-decisao--alteracao-exclusiva-no-instrumento-social-anterior-propo--7613a83d454e
+      when:
+        versoesInstrumento: ANTERIOR_PROPOSTA_E_MOTIVO_IDENTIFICADOS
+        diferencaInstrumento: COMPARACAO_INCONCLUSIVA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-010-par-unico--linha-decisao--alteracao-exclusiva-no-instrumento-social-versao-ausente--63a4f6254607
+      when:
+        versoesInstrumento: VERSAO_AUSENTE
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-010-par-unico--linha-decisao--alteracao-exclusiva-no-instrumento-social-motivo-nao-doc--831416a01db8
+      when:
+        versoesInstrumento: MOTIVO_NAO_DOCUMENTADO
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-010-par-unico--caso-teste--comparacao-identifica-apenas-nome--41e704cf7dd5
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-010-par-unico--cenario--comparacao-identifica-apenas-nome--c33e2a5d323d
+      input:
+        versoesInstrumento: ANTERIOR_PROPOSTA_E_MOTIVO_IDENTIFICADOS
+        diferencaInstrumento: SOMENTE_NOME_IDENTIFICADO
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-010-par-unico--caso-teste--comparacao-identifica-clausula-adicional--1751daa5ef68
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-010-par-unico--cenario--comparacao-identifica-clausula-adicional--ce7dd86b1de6
+      input:
+        versoesInstrumento: ANTERIOR_PROPOSTA_E_MOTIVO_IDENTIFICADOS
+        diferencaInstrumento: ALTERACAO_ADICIONAL_IDENTIFICADA
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-010-par-unico--caso-teste--diferencas-nao-determinadas--5c5de63b3e7c
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-010-par-unico--cenario--diferencas-nao-determinadas--82600df61412
+      input:
+        versoesInstrumento: ANTERIOR_PROPOSTA_E_MOTIVO_IDENTIFICADOS
+        diferencaInstrumento: COMPARACAO_INCONCLUSIVA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-010-par-unico--caso-teste--versao-anterior-ausente--c76e3ce1ad22
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-010-par-unico--cenario--versao-anterior-ausente--31e95fa8f643
+      input:
+        versoesInstrumento: VERSAO_AUSENTE
+        diferencaInstrumento: SOMENTE_NOME_IDENTIFICADO
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-010-par-unico--caso-teste--motivo-ausente--e179eb5fb7c8
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-010-par-unico--cenario--motivo-ausente--69e90d1a0a8c
+      input:
+        versoesInstrumento: MOTIVO_NAO_DOCUMENTADO
+        diferencaInstrumento: ALTERACAO_ADICIONAL_IDENTIFICADA
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R32
+  - relation: governed-by
+    target: BR-RC17-R32
+  - relation: governed-by
+    target: BR-RC17-art-10-par-unico-base

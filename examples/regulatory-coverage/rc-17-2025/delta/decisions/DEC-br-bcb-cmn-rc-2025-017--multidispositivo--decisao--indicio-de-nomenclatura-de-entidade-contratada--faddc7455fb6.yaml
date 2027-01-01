@@ -1,0 +1,89 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--multidispositivo--decisao--indicio-de-nomenclatura-de-entidade-contratada--faddc7455fb6
+  title: Indício de nomenclatura de entidade contratada
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: escopoEntidadeOferta
+      type: string
+      values:
+        - VINCULO_OFERTA_E_NAO_SUJEICAO_COMPROVADOS
+        - FORA_ESCOPO_DOCUMENTADO
+        - ESCOPO_INDETERMINADO
+    - name: termoEntidade
+      type: string
+      values:
+        - SEM_INDICIO_IDENTIFICADO_NA_VERSAO
+        - INDICIO_TIPO_SUJEITO_AUTORIZACAO
+        - TERMO_NAO_AVALIADO
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--indicio-de-nomenclatura-de-entidade-contratada-vinculo-o--f01d63cf0b13
+      when:
+        escopoEntidadeOferta: VINCULO_OFERTA_E_NAO_SUJEICAO_COMPROVADOS
+        termoEntidade: SEM_INDICIO_IDENTIFICADO_NA_VERSAO
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--indicio-de-nomenclatura-de-entidade-contratada-vinculo-o--86d1ace97c49
+      when:
+        escopoEntidadeOferta: VINCULO_OFERTA_E_NAO_SUJEICAO_COMPROVADOS
+        termoEntidade: INDICIO_TIPO_SUJEITO_AUTORIZACAO
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--indicio-de-nomenclatura-de-entidade-contratada-vinculo-o--a19502bd0905
+      when:
+        escopoEntidadeOferta: VINCULO_OFERTA_E_NAO_SUJEICAO_COMPROVADOS
+        termoEntidade: TERMO_NAO_AVALIADO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--indicio-de-nomenclatura-de-entidade-contratada-fora-esco--d3ca0adf28ac
+      when:
+        escopoEntidadeOferta: FORA_ESCOPO_DOCUMENTADO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--indicio-de-nomenclatura-de-entidade-contratada-escopo-in--7021a9532d98
+      when:
+        escopoEntidadeOferta: ESCOPO_INDETERMINADO
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--termo-avaliado-no-recorte-i-sem-indicio--a38971625666
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--termo-avaliado-no-recorte-i-sem-indicio--318802b73841
+      input:
+        escopoEntidadeOferta: VINCULO_OFERTA_E_NAO_SUJEICAO_COMPROVADOS
+        termoEntidade: SEM_INDICIO_IDENTIFICADO_NA_VERSAO
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--indicio-em-entidade-abrangida--0020e53dc6ab
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--indicio-em-entidade-abrangida--c0d20c4eb320
+      input:
+        escopoEntidadeOferta: VINCULO_OFERTA_E_NAO_SUJEICAO_COMPROVADOS
+        termoEntidade: INDICIO_TIPO_SUJEITO_AUTORIZACAO
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--termo-nao-avaliado--8a7595ebaafb
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--termo-nao-avaliado--643296ccdd9d
+      input:
+        escopoEntidadeOferta: VINCULO_OFERTA_E_NAO_SUJEICAO_COMPROVADOS
+        termoEntidade: TERMO_NAO_AVALIADO
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--fora-de-escopo-encaminhado-separadamente--852b35468a8a
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--fora-de-escopo-encaminhado-separadamente--90cf77d12232
+      input:
+        escopoEntidadeOferta: FORA_ESCOPO_DOCUMENTADO
+        termoEntidade: SEM_INDICIO_IDENTIFICADO_NA_VERSAO
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--incidencia-incerta-com-indicio--8fd4b2f082de
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--incidencia-incerta-com-indicio--6bbb2cd34c91
+      input:
+        escopoEntidadeOferta: ESCOPO_INDETERMINADO
+        termoEntidade: INDICIO_TIPO_SUJEITO_AUTORIZACAO
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R17
+  - relation: governed-by
+    target: BR-RC17-R17

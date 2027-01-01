@@ -1,0 +1,91 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--multidispositivo--decisao--marco-da-comunicacao-da-mudanca-efetivada--f83fa183eba1
+  title: Marco da comunicação da mudança efetivada
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: evidenciaEventos
+      type: string
+      values:
+        - EFETIVACAO_E_COMUNICACAO_PROPRIA_COMPROVADAS
+        - SO_COMUNICACAO_INICIAL
+        - EVENTOS_OU_SOBREPOSICAO_INDETERMINADOS
+    - name: marcoAvaliacao
+      type: string
+      values:
+        - MARCO_EFETIVACAO_DOCUMENTADO
+        - MARCO_VIGENCIA_USADO_INDEVIDAMENTE
+        - MARCO_NAO_CONFIRMADO
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--marco-da-comunicacao-da-mudanca-efetivada-efetivacao-e-c--5cb95f155889
+      when:
+        evidenciaEventos: EFETIVACAO_E_COMUNICACAO_PROPRIA_COMPROVADAS
+        marcoAvaliacao: MARCO_EFETIVACAO_DOCUMENTADO
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--marco-da-comunicacao-da-mudanca-efetivada-efetivacao-e-c--0411b24f67dd
+      when:
+        evidenciaEventos: EFETIVACAO_E_COMUNICACAO_PROPRIA_COMPROVADAS
+        marcoAvaliacao: MARCO_VIGENCIA_USADO_INDEVIDAMENTE
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--marco-da-comunicacao-da-mudanca-efetivada-efetivacao-e-c--3caba75c973b
+      when:
+        evidenciaEventos: EFETIVACAO_E_COMUNICACAO_PROPRIA_COMPROVADAS
+        marcoAvaliacao: MARCO_NAO_CONFIRMADO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--marco-da-comunicacao-da-mudanca-efetivada-so-comunicacao--01465db35777
+      when:
+        evidenciaEventos: SO_COMUNICACAO_INICIAL
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--marco-da-comunicacao-da-mudanca-efetivada-eventos-ou-sob--427b42bffc3d
+      when:
+        evidenciaEventos: EVENTOS_OU_SOBREPOSICAO_INDETERMINADOS
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--avaliacao-usa-o-evento-correto--d0a5e75c1816
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--avaliacao-usa-o-evento-correto--0e88bca7378e
+      input:
+        evidenciaEventos: EFETIVACAO_E_COMUNICACAO_PROPRIA_COMPROVADAS
+        marcoAvaliacao: MARCO_EFETIVACAO_DOCUMENTADO
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--avaliacao-usa-vigencia-incorretamente--6ee17ca0a575
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--avaliacao-usa-vigencia-incorretamente--ceac4aa104f2
+      input:
+        evidenciaEventos: EFETIVACAO_E_COMUNICACAO_PROPRIA_COMPROVADAS
+        marcoAvaliacao: MARCO_VIGENCIA_USADO_INDEVIDAMENTE
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--marco-nao-confirmado--c3b3cadb0736
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--marco-nao-confirmado--9139fd34bbd4
+      input:
+        evidenciaEventos: EFETIVACAO_E_COMUNICACAO_PROPRIA_COMPROVADAS
+        marcoAvaliacao: MARCO_NAO_CONFIRMADO
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--so-comunicacao-inicial-existe--65222e347737
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--so-comunicacao-inicial-existe--c0601e0f1d00
+      input:
+        evidenciaEventos: SO_COMUNICACAO_INICIAL
+        marcoAvaliacao: MARCO_EFETIVACAO_DOCUMENTADO
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--sobreposicao-nao-esclarecida--1a8be5926301
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--sobreposicao-nao-esclarecida--cdae9510f109
+      input:
+        evidenciaEventos: EVENTOS_OU_SOBREPOSICAO_INDETERMINADOS
+        marcoAvaliacao: MARCO_EFETIVACAO_DOCUMENTADO
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R31
+  - relation: governed-by
+    target: BR-RC17-R31
+  - relation: governed-by
+    target: BR-RC17-art-10-inc-II-base

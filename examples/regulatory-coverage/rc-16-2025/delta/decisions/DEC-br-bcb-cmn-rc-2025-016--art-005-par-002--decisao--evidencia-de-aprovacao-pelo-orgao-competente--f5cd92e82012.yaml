@@ -1,0 +1,114 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-005-par-002--decisao--evidencia-de-aprovacao-pelo-orgao-competente--f5cd92e82012
+  title: Evidência de aprovação pelo órgão competente
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: estrutura
+      type: string
+      values:
+        - CONSELHO_EXISTE
+        - SEM_CONSELHO
+        - INCERTA
+    - name: documento
+      type: string
+      values:
+        - CONSELHO
+        - DIRETORIA
+        - AUSENTE
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-005-par-002--linha-decisao--evidencia-de-aprovacao-pelo-orgao-competente-incerta-rev--526ed52d7f8d
+      when:
+        estrutura: INCERTA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-005-par-002--linha-decisao--evidencia-de-aprovacao-pelo-orgao-competente-conselho-ex--9a792875b353
+      when:
+        estrutura: CONSELHO_EXISTE
+        documento: CONSELHO
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-005-par-002--linha-decisao--evidencia-de-aprovacao-pelo-orgao-competente-conselho-ex--2a98fe3cfa24
+      when:
+        estrutura: CONSELHO_EXISTE
+        documento: DIRETORIA
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-005-par-002--linha-decisao--evidencia-de-aprovacao-pelo-orgao-competente-conselho-ex--b64f473c7bec
+      when:
+        estrutura: CONSELHO_EXISTE
+        documento: AUSENTE
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-005-par-002--linha-decisao--evidencia-de-aprovacao-pelo-orgao-competente-sem-conselh--20138191aed9
+      when:
+        estrutura: SEM_CONSELHO
+        documento: DIRETORIA
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-005-par-002--linha-decisao--evidencia-de-aprovacao-pelo-orgao-competente-sem-conselh--a427b38871f1
+      when:
+        estrutura: SEM_CONSELHO
+        documento: CONSELHO
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-005-par-002--linha-decisao--evidencia-de-aprovacao-pelo-orgao-competente-sem-conselh--e9f3c65747e3
+      when:
+        estrutura: SEM_CONSELHO
+        documento: AUSENTE
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-005-par-002--caso-teste--conselho-existente-aprovou-politica--e0a2f2151f92
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-005-par-002--cenario--conselho-existente-aprovou-politica--c904fece164c
+      input:
+        estrutura: CONSELHO_EXISTE
+        documento: CONSELHO
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-005-par-002--caso-teste--diretoria-aprovou-com-conselho-existente--acdf84114133
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-005-par-002--cenario--diretoria-aprovou-com-conselho-existente--fb46c560bb46
+      input:
+        estrutura: CONSELHO_EXISTE
+        documento: DIRETORIA
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-005-par-002--caso-teste--inexistencia-de-conselho-demonstrada-e-diretoria-aprovou--55538bcf4473
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-005-par-002--cenario--inexistencia-de-conselho-demonstrada-e-diretoria-aprovou--50512cd97250
+      input:
+        estrutura: SEM_CONSELHO
+        documento: DIRETORIA
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-005-par-002--caso-teste--documento-contradiz-ausencia-de-conselho--bad3b78a494e
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-005-par-002--cenario--documento-contradiz-ausencia-de-conselho--308a583c0836
+      input:
+        estrutura: SEM_CONSELHO
+        documento: CONSELHO
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-005-par-002--caso-teste--nao-se-conhece-estrutura-institucional--e7bdb483fd5d
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-005-par-002--cenario--nao-se-conhece-estrutura-institucional--d7352a1735fd
+      input:
+        estrutura: INCERTA
+        documento: DIRETORIA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-005-par-002--caso-teste--aprovacao-nao-localizada--74f8f07562e4
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-005-par-002--cenario--aprovacao-nao-localizada--7db6035643a9
+      input:
+        estrutura: CONSELHO_EXISTE
+        documento: AUSENTE
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-005-par-002--caso-teste--sem-conselho-e-sem-documento-de-diretoria--ec1735e3a166
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-005-par-002--cenario--sem-conselho-e-sem-documento-de-diretoria--815d49faf580
+      input:
+        estrutura: SEM_CONSELHO
+        documento: AUSENTE
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R24
+  - relation: governed-by
+    target: BR-RC16-R24
+  - relation: governed-by
+    target: BR-RC16-art-5-par-2-base

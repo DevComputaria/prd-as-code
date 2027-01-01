@@ -1,0 +1,91 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--multidispositivo--decisao--filiacao-institucional-e-divulgacao--3eb9becfd22e
+  title: Filiação institucional e divulgação
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: filiacao
+      type: string
+      values:
+        - FILIACAO_COMPROVADA
+        - NAO_APLICABILIDADE_DOCUMENTADA
+        - FILIACAO_INDETERMINADA
+    - name: conteudoFiliacao
+      type: string
+      values:
+        - FILIACAO_CORRESPONDENTE
+        - FILIACAO_OMITIDA_OU_DIVERGENTE
+        - CONTEUDO_NAO_AVALIADO
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--filiacao-institucional-e-divulgacao-filiacao-comprovada--1116579219c6
+      when:
+        filiacao: FILIACAO_COMPROVADA
+        conteudoFiliacao: FILIACAO_CORRESPONDENTE
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--filiacao-institucional-e-divulgacao-filiacao-comprovada--afffc412bd3d
+      when:
+        filiacao: FILIACAO_COMPROVADA
+        conteudoFiliacao: FILIACAO_OMITIDA_OU_DIVERGENTE
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--filiacao-institucional-e-divulgacao-filiacao-comprovada--01afbfcb8c60
+      when:
+        filiacao: FILIACAO_COMPROVADA
+        conteudoFiliacao: CONTEUDO_NAO_AVALIADO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--filiacao-institucional-e-divulgacao-nao-aplicabilidade-d--dfd7e98affb0
+      when:
+        filiacao: NAO_APLICABILIDADE_DOCUMENTADA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--filiacao-institucional-e-divulgacao-filiacao-indetermina--2021ca148bf7
+      when:
+        filiacao: FILIACAO_INDETERMINADA
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--filiacao-correspondente-a-fonte--bddf1b1aa5c2
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--filiacao-correspondente-a-fonte--e17051c90942
+      input:
+        filiacao: FILIACAO_COMPROVADA
+        conteudoFiliacao: FILIACAO_CORRESPONDENTE
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--filiacao-comprovada-mas-omitida--30973ef300ff
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--filiacao-comprovada-mas-omitida--07a94a8c8e75
+      input:
+        filiacao: FILIACAO_COMPROVADA
+        conteudoFiliacao: FILIACAO_OMITIDA_OU_DIVERGENTE
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--sem-avaliacao-da-peca--7c68b81b5b60
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--sem-avaliacao-da-peca--b0bcb1de31f7
+      input:
+        filiacao: FILIACAO_COMPROVADA
+        conteudoFiliacao: CONTEUDO_NAO_AVALIADO
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--nao-aplicabilidade-requer-revisao-propria--d71622b23deb
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--nao-aplicabilidade-requer-revisao-propria--8924432f371e
+      input:
+        filiacao: NAO_APLICABILIDADE_DOCUMENTADA
+        conteudoFiliacao: CONTEUDO_NAO_AVALIADO
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--filiacao-indeterminada--77260467b6c4
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--filiacao-indeterminada--5fb6351aa656
+      input:
+        filiacao: FILIACAO_INDETERMINADA
+        conteudoFiliacao: FILIACAO_OMITIDA_OU_DIVERGENTE
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R15
+  - relation: governed-by
+    target: BR-RC17-R15
+  - relation: governed-by
+    target: BR-RC17-art-7-inc-III-base

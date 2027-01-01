@@ -1,0 +1,78 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-004-inc-v--decisao--fundamento-documental-de-categoria-adicional--a181d0fe0cae
+  title: Fundamento documental de categoria adicional
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: ato
+      type: string
+      values:
+        - IDENTIFICADO
+        - AUSENTE
+    - name: vigencia
+      type: string
+      values:
+        - APLICAVEL
+        - NAO_APLICAVEL
+        - INDETERMINADA
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-v--linha-decisao--fundamento-documental-de-categoria-adicional-ausente-rev--4a79e2d97f10
+      when:
+        ato: AUSENTE
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-v--linha-decisao--fundamento-documental-de-categoria-adicional-identificad--183d1a8828fa
+      when:
+        ato: IDENTIFICADO
+        vigencia: APLICAVEL
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-v--linha-decisao--fundamento-documental-de-categoria-adicional-identificad--2df9c6360a41
+      when:
+        ato: IDENTIFICADO
+        vigencia: NAO_APLICAVEL
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-v--linha-decisao--fundamento-documental-de-categoria-adicional-identificad--44c29e311091
+      when:
+        ato: IDENTIFICADO
+        vigencia: INDETERMINADA
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-v--caso-teste--ato-dispositivo-versao-e-vigencia-referenciados--5900174d7187
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-v--cenario--ato-dispositivo-versao-e-vigencia-referenciados--f2a1fea74b3b
+      input:
+        ato: IDENTIFICADO
+        vigencia: APLICAVEL
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-v--caso-teste--ato-identificado-mas-fora-da-vigencia-aplicavel--58bc7d6c89fc
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-v--cenario--ato-identificado-mas-fora-da-vigencia-aplicavel--7add6657e3f3
+      input:
+        ato: IDENTIFICADO
+        vigencia: NAO_APLICAVEL
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-v--caso-teste--ato-sem-fundamento-disponivel--dd2788f332a7
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-v--cenario--ato-sem-fundamento-disponivel--a796012c487f
+      input:
+        ato: AUSENTE
+        vigencia: INDETERMINADA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-v--caso-teste--vigencia-nao-demonstrada--0699f46d2b68
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-v--cenario--vigencia-nao-demonstrada--97e58311acc5
+      input:
+        ato: IDENTIFICADO
+        vigencia: INDETERMINADA
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R13
+  - relation: governed-by
+    target: BR-RC16-R13

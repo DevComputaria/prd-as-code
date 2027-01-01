@@ -1,0 +1,79 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-015-par-unico--decisao--rastreabilidade-da-informacao-tarifaria--1806508f05d5
+  title: Rastreabilidade da informação tarifária
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: versao
+      type: string
+      values:
+        - COINCIDE
+        - DIVERGE
+        - INCERTA
+    - name: transmissao
+      type: string
+      values:
+        - REGISTRADA
+        - AUSENTE
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-015-par-unico--linha-decisao--rastreabilidade-da-informacao-tarifaria-diverge-revisar--f7930beab3f8
+      when:
+        versao: DIVERGE
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-015-par-unico--linha-decisao--rastreabilidade-da-informacao-tarifaria-incerta-revisar--0cbb40e89e6c
+      when:
+        versao: INCERTA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-015-par-unico--linha-decisao--rastreabilidade-da-informacao-tarifaria-coincide-registr--d9f8e2dfa9c1
+      when:
+        versao: COINCIDE
+        transmissao: REGISTRADA
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-015-par-unico--linha-decisao--rastreabilidade-da-informacao-tarifaria-coincide-ausente--f0cb87464eab
+      when:
+        versao: COINCIDE
+        transmissao: AUSENTE
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-015-par-unico--caso-teste--versao-coincide-e-transmissao-registrada--0855e1850a0a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-015-par-unico--cenario--versao-coincide-e-transmissao-registrada--2a77b8a993cd
+      input:
+        versao: COINCIDE
+        transmissao: REGISTRADA
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-015-par-unico--caso-teste--versoes-tarifarias-divergem--552a6cc3001f
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-015-par-unico--cenario--versoes-tarifarias-divergem--aaa39c5bd3c8
+      input:
+        versao: DIVERGE
+        transmissao: REGISTRADA
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-015-par-unico--caso-teste--versao-de-origem-nao-demonstrada--aa743e3e6d94
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-015-par-unico--cenario--versao-de-origem-nao-demonstrada--3ba28b30d93c
+      input:
+        versao: INCERTA
+        transmissao: REGISTRADA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-015-par-unico--caso-teste--versao-coincide-mas-transmissao-sem-evidencia--82fbf58e52b9
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-015-par-unico--cenario--versao-coincide-mas-transmissao-sem-evidencia--f2fc3aca1534
+      input:
+        versao: COINCIDE
+        transmissao: AUSENTE
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R64
+  - relation: governed-by
+    target: BR-RC16-R64
+  - relation: governed-by
+    target: BR-RC16-art-15-par-unico-base

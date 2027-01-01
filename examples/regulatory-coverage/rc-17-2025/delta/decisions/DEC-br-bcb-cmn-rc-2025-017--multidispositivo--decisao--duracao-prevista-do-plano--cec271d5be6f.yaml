@@ -1,0 +1,91 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--multidispositivo--decisao--duracao-prevista-do-plano--cec271d5be6f
+  title: Duração prevista do plano
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: fundamentoPrazo
+      type: string
+      values:
+        - PRAZO_E_CONTAGEM_DOCUMENTADOS
+        - PRAZO_AUSENTE
+        - CONTAGEM_NAO_CONFIRMADA
+    - name: duracaoPlano
+      type: string
+      values:
+        - ATE_UM_ANO_DOCUMENTADA
+        - SUPERIOR_A_UM_ANO_DOCUMENTADA
+        - DURACAO_INDETERMINADA
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--duracao-prevista-do-plano-prazo-e-contagem-documentados--c27e9128b63f
+      when:
+        fundamentoPrazo: PRAZO_E_CONTAGEM_DOCUMENTADOS
+        duracaoPlano: ATE_UM_ANO_DOCUMENTADA
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--duracao-prevista-do-plano-prazo-e-contagem-documentados--566a9d3b581b
+      when:
+        fundamentoPrazo: PRAZO_E_CONTAGEM_DOCUMENTADOS
+        duracaoPlano: SUPERIOR_A_UM_ANO_DOCUMENTADA
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--duracao-prevista-do-plano-prazo-e-contagem-documentados--bd85228405c1
+      when:
+        fundamentoPrazo: PRAZO_E_CONTAGEM_DOCUMENTADOS
+        duracaoPlano: DURACAO_INDETERMINADA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--duracao-prevista-do-plano-prazo-ausente-revisar-evidenci--a4673829d8c4
+      when:
+        fundamentoPrazo: PRAZO_AUSENTE
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--duracao-prevista-do-plano-contagem-nao-confirmada-revisa--a32a03c3902e
+      when:
+        fundamentoPrazo: CONTAGEM_NAO_CONFIRMADA
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--prazo-ate-um-ano-documentado--6fd721948ef4
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--prazo-ate-um-ano-documentado--7afe9c857642
+      input:
+        fundamentoPrazo: PRAZO_E_CONTAGEM_DOCUMENTADOS
+        duracaoPlano: ATE_UM_ANO_DOCUMENTADA
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--prazo-documentado-supera-um-ano--e0ee6e572957
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--prazo-documentado-supera-um-ano--fee9a72b69f8
+      input:
+        fundamentoPrazo: PRAZO_E_CONTAGEM_DOCUMENTADOS
+        duracaoPlano: SUPERIOR_A_UM_ANO_DOCUMENTADA
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--duracao-indeterminada--84bbdb84bd29
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--duracao-indeterminada--e57363cffa3f
+      input:
+        fundamentoPrazo: PRAZO_E_CONTAGEM_DOCUMENTADOS
+        duracaoPlano: DURACAO_INDETERMINADA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--prazo-ausente--3cb607593703
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--prazo-ausente--cfba52f40daa
+      input:
+        fundamentoPrazo: PRAZO_AUSENTE
+        duracaoPlano: ATE_UM_ANO_DOCUMENTADA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--contagem-nao-confirmada--851dfefadde2
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--contagem-nao-confirmada--a0ce574db145
+      input:
+        fundamentoPrazo: CONTAGEM_NAO_CONFIRMADA
+        duracaoPlano: SUPERIOR_A_UM_ANO_DOCUMENTADA
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R26
+  - relation: governed-by
+    target: BR-RC17-R26
+  - relation: governed-by
+    target: BR-RC17-art-9-par-3-base

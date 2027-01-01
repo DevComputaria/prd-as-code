@@ -1,0 +1,91 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-007-par-002--decisao--evidencia-de-acesso-a-dados-de-disponibilidade--4ade5ead2e77
+  title: Evidência de acesso a dados de disponibilidade
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: acesso
+      type: string
+      values:
+        - CONFIRMADO
+        - NEGADO
+        - INCERTO
+    - name: informacao
+      type: string
+      values:
+        - DISPONIVEL
+        - INDISPONIVEL
+        - SEM_DADO
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-002--linha-decisao--evidencia-de-acesso-a-dados-de-disponibilidade-negado-re--894561565b7b
+      when:
+        acesso: NEGADO
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-002--linha-decisao--evidencia-de-acesso-a-dados-de-disponibilidade-incerto-r--66b6740f5430
+      when:
+        acesso: INCERTO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-002--linha-decisao--evidencia-de-acesso-a-dados-de-disponibilidade-confirmad--17ca827a3196
+      when:
+        acesso: CONFIRMADO
+        informacao: DISPONIVEL
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-002--linha-decisao--evidencia-de-acesso-a-dados-de-disponibilidade-confirmad--0c746b50faa4
+      when:
+        acesso: CONFIRMADO
+        informacao: INDISPONIVEL
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-002--linha-decisao--evidencia-de-acesso-a-dados-de-disponibilidade-confirmad--6e6719edb919
+      when:
+        acesso: CONFIRMADO
+        informacao: SEM_DADO
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-002--caso-teste--acesso-confirmado-a-dado-sobre-servico-disponivel--e1f7ae7041a9
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-002--cenario--acesso-confirmado-a-dado-sobre-servico-disponivel--bb6e06e6e788
+      input:
+        acesso: CONFIRMADO
+        informacao: DISPONIVEL
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-002--caso-teste--acesso-confirmado-a-informacao-de-indisponibilidade--4fb4444ad64c
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-002--cenario--acesso-confirmado-a-informacao-de-indisponibilidade--578b6b5dba8e
+      input:
+        acesso: CONFIRMADO
+        informacao: INDISPONIVEL
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-002--caso-teste--prestadora-teve-acesso-negado--abbbe3021d80
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-002--cenario--prestadora-teve-acesso-negado--fcccf69956eb
+      input:
+        acesso: NEGADO
+        informacao: DISPONIVEL
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-002--caso-teste--acesso-nao-demonstrado--0e6c92c0ee67
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-002--cenario--acesso-nao-demonstrado--571f7b5d1b42
+      input:
+        acesso: INCERTO
+        informacao: SEM_DADO
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-002--caso-teste--acesso-ao-canal-mas-falta-informacao-para-o-periodo--5ec211f85a83
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-002--cenario--acesso-ao-canal-mas-falta-informacao-para-o-periodo--c4b04b484666
+      input:
+        acesso: CONFIRMADO
+        informacao: SEM_DADO
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R36
+  - relation: governed-by
+    target: BR-RC16-R36
+  - relation: governed-by
+    target: BR-RC16-art-7-par-2-base

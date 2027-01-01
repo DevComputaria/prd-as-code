@@ -1,0 +1,89 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--art-013-caput--decisao--identidade-e-alcance-da-revogacao-no-catalogo--99a321f9cc02
+  title: Identidade e alcance da revogação no catálogo
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: referenciaRevogacao
+      type: string
+      values:
+        - ATO_ARTIGO_E_FONTE_IDENTIFICADOS
+        - FONTE_AUSENTE
+        - IDENTIDADE_INDETERMINADA
+    - name: alcanceRegistro
+      type: string
+      values:
+        - ARTIGO_8_COM_HISTORICO_PRESERVADO
+        - ATO_INTEIRO_MARCADO_REVOGADO
+        - ALCANCE_OU_HISTORICO_NAO_AVALIADO
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-013-caput--linha-decisao--identidade-e-alcance-da-revogacao-no-catalogo-ato-artigo--c00923f6ac3f
+      when:
+        referenciaRevogacao: ATO_ARTIGO_E_FONTE_IDENTIFICADOS
+        alcanceRegistro: ARTIGO_8_COM_HISTORICO_PRESERVADO
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-013-caput--linha-decisao--identidade-e-alcance-da-revogacao-no-catalogo-ato-artigo--6a4a3b3bc30e
+      when:
+        referenciaRevogacao: ATO_ARTIGO_E_FONTE_IDENTIFICADOS
+        alcanceRegistro: ATO_INTEIRO_MARCADO_REVOGADO
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-013-caput--linha-decisao--identidade-e-alcance-da-revogacao-no-catalogo-ato-artigo--df2ed5494291
+      when:
+        referenciaRevogacao: ATO_ARTIGO_E_FONTE_IDENTIFICADOS
+        alcanceRegistro: ALCANCE_OU_HISTORICO_NAO_AVALIADO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-013-caput--linha-decisao--identidade-e-alcance-da-revogacao-no-catalogo-fonte-ause--c0123aaf7557
+      when:
+        referenciaRevogacao: FONTE_AUSENTE
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-013-caput--linha-decisao--identidade-e-alcance-da-revogacao-no-catalogo-identidade--ebd34f1ac55c
+      when:
+        referenciaRevogacao: IDENTIDADE_INDETERMINADA
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-013-caput--caso-teste--artigo-8-e-historico-preservados--5fdca6afdac5
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-013-caput--cenario--artigo-8-e-historico-preservados--a13e66fbd36a
+      input:
+        referenciaRevogacao: ATO_ARTIGO_E_FONTE_IDENTIFICADOS
+        alcanceRegistro: ARTIGO_8_COM_HISTORICO_PRESERVADO
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-013-caput--caso-teste--ato-inteiro-indevidamente-revogado--28023cbbe2c4
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-013-caput--cenario--ato-inteiro-indevidamente-revogado--39d45099e75a
+      input:
+        referenciaRevogacao: ATO_ARTIGO_E_FONTE_IDENTIFICADOS
+        alcanceRegistro: ATO_INTEIRO_MARCADO_REVOGADO
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-013-caput--caso-teste--historico-nao-avaliado--66c53385f22d
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-013-caput--cenario--historico-nao-avaliado--c56101edc200
+      input:
+        referenciaRevogacao: ATO_ARTIGO_E_FONTE_IDENTIFICADOS
+        alcanceRegistro: ALCANCE_OU_HISTORICO_NAO_AVALIADO
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-013-caput--caso-teste--fonte-ausente--fee51ad8ddfc
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-013-caput--cenario--fonte-ausente--af828ae316a4
+      input:
+        referenciaRevogacao: FONTE_AUSENTE
+        alcanceRegistro: ARTIGO_8_COM_HISTORICO_PRESERVADO
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-013-caput--caso-teste--identidade-incerta--54d38b9f920a
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-013-caput--cenario--identidade-incerta--59e3cb3b786a
+      input:
+        referenciaRevogacao: IDENTIDADE_INDETERMINADA
+        alcanceRegistro: ATO_INTEIRO_MARCADO_REVOGADO
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R35
+  - relation: governed-by
+    target: BR-RC17-R35

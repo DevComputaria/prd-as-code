@@ -1,0 +1,1118 @@
+{
+  "schemaVersion": "regulatory-coverage/v1",
+  "resolution": 17,
+  "scope": "Specification-contract mutation tests and decision-model cases only, not service or compliance tests",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "a1b0c0ec02545cfa660f90d65aea3251524c88a6",
+    "lockPath": "naming/naming-lock.json",
+    "lockSha256": "9ec947ce0a2d10dbecdd8f033735f9e968e49987c31c87a5531452b0afccf52b"
+  },
+  "requirements": 44,
+  "structuralChecks": 44,
+  "negativeMutations": 44,
+  "priorDirectRequirements": 3,
+  "newDirectRequirements": 17,
+  "directRequirements": 20,
+  "withoutDirectScenario": 24,
+  "historicalCases": 10,
+  "newCases": 85,
+  "modelCases": 95,
+  "reviewRecords": 2,
+  "strict": "blocked",
+  "operationalEvidence": "not-collected",
+  "nameCount": 533,
+  "requirementsDetail": [
+    {
+      "id": "REQ-RC17-R02",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-2-caput"
+      ],
+      "governedBy": [
+        "BR-RC17-R02",
+        "BR-RC17-art-2-caput-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "not-covered-by-direct-scenario",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R03",
+      "category": "functional",
+      "acceptanceCount": 4,
+      "sourceFragments": [
+        "art-3-caput"
+      ],
+      "governedBy": [
+        "BR-RC17-R03",
+        "BR-RC17-art-3-caput-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R04",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-3-par-1-inc-I"
+      ],
+      "governedBy": [
+        "BR-RC17-R04"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "not-covered-by-direct-scenario",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R05",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-3-par-1-inc-II"
+      ],
+      "governedBy": [
+        "BR-RC17-R05"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R06",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-3-par-2"
+      ],
+      "governedBy": [
+        "BR-RC17-R06",
+        "BR-RC17-art-3-par-2-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "not-covered-by-direct-scenario",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R07",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-4-caput"
+      ],
+      "governedBy": [
+        "BR-RC17-R07",
+        "BR-RC17-art-4-caput-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R08",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-5-caput"
+      ],
+      "governedBy": [
+        "BR-RC17-R08",
+        "BR-RC17-art-5-caput-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "not-covered-by-direct-scenario",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R09",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-5-par-1"
+      ],
+      "governedBy": [
+        "BR-RC17-R09",
+        "BR-RC17-art-5-par-1-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "not-covered-by-direct-scenario",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R10",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-5-par-2"
+      ],
+      "governedBy": [
+        "BR-RC17-R10",
+        "BR-RC17-art-5-par-2-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "not-covered-by-direct-scenario",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R11",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-5-par-3"
+      ],
+      "governedBy": [
+        "BR-RC17-R11",
+        "BR-RC17-art-5-par-3-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "not-covered-by-direct-scenario",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R12",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-6-caput"
+      ],
+      "governedBy": [
+        "BR-RC17-R12",
+        "BR-RC17-art-6-caput-base",
+        "BR-RC17-art-6-caput-email",
+        "BR-RC17-art-6-caput-link"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R13",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-7-inc-I"
+      ],
+      "governedBy": [
+        "BR-RC17-R13",
+        "BR-RC17-art-7-inc-I-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R14",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-7-inc-II"
+      ],
+      "governedBy": [
+        "BR-RC17-R14",
+        "BR-RC17-art-7-inc-II-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R15",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-7-inc-III"
+      ],
+      "governedBy": [
+        "BR-RC17-R15",
+        "BR-RC17-art-7-inc-III-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R16",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-7-par-unico"
+      ],
+      "governedBy": [
+        "BR-RC17-R16"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R17",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-8-inc-I"
+      ],
+      "governedBy": [
+        "BR-RC17-R17"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R18",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-8-inc-II"
+      ],
+      "governedBy": [
+        "BR-RC17-R18"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R19",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-8-par-1"
+      ],
+      "governedBy": [
+        "BR-RC17-R19",
+        "BR-RC17-art-8-par-1-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R20",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-8-par-2-inc-I"
+      ],
+      "governedBy": [
+        "BR-RC17-R20"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "not-covered-by-direct-scenario",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R21",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-8-par-2-inc-II"
+      ],
+      "governedBy": [
+        "BR-RC17-R21"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "not-covered-by-direct-scenario",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R22",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-9-caput"
+      ],
+      "governedBy": [
+        "BR-RC17-R22",
+        "BR-RC17-art-9-caput-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "not-covered-by-direct-scenario",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R23",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-9-par-1"
+      ],
+      "governedBy": [
+        "BR-RC17-R23",
+        "BR-RC17-art-9-par-1-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "not-covered-by-direct-scenario",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R24",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-9-par-2-inc-I"
+      ],
+      "governedBy": [
+        "BR-RC17-R24",
+        "BR-RC17-art-9-par-2-inc-I-base",
+        "BR-RC17-art-9-par-2-inc-I-duration",
+        "BR-RC17-art-9-par-2-inc-I-procedures",
+        "BR-RC17-art-9-par-2-inc-I-steps"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R25",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-9-par-2-inc-II"
+      ],
+      "governedBy": [
+        "BR-RC17-R25",
+        "BR-RC17-art-9-par-2-inc-II-base",
+        "BR-RC17-art-9-par-2-inc-II-prepare",
+        "BR-RC17-art-9-par-2-inc-II-submit"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R26",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-9-par-3"
+      ],
+      "governedBy": [
+        "BR-RC17-R26",
+        "BR-RC17-art-9-par-3-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R27",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-9-par-4-inc-I"
+      ],
+      "governedBy": [
+        "BR-RC17-R27"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R28",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-9-par-4-inc-II"
+      ],
+      "governedBy": [
+        "BR-RC17-R28"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "not-covered-by-direct-scenario",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R29",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-9-par-5"
+      ],
+      "governedBy": [
+        "BR-RC17-R29",
+        "BR-RC17-art-9-par-5-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "not-covered-by-direct-scenario",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R30",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-10-inc-I"
+      ],
+      "governedBy": [
+        "BR-RC17-R30",
+        "BR-RC17-art-10-inc-I-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R31",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-10-inc-II"
+      ],
+      "governedBy": [
+        "BR-RC17-R31",
+        "BR-RC17-art-10-inc-II-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R32",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-10-par-unico"
+      ],
+      "governedBy": [
+        "BR-RC17-R32",
+        "BR-RC17-art-10-par-unico-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R33",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-11-caput"
+      ],
+      "governedBy": [
+        "BR-RC17-R33"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "not-covered-by-direct-scenario",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R35",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-13-caput"
+      ],
+      "governedBy": [
+        "BR-RC17-R35"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R36",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-14-caput"
+      ],
+      "governedBy": [
+        "BR-RC17-R36"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-art-4-caput-base-QUALITY",
+      "category": "quality",
+      "acceptanceCount": 1,
+      "sourceFragments": [
+        "art-4-caput"
+      ],
+      "governedBy": [
+        "BR-RC17-art-4-caput-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "not-covered-by-direct-scenario",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-art-7-caput-base-QUALITY",
+      "category": "quality",
+      "acceptanceCount": 1,
+      "sourceFragments": [
+        "art-7-caput"
+      ],
+      "governedBy": [
+        "BR-RC17-art-7-caput-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "not-covered-by-direct-scenario",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-art-6-caput-email-CONSTRAINT",
+      "category": "constraint",
+      "acceptanceCount": 1,
+      "sourceFragments": [
+        "art-6-caput"
+      ],
+      "governedBy": [
+        "BR-RC17-art-6-caput-email"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "not-covered-by-direct-scenario",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-art-6-caput-link-CONSTRAINT",
+      "category": "constraint",
+      "acceptanceCount": 1,
+      "sourceFragments": [
+        "art-6-caput"
+      ],
+      "governedBy": [
+        "BR-RC17-art-6-caput-link"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "not-covered-by-direct-scenario",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-art-8-par-1-base-CONSTRAINT",
+      "category": "constraint",
+      "acceptanceCount": 1,
+      "sourceFragments": [
+        "art-8-par-1"
+      ],
+      "governedBy": [
+        "BR-RC17-art-8-par-1-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "not-covered-by-direct-scenario",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-art-9-par-2-inc-II-base-CONSTRAINT",
+      "category": "constraint",
+      "acceptanceCount": 1,
+      "sourceFragments": [
+        "art-9-par-2-inc-II"
+      ],
+      "governedBy": [
+        "BR-RC17-art-9-par-2-inc-II-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "not-covered-by-direct-scenario",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-art-9-par-3-base-CONSTRAINT",
+      "category": "constraint",
+      "acceptanceCount": 1,
+      "sourceFragments": [
+        "art-9-par-3"
+      ],
+      "governedBy": [
+        "BR-RC17-art-9-par-3-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "not-covered-by-direct-scenario",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-art-9-par-5-base-CONSTRAINT",
+      "category": "constraint",
+      "acceptanceCount": 1,
+      "sourceFragments": [
+        "art-9-par-5"
+      ],
+      "governedBy": [
+        "BR-RC17-art-9-par-5-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "not-covered-by-direct-scenario",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-art-10-inc-I-base-CONSTRAINT",
+      "category": "constraint",
+      "acceptanceCount": 1,
+      "sourceFragments": [
+        "art-10-inc-I"
+      ],
+      "governedBy": [
+        "BR-RC17-art-10-inc-I-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "not-covered-by-direct-scenario",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-art-10-inc-II-base-CONSTRAINT",
+      "category": "constraint",
+      "acceptanceCount": 1,
+      "sourceFragments": [
+        "art-10-inc-II"
+      ],
+      "governedBy": [
+        "BR-RC17-art-10-inc-II-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "not-covered-by-direct-scenario",
+      "operationalEvidence": "not-collected"
+    }
+  ],
+  "newDecisionCoverage": [
+    {
+      "requirementId": "REQ-RC17-R05",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--multidispositivo--decisao--conferencia-de-termos-do-conglomerado--a66e2a8afe6c",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "Composição e significado são evidências distintas. Indício de tipo não integrante gera revisão; não decide permissão do §1.",
+      "sourceFragments": [
+        "art-3-par-1",
+        "art-3-par-1-inc-II"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--tipo-constante-da-composicao-documentada--dba7aa36e223",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--termo-de-tipo-nao-integrante--4ffde424940a",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--termo-sem-classificacao--a0cc824f41fb",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--composicao-sem-fonte--a0d049dfc254",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--composicao-incerta-mesmo-com-indicio--25d0e4a6c099"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R07",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--multidispositivo--decisao--identificacao-publica-do-tipo-institucional--106f8c64316e",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "Referência da peça e autorização precisam estar disponíveis para interpretar a revisão de reconhecimento do tipo. Não mede clareza automaticamente.",
+      "sourceFragments": [
+        "art-1-par-unico-inc-III",
+        "art-4-caput"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--peca-e-tipo-com-avaliacao-favoravel--0bec0602f68c",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--revisao-indica-tipo-nao-reconhecivel--7a3decc432b4",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--peca-sem-avaliacao-humana--59e759354de6",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--autorizacao-ausente--02f8e54a316f",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--canal-nao-avaliado--2193da6a1789"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R13",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--multidispositivo--decisao--comparacao-de-atividade-especifica-divulgada--6b509cce6233",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "Compara uma atividade autorizada contra peça versionada; a revisão de clareza é separada e cobertura de canais não decorre do resultado.",
+      "sourceFragments": [
+        "art-7-caput",
+        "art-7-inc-I",
+        "art-7-par-unico"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--atividade-presente-e-revisada--4849676dfce4",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--atividade-omitida--ea2549aacbe2",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--avaliacao-de-clareza-ausente--1c9c7da4e350",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--fonte-nao-consta--23b64758457a",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--peca-de-terceiro-inacessivel--1c2327e49449"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R14",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--multidispositivo--decisao--comparacao-de-servico-autorizado-divulgado--bb41427c43d9",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "Usa referência de categoria e autorização do serviço; informação divergente/omitida é distinta de categoria desconhecida. Avaliação humana ainda necessária.",
+      "sourceFragments": [
+        "art-7-caput",
+        "art-7-inc-II"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--servico-autorizado-encontrado--cf5736f3f44e",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--servico-ausente-da-peca--21f025f62aa9",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--alcance-nao-revisado--d074be1b5ab3",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--categoria-nao-determinada--7e8342d92008",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--autorizacao-sem-prova--5c828379913f"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R15",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--multidispositivo--decisao--filiacao-institucional-e-divulgacao--3eb9becfd22e",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "Só avalia presença da informação com filiação demonstrada; não aplicabilidade documentada e desconhecida são encaminhadas separadamente para revisão do escopo, não aceitação tácita.",
+      "sourceFragments": [
+        "art-7-caput",
+        "art-7-inc-III"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--filiacao-correspondente-a-fonte--bddf1b1aa5c2",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--filiacao-comprovada-mas-omitida--30973ef300ff",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--sem-avaliacao-da-peca--7c68b81b5b60",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--nao-aplicabilidade-requer-revisao-propria--d71622b23deb",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--filiacao-indeterminada--77260467b6c4"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R16",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--multidispositivo--decisao--cobertura-de-apresentacao-de-parceiro--145e32cbc1da",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "Verifica registro de terceiro e resultados separados por inciso; acesso ausente ou revisão incompleta é lacuna, não dispensa.",
+      "sourceFragments": [
+        "art-7-inc-I",
+        "art-7-inc-II",
+        "art-7-inc-III",
+        "art-7-par-unico"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--tres-referencias-com-vinculo-identificado--42deb9ee3d1f",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--resultado-de-inciso-omitido--cbe85de435b5",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--avaliacao-incompleta--f9c5affff43b",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--vinculo-contratual-incerto--b4af9acfb6fb",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--conteudo-inacessivel--94f08f2c43cd"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R17",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--multidispositivo--decisao--indicio-de-nomenclatura-de-entidade-contratada--faddc7455fb6",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "Recorte de evidência do inciso I apenas; pressuposto factual do vínculo e entidade é independente do termo. A-11 não resolvida; alerta não decide vedação nem dispensa exceção.",
+      "sourceFragments": [
+        "art-8-caput",
+        "art-8-inc-I",
+        "art-8-par-2-inc-I",
+        "art-8-par-2-inc-II"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--termo-avaliado-no-recorte-i-sem-indicio--a38971625666",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--indicio-em-entidade-abrangida--0020e53dc6ab",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--termo-nao-avaliado--8a7595ebaafb",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--fora-de-escopo-encaminhado-separadamente--852b35468a8a",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--incidencia-incerta-com-indicio--8fd4b2f082de"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R18",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--multidispositivo--decisao--identificacao-publica-da-condicao-de-parceira--50ab6d5e5953",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "Recorte factual do inciso II, sem compor com inciso I ou decidir exceções. Identificação da condição da entidade depende de análise humana do conteúdo.",
+      "sourceFragments": [
+        "art-8-caput",
+        "art-8-inc-II",
+        "art-8-par-2-inc-I",
+        "art-8-par-2-inc-II"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--condicao-explicitada-na-peca-identificada--6c4c8ed62248",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--condicao-nao-explicitada--069fc6a3e741",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--sem-analise-humana--e0152fe1e1dc",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--vinculo-incerto--cdc41272c53a",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--peca-nao-comprovada--21c675687dbe"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R19",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--multidispositivo--decisao--prazo-e-conclusao-de-adequacao-de-vinculo-anterior--6a98e493f127",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "Data e revisão da incidência precedem avaliação do evento de adequação. Usa observação documental do prazo, não calcula data final nem julga exceções.",
+      "sourceFragments": [
+        "art-14-caput",
+        "art-8-caput",
+        "art-8-par-1"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--medidas-concluidas-no-prazo-avaliado--2d91cb122e9c",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--vencimento-sem-conclusao--3a2aaff28196",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--conclusao-sem-prova--2aad0a35c7fb",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--fora-de-escopo-requer-revisao-propria--df3b151fe20c",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--contagem-nao-determinada--f6b5c6354cad"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R24",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--multidispositivo--decisao--elementos-minimos-e-justificativa-do-plano--2b86efb397df",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "Separa existência de procedimentos/etapas/prazo da justificativa de complexidade; não inventa métrica. Falta de campo mínimo conhecida gera revisão divergência.",
+      "sourceFragments": [
+        "art-9-par-2",
+        "art-9-par-2-inc-I"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--campos-e-justificativa-estao-registrados--789fa984d895",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--prazo-ou-etapa-ausente--df86ee76c344",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--complexidade-sem-avaliacao--e7be43c59c25",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--plano-nao-versionado--8221587eda82",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--lacunas-nao-identificadas--efcc15d6fe67"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R26",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--multidispositivo--decisao--duracao-prevista-do-plano--cec271d5be6f",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "Alerta prazo do plano acima do limite anual com marco e fundamento da contagem documentados; não confunde com apresentação nem computa datas legais.",
+      "sourceFragments": [
+        "art-9-par-2-inc-I",
+        "art-9-par-3"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--prazo-ate-um-ano-documentado--6fd721948ef4",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--prazo-documentado-supera-um-ano--e0ee6e572957",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--duracao-indeterminada--84bbdb84bd29",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--prazo-ausente--3cb607593703",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--contagem-nao-confirmada--851dfefadde2"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R27",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--multidispositivo--decisao--exclusividade-da-alteracao-de-nome--54bc146d8b54",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "Verifica levantamento de lacunas e vínculo de acompanhamento. Outra lacuna exclui a hipótese exclusiva deste recorte; não dispensa automaticamente o plano.",
+      "sourceFragments": [
+        "art-10-caput",
+        "art-9-par-4-inc-I",
+        "art-9-par-5"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--mudanca-exclusiva-documentada-e-vinculada--fa0583686c8d",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--outra-lacuna-conhecida--848012db762a",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--escopo-ou-acompanhamento-indeterminado--e5031354c7b4",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--levantamento-parcial--17ac7ac14a4f",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--sem-levantamento--8a872243e6b2"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R30",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--multidispositivo--decisao--efetivacao-da-alteracao-exclusiva-de-nome--cff616ebe155",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "Distingue abertura do processo e efetivação documentada, com marco de vigência já avaliado. Fora de hipótese exclusiva exige revisão própria.",
+      "sourceFragments": [
+        "art-10-caput",
+        "art-10-inc-I",
+        "art-14-caput"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--efetivacao-documentada-no-prazo--400a91ff95a8",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--prazo-vencido-e-nome-nao-efetivado--d70b758e00a4",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--abertura-nao-prova-efetivacao--4977e5ac3dab",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--alteracao-nao-exclusiva--fd2fc009a906",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--marco-incerto--d4eaff14de15"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R31",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--multidispositivo--decisao--marco-da-comunicacao-da-mudanca-efetivada--f83fa183eba1",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "Verifica associação de evento efetivo e comprovante específico; distingue marco da efetivação e uso indevido de vigência ou comunicação inicial. Não calcula prazo nem resolve A-08/A-13.",
+      "sourceFragments": [
+        "art-10-inc-I",
+        "art-10-inc-II",
+        "art-9-par-5"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--avaliacao-usa-o-evento-correto--d0a5e75c1816",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--avaliacao-usa-vigencia-incorretamente--6ee17ca0a575",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--marco-nao-confirmado--c3b3cadb0736",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--so-comunicacao-inicial-existe--65222e347737",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--sobreposicao-nao-esclarecida--1a8be5926301"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R32",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-010-par-unico--decisao--alteracao-exclusiva-no-instrumento-social--9a84353db3d8",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "Compara versões e motivo documentados para determinar hipótese específica de alteração exclusivamente de nome; divergência não proíbe outras alterações por fundamento diverso.",
+      "sourceFragments": [
+        "art-10-par-unico"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--art-010-par-unico--caso-teste--comparacao-identifica-apenas-nome--41e704cf7dd5",
+        "CASE-br-bcb-cmn-rc-2025-017--art-010-par-unico--caso-teste--comparacao-identifica-clausula-adicional--1751daa5ef68",
+        "CASE-br-bcb-cmn-rc-2025-017--art-010-par-unico--caso-teste--diferencas-nao-determinadas--5c5de63b3e7c",
+        "CASE-br-bcb-cmn-rc-2025-017--art-010-par-unico--caso-teste--versao-anterior-ausente--c76e3ce1ad22",
+        "CASE-br-bcb-cmn-rc-2025-017--art-010-par-unico--caso-teste--motivo-ausente--e179eb5fb7c8"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R35",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-013-caput--decisao--identidade-e-alcance-da-revogacao-no-catalogo--99a321f9cc02",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "Valida escopo do registro documental de revogação: art.8 da CMN 4.935/2021, não ato integral. Histórico e impacto devem ser preservados.",
+      "sourceFragments": [
+        "art-13-caput"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--art-013-caput--caso-teste--artigo-8-e-historico-preservados--5fdca6afdac5",
+        "CASE-br-bcb-cmn-rc-2025-017--art-013-caput--caso-teste--ato-inteiro-indevidamente-revogado--28023cbbe2c4",
+        "CASE-br-bcb-cmn-rc-2025-017--art-013-caput--caso-teste--historico-nao-avaliado--66c53385f22d",
+        "CASE-br-bcb-cmn-rc-2025-017--art-013-caput--caso-teste--fonte-ausente--fee51ad8ddfc",
+        "CASE-br-bcb-cmn-rc-2025-017--art-013-caput--caso-teste--identidade-incerta--54d38b9f920a"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R36",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--multidispositivo--decisao--marco-de-vigencia-no-catalogo--516ee9a196cf",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "Confere publicação e vigência registradas separadamente com fonte e uso correto de marco para controles dependentes. Não presume que todo prazo parte da vigência.",
+      "sourceFragments": [
+        "art-10-inc-II",
+        "art-14-caput"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--controle-dependente-usa-marco-registrado--2888b6fb36d3",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--controle-usa-indevidamente-evento-posterior--d31dbd011ff8",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--controle-nao-avaliado--6ccd8148d98c",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--fonte-alterada-sem-revisao--9ec980a7b2b3",
+        "CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--registro-incompleto--26a15a1eb9d9"
+      ]
+    }
+  ]
+}

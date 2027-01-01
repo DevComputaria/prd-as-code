@@ -1,0 +1,90 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-004-caput--decisao--triagem-do-escopo-contratual--b3e6c35eca14
+  title: Triagem do escopo contratual
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: inventario
+      type: string
+      values:
+        - SO_CATEGORIAS_CONFIRMADAS
+        - CONTEM_FORA_ESCOPO
+        - SEM_SERVICOS
+        - CATEGORIA_PENDENTE
+    - name: referencias
+      type: string
+      values:
+        - TODAS_IDENTIFICADAS
+        - AUSENTES
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-caput--linha-decisao--triagem-do-escopo-contratual-contem-fora-escopo-revisar--91dc42d810a8
+      when:
+        inventario: CONTEM_FORA_ESCOPO
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-caput--linha-decisao--triagem-do-escopo-contratual-sem-servicos-revisar-eviden--928f707bc8bc
+      when:
+        inventario: SEM_SERVICOS
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-caput--linha-decisao--triagem-do-escopo-contratual-categoria-pendente-revisar--784cd9bb33c7
+      when:
+        inventario: CATEGORIA_PENDENTE
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-caput--linha-decisao--triagem-do-escopo-contratual-so-categorias-confirmadas-t--a9664d80c5a7
+      when:
+        inventario: SO_CATEGORIAS_CONFIRMADAS
+        referencias: TODAS_IDENTIFICADAS
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-caput--linha-decisao--triagem-do-escopo-contratual-so-categorias-confirmadas-a--b96a2bb78803
+      when:
+        inventario: SO_CATEGORIAS_CONFIRMADAS
+        referencias: AUSENTES
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-caput--caso-teste--escopo-listado-e-vinculos-documentados--6a66aff78ddb
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-caput--cenario--escopo-listado-e-vinculos-documentados--58d9dd1ec143
+      input:
+        inventario: SO_CATEGORIAS_CONFIRMADAS
+        referencias: TODAS_IDENTIFICADAS
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-caput--caso-teste--servico-fora-do-rol-junto-aos-admitidos--4ce29f2cb974
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-caput--cenario--servico-fora-do-rol-junto-aos-admitidos--1ea2fc8c3bcb
+      input:
+        inventario: CONTEM_FORA_ESCOPO
+        referencias: TODAS_IDENTIFICADAS
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-caput--caso-teste--nenhum-servico-definido--54f79da776cd
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-caput--cenario--nenhum-servico-definido--82a612765016
+      input:
+        inventario: SEM_SERVICOS
+        referencias: AUSENTES
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-caput--caso-teste--servico-ainda-nao-classificado--372ff2cc3db8
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-caput--cenario--servico-ainda-nao-classificado--d76f43a2c5a5
+      input:
+        inventario: CATEGORIA_PENDENTE
+        referencias: TODAS_IDENTIFICADAS
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-caput--caso-teste--categorias-sem-versao-de-referencia--a1159376fec5
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-caput--cenario--categorias-sem-versao-de-referencia--fba606771de1
+      input:
+        inventario: SO_CATEGORIAS_CONFIRMADAS
+        referencias: AUSENTES
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R08
+  - relation: governed-by
+    target: BR-RC16-R08
+  - relation: governed-by
+    target: BR-RC16-art-4-caput-base

@@ -1,0 +1,91 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--multidispositivo--decisao--efetivacao-da-alteracao-exclusiva-de-nome--cff616ebe155
+  title: Efetivação da alteração exclusiva de nome
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: enquadramentoMarco
+      type: string
+      values:
+        - ALTERACAO_EXCLUSIVA_MARCO_DOCUMENTADO
+        - ALTERACAO_NAO_EXCLUSIVA_DOCUMENTADA
+        - ESCOPO_OU_MARCO_INDETERMINADO
+    - name: efetivacaoNome
+      type: string
+      values:
+        - EFETIVADA_NO_PRAZO_COM_EVIDENCIA
+        - PRAZO_VENCIDO_SEM_EFETIVACAO
+        - EFETIVACAO_OU_CONTAGEM_INDETERMINADA
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--efetivacao-da-alteracao-exclusiva-de-nome-alteracao-excl--d4ba4a5f6069
+      when:
+        enquadramentoMarco: ALTERACAO_EXCLUSIVA_MARCO_DOCUMENTADO
+        efetivacaoNome: EFETIVADA_NO_PRAZO_COM_EVIDENCIA
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--efetivacao-da-alteracao-exclusiva-de-nome-alteracao-excl--7ef892a5881d
+      when:
+        enquadramentoMarco: ALTERACAO_EXCLUSIVA_MARCO_DOCUMENTADO
+        efetivacaoNome: PRAZO_VENCIDO_SEM_EFETIVACAO
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--efetivacao-da-alteracao-exclusiva-de-nome-alteracao-excl--e308cc824bf3
+      when:
+        enquadramentoMarco: ALTERACAO_EXCLUSIVA_MARCO_DOCUMENTADO
+        efetivacaoNome: EFETIVACAO_OU_CONTAGEM_INDETERMINADA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--efetivacao-da-alteracao-exclusiva-de-nome-alteracao-nao--b0a800d12a22
+      when:
+        enquadramentoMarco: ALTERACAO_NAO_EXCLUSIVA_DOCUMENTADA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--efetivacao-da-alteracao-exclusiva-de-nome-escopo-ou-marc--d34ae7132aa7
+      when:
+        enquadramentoMarco: ESCOPO_OU_MARCO_INDETERMINADO
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--efetivacao-documentada-no-prazo--400a91ff95a8
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--efetivacao-documentada-no-prazo--a7821081c663
+      input:
+        enquadramentoMarco: ALTERACAO_EXCLUSIVA_MARCO_DOCUMENTADO
+        efetivacaoNome: EFETIVADA_NO_PRAZO_COM_EVIDENCIA
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--prazo-vencido-e-nome-nao-efetivado--d70b758e00a4
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--prazo-vencido-e-nome-nao-efetivado--584fc3767c87
+      input:
+        enquadramentoMarco: ALTERACAO_EXCLUSIVA_MARCO_DOCUMENTADO
+        efetivacaoNome: PRAZO_VENCIDO_SEM_EFETIVACAO
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--abertura-nao-prova-efetivacao--4977e5ac3dab
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--abertura-nao-prova-efetivacao--f23ac20b95d6
+      input:
+        enquadramentoMarco: ALTERACAO_EXCLUSIVA_MARCO_DOCUMENTADO
+        efetivacaoNome: EFETIVACAO_OU_CONTAGEM_INDETERMINADA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--alteracao-nao-exclusiva--fd2fc009a906
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--alteracao-nao-exclusiva--17f11df0da85
+      input:
+        enquadramentoMarco: ALTERACAO_NAO_EXCLUSIVA_DOCUMENTADA
+        efetivacaoNome: EFETIVADA_NO_PRAZO_COM_EVIDENCIA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--marco-incerto--d4eaff14de15
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--marco-incerto--37dc66840e92
+      input:
+        enquadramentoMarco: ESCOPO_OU_MARCO_INDETERMINADO
+        efetivacaoNome: PRAZO_VENCIDO_SEM_EFETIVACAO
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R30
+  - relation: governed-by
+    target: BR-RC17-R30
+  - relation: governed-by
+    target: BR-RC17-art-10-inc-I-base

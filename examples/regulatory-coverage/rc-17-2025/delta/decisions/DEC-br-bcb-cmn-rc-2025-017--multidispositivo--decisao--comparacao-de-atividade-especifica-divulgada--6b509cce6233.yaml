@@ -1,0 +1,91 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--multidispositivo--decisao--comparacao-de-atividade-especifica-divulgada--6b509cce6233
+  title: Comparação de atividade específica divulgada
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: inventarioAtividade
+      type: string
+      values:
+        - ATIVIDADE_COM_FONTE_E_PECA_VERSIONADA
+        - INVENTARIO_SEM_FONTE
+        - PECA_NAO_ACESSIVEL
+    - name: conteudoAtividade
+      type: string
+      values:
+        - ATIVIDADE_PRESENTE_COM_REVISAO
+        - ATIVIDADE_OMITIDA_OU_DIVERGENTE
+        - CLAREZA_NAO_AVALIADA
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--comparacao-de-atividade-especifica-divulgada-atividade-c--d81af1f92b39
+      when:
+        inventarioAtividade: ATIVIDADE_COM_FONTE_E_PECA_VERSIONADA
+        conteudoAtividade: ATIVIDADE_PRESENTE_COM_REVISAO
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--comparacao-de-atividade-especifica-divulgada-atividade-c--5a9b5c3226ea
+      when:
+        inventarioAtividade: ATIVIDADE_COM_FONTE_E_PECA_VERSIONADA
+        conteudoAtividade: ATIVIDADE_OMITIDA_OU_DIVERGENTE
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--comparacao-de-atividade-especifica-divulgada-atividade-c--5c6879e7ab22
+      when:
+        inventarioAtividade: ATIVIDADE_COM_FONTE_E_PECA_VERSIONADA
+        conteudoAtividade: CLAREZA_NAO_AVALIADA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--comparacao-de-atividade-especifica-divulgada-inventario--0a58cc8dedcb
+      when:
+        inventarioAtividade: INVENTARIO_SEM_FONTE
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--comparacao-de-atividade-especifica-divulgada-peca-nao-ac--286fd87b6934
+      when:
+        inventarioAtividade: PECA_NAO_ACESSIVEL
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--atividade-presente-e-revisada--4849676dfce4
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--atividade-presente-e-revisada--68ddfedda80b
+      input:
+        inventarioAtividade: ATIVIDADE_COM_FONTE_E_PECA_VERSIONADA
+        conteudoAtividade: ATIVIDADE_PRESENTE_COM_REVISAO
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--atividade-omitida--ea2549aacbe2
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--atividade-omitida--6e205f7a284f
+      input:
+        inventarioAtividade: ATIVIDADE_COM_FONTE_E_PECA_VERSIONADA
+        conteudoAtividade: ATIVIDADE_OMITIDA_OU_DIVERGENTE
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--avaliacao-de-clareza-ausente--1c9c7da4e350
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--avaliacao-de-clareza-ausente--984345ca453f
+      input:
+        inventarioAtividade: ATIVIDADE_COM_FONTE_E_PECA_VERSIONADA
+        conteudoAtividade: CLAREZA_NAO_AVALIADA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--fonte-nao-consta--23b64758457a
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--fonte-nao-consta--26bb939cb763
+      input:
+        inventarioAtividade: INVENTARIO_SEM_FONTE
+        conteudoAtividade: ATIVIDADE_PRESENTE_COM_REVISAO
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--peca-de-terceiro-inacessivel--1c2327e49449
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--peca-de-terceiro-inacessivel--92b5ed994d74
+      input:
+        inventarioAtividade: PECA_NAO_ACESSIVEL
+        conteudoAtividade: ATIVIDADE_OMITIDA_OU_DIVERGENTE
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R13
+  - relation: governed-by
+    target: BR-RC17-R13
+  - relation: governed-by
+    target: BR-RC17-art-7-inc-I-base
