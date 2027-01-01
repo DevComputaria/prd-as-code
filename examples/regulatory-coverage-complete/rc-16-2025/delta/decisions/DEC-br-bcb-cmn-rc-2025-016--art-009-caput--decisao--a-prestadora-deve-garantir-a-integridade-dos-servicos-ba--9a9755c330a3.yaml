@@ -1,0 +1,135 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-009-caput--decisao--a-prestadora-deve-garantir-a-integridade-dos-servicos-ba--9a9755c330a3
+  title: A prestadora deve garantir a integridade dos serviços BaaS abrangidos.
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: criterio
+      type: string
+      values:
+        - criterio_integridade_registrado
+        - criterio_de_outra_dimensao
+        - criterio_nao_revisado
+    - name: evidencia
+      type: string
+      values:
+        - evidencia_integridade_dados_revisada
+        - alteracao_indevida_confirmada
+        - integridade_nao_avaliada
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-integridade-dos-servicos-ba--dd7624303b03
+      when:
+        criterio: criterio_integridade_registrado
+        evidencia: evidencia_integridade_dados_revisada
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-integridade-dos-servicos-ba--15386a2e6aae
+      when:
+        criterio: criterio_integridade_registrado
+        evidencia: alteracao_indevida_confirmada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-integridade-dos-servicos-ba--be92b2f83a2b
+      when:
+        criterio: criterio_integridade_registrado
+        evidencia: integridade_nao_avaliada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-integridade-dos-servicos-ba--95f016376b4a
+      when:
+        criterio: criterio_de_outra_dimensao
+        evidencia: evidencia_integridade_dados_revisada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-integridade-dos-servicos-ba--218bb314c785
+      when:
+        criterio: criterio_de_outra_dimensao
+        evidencia: alteracao_indevida_confirmada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-integridade-dos-servicos-ba--04d1547f1e55
+      when:
+        criterio: criterio_de_outra_dimensao
+        evidencia: integridade_nao_avaliada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-integridade-dos-servicos-ba--79e13d520aee
+      when:
+        criterio: criterio_nao_revisado
+        evidencia: evidencia_integridade_dados_revisada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-integridade-dos-servicos-ba--7736863cef64
+      when:
+        criterio: criterio_nao_revisado
+        evidencia: alteracao_indevida_confirmada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-integridade-dos-servicos-ba--bf544eb0692a
+      when:
+        criterio: criterio_nao_revisado
+        evidencia: integridade_nao_avaliada
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-integridade-registrado-evidencia-integridade-da--5b5df3b225dd
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-integridade-registrado-evidencia-integridade-da--461c2a0d3116
+      input:
+        criterio: criterio_integridade_registrado
+        evidencia: evidencia_integridade_dados_revisada
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-integridade-registrado-alteracao-indevida-confi--cb9f88535d3a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-integridade-registrado-alteracao-indevida-confi--5db4428c478c
+      input:
+        criterio: criterio_integridade_registrado
+        evidencia: alteracao_indevida_confirmada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-integridade-registrado-integridade-nao-avaliada--96f26c656048
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-integridade-registrado-integridade-nao-avaliada--c0fb832f3fff
+      input:
+        criterio: criterio_integridade_registrado
+        evidencia: integridade_nao_avaliada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-de-outra-dimensao-evidencia-integridade-dados-r--fe908469b2e5
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-de-outra-dimensao-evidencia-integridade-dados-r--52a9bef30166
+      input:
+        criterio: criterio_de_outra_dimensao
+        evidencia: evidencia_integridade_dados_revisada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-de-outra-dimensao-alteracao-indevida-confirmada--e7c1cbbaf134
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-de-outra-dimensao-alteracao-indevida-confirmada--4b8e1fcf6d79
+      input:
+        criterio: criterio_de_outra_dimensao
+        evidencia: alteracao_indevida_confirmada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-de-outra-dimensao-integridade-nao-avaliada--85a9b22f2ba1
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-de-outra-dimensao-integridade-nao-avaliada--e2f493f1ef27
+      input:
+        criterio: criterio_de_outra_dimensao
+        evidencia: integridade_nao_avaliada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-nao-revisado-evidencia-integridade-dados-revisa--6125972b3e25
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-nao-revisado-evidencia-integridade-dados-revisa--9bffd7f3d2d4
+      input:
+        criterio: criterio_nao_revisado
+        evidencia: evidencia_integridade_dados_revisada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-nao-revisado-alteracao-indevida-confirmada--2457106b7336
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-nao-revisado-alteracao-indevida-confirmada--203d68a3d7d1
+      input:
+        criterio: criterio_nao_revisado
+        evidencia: alteracao_indevida_confirmada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-nao-revisado-integridade-nao-avaliada--7a907ebb3f99
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-nao-revisado-integridade-nao-avaliada--7892d3e2ff6e
+      input:
+        criterio: criterio_nao_revisado
+        evidencia: integridade_nao_avaliada
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-art-9-caput-integrity-QUALITY
+  - relation: governed-by
+    target: BR-RC16-art-9-caput-integrity

@@ -1,0 +1,143 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-008-inc-xiv--decisao--clausula-xiv-vedacao-de-movimentacao-em-conta-propria--3997e53408b2
+  title: Cláusula XIV — Vedação de movimentação em conta própria
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: movimentacao
+      type: string
+      values:
+        - vedacao_pagamento_recebimento_deposito_conta_propria
+        - uma_movimentacao_propria_autorizada
+        - escopo_movimentacao_incerto
+    - name: localizacao
+      type: string
+      values:
+        - trecho_localizado
+        - trecho_de_outro_inciso
+        - trecho_ausente
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xiv--linha-decisao--clausula-xiv-vedacao-de-movimentacao-em-conta-propria-ve--a485bd128033
+      when:
+        movimentacao: vedacao_pagamento_recebimento_deposito_conta_propria
+        localizacao: trecho_localizado
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xiv--linha-decisao--clausula-xiv-vedacao-de-movimentacao-em-conta-propria-ve--1668828ec9dd
+      when:
+        movimentacao: vedacao_pagamento_recebimento_deposito_conta_propria
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xiv--linha-decisao--clausula-xiv-vedacao-de-movimentacao-em-conta-propria-ve--528f584fceda
+      when:
+        movimentacao: vedacao_pagamento_recebimento_deposito_conta_propria
+        localizacao: trecho_ausente
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xiv--linha-decisao--clausula-xiv-vedacao-de-movimentacao-em-conta-propria-um--11e45290f973
+      when:
+        movimentacao: uma_movimentacao_propria_autorizada
+        localizacao: trecho_localizado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xiv--linha-decisao--clausula-xiv-vedacao-de-movimentacao-em-conta-propria-um--fd086d838d5e
+      when:
+        movimentacao: uma_movimentacao_propria_autorizada
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xiv--linha-decisao--clausula-xiv-vedacao-de-movimentacao-em-conta-propria-um--196d17ea7329
+      when:
+        movimentacao: uma_movimentacao_propria_autorizada
+        localizacao: trecho_ausente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xiv--linha-decisao--clausula-xiv-vedacao-de-movimentacao-em-conta-propria-es--9039e3c26ec9
+      when:
+        movimentacao: escopo_movimentacao_incerto
+        localizacao: trecho_localizado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xiv--linha-decisao--clausula-xiv-vedacao-de-movimentacao-em-conta-propria-es--d4789400dacd
+      when:
+        movimentacao: escopo_movimentacao_incerto
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xiv--linha-decisao--clausula-xiv-vedacao-de-movimentacao-em-conta-propria-es--216237b0bbe1
+      when:
+        movimentacao: escopo_movimentacao_incerto
+        localizacao: trecho_ausente
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xiv--caso-teste--vedacao-pagamento-recebimento-deposito-conta-propria-tre--c3ae9d8123c7
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xiv--cenario--vedacao-pagamento-recebimento-deposito-conta-propria-tre--38c43d82643e
+      input:
+        movimentacao: vedacao_pagamento_recebimento_deposito_conta_propria
+        localizacao: trecho_localizado
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xiv--caso-teste--vedacao-pagamento-recebimento-deposito-conta-propria-tre--beb270633b0e
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xiv--cenario--vedacao-pagamento-recebimento-deposito-conta-propria-tre--260d49d575cb
+      input:
+        movimentacao: vedacao_pagamento_recebimento_deposito_conta_propria
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xiv--caso-teste--vedacao-pagamento-recebimento-deposito-conta-propria-tre--9d3cf074052b
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xiv--cenario--vedacao-pagamento-recebimento-deposito-conta-propria-tre--6694b426372f
+      input:
+        movimentacao: vedacao_pagamento_recebimento_deposito_conta_propria
+        localizacao: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xiv--caso-teste--uma-movimentacao-propria-autorizada-trecho-localizado--e779e2acf170
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xiv--cenario--uma-movimentacao-propria-autorizada-trecho-localizado--ee3a49ef9d0a
+      input:
+        movimentacao: uma_movimentacao_propria_autorizada
+        localizacao: trecho_localizado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xiv--caso-teste--uma-movimentacao-propria-autorizada-trecho-de-outro-inci--ce56ee8313be
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xiv--cenario--uma-movimentacao-propria-autorizada-trecho-de-outro-inci--bfc3a438fbe5
+      input:
+        movimentacao: uma_movimentacao_propria_autorizada
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xiv--caso-teste--uma-movimentacao-propria-autorizada-trecho-ausente--1dc69490bdcc
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xiv--cenario--uma-movimentacao-propria-autorizada-trecho-ausente--4567c7171a81
+      input:
+        movimentacao: uma_movimentacao_propria_autorizada
+        localizacao: trecho_ausente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xiv--caso-teste--escopo-movimentacao-incerto-trecho-localizado--26c3058a66dd
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xiv--cenario--escopo-movimentacao-incerto-trecho-localizado--ee7fbe528e37
+      input:
+        movimentacao: escopo_movimentacao_incerto
+        localizacao: trecho_localizado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xiv--caso-teste--escopo-movimentacao-incerto-trecho-de-outro-inciso--1f2dc5c188db
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xiv--cenario--escopo-movimentacao-incerto-trecho-de-outro-inciso--110b10fbd159
+      input:
+        movimentacao: escopo_movimentacao_incerto
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xiv--caso-teste--escopo-movimentacao-incerto-trecho-ausente--2b37c63713b7
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xiv--cenario--escopo-movimentacao-incerto-trecho-ausente--4255647342f7
+      input:
+        movimentacao: escopo_movimentacao_incerto
+        localizacao: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R40-XIV
+  - relation: governed-by
+    target: BR-RC16-R40
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-XIV-base
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-XIV-payment
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-XIV-receipt
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-XIV-deposit

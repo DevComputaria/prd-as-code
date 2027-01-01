@@ -1,0 +1,91 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--art-005-caput--decisao--indicio-de-atividade-sem-autorizacao-na-apresentacao--7fb4872be832
+  title: Indício de atividade sem autorização na apresentação
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: referenciaApresentacao
+      type: string
+      values:
+        - TERMO_CONTEXTO_E_AUTORIZACOES_IDENTIFICADOS
+        - CANAL_SEM_ESCOPO
+        - AUTORIZACAO_INDETERMINADA
+    - name: achadoTermo
+      type: string
+      values:
+        - SEM_INDICIO_DOCUMENTADO_E_EXCECAO_REGISTRADA
+        - INDICIO_ATIVIDADE_NAO_AUTORIZADA
+        - SUGESTAO_OU_EXCECAO_INDETERMINADA
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-005-caput--linha-decisao--indicio-de-atividade-sem-autorizacao-na-apresentacao-ter--591f22c157a0
+      when:
+        referenciaApresentacao: TERMO_CONTEXTO_E_AUTORIZACOES_IDENTIFICADOS
+        achadoTermo: SEM_INDICIO_DOCUMENTADO_E_EXCECAO_REGISTRADA
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-005-caput--linha-decisao--indicio-de-atividade-sem-autorizacao-na-apresentacao-ter--2689ef3ab7d9
+      when:
+        referenciaApresentacao: TERMO_CONTEXTO_E_AUTORIZACOES_IDENTIFICADOS
+        achadoTermo: INDICIO_ATIVIDADE_NAO_AUTORIZADA
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-005-caput--linha-decisao--indicio-de-atividade-sem-autorizacao-na-apresentacao-ter--2e59f002d3e4
+      when:
+        referenciaApresentacao: TERMO_CONTEXTO_E_AUTORIZACOES_IDENTIFICADOS
+        achadoTermo: SUGESTAO_OU_EXCECAO_INDETERMINADA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-005-caput--linha-decisao--indicio-de-atividade-sem-autorizacao-na-apresentacao-can--1bcef5b0743b
+      when:
+        referenciaApresentacao: CANAL_SEM_ESCOPO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-005-caput--linha-decisao--indicio-de-atividade-sem-autorizacao-na-apresentacao-aut--083923aee9ad
+      when:
+        referenciaApresentacao: AUTORIZACAO_INDETERMINADA
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-005-caput--caso-teste--recorte-documentado-sem-indicio-na-peca--31a158b5a7b8
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-005-caput--cenario--recorte-documentado-sem-indicio-na-peca--2eb70f01ef0f
+      input:
+        referenciaApresentacao: TERMO_CONTEXTO_E_AUTORIZACOES_IDENTIFICADOS
+        achadoTermo: SEM_INDICIO_DOCUMENTADO_E_EXCECAO_REGISTRADA
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-005-caput--caso-teste--indicio-explicito-exige-revisao-e-exame-da-excecao--83c0531ad57a
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-005-caput--cenario--indicio-explicito-exige-revisao-e-exame-da-excecao--670b0512150b
+      input:
+        referenciaApresentacao: TERMO_CONTEXTO_E_AUTORIZACOES_IDENTIFICADOS
+        achadoTermo: INDICIO_ATIVIDADE_NAO_AUTORIZADA
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-005-caput--caso-teste--sugestao-ou-excecao-ainda-indefinida--07ffc614bbfd
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-005-caput--cenario--sugestao-ou-excecao-ainda-indefinida--a233ac3594e7
+      input:
+        referenciaApresentacao: TERMO_CONTEXTO_E_AUTORIZACOES_IDENTIFICADOS
+        achadoTermo: SUGESTAO_OU_EXCECAO_INDETERMINADA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-005-caput--caso-teste--escopo-do-canal-desconhecido--8b4754d5072a
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-005-caput--cenario--escopo-do-canal-desconhecido--9036e8fc5947
+      input:
+        referenciaApresentacao: CANAL_SEM_ESCOPO
+        achadoTermo: SEM_INDICIO_DOCUMENTADO_E_EXCECAO_REGISTRADA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-005-caput--caso-teste--autorizacao-indeterminada-e-indicio-nao-conclusivo--da2b8037c64b
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-005-caput--cenario--autorizacao-indeterminada-e-indicio-nao-conclusivo--98ac376ef314
+      input:
+        referenciaApresentacao: AUTORIZACAO_INDETERMINADA
+        achadoTermo: INDICIO_ATIVIDADE_NAO_AUTORIZADA
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R08
+  - relation: governed-by
+    target: BR-RC17-R08
+  - relation: governed-by
+    target: BR-RC17-art-5-caput-base

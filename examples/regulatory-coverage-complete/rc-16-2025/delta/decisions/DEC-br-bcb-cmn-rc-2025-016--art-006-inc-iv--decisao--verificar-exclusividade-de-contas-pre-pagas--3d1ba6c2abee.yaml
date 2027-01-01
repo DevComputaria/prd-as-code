@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-006-inc-iv--decisao--verificar-exclusividade-de-contas-pre-pagas--3d1ba6c2abee
+  title: Verificar exclusividade de contas pré-pagas
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: contratos_pre_paga
+      type: string
+      values:
+        - nenhum_conflito_documentado
+        - conflito_confirmado_sem_excecao
+        - consulta_incompleta_ou_excecao_invocada
+    - name: tipo_e_vigencia
+      type: string
+      values:
+        - tipo_e_vigencia_confirmados
+        - classificacao_ou_vigencia_incorreta
+        - tipo_ou_vigencia_desconhecidos
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-iv--linha-decisao--verificar-exclusividade-de-contas-pre-pagas-nenhum-confl--6358050a9f7c
+      when:
+        contratos_pre_paga: nenhum_conflito_documentado
+        tipo_e_vigencia: tipo_e_vigencia_confirmados
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-iv--linha-decisao--verificar-exclusividade-de-contas-pre-pagas-nenhum-confl--1955e7b26cbf
+      when:
+        contratos_pre_paga: nenhum_conflito_documentado
+        tipo_e_vigencia: classificacao_ou_vigencia_incorreta
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-iv--linha-decisao--verificar-exclusividade-de-contas-pre-pagas-nenhum-confl--022dcf5ee830
+      when:
+        contratos_pre_paga: nenhum_conflito_documentado
+        tipo_e_vigencia: tipo_ou_vigencia_desconhecidos
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-iv--linha-decisao--verificar-exclusividade-de-contas-pre-pagas-conflito-con--900fb3b082b9
+      when:
+        contratos_pre_paga: conflito_confirmado_sem_excecao
+        tipo_e_vigencia: tipo_e_vigencia_confirmados
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-iv--linha-decisao--verificar-exclusividade-de-contas-pre-pagas-conflito-con--a265f455bf54
+      when:
+        contratos_pre_paga: conflito_confirmado_sem_excecao
+        tipo_e_vigencia: classificacao_ou_vigencia_incorreta
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-iv--linha-decisao--verificar-exclusividade-de-contas-pre-pagas-conflito-con--7725a5f4e703
+      when:
+        contratos_pre_paga: conflito_confirmado_sem_excecao
+        tipo_e_vigencia: tipo_ou_vigencia_desconhecidos
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-iv--linha-decisao--verificar-exclusividade-de-contas-pre-pagas-consulta-inc--6eff51323645
+      when:
+        contratos_pre_paga: consulta_incompleta_ou_excecao_invocada
+        tipo_e_vigencia: tipo_e_vigencia_confirmados
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-iv--linha-decisao--verificar-exclusividade-de-contas-pre-pagas-consulta-inc--088f0ea7e33c
+      when:
+        contratos_pre_paga: consulta_incompleta_ou_excecao_invocada
+        tipo_e_vigencia: classificacao_ou_vigencia_incorreta
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-iv--linha-decisao--verificar-exclusividade-de-contas-pre-pagas-consulta-inc--2d2c900a3c96
+      when:
+        contratos_pre_paga: consulta_incompleta_ou_excecao_invocada
+        tipo_e_vigencia: tipo_ou_vigencia_desconhecidos
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-iv--caso-teste--nenhum-conflito-documentado-tipo-e-vigencia-confirmados--e053dd4c66d4
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-iv--cenario--nenhum-conflito-documentado-tipo-e-vigencia-confirmados--44e47d017d38
+      input:
+        contratos_pre_paga: nenhum_conflito_documentado
+        tipo_e_vigencia: tipo_e_vigencia_confirmados
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-iv--caso-teste--nenhum-conflito-documentado-classificacao-ou-vigencia-in--51b127f410ee
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-iv--cenario--nenhum-conflito-documentado-classificacao-ou-vigencia-in--b568f75c0fb8
+      input:
+        contratos_pre_paga: nenhum_conflito_documentado
+        tipo_e_vigencia: classificacao_ou_vigencia_incorreta
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-iv--caso-teste--nenhum-conflito-documentado-tipo-ou-vigencia-desconhecid--6b4347966018
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-iv--cenario--nenhum-conflito-documentado-tipo-ou-vigencia-desconhecid--e19ec3aabb64
+      input:
+        contratos_pre_paga: nenhum_conflito_documentado
+        tipo_e_vigencia: tipo_ou_vigencia_desconhecidos
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-iv--caso-teste--conflito-confirmado-sem-excecao-tipo-e-vigencia-confirma--1d0fc94bb77c
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-iv--cenario--conflito-confirmado-sem-excecao-tipo-e-vigencia-confirma--05953316fad8
+      input:
+        contratos_pre_paga: conflito_confirmado_sem_excecao
+        tipo_e_vigencia: tipo_e_vigencia_confirmados
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-iv--caso-teste--conflito-confirmado-sem-excecao-classificacao-ou-vigenci--446a38394b8e
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-iv--cenario--conflito-confirmado-sem-excecao-classificacao-ou-vigenci--c53cd1242e84
+      input:
+        contratos_pre_paga: conflito_confirmado_sem_excecao
+        tipo_e_vigencia: classificacao_ou_vigencia_incorreta
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-iv--caso-teste--conflito-confirmado-sem-excecao-tipo-ou-vigencia-desconh--ad002dc362a3
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-iv--cenario--conflito-confirmado-sem-excecao-tipo-ou-vigencia-desconh--0e492db38489
+      input:
+        contratos_pre_paga: conflito_confirmado_sem_excecao
+        tipo_e_vigencia: tipo_ou_vigencia_desconhecidos
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-iv--caso-teste--consulta-incompleta-ou-excecao-invocada-tipo-e-vigencia--418e44e75970
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-iv--cenario--consulta-incompleta-ou-excecao-invocada-tipo-e-vigencia--2460057b11c4
+      input:
+        contratos_pre_paga: consulta_incompleta_ou_excecao_invocada
+        tipo_e_vigencia: tipo_e_vigencia_confirmados
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-iv--caso-teste--consulta-incompleta-ou-excecao-invocada-classificacao-ou--e9b01eaa956a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-iv--cenario--consulta-incompleta-ou-excecao-invocada-classificacao-ou--bd83d25e6d4c
+      input:
+        contratos_pre_paga: consulta_incompleta_ou_excecao_invocada
+        tipo_e_vigencia: classificacao_ou_vigencia_incorreta
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-iv--caso-teste--consulta-incompleta-ou-excecao-invocada-tipo-ou-vigencia--cbc89fe94d8a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-iv--cenario--consulta-incompleta-ou-excecao-invocada-tipo-ou-vigencia--9a4ac9cb2796
+      input:
+        contratos_pre_paga: consulta_incompleta_ou_excecao_invocada
+        tipo_e_vigencia: tipo_ou_vigencia_desconhecidos
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R28
+  - relation: governed-by
+    target: BR-RC16-R28
+  - relation: governed-by
+    target: BR-RC16-art-6-inc-IV-base

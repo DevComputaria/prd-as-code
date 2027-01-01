@@ -1,0 +1,135 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-009-caput--decisao--a-prestadora-deve-garantir-a-confiabilidade-dos-servicos--8d3fbb3fee99
+  title: A prestadora deve garantir a confiabilidade dos serviços prestados no âmbito da RC 16.
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: criterio
+      type: string
+      values:
+        - criterio_confiabilidade_registrado
+        - criterio_de_outra_dimensao
+        - criterio_nao_revisado
+    - name: evidencia
+      type: string
+      values:
+        - evidencia_falhas_e_recuperacao_revisada
+        - falha_confiabilidade_registrada
+        - resultado_nao_disponivel
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-confiabilidade-dos-servicos--ef68bda51eff
+      when:
+        criterio: criterio_confiabilidade_registrado
+        evidencia: evidencia_falhas_e_recuperacao_revisada
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-confiabilidade-dos-servicos--5c4f4578961b
+      when:
+        criterio: criterio_confiabilidade_registrado
+        evidencia: falha_confiabilidade_registrada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-confiabilidade-dos-servicos--fb13d9932de6
+      when:
+        criterio: criterio_confiabilidade_registrado
+        evidencia: resultado_nao_disponivel
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-confiabilidade-dos-servicos--05a092a80850
+      when:
+        criterio: criterio_de_outra_dimensao
+        evidencia: evidencia_falhas_e_recuperacao_revisada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-confiabilidade-dos-servicos--32353823e1c1
+      when:
+        criterio: criterio_de_outra_dimensao
+        evidencia: falha_confiabilidade_registrada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-confiabilidade-dos-servicos--a4e7090ac9dd
+      when:
+        criterio: criterio_de_outra_dimensao
+        evidencia: resultado_nao_disponivel
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-confiabilidade-dos-servicos--9c67adee2a39
+      when:
+        criterio: criterio_nao_revisado
+        evidencia: evidencia_falhas_e_recuperacao_revisada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-confiabilidade-dos-servicos--8d3e2cdff650
+      when:
+        criterio: criterio_nao_revisado
+        evidencia: falha_confiabilidade_registrada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-confiabilidade-dos-servicos--ae7881665e4c
+      when:
+        criterio: criterio_nao_revisado
+        evidencia: resultado_nao_disponivel
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-confiabilidade-registrado-evidencia-falhas-e-re--dd17303f86bf
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-confiabilidade-registrado-evidencia-falhas-e-re--6fb9d8262eed
+      input:
+        criterio: criterio_confiabilidade_registrado
+        evidencia: evidencia_falhas_e_recuperacao_revisada
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-confiabilidade-registrado-falha-confiabilidade--f21d5c37214c
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-confiabilidade-registrado-falha-confiabilidade--3a479c8f95d5
+      input:
+        criterio: criterio_confiabilidade_registrado
+        evidencia: falha_confiabilidade_registrada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-confiabilidade-registrado-resultado-nao-disponi--adb0fa92d0ca
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-confiabilidade-registrado-resultado-nao-disponi--a43538aaa7b0
+      input:
+        criterio: criterio_confiabilidade_registrado
+        evidencia: resultado_nao_disponivel
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-de-outra-dimensao-evidencia-falhas-e-recuperaca--6819fc624658
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-de-outra-dimensao-evidencia-falhas-e-recuperaca--0560c8a73c32
+      input:
+        criterio: criterio_de_outra_dimensao
+        evidencia: evidencia_falhas_e_recuperacao_revisada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-de-outra-dimensao-falha-confiabilidade-registra--3797c6dbbfff
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-de-outra-dimensao-falha-confiabilidade-registra--de984b3136e3
+      input:
+        criterio: criterio_de_outra_dimensao
+        evidencia: falha_confiabilidade_registrada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-de-outra-dimensao-resultado-nao-disponivel--279176f130ce
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-de-outra-dimensao-resultado-nao-disponivel--142649402166
+      input:
+        criterio: criterio_de_outra_dimensao
+        evidencia: resultado_nao_disponivel
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-nao-revisado-evidencia-falhas-e-recuperacao-rev--caabd69f3a8d
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-nao-revisado-evidencia-falhas-e-recuperacao-rev--d8f3c164e1ff
+      input:
+        criterio: criterio_nao_revisado
+        evidencia: evidencia_falhas_e_recuperacao_revisada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-nao-revisado-falha-confiabilidade-registrada--e9167ea2f8a4
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-nao-revisado-falha-confiabilidade-registrada--fff7b6691dd9
+      input:
+        criterio: criterio_nao_revisado
+        evidencia: falha_confiabilidade_registrada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-nao-revisado-resultado-nao-disponivel--c51d538e43db
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-nao-revisado-resultado-nao-disponivel--e15a1fae132f
+      input:
+        criterio: criterio_nao_revisado
+        evidencia: resultado_nao_disponivel
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-art-9-caput-reliability-QUALITY
+  - relation: governed-by
+    target: BR-RC16-art-9-caput-reliability

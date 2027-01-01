@@ -1,0 +1,145 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--multidispositivo--decisao--controlar-retencao-de-documentacao-e-registros--7073314a7fde
+  title: Controlar retenção de documentação e registros
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: classe
+      type: string
+      values:
+        - contrato_procedimento_ou_mecanismo_classificado
+        - prazo_classe_trocado_confirmado
+        - classe_desconhecida
+    - name: evento
+      type: string
+      values:
+        - extincao_ou_aplicacao_comprovada
+        - prazo_expirado_sem_marco_confirmadamente
+        - evento_incompleto
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--controlar-retencao-de-documentacao-e-registros-contrato--70f9c1394587
+      when:
+        classe: contrato_procedimento_ou_mecanismo_classificado
+        evento: extincao_ou_aplicacao_comprovada
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--controlar-retencao-de-documentacao-e-registros-contrato--6c500095bd21
+      when:
+        classe: contrato_procedimento_ou_mecanismo_classificado
+        evento: prazo_expirado_sem_marco_confirmadamente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--controlar-retencao-de-documentacao-e-registros-contrato--3a88784aa9b6
+      when:
+        classe: contrato_procedimento_ou_mecanismo_classificado
+        evento: evento_incompleto
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--controlar-retencao-de-documentacao-e-registros-prazo-cla--25a0bcc1b047
+      when:
+        classe: prazo_classe_trocado_confirmado
+        evento: extincao_ou_aplicacao_comprovada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--controlar-retencao-de-documentacao-e-registros-prazo-cla--54db3170abf7
+      when:
+        classe: prazo_classe_trocado_confirmado
+        evento: prazo_expirado_sem_marco_confirmadamente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--controlar-retencao-de-documentacao-e-registros-prazo-cla--c99575fef698
+      when:
+        classe: prazo_classe_trocado_confirmado
+        evento: evento_incompleto
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--controlar-retencao-de-documentacao-e-registros-classe-de--3176c70c8af8
+      when:
+        classe: classe_desconhecida
+        evento: extincao_ou_aplicacao_comprovada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--controlar-retencao-de-documentacao-e-registros-classe-de--305ae460ba0d
+      when:
+        classe: classe_desconhecida
+        evento: prazo_expirado_sem_marco_confirmadamente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--controlar-retencao-de-documentacao-e-registros-classe-de--17457e6b446c
+      when:
+        classe: classe_desconhecida
+        evento: evento_incompleto
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--contrato-procedimento-ou-mecanismo-classificado-extincao--89f4b0792c07
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--contrato-procedimento-ou-mecanismo-classificado-extincao--a51c896203a7
+      input:
+        classe: contrato_procedimento_ou_mecanismo_classificado
+        evento: extincao_ou_aplicacao_comprovada
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--contrato-procedimento-ou-mecanismo-classificado-prazo-ex--e880453e452c
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--contrato-procedimento-ou-mecanismo-classificado-prazo-ex--954c12f83cc0
+      input:
+        classe: contrato_procedimento_ou_mecanismo_classificado
+        evento: prazo_expirado_sem_marco_confirmadamente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--contrato-procedimento-ou-mecanismo-classificado-evento-i--fbf6ec1b9e6c
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--contrato-procedimento-ou-mecanismo-classificado-evento-i--17b29b656841
+      input:
+        classe: contrato_procedimento_ou_mecanismo_classificado
+        evento: evento_incompleto
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--prazo-classe-trocado-confirmado-extincao-ou-aplicacao-co--7247602b1d5f
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--prazo-classe-trocado-confirmado-extincao-ou-aplicacao-co--f37ad65f52b4
+      input:
+        classe: prazo_classe_trocado_confirmado
+        evento: extincao_ou_aplicacao_comprovada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--prazo-classe-trocado-confirmado-prazo-expirado-sem-marco--1359d59b43be
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--prazo-classe-trocado-confirmado-prazo-expirado-sem-marco--8eb0e23c18d9
+      input:
+        classe: prazo_classe_trocado_confirmado
+        evento: prazo_expirado_sem_marco_confirmadamente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--prazo-classe-trocado-confirmado-evento-incompleto--59e9aff2bf72
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--prazo-classe-trocado-confirmado-evento-incompleto--a86621117b32
+      input:
+        classe: prazo_classe_trocado_confirmado
+        evento: evento_incompleto
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--classe-desconhecida-extincao-ou-aplicacao-comprovada--51fef9dfddf0
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--classe-desconhecida-extincao-ou-aplicacao-comprovada--11371feb5c06
+      input:
+        classe: classe_desconhecida
+        evento: extincao_ou_aplicacao_comprovada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--classe-desconhecida-prazo-expirado-sem-marco-confirmadam--6e1c8001626a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--classe-desconhecida-prazo-expirado-sem-marco-confirmadam--5567de01fab3
+      input:
+        classe: classe_desconhecida
+        evento: prazo_expirado_sem_marco_confirmadamente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--classe-desconhecida-evento-incompleto--0a1b704d7799
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--classe-desconhecida-evento-incompleto--023f4b92b229
+      input:
+        classe: classe_desconhecida
+        evento: evento_incompleto
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R75
+  - relation: governed-by
+    target: BR-RC16-R75
+  - relation: governed-by
+    target: BR-RC16-art-21-caput-base
+  - relation: governed-by
+    target: BR-RC16-art-21-inc-I-base
+  - relation: governed-by
+    target: BR-RC16-art-21-inc-I-al-a-base
+  - relation: governed-by
+    target: BR-RC16-art-21-inc-I-al-b-base
+  - relation: governed-by
+    target: BR-RC16-art-21-inc-II-base

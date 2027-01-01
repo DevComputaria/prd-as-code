@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-008-inc-i--decisao--clausula-i-objeto-contratual--2ae25644633c
+  title: Cláusula I — Objeto contratual
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: objeto_servico
+      type: string
+      values:
+        - objeto_corresponde_servico
+        - objeto_diverge_servico
+        - objeto_inconclusivo
+    - name: localizacao
+      type: string
+      values:
+        - trecho_localizado
+        - trecho_de_outro_inciso
+        - trecho_ausente
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-i--linha-decisao--clausula-i-objeto-contratual-objeto-corresponde-servico--90e0a78827c9
+      when:
+        objeto_servico: objeto_corresponde_servico
+        localizacao: trecho_localizado
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-i--linha-decisao--clausula-i-objeto-contratual-objeto-corresponde-servico--5dd3d4e07084
+      when:
+        objeto_servico: objeto_corresponde_servico
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-i--linha-decisao--clausula-i-objeto-contratual-objeto-corresponde-servico--2640c90d4f51
+      when:
+        objeto_servico: objeto_corresponde_servico
+        localizacao: trecho_ausente
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-i--linha-decisao--clausula-i-objeto-contratual-objeto-diverge-servico-trec--7e334bebf785
+      when:
+        objeto_servico: objeto_diverge_servico
+        localizacao: trecho_localizado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-i--linha-decisao--clausula-i-objeto-contratual-objeto-diverge-servico-trec--1869e0ab0d81
+      when:
+        objeto_servico: objeto_diverge_servico
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-i--linha-decisao--clausula-i-objeto-contratual-objeto-diverge-servico-trec--9ada4e33229d
+      when:
+        objeto_servico: objeto_diverge_servico
+        localizacao: trecho_ausente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-i--linha-decisao--clausula-i-objeto-contratual-objeto-inconclusivo-trecho--fb583e1cfc77
+      when:
+        objeto_servico: objeto_inconclusivo
+        localizacao: trecho_localizado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-i--linha-decisao--clausula-i-objeto-contratual-objeto-inconclusivo-trecho--82bb86fc6a3e
+      when:
+        objeto_servico: objeto_inconclusivo
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-i--linha-decisao--clausula-i-objeto-contratual-objeto-inconclusivo-trecho--11e42776f3ee
+      when:
+        objeto_servico: objeto_inconclusivo
+        localizacao: trecho_ausente
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-i--caso-teste--objeto-corresponde-servico-trecho-localizado--737555af6de7
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-i--cenario--objeto-corresponde-servico-trecho-localizado--3f6fc8249bc8
+      input:
+        objeto_servico: objeto_corresponde_servico
+        localizacao: trecho_localizado
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-i--caso-teste--objeto-corresponde-servico-trecho-de-outro-inciso--bd8ab1db40cf
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-i--cenario--objeto-corresponde-servico-trecho-de-outro-inciso--cc53a96b0235
+      input:
+        objeto_servico: objeto_corresponde_servico
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-i--caso-teste--objeto-corresponde-servico-trecho-ausente--f7fa74ba4b62
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-i--cenario--objeto-corresponde-servico-trecho-ausente--7ea4a3bb0198
+      input:
+        objeto_servico: objeto_corresponde_servico
+        localizacao: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-i--caso-teste--objeto-diverge-servico-trecho-localizado--7ac29cefa33c
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-i--cenario--objeto-diverge-servico-trecho-localizado--ef142deded19
+      input:
+        objeto_servico: objeto_diverge_servico
+        localizacao: trecho_localizado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-i--caso-teste--objeto-diverge-servico-trecho-de-outro-inciso--9333564f38e2
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-i--cenario--objeto-diverge-servico-trecho-de-outro-inciso--bbbd60cca4e7
+      input:
+        objeto_servico: objeto_diverge_servico
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-i--caso-teste--objeto-diverge-servico-trecho-ausente--92112c75e3e2
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-i--cenario--objeto-diverge-servico-trecho-ausente--b260a3d982b6
+      input:
+        objeto_servico: objeto_diverge_servico
+        localizacao: trecho_ausente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-i--caso-teste--objeto-inconclusivo-trecho-localizado--11959566ad79
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-i--cenario--objeto-inconclusivo-trecho-localizado--37cbed83e08b
+      input:
+        objeto_servico: objeto_inconclusivo
+        localizacao: trecho_localizado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-i--caso-teste--objeto-inconclusivo-trecho-de-outro-inciso--e9635bff75fe
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-i--cenario--objeto-inconclusivo-trecho-de-outro-inciso--c46f4e251867
+      input:
+        objeto_servico: objeto_inconclusivo
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-i--caso-teste--objeto-inconclusivo-trecho-ausente--4f6ae7534a0b
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-i--cenario--objeto-inconclusivo-trecho-ausente--0acd3ab515e6
+      input:
+        objeto_servico: objeto_inconclusivo
+        localizacao: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R40-I
+  - relation: governed-by
+    target: BR-RC16-R40
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-I-base

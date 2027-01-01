@@ -1,0 +1,135 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-009-caput--decisao--a-prestadora-deve-garantir-a-disponibilidade-dos-servico--101dbd27fb64
+  title: A prestadora deve garantir a disponibilidade dos serviços BaaS abrangidos.
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: criterio
+      type: string
+      values:
+        - criterio_disponibilidade_registrado
+        - criterio_de_outra_dimensao
+        - criterio_nao_revisado
+    - name: evidencia
+      type: string
+      values:
+        - observacao_disponibilidade_revisada
+        - indisponibilidade_contra_criterio_registrada
+        - observacao_nao_disponivel
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-disponibilidade-dos-servico--64e17f374a8f
+      when:
+        criterio: criterio_disponibilidade_registrado
+        evidencia: observacao_disponibilidade_revisada
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-disponibilidade-dos-servico--26f9b232065a
+      when:
+        criterio: criterio_disponibilidade_registrado
+        evidencia: indisponibilidade_contra_criterio_registrada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-disponibilidade-dos-servico--67a1df886bdc
+      when:
+        criterio: criterio_disponibilidade_registrado
+        evidencia: observacao_nao_disponivel
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-disponibilidade-dos-servico--bd3b9ebe7487
+      when:
+        criterio: criterio_de_outra_dimensao
+        evidencia: observacao_disponibilidade_revisada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-disponibilidade-dos-servico--f55dd5b531e7
+      when:
+        criterio: criterio_de_outra_dimensao
+        evidencia: indisponibilidade_contra_criterio_registrada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-disponibilidade-dos-servico--4656c5cf462a
+      when:
+        criterio: criterio_de_outra_dimensao
+        evidencia: observacao_nao_disponivel
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-disponibilidade-dos-servico--754c977259e3
+      when:
+        criterio: criterio_nao_revisado
+        evidencia: observacao_disponibilidade_revisada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-disponibilidade-dos-servico--fd3c089e7021
+      when:
+        criterio: criterio_nao_revisado
+        evidencia: indisponibilidade_contra_criterio_registrada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-disponibilidade-dos-servico--118b4f3e3d92
+      when:
+        criterio: criterio_nao_revisado
+        evidencia: observacao_nao_disponivel
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-disponibilidade-registrado-observacao-disponibi--83b3c8d55ecc
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-disponibilidade-registrado-observacao-disponibi--76d56cbb0ce7
+      input:
+        criterio: criterio_disponibilidade_registrado
+        evidencia: observacao_disponibilidade_revisada
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-disponibilidade-registrado-indisponibilidade-co--bb5706f5967a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-disponibilidade-registrado-indisponibilidade-co--41a7610517ef
+      input:
+        criterio: criterio_disponibilidade_registrado
+        evidencia: indisponibilidade_contra_criterio_registrada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-disponibilidade-registrado-observacao-nao-dispo--a880459f84f7
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-disponibilidade-registrado-observacao-nao-dispo--16bb17f06619
+      input:
+        criterio: criterio_disponibilidade_registrado
+        evidencia: observacao_nao_disponivel
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-de-outra-dimensao-observacao-disponibilidade-re--e05f7517a428
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-de-outra-dimensao-observacao-disponibilidade-re--c4101e9406e0
+      input:
+        criterio: criterio_de_outra_dimensao
+        evidencia: observacao_disponibilidade_revisada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-de-outra-dimensao-indisponibilidade-contra-crit--b4b67c91a2fa
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-de-outra-dimensao-indisponibilidade-contra-crit--a9aec54648a1
+      input:
+        criterio: criterio_de_outra_dimensao
+        evidencia: indisponibilidade_contra_criterio_registrada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-de-outra-dimensao-observacao-nao-disponivel--8e719f354abe
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-de-outra-dimensao-observacao-nao-disponivel--bae81e72e98c
+      input:
+        criterio: criterio_de_outra_dimensao
+        evidencia: observacao_nao_disponivel
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-nao-revisado-observacao-disponibilidade-revisad--5207c8672eb0
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-nao-revisado-observacao-disponibilidade-revisad--aee08a983be0
+      input:
+        criterio: criterio_nao_revisado
+        evidencia: observacao_disponibilidade_revisada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-nao-revisado-indisponibilidade-contra-criterio--6473bc3ed723
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-nao-revisado-indisponibilidade-contra-criterio--c2ce3d85c141
+      input:
+        criterio: criterio_nao_revisado
+        evidencia: indisponibilidade_contra_criterio_registrada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-nao-revisado-observacao-nao-disponivel--6557b9bda3b8
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-nao-revisado-observacao-nao-disponivel--04620dabdbba
+      input:
+        criterio: criterio_nao_revisado
+        evidencia: observacao_nao_disponivel
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-art-9-caput-availability-QUALITY
+  - relation: governed-by
+    target: BR-RC16-art-9-caput-availability

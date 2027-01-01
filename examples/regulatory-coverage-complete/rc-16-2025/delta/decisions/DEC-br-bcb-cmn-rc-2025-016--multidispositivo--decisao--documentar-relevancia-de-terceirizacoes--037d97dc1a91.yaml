@@ -1,0 +1,141 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--multidispositivo--decisao--documentar-relevancia-de-terceirizacoes--037d97dc1a91
+  title: Documentar relevância de terceirizações
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: criterio
+      type: string
+      values:
+        - versao_registrada
+        - versao_incorreta_confirmada
+        - criterio_ausente
+    - name: classificacao
+      type: string
+      values:
+        - classificacao_previa_referenciada
+        - classificacao_inexistente_tratada_equivalente
+        - relevancia_pendente_ou_sem_classificacao
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--documentar-relevancia-de-terceirizacoes-versao-registrad--948b9c73bff5
+      when:
+        criterio: versao_registrada
+        classificacao: classificacao_previa_referenciada
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--documentar-relevancia-de-terceirizacoes-versao-registrad--86a8b3f3bf8a
+      when:
+        criterio: versao_registrada
+        classificacao: classificacao_inexistente_tratada_equivalente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--documentar-relevancia-de-terceirizacoes-versao-registrad--1a12cfc1a638
+      when:
+        criterio: versao_registrada
+        classificacao: relevancia_pendente_ou_sem_classificacao
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--documentar-relevancia-de-terceirizacoes-versao-incorreta--30026cd9a515
+      when:
+        criterio: versao_incorreta_confirmada
+        classificacao: classificacao_previa_referenciada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--documentar-relevancia-de-terceirizacoes-versao-incorreta--f44de1c9c0b8
+      when:
+        criterio: versao_incorreta_confirmada
+        classificacao: classificacao_inexistente_tratada_equivalente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--documentar-relevancia-de-terceirizacoes-versao-incorreta--b5bd85c779f7
+      when:
+        criterio: versao_incorreta_confirmada
+        classificacao: relevancia_pendente_ou_sem_classificacao
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--documentar-relevancia-de-terceirizacoes-criterio-ausente--cb3d0ed9e8a5
+      when:
+        criterio: criterio_ausente
+        classificacao: classificacao_previa_referenciada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--documentar-relevancia-de-terceirizacoes-criterio-ausente--826970cb31ba
+      when:
+        criterio: criterio_ausente
+        classificacao: classificacao_inexistente_tratada_equivalente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--documentar-relevancia-de-terceirizacoes-criterio-ausente--32ae39e06e4a
+      when:
+        criterio: criterio_ausente
+        classificacao: relevancia_pendente_ou_sem_classificacao
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--versao-registrada-classificacao-previa-referenciada--b3dfde58f321
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--versao-registrada-classificacao-previa-referenciada--d2431541f8f1
+      input:
+        criterio: versao_registrada
+        classificacao: classificacao_previa_referenciada
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--versao-registrada-classificacao-inexistente-tratada-equi--0cacb60d47ad
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--versao-registrada-classificacao-inexistente-tratada-equi--8fd66a7104f6
+      input:
+        criterio: versao_registrada
+        classificacao: classificacao_inexistente_tratada_equivalente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--versao-registrada-relevancia-pendente-ou-sem-classificac--6f96cec0df85
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--versao-registrada-relevancia-pendente-ou-sem-classificac--7eb9cb53209c
+      input:
+        criterio: versao_registrada
+        classificacao: relevancia_pendente_ou_sem_classificacao
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--versao-incorreta-confirmada-classificacao-previa-referen--6be89c73f168
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--versao-incorreta-confirmada-classificacao-previa-referen--8d67363e0077
+      input:
+        criterio: versao_incorreta_confirmada
+        classificacao: classificacao_previa_referenciada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--versao-incorreta-confirmada-classificacao-inexistente-tr--02e2fcceb2d5
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--versao-incorreta-confirmada-classificacao-inexistente-tr--910effba6914
+      input:
+        criterio: versao_incorreta_confirmada
+        classificacao: classificacao_inexistente_tratada_equivalente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--versao-incorreta-confirmada-relevancia-pendente-ou-sem-c--71964bbca234
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--versao-incorreta-confirmada-relevancia-pendente-ou-sem-c--d8fbd1c35687
+      input:
+        criterio: versao_incorreta_confirmada
+        classificacao: relevancia_pendente_ou_sem_classificacao
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--criterio-ausente-classificacao-previa-referenciada--cdfb4c52bb31
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--criterio-ausente-classificacao-previa-referenciada--00bfa017f70c
+      input:
+        criterio: criterio_ausente
+        classificacao: classificacao_previa_referenciada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--criterio-ausente-classificacao-inexistente-tratada-equiv--04bf702806c7
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--criterio-ausente-classificacao-inexistente-tratada-equiv--d9e6fd9aa479
+      input:
+        criterio: criterio_ausente
+        classificacao: classificacao_inexistente_tratada_equivalente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--criterio-ausente-relevancia-pendente-ou-sem-classificaca--90e26ad9b920
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--criterio-ausente-relevancia-pendente-ou-sem-classificaca--17ce2e1bf0bf
+      input:
+        criterio: criterio_ausente
+        classificacao: relevancia_pendente_ou_sem_classificacao
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R45
+  - relation: governed-by
+    target: BR-RC16-R45
+  - relation: governed-by
+    target: BR-RC16-art-8-par-4-base
+  - relation: governed-by
+    target: BR-RC16-art-8-par-4-inc-I-base
+  - relation: governed-by
+    target: BR-RC16-art-8-par-4-inc-II-base

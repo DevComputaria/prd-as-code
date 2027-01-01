@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-007-inc-i--decisao--documentar-praticas-de-governanca-e-riscos--4390b90b0df1
+  title: Documentar práticas de governança e riscos
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: exposicao
+      type: string
+      values:
+        - risco_identificado
+        - risco_trocado_no_registro
+        - risco_nao_documentado
+    - name: pratica
+      type: string
+      values:
+        - pratica_ou_decisao_vinculada
+        - vinculo_ausente_confirmado
+        - vinculo_nao_verificado
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-inc-i--linha-decisao--documentar-praticas-de-governanca-e-riscos-risco-identif--6c9db070f43d
+      when:
+        exposicao: risco_identificado
+        pratica: pratica_ou_decisao_vinculada
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-inc-i--linha-decisao--documentar-praticas-de-governanca-e-riscos-risco-identif--b28852ef21e6
+      when:
+        exposicao: risco_identificado
+        pratica: vinculo_ausente_confirmado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-inc-i--linha-decisao--documentar-praticas-de-governanca-e-riscos-risco-identif--6a3614822926
+      when:
+        exposicao: risco_identificado
+        pratica: vinculo_nao_verificado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-inc-i--linha-decisao--documentar-praticas-de-governanca-e-riscos-risco-trocado--82ea7f65742e
+      when:
+        exposicao: risco_trocado_no_registro
+        pratica: pratica_ou_decisao_vinculada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-inc-i--linha-decisao--documentar-praticas-de-governanca-e-riscos-risco-trocado--31bdeb97d128
+      when:
+        exposicao: risco_trocado_no_registro
+        pratica: vinculo_ausente_confirmado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-inc-i--linha-decisao--documentar-praticas-de-governanca-e-riscos-risco-trocado--f04e067a698f
+      when:
+        exposicao: risco_trocado_no_registro
+        pratica: vinculo_nao_verificado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-inc-i--linha-decisao--documentar-praticas-de-governanca-e-riscos-risco-nao-doc--3a06ae2965ad
+      when:
+        exposicao: risco_nao_documentado
+        pratica: pratica_ou_decisao_vinculada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-inc-i--linha-decisao--documentar-praticas-de-governanca-e-riscos-risco-nao-doc--41326b0de3e1
+      when:
+        exposicao: risco_nao_documentado
+        pratica: vinculo_ausente_confirmado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-inc-i--linha-decisao--documentar-praticas-de-governanca-e-riscos-risco-nao-doc--a09c0c0484bb
+      when:
+        exposicao: risco_nao_documentado
+        pratica: vinculo_nao_verificado
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-inc-i--caso-teste--risco-identificado-pratica-ou-decisao-vinculada--891886fbb557
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-inc-i--cenario--risco-identificado-pratica-ou-decisao-vinculada--e006849e558e
+      input:
+        exposicao: risco_identificado
+        pratica: pratica_ou_decisao_vinculada
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-inc-i--caso-teste--risco-identificado-vinculo-ausente-confirmado--31ad95a8d308
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-inc-i--cenario--risco-identificado-vinculo-ausente-confirmado--faf070e5f07f
+      input:
+        exposicao: risco_identificado
+        pratica: vinculo_ausente_confirmado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-inc-i--caso-teste--risco-identificado-vinculo-nao-verificado--fdae8d1927d5
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-inc-i--cenario--risco-identificado-vinculo-nao-verificado--9ec4ac3eb3af
+      input:
+        exposicao: risco_identificado
+        pratica: vinculo_nao_verificado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-inc-i--caso-teste--risco-trocado-no-registro-pratica-ou-decisao-vinculada--97fb02fc8df2
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-inc-i--cenario--risco-trocado-no-registro-pratica-ou-decisao-vinculada--fda483a97e63
+      input:
+        exposicao: risco_trocado_no_registro
+        pratica: pratica_ou_decisao_vinculada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-inc-i--caso-teste--risco-trocado-no-registro-vinculo-ausente-confirmado--7409cd269a28
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-inc-i--cenario--risco-trocado-no-registro-vinculo-ausente-confirmado--7f2a407b76bb
+      input:
+        exposicao: risco_trocado_no_registro
+        pratica: vinculo_ausente_confirmado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-inc-i--caso-teste--risco-trocado-no-registro-vinculo-nao-verificado--619140b11660
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-inc-i--cenario--risco-trocado-no-registro-vinculo-nao-verificado--2d7d2d7192a5
+      input:
+        exposicao: risco_trocado_no_registro
+        pratica: vinculo_nao_verificado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-inc-i--caso-teste--risco-nao-documentado-pratica-ou-decisao-vinculada--ea1393972aa8
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-inc-i--cenario--risco-nao-documentado-pratica-ou-decisao-vinculada--3598eddab7a9
+      input:
+        exposicao: risco_nao_documentado
+        pratica: pratica_ou_decisao_vinculada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-inc-i--caso-teste--risco-nao-documentado-vinculo-ausente-confirmado--13982dd62db0
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-inc-i--cenario--risco-nao-documentado-vinculo-ausente-confirmado--1c01e847c8b8
+      input:
+        exposicao: risco_nao_documentado
+        pratica: vinculo_ausente_confirmado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-inc-i--caso-teste--risco-nao-documentado-vinculo-nao-verificado--4e079ab0d059
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-inc-i--cenario--risco-nao-documentado-vinculo-nao-verificado--74ed6d07ed98
+      input:
+        exposicao: risco_nao_documentado
+        pratica: vinculo_nao_verificado
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R33
+  - relation: governed-by
+    target: BR-RC16-R33
+  - relation: governed-by
+    target: BR-RC16-art-7-inc-I-base

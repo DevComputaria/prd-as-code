@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-008-inc-x--decisao--clausula-x-tratamento-de-demandas--6af6ab6354c1
+  title: Cláusula X — Tratamento de demandas
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: demandas
+      type: string
+      values:
+        - procedimento_responsavel_prestadora
+        - prestadora_excluida_responsabilidade
+        - procedimento_inconclusivo
+    - name: localizacao
+      type: string
+      values:
+        - trecho_localizado
+        - trecho_de_outro_inciso
+        - trecho_ausente
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-x--linha-decisao--clausula-x-tratamento-de-demandas-procedimento-responsav--a43772b14400
+      when:
+        demandas: procedimento_responsavel_prestadora
+        localizacao: trecho_localizado
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-x--linha-decisao--clausula-x-tratamento-de-demandas-procedimento-responsav--fb6ff69154e1
+      when:
+        demandas: procedimento_responsavel_prestadora
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-x--linha-decisao--clausula-x-tratamento-de-demandas-procedimento-responsav--bbfdedfaa3fa
+      when:
+        demandas: procedimento_responsavel_prestadora
+        localizacao: trecho_ausente
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-x--linha-decisao--clausula-x-tratamento-de-demandas-prestadora-excluida-re--96698c2440a0
+      when:
+        demandas: prestadora_excluida_responsabilidade
+        localizacao: trecho_localizado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-x--linha-decisao--clausula-x-tratamento-de-demandas-prestadora-excluida-re--e00acb633ff1
+      when:
+        demandas: prestadora_excluida_responsabilidade
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-x--linha-decisao--clausula-x-tratamento-de-demandas-prestadora-excluida-re--3e1de7edcf61
+      when:
+        demandas: prestadora_excluida_responsabilidade
+        localizacao: trecho_ausente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-x--linha-decisao--clausula-x-tratamento-de-demandas-procedimento-inconclus--117797b0e31e
+      when:
+        demandas: procedimento_inconclusivo
+        localizacao: trecho_localizado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-x--linha-decisao--clausula-x-tratamento-de-demandas-procedimento-inconclus--122d0f7a6368
+      when:
+        demandas: procedimento_inconclusivo
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-x--linha-decisao--clausula-x-tratamento-de-demandas-procedimento-inconclus--327ccb2cca65
+      when:
+        demandas: procedimento_inconclusivo
+        localizacao: trecho_ausente
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-x--caso-teste--procedimento-responsavel-prestadora-trecho-localizado--5502a2b4221a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-x--cenario--procedimento-responsavel-prestadora-trecho-localizado--8e03d04879e3
+      input:
+        demandas: procedimento_responsavel_prestadora
+        localizacao: trecho_localizado
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-x--caso-teste--procedimento-responsavel-prestadora-trecho-de-outro-inci--d54b99110193
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-x--cenario--procedimento-responsavel-prestadora-trecho-de-outro-inci--0c675c9c3ac2
+      input:
+        demandas: procedimento_responsavel_prestadora
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-x--caso-teste--procedimento-responsavel-prestadora-trecho-ausente--6af1211e6683
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-x--cenario--procedimento-responsavel-prestadora-trecho-ausente--da35e3e911c5
+      input:
+        demandas: procedimento_responsavel_prestadora
+        localizacao: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-x--caso-teste--prestadora-excluida-responsabilidade-trecho-localizado--4fd52231f8fd
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-x--cenario--prestadora-excluida-responsabilidade-trecho-localizado--75739ecfdd59
+      input:
+        demandas: prestadora_excluida_responsabilidade
+        localizacao: trecho_localizado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-x--caso-teste--prestadora-excluida-responsabilidade-trecho-de-outro-inc--251a7487a22b
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-x--cenario--prestadora-excluida-responsabilidade-trecho-de-outro-inc--e01d335982ba
+      input:
+        demandas: prestadora_excluida_responsabilidade
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-x--caso-teste--prestadora-excluida-responsabilidade-trecho-ausente--80eb9a85dd71
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-x--cenario--prestadora-excluida-responsabilidade-trecho-ausente--3356f6a704d5
+      input:
+        demandas: prestadora_excluida_responsabilidade
+        localizacao: trecho_ausente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-x--caso-teste--procedimento-inconclusivo-trecho-localizado--ac9165e93daf
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-x--cenario--procedimento-inconclusivo-trecho-localizado--a752482ca4da
+      input:
+        demandas: procedimento_inconclusivo
+        localizacao: trecho_localizado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-x--caso-teste--procedimento-inconclusivo-trecho-de-outro-inciso--e4a2826ef5db
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-x--cenario--procedimento-inconclusivo-trecho-de-outro-inciso--7afa79d3075a
+      input:
+        demandas: procedimento_inconclusivo
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-x--caso-teste--procedimento-inconclusivo-trecho-ausente--d3ef22b55931
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-x--cenario--procedimento-inconclusivo-trecho-ausente--3e9f32a4cf6a
+      input:
+        demandas: procedimento_inconclusivo
+        localizacao: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R40-X
+  - relation: governed-by
+    target: BR-RC16-R40
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-X-base

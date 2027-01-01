@@ -1,0 +1,91 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--art-005-par-002--decisao--identidade-do-agente-da-apresentacao--61d267ef9b19
+  title: Identidade do agente da apresentação
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: agenteDaApresentacao
+      type: string
+      values:
+        - CONGLOMERADO_IDENTIFICADO_COMO_AGENTE
+        - INSTITUICAO_INTEGRANTE_COMO_AGENTE
+        - AGENTE_INDETERMINADO
+    - name: vinculoTermo
+      type: string
+      values:
+        - TERMO_INSTITUICAO_AUTORIZACAO_E_COMPOSICAO_REFERENCIADOS
+        - TERMO_REFERENCIA_INSTITUICAO_NAO_INTEGRANTE_COMPROVADA
+        - VINCULO_OU_AUTORIZACAO_SEM_PROVA
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-005-par-002--linha-decisao--identidade-do-agente-da-apresentacao-conglomerado-identi--1a0aa7720548
+      when:
+        agenteDaApresentacao: CONGLOMERADO_IDENTIFICADO_COMO_AGENTE
+        vinculoTermo: TERMO_INSTITUICAO_AUTORIZACAO_E_COMPOSICAO_REFERENCIADOS
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-005-par-002--linha-decisao--identidade-do-agente-da-apresentacao-conglomerado-identi--3789f32d74db
+      when:
+        agenteDaApresentacao: CONGLOMERADO_IDENTIFICADO_COMO_AGENTE
+        vinculoTermo: TERMO_REFERENCIA_INSTITUICAO_NAO_INTEGRANTE_COMPROVADA
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-005-par-002--linha-decisao--identidade-do-agente-da-apresentacao-conglomerado-identi--ce49e28f0f4b
+      when:
+        agenteDaApresentacao: CONGLOMERADO_IDENTIFICADO_COMO_AGENTE
+        vinculoTermo: VINCULO_OU_AUTORIZACAO_SEM_PROVA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-005-par-002--linha-decisao--identidade-do-agente-da-apresentacao-instituicao-integra--33a3e8215b47
+      when:
+        agenteDaApresentacao: INSTITUICAO_INTEGRANTE_COMO_AGENTE
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-005-par-002--linha-decisao--identidade-do-agente-da-apresentacao-agente-indeterminad--bd4f7066ee21
+      when:
+        agenteDaApresentacao: AGENTE_INDETERMINADO
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-005-par-002--caso-teste--apresentacao-pelo-conglomerado-com-vinculo-comprovado--fd01a22492a1
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-005-par-002--cenario--apresentacao-pelo-conglomerado-com-vinculo-comprovado--e2f236544125
+      input:
+        agenteDaApresentacao: CONGLOMERADO_IDENTIFICADO_COMO_AGENTE
+        vinculoTermo: TERMO_INSTITUICAO_AUTORIZACAO_E_COMPOSICAO_REFERENCIADOS
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-005-par-002--caso-teste--referencia-comprovadamente-externa-ao-conglomerado--e0ff4738c4a5
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-005-par-002--cenario--referencia-comprovadamente-externa-ao-conglomerado--2303ee6c93ad
+      input:
+        agenteDaApresentacao: CONGLOMERADO_IDENTIFICADO_COMO_AGENTE
+        vinculoTermo: TERMO_REFERENCIA_INSTITUICAO_NAO_INTEGRANTE_COMPROVADA
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-005-par-002--caso-teste--vinculo-sem-comprovacao--20ae38aee8e9
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-005-par-002--cenario--vinculo-sem-comprovacao--c7d91d68c936
+      input:
+        agenteDaApresentacao: CONGLOMERADO_IDENTIFICADO_COMO_AGENTE
+        vinculoTermo: VINCULO_OU_AUTORIZACAO_SEM_PROVA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-005-par-002--caso-teste--agente-e-integrante-e-exige-analise-de-hipotese-distinta--bce6f7244157
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-005-par-002--cenario--agente-e-integrante-e-exige-analise-de-hipotese-distinta--b012fc1711c4
+      input:
+        agenteDaApresentacao: INSTITUICAO_INTEGRANTE_COMO_AGENTE
+        vinculoTermo: TERMO_INSTITUICAO_AUTORIZACAO_E_COMPOSICAO_REFERENCIADOS
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-005-par-002--caso-teste--agente-incerto-apesar-de-indicacao-externa--a07217425d43
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-005-par-002--cenario--agente-incerto-apesar-de-indicacao-externa--cd23fd2dfe9a
+      input:
+        agenteDaApresentacao: AGENTE_INDETERMINADO
+        vinculoTermo: TERMO_REFERENCIA_INSTITUICAO_NAO_INTEGRANTE_COMPROVADA
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R10
+  - relation: governed-by
+    target: BR-RC17-R10
+  - relation: governed-by
+    target: BR-RC17-art-5-par-2-base

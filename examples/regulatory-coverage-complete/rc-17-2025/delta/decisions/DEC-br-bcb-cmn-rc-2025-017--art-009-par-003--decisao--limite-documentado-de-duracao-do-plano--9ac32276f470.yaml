@@ -1,0 +1,89 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--art-009-par-003--decisao--limite-documentado-de-duracao-do-plano--9ac32276f470
+  title: Limite documentado de duração do plano
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: referenciaPrazo
+      type: string
+      values:
+        - PRAZO_PREVISTO_E_FUNDAMENTO_DOCUMENTADOS
+        - SO_PRAZO_DE_APRESENTACAO_REFERENCIADO
+        - PRAZO_PREVISTO_AUSENTE
+    - name: intervaloDuracao
+      type: string
+      values:
+        - ATE_UM_ANO_DOCUMENTADO
+        - SUPERIOR_A_UM_ANO_DOCUMENTADO
+        - CONTAGEM_INDETERMINADA
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-par-003--linha-decisao--limite-documentado-de-duracao-do-plano-prazo-previsto-e--a911e56ce7a1
+      when:
+        referenciaPrazo: PRAZO_PREVISTO_E_FUNDAMENTO_DOCUMENTADOS
+        intervaloDuracao: ATE_UM_ANO_DOCUMENTADO
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-par-003--linha-decisao--limite-documentado-de-duracao-do-plano-prazo-previsto-e--87dfbe89d5c4
+      when:
+        referenciaPrazo: PRAZO_PREVISTO_E_FUNDAMENTO_DOCUMENTADOS
+        intervaloDuracao: SUPERIOR_A_UM_ANO_DOCUMENTADO
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-par-003--linha-decisao--limite-documentado-de-duracao-do-plano-prazo-previsto-e--1523d6ddb8d9
+      when:
+        referenciaPrazo: PRAZO_PREVISTO_E_FUNDAMENTO_DOCUMENTADOS
+        intervaloDuracao: CONTAGEM_INDETERMINADA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-par-003--linha-decisao--limite-documentado-de-duracao-do-plano-so-prazo-de-apres--fc35d8394c22
+      when:
+        referenciaPrazo: SO_PRAZO_DE_APRESENTACAO_REFERENCIADO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-par-003--linha-decisao--limite-documentado-de-duracao-do-plano-prazo-previsto-au--4e5fd70144bb
+      when:
+        referenciaPrazo: PRAZO_PREVISTO_AUSENTE
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-par-003--caso-teste--duracao-do-plano-ate-um-ano--ef49820bee20
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-par-003--cenario--duracao-do-plano-ate-um-ano--018558c0e922
+      input:
+        referenciaPrazo: PRAZO_PREVISTO_E_FUNDAMENTO_DOCUMENTADOS
+        intervaloDuracao: ATE_UM_ANO_DOCUMENTADO
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-par-003--caso-teste--duracao-acima-de-um-ano--907a4f485831
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-par-003--cenario--duracao-acima-de-um-ano--4009d18eeadc
+      input:
+        referenciaPrazo: PRAZO_PREVISTO_E_FUNDAMENTO_DOCUMENTADOS
+        intervaloDuracao: SUPERIOR_A_UM_ANO_DOCUMENTADO
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-par-003--caso-teste--contagem-indeterminada--a156d333ec73
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-par-003--cenario--contagem-indeterminada--afba7735ab06
+      input:
+        referenciaPrazo: PRAZO_PREVISTO_E_FUNDAMENTO_DOCUMENTADOS
+        intervaloDuracao: CONTAGEM_INDETERMINADA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-par-003--caso-teste--referencia-e-prazo-de-apresentacao-nao-duracao--86fffe1fdbd6
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-par-003--cenario--referencia-e-prazo-de-apresentacao-nao-duracao--f0a8732403ca
+      input:
+        referenciaPrazo: SO_PRAZO_DE_APRESENTACAO_REFERENCIADO
+        intervaloDuracao: ATE_UM_ANO_DOCUMENTADO
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-par-003--caso-teste--prazo-previsto-ausente--a3aafaa7e375
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-par-003--cenario--prazo-previsto-ausente--0e311eedc127
+      input:
+        referenciaPrazo: PRAZO_PREVISTO_AUSENTE
+        intervaloDuracao: SUPERIOR_A_UM_ANO_DOCUMENTADO
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-art-9-par-3-base-CONSTRAINT
+  - relation: governed-by
+    target: BR-RC17-art-9-par-3-base

@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-008-par-005--decisao--registrar-incidentes-de-seguranca-e-acoes--4afb866bb37a
+  title: Registrar incidentes de segurança e ações
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: incidente
+      type: string
+      values:
+        - identificacao_impacto_historico_comunicacao
+        - historico_associado_incidente_errado
+        - informacao_incompleta
+    - name: medidas
+      type: string
+      values:
+        - medidas_prevencao_mitigacao_solucao_vinculadas
+        - encerrado_com_lacuna_documentada
+        - medidas_nao_documentadas
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-par-005--linha-decisao--registrar-incidentes-de-seguranca-e-acoes-identificacao--10d75fa4a58d
+      when:
+        incidente: identificacao_impacto_historico_comunicacao
+        medidas: medidas_prevencao_mitigacao_solucao_vinculadas
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-par-005--linha-decisao--registrar-incidentes-de-seguranca-e-acoes-identificacao--1a17cd8fe312
+      when:
+        incidente: identificacao_impacto_historico_comunicacao
+        medidas: encerrado_com_lacuna_documentada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-par-005--linha-decisao--registrar-incidentes-de-seguranca-e-acoes-identificacao--2626ea9b7788
+      when:
+        incidente: identificacao_impacto_historico_comunicacao
+        medidas: medidas_nao_documentadas
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-par-005--linha-decisao--registrar-incidentes-de-seguranca-e-acoes-historico-asso--e3360a235c5c
+      when:
+        incidente: historico_associado_incidente_errado
+        medidas: medidas_prevencao_mitigacao_solucao_vinculadas
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-par-005--linha-decisao--registrar-incidentes-de-seguranca-e-acoes-historico-asso--a26aff67aaa8
+      when:
+        incidente: historico_associado_incidente_errado
+        medidas: encerrado_com_lacuna_documentada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-par-005--linha-decisao--registrar-incidentes-de-seguranca-e-acoes-historico-asso--8245d495ae38
+      when:
+        incidente: historico_associado_incidente_errado
+        medidas: medidas_nao_documentadas
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-par-005--linha-decisao--registrar-incidentes-de-seguranca-e-acoes-informacao-inc--7450ab947d1f
+      when:
+        incidente: informacao_incompleta
+        medidas: medidas_prevencao_mitigacao_solucao_vinculadas
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-par-005--linha-decisao--registrar-incidentes-de-seguranca-e-acoes-informacao-inc--b2769d9230ac
+      when:
+        incidente: informacao_incompleta
+        medidas: encerrado_com_lacuna_documentada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-par-005--linha-decisao--registrar-incidentes-de-seguranca-e-acoes-informacao-inc--97d394912044
+      when:
+        incidente: informacao_incompleta
+        medidas: medidas_nao_documentadas
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-par-005--caso-teste--identificacao-impacto-historico-comunicacao-medidas-prev--75fa65854231
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-par-005--cenario--identificacao-impacto-historico-comunicacao-medidas-prev--33616a27d0f4
+      input:
+        incidente: identificacao_impacto_historico_comunicacao
+        medidas: medidas_prevencao_mitigacao_solucao_vinculadas
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-par-005--caso-teste--identificacao-impacto-historico-comunicacao-encerrado-co--94d13650638c
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-par-005--cenario--identificacao-impacto-historico-comunicacao-encerrado-co--019e6052cc84
+      input:
+        incidente: identificacao_impacto_historico_comunicacao
+        medidas: encerrado_com_lacuna_documentada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-par-005--caso-teste--identificacao-impacto-historico-comunicacao-medidas-nao--b6e66fc869a8
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-par-005--cenario--identificacao-impacto-historico-comunicacao-medidas-nao--ed206ad13bb3
+      input:
+        incidente: identificacao_impacto_historico_comunicacao
+        medidas: medidas_nao_documentadas
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-par-005--caso-teste--historico-associado-incidente-errado-medidas-prevencao-m--70b844011f63
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-par-005--cenario--historico-associado-incidente-errado-medidas-prevencao-m--727e879c5347
+      input:
+        incidente: historico_associado_incidente_errado
+        medidas: medidas_prevencao_mitigacao_solucao_vinculadas
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-par-005--caso-teste--historico-associado-incidente-errado-encerrado-com-lacun--2091d6625d10
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-par-005--cenario--historico-associado-incidente-errado-encerrado-com-lacun--9d3fb4296775
+      input:
+        incidente: historico_associado_incidente_errado
+        medidas: encerrado_com_lacuna_documentada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-par-005--caso-teste--historico-associado-incidente-errado-medidas-nao-documen--c489310d94b0
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-par-005--cenario--historico-associado-incidente-errado-medidas-nao-documen--f891a019ab6e
+      input:
+        incidente: historico_associado_incidente_errado
+        medidas: medidas_nao_documentadas
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-par-005--caso-teste--informacao-incompleta-medidas-prevencao-mitigacao-soluca--83da6aa0baf3
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-par-005--cenario--informacao-incompleta-medidas-prevencao-mitigacao-soluca--309500cb367f
+      input:
+        incidente: informacao_incompleta
+        medidas: medidas_prevencao_mitigacao_solucao_vinculadas
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-par-005--caso-teste--informacao-incompleta-encerrado-com-lacuna-documentada--2f993e4e5684
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-par-005--cenario--informacao-incompleta-encerrado-com-lacuna-documentada--bba7553f159f
+      input:
+        incidente: informacao_incompleta
+        medidas: encerrado_com_lacuna_documentada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-par-005--caso-teste--informacao-incompleta-medidas-nao-documentadas--7cb8d84fe978
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-par-005--cenario--informacao-incompleta-medidas-nao-documentadas--41fec6e0af1e
+      input:
+        incidente: informacao_incompleta
+        medidas: medidas_nao_documentadas
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R46
+  - relation: governed-by
+    target: BR-RC16-R46
+  - relation: governed-by
+    target: BR-RC16-art-8-par-5-base

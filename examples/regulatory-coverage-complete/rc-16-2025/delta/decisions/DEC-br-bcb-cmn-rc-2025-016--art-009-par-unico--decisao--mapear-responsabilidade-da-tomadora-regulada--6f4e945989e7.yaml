@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-009-par-unico--decisao--mapear-responsabilidade-da-tomadora-regulada--6f4e945989e7
+  title: Mapear responsabilidade da tomadora regulada
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: autorizacao
+      type: string
+      values:
+        - tomadora_autorizada_documentada
+        - autorizacao_atribuida_instituicao_errada
+        - autorizacao_incerta
+    - name: responsabilidades
+      type: string
+      values:
+        - responsabilidades_justificadas
+        - responsabilidades_replicadas_sem_justificativa
+        - responsabilidades_nao_avaliadas
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-par-unico--linha-decisao--mapear-responsabilidade-da-tomadora-regulada-tomadora-au--52c77fd9ade1
+      when:
+        autorizacao: tomadora_autorizada_documentada
+        responsabilidades: responsabilidades_justificadas
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-par-unico--linha-decisao--mapear-responsabilidade-da-tomadora-regulada-tomadora-au--7111c2c2eab4
+      when:
+        autorizacao: tomadora_autorizada_documentada
+        responsabilidades: responsabilidades_replicadas_sem_justificativa
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-par-unico--linha-decisao--mapear-responsabilidade-da-tomadora-regulada-tomadora-au--55f0668bd064
+      when:
+        autorizacao: tomadora_autorizada_documentada
+        responsabilidades: responsabilidades_nao_avaliadas
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-par-unico--linha-decisao--mapear-responsabilidade-da-tomadora-regulada-autorizacao--56213c7cb3e5
+      when:
+        autorizacao: autorizacao_atribuida_instituicao_errada
+        responsabilidades: responsabilidades_justificadas
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-par-unico--linha-decisao--mapear-responsabilidade-da-tomadora-regulada-autorizacao--f352b5ddf3a6
+      when:
+        autorizacao: autorizacao_atribuida_instituicao_errada
+        responsabilidades: responsabilidades_replicadas_sem_justificativa
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-par-unico--linha-decisao--mapear-responsabilidade-da-tomadora-regulada-autorizacao--d88bf786e1c1
+      when:
+        autorizacao: autorizacao_atribuida_instituicao_errada
+        responsabilidades: responsabilidades_nao_avaliadas
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-par-unico--linha-decisao--mapear-responsabilidade-da-tomadora-regulada-autorizacao--b74416517011
+      when:
+        autorizacao: autorizacao_incerta
+        responsabilidades: responsabilidades_justificadas
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-par-unico--linha-decisao--mapear-responsabilidade-da-tomadora-regulada-autorizacao--3ab528a0b5a6
+      when:
+        autorizacao: autorizacao_incerta
+        responsabilidades: responsabilidades_replicadas_sem_justificativa
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-par-unico--linha-decisao--mapear-responsabilidade-da-tomadora-regulada-autorizacao--ce600e11f4a4
+      when:
+        autorizacao: autorizacao_incerta
+        responsabilidades: responsabilidades_nao_avaliadas
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-par-unico--caso-teste--tomadora-autorizada-documentada-responsabilidades-justif--c5de5602f49f
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-par-unico--cenario--tomadora-autorizada-documentada-responsabilidades-justif--d1c46795fc25
+      input:
+        autorizacao: tomadora_autorizada_documentada
+        responsabilidades: responsabilidades_justificadas
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-par-unico--caso-teste--tomadora-autorizada-documentada-responsabilidades-replic--15186400fdc6
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-par-unico--cenario--tomadora-autorizada-documentada-responsabilidades-replic--6b7c6ba61240
+      input:
+        autorizacao: tomadora_autorizada_documentada
+        responsabilidades: responsabilidades_replicadas_sem_justificativa
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-par-unico--caso-teste--tomadora-autorizada-documentada-responsabilidades-nao-av--ce20c7e6d798
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-par-unico--cenario--tomadora-autorizada-documentada-responsabilidades-nao-av--7d0b704e81f6
+      input:
+        autorizacao: tomadora_autorizada_documentada
+        responsabilidades: responsabilidades_nao_avaliadas
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-par-unico--caso-teste--autorizacao-atribuida-instituicao-errada-responsabilidad--b12ed51e4492
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-par-unico--cenario--autorizacao-atribuida-instituicao-errada-responsabilidad--cd8cc232ecb5
+      input:
+        autorizacao: autorizacao_atribuida_instituicao_errada
+        responsabilidades: responsabilidades_justificadas
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-par-unico--caso-teste--autorizacao-atribuida-instituicao-errada-responsabilidad--a012b7643ac5
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-par-unico--cenario--autorizacao-atribuida-instituicao-errada-responsabilidad--e2106e0769ad
+      input:
+        autorizacao: autorizacao_atribuida_instituicao_errada
+        responsabilidades: responsabilidades_replicadas_sem_justificativa
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-par-unico--caso-teste--autorizacao-atribuida-instituicao-errada-responsabilidad--d1719840b6a5
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-par-unico--cenario--autorizacao-atribuida-instituicao-errada-responsabilidad--332938a636c4
+      input:
+        autorizacao: autorizacao_atribuida_instituicao_errada
+        responsabilidades: responsabilidades_nao_avaliadas
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-par-unico--caso-teste--autorizacao-incerta-responsabilidades-justificadas--87a0c960f5da
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-par-unico--cenario--autorizacao-incerta-responsabilidades-justificadas--046a7f5a17b8
+      input:
+        autorizacao: autorizacao_incerta
+        responsabilidades: responsabilidades_justificadas
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-par-unico--caso-teste--autorizacao-incerta-responsabilidades-replicadas-sem-jus--3c1e2427908d
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-par-unico--cenario--autorizacao-incerta-responsabilidades-replicadas-sem-jus--b4829bdcc686
+      input:
+        autorizacao: autorizacao_incerta
+        responsabilidades: responsabilidades_replicadas_sem_justificativa
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-par-unico--caso-teste--autorizacao-incerta-responsabilidades-nao-avaliadas--e319e28b4a7e
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-par-unico--cenario--autorizacao-incerta-responsabilidades-nao-avaliadas--f3740c24f5d7
+      input:
+        autorizacao: autorizacao_incerta
+        responsabilidades: responsabilidades_nao_avaliadas
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R50
+  - relation: governed-by
+    target: BR-RC16-R50
+  - relation: governed-by
+    target: BR-RC16-art-9-par-unico-base

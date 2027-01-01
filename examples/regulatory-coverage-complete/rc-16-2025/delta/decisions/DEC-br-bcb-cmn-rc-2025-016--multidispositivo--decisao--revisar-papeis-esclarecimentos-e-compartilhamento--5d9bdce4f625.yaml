@@ -1,0 +1,149 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--multidispositivo--decisao--revisar-papeis-esclarecimentos-e-compartilhamento--5d9bdce4f625
+  title: Revisar papéis, esclarecimentos e compartilhamento
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: deveres
+      type: string
+      values:
+        - ambas_partes_dever_nao_atuacao_e_esclarecimento
+        - dever_atribuido_parte_errada
+        - deveres_inconclusivos
+    - name: compartilhamento
+      type: string
+      values:
+        - responsavel_e_escopo_capitulo_V
+        - escopo_confirmadamente_incorreto
+        - compartilhamento_nao_documentado
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--revisar-papeis-esclarecimentos-e-compartilhamento-ambas--db0291646d3d
+      when:
+        deveres: ambas_partes_dever_nao_atuacao_e_esclarecimento
+        compartilhamento: responsavel_e_escopo_capitulo_V
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--revisar-papeis-esclarecimentos-e-compartilhamento-ambas--3ddc72e726e5
+      when:
+        deveres: ambas_partes_dever_nao_atuacao_e_esclarecimento
+        compartilhamento: escopo_confirmadamente_incorreto
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--revisar-papeis-esclarecimentos-e-compartilhamento-ambas--95ceb02eda30
+      when:
+        deveres: ambas_partes_dever_nao_atuacao_e_esclarecimento
+        compartilhamento: compartilhamento_nao_documentado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--revisar-papeis-esclarecimentos-e-compartilhamento-dever--fd3d4a4c142a
+      when:
+        deveres: dever_atribuido_parte_errada
+        compartilhamento: responsavel_e_escopo_capitulo_V
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--revisar-papeis-esclarecimentos-e-compartilhamento-dever--79598a3ed8a8
+      when:
+        deveres: dever_atribuido_parte_errada
+        compartilhamento: escopo_confirmadamente_incorreto
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--revisar-papeis-esclarecimentos-e-compartilhamento-dever--b490ba3e5fdb
+      when:
+        deveres: dever_atribuido_parte_errada
+        compartilhamento: compartilhamento_nao_documentado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--revisar-papeis-esclarecimentos-e-compartilhamento-devere--1491c8efd6c2
+      when:
+        deveres: deveres_inconclusivos
+        compartilhamento: responsavel_e_escopo_capitulo_V
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--revisar-papeis-esclarecimentos-e-compartilhamento-devere--f81db7993664
+      when:
+        deveres: deveres_inconclusivos
+        compartilhamento: escopo_confirmadamente_incorreto
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--revisar-papeis-esclarecimentos-e-compartilhamento-devere--e8984872b108
+      when:
+        deveres: deveres_inconclusivos
+        compartilhamento: compartilhamento_nao_documentado
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--ambas-partes-dever-nao-atuacao-e-esclarecimento-responsa--310d4d930be5
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--ambas-partes-dever-nao-atuacao-e-esclarecimento-responsa--16bbf8499ac5
+      input:
+        deveres: ambas_partes_dever_nao_atuacao_e_esclarecimento
+        compartilhamento: responsavel_e_escopo_capitulo_V
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--ambas-partes-dever-nao-atuacao-e-esclarecimento-escopo-c--9dfdcbd1b861
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--ambas-partes-dever-nao-atuacao-e-esclarecimento-escopo-c--d12fbd0ddab3
+      input:
+        deveres: ambas_partes_dever_nao_atuacao_e_esclarecimento
+        compartilhamento: escopo_confirmadamente_incorreto
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--ambas-partes-dever-nao-atuacao-e-esclarecimento-comparti--ee0832aef951
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--ambas-partes-dever-nao-atuacao-e-esclarecimento-comparti--c9729a49355f
+      input:
+        deveres: ambas_partes_dever_nao_atuacao_e_esclarecimento
+        compartilhamento: compartilhamento_nao_documentado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--dever-atribuido-parte-errada-responsavel-e-escopo-capitu--5224fcca03c8
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--dever-atribuido-parte-errada-responsavel-e-escopo-capitu--0f2cdf3dbb17
+      input:
+        deveres: dever_atribuido_parte_errada
+        compartilhamento: responsavel_e_escopo_capitulo_V
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--dever-atribuido-parte-errada-escopo-confirmadamente-inco--17f4afced0fd
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--dever-atribuido-parte-errada-escopo-confirmadamente-inco--1e80cef53a3f
+      input:
+        deveres: dever_atribuido_parte_errada
+        compartilhamento: escopo_confirmadamente_incorreto
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--dever-atribuido-parte-errada-compartilhamento-nao-docume--30dd66dc8c71
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--dever-atribuido-parte-errada-compartilhamento-nao-docume--8b99eb183284
+      input:
+        deveres: dever_atribuido_parte_errada
+        compartilhamento: compartilhamento_nao_documentado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--deveres-inconclusivos-responsavel-e-escopo-capitulo-v--dfe97586758e
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--deveres-inconclusivos-responsavel-e-escopo-capitulo-v--b3347161604c
+      input:
+        deveres: deveres_inconclusivos
+        compartilhamento: responsavel_e_escopo_capitulo_V
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--deveres-inconclusivos-escopo-confirmadamente-incorreto--5d1f31ff4224
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--deveres-inconclusivos-escopo-confirmadamente-incorreto--0d1c019ccb3b
+      input:
+        deveres: deveres_inconclusivos
+        compartilhamento: escopo_confirmadamente_incorreto
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--deveres-inconclusivos-compartilhamento-nao-documentado--7060111301bc
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--deveres-inconclusivos-compartilhamento-nao-documentado--1436f1a2eca0
+      input:
+        deveres: deveres_inconclusivos
+        compartilhamento: compartilhamento_nao_documentado
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R42
+  - relation: governed-by
+    target: BR-RC16-R42
+  - relation: governed-by
+    target: BR-RC16-art-8-par-2-inc-I-base
+  - relation: governed-by
+    target: BR-RC16-art-8-par-2-inc-II-base
+  - relation: governed-by
+    target: BR-RC16-art-8-par-2-inc-III-base
+  - relation: governed-by
+    target: BR-RC16-art-8-par-2-inc-III-al-a-base
+  - relation: governed-by
+    target: BR-RC16-art-8-par-2-inc-III-al-b-base
+  - relation: governed-by
+    target: BR-RC16-art-8-par-2-inc-III-al-c-base
+  - relation: governed-by
+    target: BR-RC16-art-8-par-2-inc-IV-base

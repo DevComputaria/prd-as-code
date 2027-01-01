@@ -1,0 +1,139 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-008-inc-ix--decisao--clausula-ix-informacao-continua-de-limitacoes--a357a7042725
+  title: Cláusula IX — Informação contínua de limitações
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: limitacoes
+      type: string
+      values:
+        - dever_permanente_e_canal
+        - dever_restrito_aviso_inicial
+        - canal_ou_dever_incerto
+    - name: localizacao
+      type: string
+      values:
+        - trecho_localizado
+        - trecho_de_outro_inciso
+        - trecho_ausente
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-ix--linha-decisao--clausula-ix-informacao-continua-de-limitacoes-dever-perm--4af30b435228
+      when:
+        limitacoes: dever_permanente_e_canal
+        localizacao: trecho_localizado
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-ix--linha-decisao--clausula-ix-informacao-continua-de-limitacoes-dever-perm--8ee18306846e
+      when:
+        limitacoes: dever_permanente_e_canal
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-ix--linha-decisao--clausula-ix-informacao-continua-de-limitacoes-dever-perm--813ba4a4b121
+      when:
+        limitacoes: dever_permanente_e_canal
+        localizacao: trecho_ausente
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-ix--linha-decisao--clausula-ix-informacao-continua-de-limitacoes-dever-rest--3ae5db79e0ca
+      when:
+        limitacoes: dever_restrito_aviso_inicial
+        localizacao: trecho_localizado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-ix--linha-decisao--clausula-ix-informacao-continua-de-limitacoes-dever-rest--5b1818779804
+      when:
+        limitacoes: dever_restrito_aviso_inicial
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-ix--linha-decisao--clausula-ix-informacao-continua-de-limitacoes-dever-rest--36219223a247
+      when:
+        limitacoes: dever_restrito_aviso_inicial
+        localizacao: trecho_ausente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-ix--linha-decisao--clausula-ix-informacao-continua-de-limitacoes-canal-ou-d--8ba9de622b4e
+      when:
+        limitacoes: canal_ou_dever_incerto
+        localizacao: trecho_localizado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-ix--linha-decisao--clausula-ix-informacao-continua-de-limitacoes-canal-ou-d--707d04f815bb
+      when:
+        limitacoes: canal_ou_dever_incerto
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-ix--linha-decisao--clausula-ix-informacao-continua-de-limitacoes-canal-ou-d--12f7e52b4c85
+      when:
+        limitacoes: canal_ou_dever_incerto
+        localizacao: trecho_ausente
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-ix--caso-teste--dever-permanente-e-canal-trecho-localizado--92a3403a3a23
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-ix--cenario--dever-permanente-e-canal-trecho-localizado--9691eebe8d52
+      input:
+        limitacoes: dever_permanente_e_canal
+        localizacao: trecho_localizado
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-ix--caso-teste--dever-permanente-e-canal-trecho-de-outro-inciso--2ae1f60b3013
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-ix--cenario--dever-permanente-e-canal-trecho-de-outro-inciso--f9a68ccc3a73
+      input:
+        limitacoes: dever_permanente_e_canal
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-ix--caso-teste--dever-permanente-e-canal-trecho-ausente--74cf3e796378
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-ix--cenario--dever-permanente-e-canal-trecho-ausente--816a19b0deb3
+      input:
+        limitacoes: dever_permanente_e_canal
+        localizacao: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-ix--caso-teste--dever-restrito-aviso-inicial-trecho-localizado--9f011f0b1aa6
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-ix--cenario--dever-restrito-aviso-inicial-trecho-localizado--0b6e13f4daad
+      input:
+        limitacoes: dever_restrito_aviso_inicial
+        localizacao: trecho_localizado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-ix--caso-teste--dever-restrito-aviso-inicial-trecho-de-outro-inciso--8101a00dc6ef
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-ix--cenario--dever-restrito-aviso-inicial-trecho-de-outro-inciso--981f0fa9aea0
+      input:
+        limitacoes: dever_restrito_aviso_inicial
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-ix--caso-teste--dever-restrito-aviso-inicial-trecho-ausente--24658d1673dd
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-ix--cenario--dever-restrito-aviso-inicial-trecho-ausente--5b7dbae8e103
+      input:
+        limitacoes: dever_restrito_aviso_inicial
+        localizacao: trecho_ausente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-ix--caso-teste--canal-ou-dever-incerto-trecho-localizado--139f37f95e79
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-ix--cenario--canal-ou-dever-incerto-trecho-localizado--a39d05540d4c
+      input:
+        limitacoes: canal_ou_dever_incerto
+        localizacao: trecho_localizado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-ix--caso-teste--canal-ou-dever-incerto-trecho-de-outro-inciso--fd472ba27930
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-ix--cenario--canal-ou-dever-incerto-trecho-de-outro-inciso--b285ddf2252d
+      input:
+        limitacoes: canal_ou_dever_incerto
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-ix--caso-teste--canal-ou-dever-incerto-trecho-ausente--848b3cc83817
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-ix--cenario--canal-ou-dever-incerto-trecho-ausente--6676c686c26f
+      input:
+        limitacoes: canal_ou_dever_incerto
+        localizacao: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R40-IX
+  - relation: governed-by
+    target: BR-RC16-R40
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-IX-base
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-IX-embedded

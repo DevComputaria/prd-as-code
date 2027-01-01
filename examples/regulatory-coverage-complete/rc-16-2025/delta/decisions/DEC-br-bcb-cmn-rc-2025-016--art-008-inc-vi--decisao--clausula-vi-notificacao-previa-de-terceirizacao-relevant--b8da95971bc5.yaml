@@ -1,0 +1,139 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-008-inc-vi--decisao--clausula-vi-notificacao-previa-de-terceirizacao-relevant--b8da95971bc5
+  title: Cláusula VI — Notificação prévia de terceirização relevante
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: notificacao
+      type: string
+      values:
+        - notificacao_previa_e_criterio_relevancia
+        - notificacao_apenas_posterior
+        - relevancia_inconclusiva
+    - name: localizacao
+      type: string
+      values:
+        - trecho_localizado
+        - trecho_de_outro_inciso
+        - trecho_ausente
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-vi--linha-decisao--clausula-vi-notificacao-previa-de-terceirizacao-relevant--6916f3a46ca8
+      when:
+        notificacao: notificacao_previa_e_criterio_relevancia
+        localizacao: trecho_localizado
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-vi--linha-decisao--clausula-vi-notificacao-previa-de-terceirizacao-relevant--a5d1bf3fb9b5
+      when:
+        notificacao: notificacao_previa_e_criterio_relevancia
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-vi--linha-decisao--clausula-vi-notificacao-previa-de-terceirizacao-relevant--011730fec18a
+      when:
+        notificacao: notificacao_previa_e_criterio_relevancia
+        localizacao: trecho_ausente
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-vi--linha-decisao--clausula-vi-notificacao-previa-de-terceirizacao-relevant--6d759b18622b
+      when:
+        notificacao: notificacao_apenas_posterior
+        localizacao: trecho_localizado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-vi--linha-decisao--clausula-vi-notificacao-previa-de-terceirizacao-relevant--87268d3acf59
+      when:
+        notificacao: notificacao_apenas_posterior
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-vi--linha-decisao--clausula-vi-notificacao-previa-de-terceirizacao-relevant--48a36ddd9e1e
+      when:
+        notificacao: notificacao_apenas_posterior
+        localizacao: trecho_ausente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-vi--linha-decisao--clausula-vi-notificacao-previa-de-terceirizacao-relevant--de426565c29f
+      when:
+        notificacao: relevancia_inconclusiva
+        localizacao: trecho_localizado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-vi--linha-decisao--clausula-vi-notificacao-previa-de-terceirizacao-relevant--376aea6459ae
+      when:
+        notificacao: relevancia_inconclusiva
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-vi--linha-decisao--clausula-vi-notificacao-previa-de-terceirizacao-relevant--43f9e1095bab
+      when:
+        notificacao: relevancia_inconclusiva
+        localizacao: trecho_ausente
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-vi--caso-teste--notificacao-previa-e-criterio-relevancia-trecho-localiza--a922a00ba20f
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-vi--cenario--notificacao-previa-e-criterio-relevancia-trecho-localiza--5ef4de42831a
+      input:
+        notificacao: notificacao_previa_e_criterio_relevancia
+        localizacao: trecho_localizado
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-vi--caso-teste--notificacao-previa-e-criterio-relevancia-trecho-de-outro--23dbc23ac86a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-vi--cenario--notificacao-previa-e-criterio-relevancia-trecho-de-outro--9e119ccf4071
+      input:
+        notificacao: notificacao_previa_e_criterio_relevancia
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-vi--caso-teste--notificacao-previa-e-criterio-relevancia-trecho-ausente--6980d5436112
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-vi--cenario--notificacao-previa-e-criterio-relevancia-trecho-ausente--c399bd9b10aa
+      input:
+        notificacao: notificacao_previa_e_criterio_relevancia
+        localizacao: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-vi--caso-teste--notificacao-apenas-posterior-trecho-localizado--633ef0489fe1
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-vi--cenario--notificacao-apenas-posterior-trecho-localizado--ffc87d7701b6
+      input:
+        notificacao: notificacao_apenas_posterior
+        localizacao: trecho_localizado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-vi--caso-teste--notificacao-apenas-posterior-trecho-de-outro-inciso--81c30cf41dc0
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-vi--cenario--notificacao-apenas-posterior-trecho-de-outro-inciso--ae233874a240
+      input:
+        notificacao: notificacao_apenas_posterior
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-vi--caso-teste--notificacao-apenas-posterior-trecho-ausente--4ca214e3f38a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-vi--cenario--notificacao-apenas-posterior-trecho-ausente--300aabf6b71f
+      input:
+        notificacao: notificacao_apenas_posterior
+        localizacao: trecho_ausente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-vi--caso-teste--relevancia-inconclusiva-trecho-localizado--3bda7c0b36bc
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-vi--cenario--relevancia-inconclusiva-trecho-localizado--f3dfaf81ce75
+      input:
+        notificacao: relevancia_inconclusiva
+        localizacao: trecho_localizado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-vi--caso-teste--relevancia-inconclusiva-trecho-de-outro-inciso--6b5f7370324f
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-vi--cenario--relevancia-inconclusiva-trecho-de-outro-inciso--73510d51295b
+      input:
+        notificacao: relevancia_inconclusiva
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-vi--caso-teste--relevancia-inconclusiva-trecho-ausente--a166fa7f67e9
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-vi--cenario--relevancia-inconclusiva-trecho-ausente--f66465a31345
+      input:
+        notificacao: relevancia_inconclusiva
+        localizacao: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R40-VI
+  - relation: governed-by
+    target: BR-RC16-R40
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-VI-base
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-VI-embedded

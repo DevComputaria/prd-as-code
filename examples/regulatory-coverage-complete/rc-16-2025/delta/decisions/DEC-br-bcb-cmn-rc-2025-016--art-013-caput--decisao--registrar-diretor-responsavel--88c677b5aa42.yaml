@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-013-caput--decisao--registrar-diretor-responsavel--88c677b5aa42
+  title: Registrar diretor responsável
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: designacao
+      type: string
+      values:
+        - diretor_documento_vigencia_registrados
+        - designacao_expirada
+        - designacao_nao_disponivel
+    - name: instituicao
+      type: string
+      values:
+        - instituicao_e_papel_corretos
+        - designacao_de_outra_instituicao
+        - papel_nao_verificado
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-013-caput--linha-decisao--registrar-diretor-responsavel-diretor-documento-vigencia--d39da772f444
+      when:
+        designacao: diretor_documento_vigencia_registrados
+        instituicao: instituicao_e_papel_corretos
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-013-caput--linha-decisao--registrar-diretor-responsavel-diretor-documento-vigencia--e174fcf0752b
+      when:
+        designacao: diretor_documento_vigencia_registrados
+        instituicao: designacao_de_outra_instituicao
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-013-caput--linha-decisao--registrar-diretor-responsavel-diretor-documento-vigencia--1022bcdbc4c3
+      when:
+        designacao: diretor_documento_vigencia_registrados
+        instituicao: papel_nao_verificado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-013-caput--linha-decisao--registrar-diretor-responsavel-designacao-expirada-instit--12c4abfdbd05
+      when:
+        designacao: designacao_expirada
+        instituicao: instituicao_e_papel_corretos
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-013-caput--linha-decisao--registrar-diretor-responsavel-designacao-expirada-design--fa8df978a241
+      when:
+        designacao: designacao_expirada
+        instituicao: designacao_de_outra_instituicao
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-013-caput--linha-decisao--registrar-diretor-responsavel-designacao-expirada-papel--a2e0e204c268
+      when:
+        designacao: designacao_expirada
+        instituicao: papel_nao_verificado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-013-caput--linha-decisao--registrar-diretor-responsavel-designacao-nao-disponivel--c3629bb352f8
+      when:
+        designacao: designacao_nao_disponivel
+        instituicao: instituicao_e_papel_corretos
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-013-caput--linha-decisao--registrar-diretor-responsavel-designacao-nao-disponivel--ed7bc99fe077
+      when:
+        designacao: designacao_nao_disponivel
+        instituicao: designacao_de_outra_instituicao
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-013-caput--linha-decisao--registrar-diretor-responsavel-designacao-nao-disponivel--925277717cc4
+      when:
+        designacao: designacao_nao_disponivel
+        instituicao: papel_nao_verificado
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-013-caput--caso-teste--diretor-documento-vigencia-registrados-instituicao-e-pap--2b29fa3709ba
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-013-caput--cenario--diretor-documento-vigencia-registrados-instituicao-e-pap--d514fc2af4e3
+      input:
+        designacao: diretor_documento_vigencia_registrados
+        instituicao: instituicao_e_papel_corretos
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-013-caput--caso-teste--diretor-documento-vigencia-registrados-designacao-de-out--da9e78c3a638
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-013-caput--cenario--diretor-documento-vigencia-registrados-designacao-de-out--7a075c5859cb
+      input:
+        designacao: diretor_documento_vigencia_registrados
+        instituicao: designacao_de_outra_instituicao
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-013-caput--caso-teste--diretor-documento-vigencia-registrados-papel-nao-verific--66a70c64287a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-013-caput--cenario--diretor-documento-vigencia-registrados-papel-nao-verific--0cf1a0a28baf
+      input:
+        designacao: diretor_documento_vigencia_registrados
+        instituicao: papel_nao_verificado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-013-caput--caso-teste--designacao-expirada-instituicao-e-papel-corretos--411b58239b0f
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-013-caput--cenario--designacao-expirada-instituicao-e-papel-corretos--dd95400094b7
+      input:
+        designacao: designacao_expirada
+        instituicao: instituicao_e_papel_corretos
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-013-caput--caso-teste--designacao-expirada-designacao-de-outra-instituicao--b891a16d4ddc
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-013-caput--cenario--designacao-expirada-designacao-de-outra-instituicao--eedb1f9e9cab
+      input:
+        designacao: designacao_expirada
+        instituicao: designacao_de_outra_instituicao
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-013-caput--caso-teste--designacao-expirada-papel-nao-verificado--f98026d2f4c6
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-013-caput--cenario--designacao-expirada-papel-nao-verificado--de6febba7a3c
+      input:
+        designacao: designacao_expirada
+        instituicao: papel_nao_verificado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-013-caput--caso-teste--designacao-nao-disponivel-instituicao-e-papel-corretos--15e98f47fcdf
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-013-caput--cenario--designacao-nao-disponivel-instituicao-e-papel-corretos--82dd49d72a98
+      input:
+        designacao: designacao_nao_disponivel
+        instituicao: instituicao_e_papel_corretos
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-013-caput--caso-teste--designacao-nao-disponivel-designacao-de-outra-instituica--1ce0a76ca08f
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-013-caput--cenario--designacao-nao-disponivel-designacao-de-outra-instituica--cd8bf07a217a
+      input:
+        designacao: designacao_nao_disponivel
+        instituicao: designacao_de_outra_instituicao
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-013-caput--caso-teste--designacao-nao-disponivel-papel-nao-verificado--aa1007354ee2
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-013-caput--cenario--designacao-nao-disponivel-papel-nao-verificado--db735799b559
+      input:
+        designacao: designacao_nao_disponivel
+        instituicao: papel_nao_verificado
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R57
+  - relation: governed-by
+    target: BR-RC16-R57
+  - relation: governed-by
+    target: BR-RC16-art-13-caput-base

@@ -1,0 +1,89 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-ii--decisao--evidencia-do-vinculo-operacional-do-servico--4843205d7888
+  title: Evidência do vínculo operacional do serviço
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: objetoContrato
+      type: string
+      values:
+        - SERVICO_E_VINCULO_OPERACIONAL_DESCRITOS
+        - OBJETO_NAO_DESCRITO
+        - VINCULO_COM_OFERTA_INDETERMINADO
+    - name: fundamentacaoNatureza
+      type: string
+      values:
+        - EVIDENCIA_OPERACIONAL_E_JUSTIFICATIVA_REFERENCIADAS
+        - EVIDENCIA_CONTRADIZ_NATUREZA_ALEGADA
+        - CLASSIFICACAO_DUVIDOSA_OU_SEM_EVIDENCIA
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-ii--linha-decisao--evidencia-do-vinculo-operacional-do-servico-servico-e-vi--6e17bb7928c3
+      when:
+        objetoContrato: SERVICO_E_VINCULO_OPERACIONAL_DESCRITOS
+        fundamentacaoNatureza: EVIDENCIA_OPERACIONAL_E_JUSTIFICATIVA_REFERENCIADAS
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-ii--linha-decisao--evidencia-do-vinculo-operacional-do-servico-servico-e-vi--6e749a685689
+      when:
+        objetoContrato: SERVICO_E_VINCULO_OPERACIONAL_DESCRITOS
+        fundamentacaoNatureza: EVIDENCIA_CONTRADIZ_NATUREZA_ALEGADA
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-ii--linha-decisao--evidencia-do-vinculo-operacional-do-servico-servico-e-vi--d8708cef9d8d
+      when:
+        objetoContrato: SERVICO_E_VINCULO_OPERACIONAL_DESCRITOS
+        fundamentacaoNatureza: CLASSIFICACAO_DUVIDOSA_OU_SEM_EVIDENCIA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-ii--linha-decisao--evidencia-do-vinculo-operacional-do-servico-objeto-nao-d--2af5bc97f1d3
+      when:
+        objetoContrato: OBJETO_NAO_DESCRITO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-ii--linha-decisao--evidencia-do-vinculo-operacional-do-servico-vinculo-com--c7bc404634cd
+      when:
+        objetoContrato: VINCULO_COM_OFERTA_INDETERMINADO
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-ii--caso-teste--fundamentacao-documentada--44e35fd2bc29
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-ii--cenario--fundamentacao-documentada--303b6dac1c71
+      input:
+        objetoContrato: SERVICO_E_VINCULO_OPERACIONAL_DESCRITOS
+        fundamentacaoNatureza: EVIDENCIA_OPERACIONAL_E_JUSTIFICATIVA_REFERENCIADAS
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-ii--caso-teste--evidencia-contradiz-natureza-declarada--d8630a04ce63
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-ii--cenario--evidencia-contradiz-natureza-declarada--46d66eb8e55f
+      input:
+        objetoContrato: SERVICO_E_VINCULO_OPERACIONAL_DESCRITOS
+        fundamentacaoNatureza: EVIDENCIA_CONTRADIZ_NATUREZA_ALEGADA
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-ii--caso-teste--natureza-duvidosa--a199c3c664a8
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-ii--cenario--natureza-duvidosa--0f86814ed65d
+      input:
+        objetoContrato: SERVICO_E_VINCULO_OPERACIONAL_DESCRITOS
+        fundamentacaoNatureza: CLASSIFICACAO_DUVIDOSA_OU_SEM_EVIDENCIA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-ii--caso-teste--objeto-do-contrato-ausente--26a4aaf3ad1d
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-ii--cenario--objeto-do-contrato-ausente--7c1b10cf7183
+      input:
+        objetoContrato: OBJETO_NAO_DESCRITO
+        fundamentacaoNatureza: EVIDENCIA_OPERACIONAL_E_JUSTIFICATIVA_REFERENCIADAS
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-ii--caso-teste--vinculo-operacional-indefinido--39dc7532f1a5
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-ii--cenario--vinculo-operacional-indefinido--9bab1e6b3be9
+      input:
+        objetoContrato: VINCULO_COM_OFERTA_INDETERMINADO
+        fundamentacaoNatureza: EVIDENCIA_CONTRADIZ_NATUREZA_ALEGADA
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R21
+  - relation: governed-by
+    target: BR-RC17-R21

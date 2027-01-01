@@ -1,0 +1,89 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--art-004-caput--decisao--cobertura-de-revisao-humana-de-clareza-do-tipo--16c7bb46f9af
+  title: Cobertura de revisão humana de clareza do tipo
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: apresentacaoAbrangida
+      type: string
+      values:
+        - PECA_ABRANGIDA_IDENTIFICADA
+        - FORA_DO_ESCOPO_DOCUMENTADO
+        - ESCOPO_INDETERMINADO
+    - name: registroRevisaoClareza
+      type: string
+      values:
+        - REVISAO_HUMANA_DO_TIPO_REGISTRADA
+        - REVISAO_HUMANA_COMPROVA_IDENTIFICACAO_DEFICIENTE
+        - REVISAO_HUMANA_AUSENTE
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-004-caput--linha-decisao--cobertura-de-revisao-humana-de-clareza-do-tipo-peca-abra--1cafc83824aa
+      when:
+        apresentacaoAbrangida: PECA_ABRANGIDA_IDENTIFICADA
+        registroRevisaoClareza: REVISAO_HUMANA_DO_TIPO_REGISTRADA
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-004-caput--linha-decisao--cobertura-de-revisao-humana-de-clareza-do-tipo-peca-abra--9ea56590507e
+      when:
+        apresentacaoAbrangida: PECA_ABRANGIDA_IDENTIFICADA
+        registroRevisaoClareza: REVISAO_HUMANA_COMPROVA_IDENTIFICACAO_DEFICIENTE
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-004-caput--linha-decisao--cobertura-de-revisao-humana-de-clareza-do-tipo-peca-abra--c6300b057031
+      when:
+        apresentacaoAbrangida: PECA_ABRANGIDA_IDENTIFICADA
+        registroRevisaoClareza: REVISAO_HUMANA_AUSENTE
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-004-caput--linha-decisao--cobertura-de-revisao-humana-de-clareza-do-tipo-fora-do-e--ff3e1f279509
+      when:
+        apresentacaoAbrangida: FORA_DO_ESCOPO_DOCUMENTADO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-004-caput--linha-decisao--cobertura-de-revisao-humana-de-clareza-do-tipo-escopo-in--21919abcd119
+      when:
+        apresentacaoAbrangida: ESCOPO_INDETERMINADO
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-004-caput--caso-teste--revisao-humana-da-identificacao-registrada--40aef6181e85
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-004-caput--cenario--revisao-humana-da-identificacao-registrada--f7deb2fcfa26
+      input:
+        apresentacaoAbrangida: PECA_ABRANGIDA_IDENTIFICADA
+        registroRevisaoClareza: REVISAO_HUMANA_DO_TIPO_REGISTRADA
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-004-caput--caso-teste--revisao-indica-deficiencia-na-identificacao--bad841f4b4ea
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-004-caput--cenario--revisao-indica-deficiencia-na-identificacao--15519964d4db
+      input:
+        apresentacaoAbrangida: PECA_ABRANGIDA_IDENTIFICADA
+        registroRevisaoClareza: REVISAO_HUMANA_COMPROVA_IDENTIFICACAO_DEFICIENTE
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-004-caput--caso-teste--sem-revisao-humana--67feab3834b5
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-004-caput--cenario--sem-revisao-humana--3ec15a712c78
+      input:
+        apresentacaoAbrangida: PECA_ABRANGIDA_IDENTIFICADA
+        registroRevisaoClareza: REVISAO_HUMANA_AUSENTE
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-004-caput--caso-teste--peca-fora-de-escopo-requer-revisao-propria--6c0e82780ee4
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-004-caput--cenario--peca-fora-de-escopo-requer-revisao-propria--2f25a29f0a98
+      input:
+        apresentacaoAbrangida: FORA_DO_ESCOPO_DOCUMENTADO
+        registroRevisaoClareza: REVISAO_HUMANA_DO_TIPO_REGISTRADA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-004-caput--caso-teste--escopo-indeterminado--2614dabb9b3e
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-004-caput--cenario--escopo-indeterminado--3deee5b0ca9d
+      input:
+        apresentacaoAbrangida: ESCOPO_INDETERMINADO
+        registroRevisaoClareza: REVISAO_HUMANA_COMPROVA_IDENTIFICACAO_DEFICIENTE
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-art-4-caput-base-QUALITY
+  - relation: governed-by
+    target: BR-RC17-art-4-caput-base

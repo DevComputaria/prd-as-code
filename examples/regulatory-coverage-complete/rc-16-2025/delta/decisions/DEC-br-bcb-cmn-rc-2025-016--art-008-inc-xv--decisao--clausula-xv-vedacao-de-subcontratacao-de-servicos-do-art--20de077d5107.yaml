@@ -1,0 +1,139 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-008-inc-xv--decisao--clausula-xv-vedacao-de-subcontratacao-de-servicos-do-art--20de077d5107
+  title: Cláusula XV — Vedação de subcontratação de serviços do art. 4º
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: subcontratacao
+      type: string
+      values:
+        - vedacao_servicos_art4
+        - subcontratacao_servicos_art4_autorizada
+        - distincao_processamento_incerta
+    - name: localizacao
+      type: string
+      values:
+        - trecho_localizado
+        - trecho_de_outro_inciso
+        - trecho_ausente
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xv--linha-decisao--clausula-xv-vedacao-de-subcontratacao-de-servicos-do-art--282efef1c990
+      when:
+        subcontratacao: vedacao_servicos_art4
+        localizacao: trecho_localizado
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xv--linha-decisao--clausula-xv-vedacao-de-subcontratacao-de-servicos-do-art--95919fe3e172
+      when:
+        subcontratacao: vedacao_servicos_art4
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xv--linha-decisao--clausula-xv-vedacao-de-subcontratacao-de-servicos-do-art--4395403ed501
+      when:
+        subcontratacao: vedacao_servicos_art4
+        localizacao: trecho_ausente
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xv--linha-decisao--clausula-xv-vedacao-de-subcontratacao-de-servicos-do-art--93f0c989cd1a
+      when:
+        subcontratacao: subcontratacao_servicos_art4_autorizada
+        localizacao: trecho_localizado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xv--linha-decisao--clausula-xv-vedacao-de-subcontratacao-de-servicos-do-art--2230d6f724e6
+      when:
+        subcontratacao: subcontratacao_servicos_art4_autorizada
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xv--linha-decisao--clausula-xv-vedacao-de-subcontratacao-de-servicos-do-art--9a5b31224fac
+      when:
+        subcontratacao: subcontratacao_servicos_art4_autorizada
+        localizacao: trecho_ausente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xv--linha-decisao--clausula-xv-vedacao-de-subcontratacao-de-servicos-do-art--b3b9457d7464
+      when:
+        subcontratacao: distincao_processamento_incerta
+        localizacao: trecho_localizado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xv--linha-decisao--clausula-xv-vedacao-de-subcontratacao-de-servicos-do-art--d08537c3efde
+      when:
+        subcontratacao: distincao_processamento_incerta
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xv--linha-decisao--clausula-xv-vedacao-de-subcontratacao-de-servicos-do-art--a8e7964bba38
+      when:
+        subcontratacao: distincao_processamento_incerta
+        localizacao: trecho_ausente
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xv--caso-teste--vedacao-servicos-art4-trecho-localizado--421201f8dd44
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xv--cenario--vedacao-servicos-art4-trecho-localizado--786371123310
+      input:
+        subcontratacao: vedacao_servicos_art4
+        localizacao: trecho_localizado
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xv--caso-teste--vedacao-servicos-art4-trecho-de-outro-inciso--433a1d469217
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xv--cenario--vedacao-servicos-art4-trecho-de-outro-inciso--fe89b31c701a
+      input:
+        subcontratacao: vedacao_servicos_art4
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xv--caso-teste--vedacao-servicos-art4-trecho-ausente--3df77c4b17e1
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xv--cenario--vedacao-servicos-art4-trecho-ausente--7033a8840d4e
+      input:
+        subcontratacao: vedacao_servicos_art4
+        localizacao: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xv--caso-teste--subcontratacao-servicos-art4-autorizada-trecho-localizad--592b0fc3a902
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xv--cenario--subcontratacao-servicos-art4-autorizada-trecho-localizad--f6eb9795f51f
+      input:
+        subcontratacao: subcontratacao_servicos_art4_autorizada
+        localizacao: trecho_localizado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xv--caso-teste--subcontratacao-servicos-art4-autorizada-trecho-de-outro--233a2a44fe7a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xv--cenario--subcontratacao-servicos-art4-autorizada-trecho-de-outro--9525abdbd1d5
+      input:
+        subcontratacao: subcontratacao_servicos_art4_autorizada
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xv--caso-teste--subcontratacao-servicos-art4-autorizada-trecho-ausente--72452c7f71cb
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xv--cenario--subcontratacao-servicos-art4-autorizada-trecho-ausente--71ca4b8f7fe4
+      input:
+        subcontratacao: subcontratacao_servicos_art4_autorizada
+        localizacao: trecho_ausente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xv--caso-teste--distincao-processamento-incerta-trecho-localizado--a22a9f7cc2b7
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xv--cenario--distincao-processamento-incerta-trecho-localizado--814af5d4cb50
+      input:
+        subcontratacao: distincao_processamento_incerta
+        localizacao: trecho_localizado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xv--caso-teste--distincao-processamento-incerta-trecho-de-outro-inciso--8f8ae159f2db
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xv--cenario--distincao-processamento-incerta-trecho-de-outro-inciso--786e5f9c65d5
+      input:
+        subcontratacao: distincao_processamento_incerta
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xv--caso-teste--distincao-processamento-incerta-trecho-ausente--bee26d9daebb
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xv--cenario--distincao-processamento-incerta-trecho-ausente--4166db307305
+      input:
+        subcontratacao: distincao_processamento_incerta
+        localizacao: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R40-XV
+  - relation: governed-by
+    target: BR-RC16-R40
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-XV-base
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-XV-embedded

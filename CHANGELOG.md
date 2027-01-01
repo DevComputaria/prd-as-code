@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- REG-14: 95 novos recortes de decisão (71 RC16, 24 RC17) e 759
+  casos explícitos; 141/141 requisitos com pelo menos um cenário de
+  modelo diretamente vinculado, 981 casos totais. 380 novas mutações
+  de tabela/entrada, 141 verificações estruturais e 141 mutações de
+  categoria. Índice semântico aditivo (3927 nomes cumulativos), casos
+  históricos e ReviewRecord preservados. O relatório discrimina critérios
+  vinculados e não vinculados; não afirma aceite integral, execução de
+  serviço, aprovação jurídica ou evidência operacional. Strict bloqueado.
+
 - REG-13B: glossário de nomes semânticos e crosswalk LexFlow/PRD aditivo,
   1555 entidades e elementos de teste indexados, novos IDs com nome
   canônico por ato/dispositivo/finalidade, histórico preservado.

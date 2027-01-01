@@ -1,0 +1,89 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--art-007-caput--decisao--cobertura-da-avaliacao-de-clareza-dos-incisos-iiii--30076bed8b0e
+  title: Cobertura da avaliação de clareza dos incisos I–III
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: filiacaoAplicabilidade
+      type: string
+      values:
+        - FILIACAO_OU_NAO_APLICABILIDADE_JUSTIFICADA
+        - FILIACAO_SEM_EVIDENCIA
+        - APLICABILIDADE_INDETERMINADA
+    - name: avaliacaoItens
+      type: string
+      values:
+        - REVISAO_ITENS_I_II_E_III_APLICAVEL_REGISTRADA
+        - ITEM_APLICAVEL_COM_DEFICIENCIA_DOCUMENTADA
+        - REVISAO_DE_ITEM_AUSENTE
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-007-caput--linha-decisao--cobertura-da-avaliacao-de-clareza-dos-incisos-iiii-filia--11bddef45ba1
+      when:
+        filiacaoAplicabilidade: FILIACAO_OU_NAO_APLICABILIDADE_JUSTIFICADA
+        avaliacaoItens: REVISAO_ITENS_I_II_E_III_APLICAVEL_REGISTRADA
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-007-caput--linha-decisao--cobertura-da-avaliacao-de-clareza-dos-incisos-iiii-filia--c68eb5fdc126
+      when:
+        filiacaoAplicabilidade: FILIACAO_OU_NAO_APLICABILIDADE_JUSTIFICADA
+        avaliacaoItens: ITEM_APLICAVEL_COM_DEFICIENCIA_DOCUMENTADA
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-007-caput--linha-decisao--cobertura-da-avaliacao-de-clareza-dos-incisos-iiii-filia--1603474b5616
+      when:
+        filiacaoAplicabilidade: FILIACAO_OU_NAO_APLICABILIDADE_JUSTIFICADA
+        avaliacaoItens: REVISAO_DE_ITEM_AUSENTE
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-007-caput--linha-decisao--cobertura-da-avaliacao-de-clareza-dos-incisos-iiii-filia--73e5dacea09a
+      when:
+        filiacaoAplicabilidade: FILIACAO_SEM_EVIDENCIA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-007-caput--linha-decisao--cobertura-da-avaliacao-de-clareza-dos-incisos-iiii-aplic--25779dc403c7
+      when:
+        filiacaoAplicabilidade: APLICABILIDADE_INDETERMINADA
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-007-caput--caso-teste--revisao-dos-itens-aplicaveis-registrada--15f1d3694c9f
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-007-caput--cenario--revisao-dos-itens-aplicaveis-registrada--77bfbc065460
+      input:
+        filiacaoAplicabilidade: FILIACAO_OU_NAO_APLICABILIDADE_JUSTIFICADA
+        avaliacaoItens: REVISAO_ITENS_I_II_E_III_APLICAVEL_REGISTRADA
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-007-caput--caso-teste--deficiencia-identificada-em-item-aplicavel--912cf34bb87c
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-007-caput--cenario--deficiencia-identificada-em-item-aplicavel--51d4b40d645c
+      input:
+        filiacaoAplicabilidade: FILIACAO_OU_NAO_APLICABILIDADE_JUSTIFICADA
+        avaliacaoItens: ITEM_APLICAVEL_COM_DEFICIENCIA_DOCUMENTADA
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-007-caput--caso-teste--item-sem-revisao--f6daea83f32a
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-007-caput--cenario--item-sem-revisao--c57ea47115e3
+      input:
+        filiacaoAplicabilidade: FILIACAO_OU_NAO_APLICABILIDADE_JUSTIFICADA
+        avaliacaoItens: REVISAO_DE_ITEM_AUSENTE
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-007-caput--caso-teste--filiacao-sem-prova--e1579189ea4d
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-007-caput--cenario--filiacao-sem-prova--e706199e4274
+      input:
+        filiacaoAplicabilidade: FILIACAO_SEM_EVIDENCIA
+        avaliacaoItens: REVISAO_ITENS_I_II_E_III_APLICAVEL_REGISTRADA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-007-caput--caso-teste--aplicabilidade-indeterminada--bc0a970a84f1
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-007-caput--cenario--aplicabilidade-indeterminada--f932affb3c4d
+      input:
+        filiacaoAplicabilidade: APLICABILIDADE_INDETERMINADA
+        avaliacaoItens: ITEM_APLICAVEL_COM_DEFICIENCIA_DOCUMENTADA
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-art-7-caput-base-QUALITY
+  - relation: governed-by
+    target: BR-RC17-art-7-caput-base

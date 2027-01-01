@@ -1,0 +1,89 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--art-003-par-001-inc-i--decisao--registro-de-filiacao-e-clareza-do-tipo-ao-cliente--d073dda27eae
+  title: Registro de filiação e clareza do tipo ao cliente
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: filiacaoPrudencial
+      type: string
+      values:
+        - NOME_INSTITUICAO_CONGLOMERADO_E_FILIACAO_DOCUMENTADOS
+        - FILIACAO_NAO_COMPROVADA
+        - FILIACAO_INDETERMINADA
+    - name: revisaoTipoVinculada
+      type: string
+      values:
+        - TIPO_CLARO_COM_REVISOES_VINCULADAS
+        - REVISAO_IDENTIFICA_TIPO_NAO_CLARO
+        - CLAREZA_OU_VINCULO_DE_REVISAO_AUSENTE
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-003-par-001-inc-i--linha-decisao--registro-de-filiacao-e-clareza-do-tipo-ao-cliente-nome-i--a02a78c1ce24
+      when:
+        filiacaoPrudencial: NOME_INSTITUICAO_CONGLOMERADO_E_FILIACAO_DOCUMENTADOS
+        revisaoTipoVinculada: TIPO_CLARO_COM_REVISOES_VINCULADAS
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-003-par-001-inc-i--linha-decisao--registro-de-filiacao-e-clareza-do-tipo-ao-cliente-nome-i--acaea55026ec
+      when:
+        filiacaoPrudencial: NOME_INSTITUICAO_CONGLOMERADO_E_FILIACAO_DOCUMENTADOS
+        revisaoTipoVinculada: REVISAO_IDENTIFICA_TIPO_NAO_CLARO
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-003-par-001-inc-i--linha-decisao--registro-de-filiacao-e-clareza-do-tipo-ao-cliente-nome-i--d9e8da94ab43
+      when:
+        filiacaoPrudencial: NOME_INSTITUICAO_CONGLOMERADO_E_FILIACAO_DOCUMENTADOS
+        revisaoTipoVinculada: CLAREZA_OU_VINCULO_DE_REVISAO_AUSENTE
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-003-par-001-inc-i--linha-decisao--registro-de-filiacao-e-clareza-do-tipo-ao-cliente-filiac--7f8515625343
+      when:
+        filiacaoPrudencial: FILIACAO_NAO_COMPROVADA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-003-par-001-inc-i--linha-decisao--registro-de-filiacao-e-clareza-do-tipo-ao-cliente-filiac--075e4b301169
+      when:
+        filiacaoPrudencial: FILIACAO_INDETERMINADA
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-003-par-001-inc-i--caso-teste--filiacao-e-clareza-documentadas--119faeeb1b52
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-003-par-001-inc-i--cenario--filiacao-e-clareza-documentadas--3c50528cb9a2
+      input:
+        filiacaoPrudencial: NOME_INSTITUICAO_CONGLOMERADO_E_FILIACAO_DOCUMENTADOS
+        revisaoTipoVinculada: TIPO_CLARO_COM_REVISOES_VINCULADAS
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-003-par-001-inc-i--caso-teste--cliente-nao-reconhece-tipo-segundo-avaliacao--f779bb4677b3
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-003-par-001-inc-i--cenario--cliente-nao-reconhece-tipo-segundo-avaliacao--f738f37d083b
+      input:
+        filiacaoPrudencial: NOME_INSTITUICAO_CONGLOMERADO_E_FILIACAO_DOCUMENTADOS
+        revisaoTipoVinculada: REVISAO_IDENTIFICA_TIPO_NAO_CLARO
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-003-par-001-inc-i--caso-teste--revisao-do-inciso-ii-ou-art2-ausente--475a730e0d51
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-003-par-001-inc-i--cenario--revisao-do-inciso-ii-ou-art2-ausente--d17eaf169368
+      input:
+        filiacaoPrudencial: NOME_INSTITUICAO_CONGLOMERADO_E_FILIACAO_DOCUMENTADOS
+        revisaoTipoVinculada: CLAREZA_OU_VINCULO_DE_REVISAO_AUSENTE
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-003-par-001-inc-i--caso-teste--nome-apresentado-sem-evidencia-de-filiacao--ae7f7ed3adf9
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-003-par-001-inc-i--cenario--nome-apresentado-sem-evidencia-de-filiacao--5eb65562b639
+      input:
+        filiacaoPrudencial: FILIACAO_NAO_COMPROVADA
+        revisaoTipoVinculada: TIPO_CLARO_COM_REVISOES_VINCULADAS
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-003-par-001-inc-i--caso-teste--filiacao-indeterminada-e-clareza-desfavoravel--d3c8e6a6678f
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-003-par-001-inc-i--cenario--filiacao-indeterminada-e-clareza-desfavoravel--38efc16fb612
+      input:
+        filiacaoPrudencial: FILIACAO_INDETERMINADA
+        revisaoTipoVinculada: REVISAO_IDENTIFICA_TIPO_NAO_CLARO
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R04
+  - relation: governed-by
+    target: BR-RC17-R04

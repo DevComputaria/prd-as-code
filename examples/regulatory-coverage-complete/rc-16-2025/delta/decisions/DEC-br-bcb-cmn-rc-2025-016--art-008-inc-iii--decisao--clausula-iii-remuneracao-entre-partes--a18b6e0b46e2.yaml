@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-008-inc-iii--decisao--clausula-iii-remuneracao-entre-partes--a18b6e0b46e2
+  title: Cláusula III — Remuneração entre partes
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: remuneracao
+      type: string
+      values:
+        - remuneracao_entre_partes
+        - apenas_tarifa_cliente
+        - tipo_remuneracao_incerto
+    - name: localizacao
+      type: string
+      values:
+        - trecho_localizado
+        - trecho_de_outro_inciso
+        - trecho_ausente
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-iii--linha-decisao--clausula-iii-remuneracao-entre-partes-remuneracao-entre--6c9d3ede45af
+      when:
+        remuneracao: remuneracao_entre_partes
+        localizacao: trecho_localizado
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-iii--linha-decisao--clausula-iii-remuneracao-entre-partes-remuneracao-entre--f3d36a9418f6
+      when:
+        remuneracao: remuneracao_entre_partes
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-iii--linha-decisao--clausula-iii-remuneracao-entre-partes-remuneracao-entre--5bfa8100459e
+      when:
+        remuneracao: remuneracao_entre_partes
+        localizacao: trecho_ausente
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-iii--linha-decisao--clausula-iii-remuneracao-entre-partes-apenas-tarifa-clie--35b967d5e5a7
+      when:
+        remuneracao: apenas_tarifa_cliente
+        localizacao: trecho_localizado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-iii--linha-decisao--clausula-iii-remuneracao-entre-partes-apenas-tarifa-clie--2a62785a90dd
+      when:
+        remuneracao: apenas_tarifa_cliente
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-iii--linha-decisao--clausula-iii-remuneracao-entre-partes-apenas-tarifa-clie--02b9ba46ab68
+      when:
+        remuneracao: apenas_tarifa_cliente
+        localizacao: trecho_ausente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-iii--linha-decisao--clausula-iii-remuneracao-entre-partes-tipo-remuneracao-i--672f1737d1e1
+      when:
+        remuneracao: tipo_remuneracao_incerto
+        localizacao: trecho_localizado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-iii--linha-decisao--clausula-iii-remuneracao-entre-partes-tipo-remuneracao-i--ec6715ee193f
+      when:
+        remuneracao: tipo_remuneracao_incerto
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-iii--linha-decisao--clausula-iii-remuneracao-entre-partes-tipo-remuneracao-i--333b91f2b0d3
+      when:
+        remuneracao: tipo_remuneracao_incerto
+        localizacao: trecho_ausente
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-iii--caso-teste--remuneracao-entre-partes-trecho-localizado--de74a1b37ad0
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-iii--cenario--remuneracao-entre-partes-trecho-localizado--d427e1eec687
+      input:
+        remuneracao: remuneracao_entre_partes
+        localizacao: trecho_localizado
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-iii--caso-teste--remuneracao-entre-partes-trecho-de-outro-inciso--b48ca9cb976d
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-iii--cenario--remuneracao-entre-partes-trecho-de-outro-inciso--a94d773cb241
+      input:
+        remuneracao: remuneracao_entre_partes
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-iii--caso-teste--remuneracao-entre-partes-trecho-ausente--9d664c3e91d6
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-iii--cenario--remuneracao-entre-partes-trecho-ausente--ae77b90d53dc
+      input:
+        remuneracao: remuneracao_entre_partes
+        localizacao: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-iii--caso-teste--apenas-tarifa-cliente-trecho-localizado--6d775a614776
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-iii--cenario--apenas-tarifa-cliente-trecho-localizado--1cd108a8929a
+      input:
+        remuneracao: apenas_tarifa_cliente
+        localizacao: trecho_localizado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-iii--caso-teste--apenas-tarifa-cliente-trecho-de-outro-inciso--186b2d770a7d
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-iii--cenario--apenas-tarifa-cliente-trecho-de-outro-inciso--01706161c49b
+      input:
+        remuneracao: apenas_tarifa_cliente
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-iii--caso-teste--apenas-tarifa-cliente-trecho-ausente--32722f86493f
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-iii--cenario--apenas-tarifa-cliente-trecho-ausente--927debcf4c73
+      input:
+        remuneracao: apenas_tarifa_cliente
+        localizacao: trecho_ausente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-iii--caso-teste--tipo-remuneracao-incerto-trecho-localizado--3d035aaab054
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-iii--cenario--tipo-remuneracao-incerto-trecho-localizado--196382b8f55d
+      input:
+        remuneracao: tipo_remuneracao_incerto
+        localizacao: trecho_localizado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-iii--caso-teste--tipo-remuneracao-incerto-trecho-de-outro-inciso--b6312b61bd28
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-iii--cenario--tipo-remuneracao-incerto-trecho-de-outro-inciso--648887292a4c
+      input:
+        remuneracao: tipo_remuneracao_incerto
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-iii--caso-teste--tipo-remuneracao-incerto-trecho-ausente--144a1275f3eb
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-iii--cenario--tipo-remuneracao-incerto-trecho-ausente--d83740e5c70e
+      input:
+        remuneracao: tipo_remuneracao_incerto
+        localizacao: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R40-III
+  - relation: governed-by
+    target: BR-RC16-R40
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-III-base

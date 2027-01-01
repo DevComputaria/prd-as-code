@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-010-par-002--decisao--vincular-ferramentas-a-tarefas-acessorias--67681ab55743
+  title: Vincular ferramentas a tarefas acessórias
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: procedimento
+      type: string
+      values:
+        - versao_e_entrega_registradas
+        - procedimento_incompativel_confirmado
+        - procedimento_nao_identificado
+    - name: ferramenta
+      type: string
+      values:
+        - versao_e_disponibilizacao_registradas
+        - ferramenta_associada_tarefa_errada
+        - mecanismo_nao_identificado
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-002--linha-decisao--vincular-ferramentas-a-tarefas-acessorias-versao-e-entre--95711eae4c53
+      when:
+        procedimento: versao_e_entrega_registradas
+        ferramenta: versao_e_disponibilizacao_registradas
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-002--linha-decisao--vincular-ferramentas-a-tarefas-acessorias-versao-e-entre--1ce7ed0ee324
+      when:
+        procedimento: versao_e_entrega_registradas
+        ferramenta: ferramenta_associada_tarefa_errada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-002--linha-decisao--vincular-ferramentas-a-tarefas-acessorias-versao-e-entre--7bf89ce20c0e
+      when:
+        procedimento: versao_e_entrega_registradas
+        ferramenta: mecanismo_nao_identificado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-002--linha-decisao--vincular-ferramentas-a-tarefas-acessorias-procedimento-i--a84b43ccc3c5
+      when:
+        procedimento: procedimento_incompativel_confirmado
+        ferramenta: versao_e_disponibilizacao_registradas
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-002--linha-decisao--vincular-ferramentas-a-tarefas-acessorias-procedimento-i--0b8886b4fc6b
+      when:
+        procedimento: procedimento_incompativel_confirmado
+        ferramenta: ferramenta_associada_tarefa_errada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-002--linha-decisao--vincular-ferramentas-a-tarefas-acessorias-procedimento-i--9b282e26ef5c
+      when:
+        procedimento: procedimento_incompativel_confirmado
+        ferramenta: mecanismo_nao_identificado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-002--linha-decisao--vincular-ferramentas-a-tarefas-acessorias-procedimento-n--500fa7a67e27
+      when:
+        procedimento: procedimento_nao_identificado
+        ferramenta: versao_e_disponibilizacao_registradas
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-002--linha-decisao--vincular-ferramentas-a-tarefas-acessorias-procedimento-n--28f1e860e17b
+      when:
+        procedimento: procedimento_nao_identificado
+        ferramenta: ferramenta_associada_tarefa_errada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-002--linha-decisao--vincular-ferramentas-a-tarefas-acessorias-procedimento-n--588cc096750b
+      when:
+        procedimento: procedimento_nao_identificado
+        ferramenta: mecanismo_nao_identificado
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-002--caso-teste--versao-e-entrega-registradas-versao-e-disponibilizacao-r--bac7b3736c22
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-002--cenario--versao-e-entrega-registradas-versao-e-disponibilizacao-r--f345fe4303b6
+      input:
+        procedimento: versao_e_entrega_registradas
+        ferramenta: versao_e_disponibilizacao_registradas
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-002--caso-teste--versao-e-entrega-registradas-ferramenta-associada-tarefa--b5154cd430b4
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-002--cenario--versao-e-entrega-registradas-ferramenta-associada-tarefa--de66efa7a86a
+      input:
+        procedimento: versao_e_entrega_registradas
+        ferramenta: ferramenta_associada_tarefa_errada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-002--caso-teste--versao-e-entrega-registradas-mecanismo-nao-identificado--9ba5755e25d9
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-002--cenario--versao-e-entrega-registradas-mecanismo-nao-identificado--9a1281eac7c4
+      input:
+        procedimento: versao_e_entrega_registradas
+        ferramenta: mecanismo_nao_identificado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-002--caso-teste--procedimento-incompativel-confirmado-versao-e-disponibil--8009e1c350b1
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-002--cenario--procedimento-incompativel-confirmado-versao-e-disponibil--eb0f3deace17
+      input:
+        procedimento: procedimento_incompativel_confirmado
+        ferramenta: versao_e_disponibilizacao_registradas
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-002--caso-teste--procedimento-incompativel-confirmado-ferramenta-associad--05b56c38318c
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-002--cenario--procedimento-incompativel-confirmado-ferramenta-associad--8e43b7aafe49
+      input:
+        procedimento: procedimento_incompativel_confirmado
+        ferramenta: ferramenta_associada_tarefa_errada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-002--caso-teste--procedimento-incompativel-confirmado-mecanismo-nao-ident--c3fa02ffd739
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-002--cenario--procedimento-incompativel-confirmado-mecanismo-nao-ident--faa479f5e421
+      input:
+        procedimento: procedimento_incompativel_confirmado
+        ferramenta: mecanismo_nao_identificado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-002--caso-teste--procedimento-nao-identificado-versao-e-disponibilizacao--a8d2d209c0de
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-002--cenario--procedimento-nao-identificado-versao-e-disponibilizacao--1c071c9fcb29
+      input:
+        procedimento: procedimento_nao_identificado
+        ferramenta: versao_e_disponibilizacao_registradas
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-002--caso-teste--procedimento-nao-identificado-ferramenta-associada-taref--ee8c4898db54
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-002--cenario--procedimento-nao-identificado-ferramenta-associada-taref--7527c3d62a8c
+      input:
+        procedimento: procedimento_nao_identificado
+        ferramenta: ferramenta_associada_tarefa_errada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-002--caso-teste--procedimento-nao-identificado-mecanismo-nao-identificado--874e7de81197
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-002--cenario--procedimento-nao-identificado-mecanismo-nao-identificado--cb68d7dd28a7
+      input:
+        procedimento: procedimento_nao_identificado
+        ferramenta: mecanismo_nao_identificado
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R53
+  - relation: governed-by
+    target: BR-RC16-R53
+  - relation: governed-by
+    target: BR-RC16-art-10-par-2-base

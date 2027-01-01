@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-015-caput--decisao--confrontar-tarifas-permitidas--a12d93dd7869
+  title: Confrontar tarifas permitidas
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: tarifa
+      type: string
+      values:
+        - tarifa_e_servico_identificados
+        - tarifa_associada_servico_errado
+        - tarifa_nao_identificada
+    - name: fundamento
+      type: string
+      values:
+        - versao_normativa_e_fundamento_registrados
+        - incompatibilidade_normativa_documentada
+        - previsao_nao_confirmada
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-015-caput--linha-decisao--confrontar-tarifas-permitidas-tarifa-e-servico-identific--98d0691e8ad7
+      when:
+        tarifa: tarifa_e_servico_identificados
+        fundamento: versao_normativa_e_fundamento_registrados
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-015-caput--linha-decisao--confrontar-tarifas-permitidas-tarifa-e-servico-identific--edc2c74b5c66
+      when:
+        tarifa: tarifa_e_servico_identificados
+        fundamento: incompatibilidade_normativa_documentada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-015-caput--linha-decisao--confrontar-tarifas-permitidas-tarifa-e-servico-identific--63373f1b93c6
+      when:
+        tarifa: tarifa_e_servico_identificados
+        fundamento: previsao_nao_confirmada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-015-caput--linha-decisao--confrontar-tarifas-permitidas-tarifa-associada-servico-e--088b295fb0d9
+      when:
+        tarifa: tarifa_associada_servico_errado
+        fundamento: versao_normativa_e_fundamento_registrados
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-015-caput--linha-decisao--confrontar-tarifas-permitidas-tarifa-associada-servico-e--bf213034014d
+      when:
+        tarifa: tarifa_associada_servico_errado
+        fundamento: incompatibilidade_normativa_documentada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-015-caput--linha-decisao--confrontar-tarifas-permitidas-tarifa-associada-servico-e--b2e7e2c28b4b
+      when:
+        tarifa: tarifa_associada_servico_errado
+        fundamento: previsao_nao_confirmada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-015-caput--linha-decisao--confrontar-tarifas-permitidas-tarifa-nao-identificada-ve--ad52da603d67
+      when:
+        tarifa: tarifa_nao_identificada
+        fundamento: versao_normativa_e_fundamento_registrados
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-015-caput--linha-decisao--confrontar-tarifas-permitidas-tarifa-nao-identificada-in--18609676bee7
+      when:
+        tarifa: tarifa_nao_identificada
+        fundamento: incompatibilidade_normativa_documentada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-015-caput--linha-decisao--confrontar-tarifas-permitidas-tarifa-nao-identificada-pr--27cbb9875b08
+      when:
+        tarifa: tarifa_nao_identificada
+        fundamento: previsao_nao_confirmada
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-015-caput--caso-teste--tarifa-e-servico-identificados-versao-normativa-e-fundam--dd8220ff0bf1
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-015-caput--cenario--tarifa-e-servico-identificados-versao-normativa-e-fundam--48cb3bb76217
+      input:
+        tarifa: tarifa_e_servico_identificados
+        fundamento: versao_normativa_e_fundamento_registrados
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-015-caput--caso-teste--tarifa-e-servico-identificados-incompatibilidade-normati--12c25c4620f1
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-015-caput--cenario--tarifa-e-servico-identificados-incompatibilidade-normati--6cf972bdefe9
+      input:
+        tarifa: tarifa_e_servico_identificados
+        fundamento: incompatibilidade_normativa_documentada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-015-caput--caso-teste--tarifa-e-servico-identificados-previsao-nao-confirmada--86269d6255f7
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-015-caput--cenario--tarifa-e-servico-identificados-previsao-nao-confirmada--1a0d5cf13138
+      input:
+        tarifa: tarifa_e_servico_identificados
+        fundamento: previsao_nao_confirmada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-015-caput--caso-teste--tarifa-associada-servico-errado-versao-normativa-e-funda--1ed43ba13088
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-015-caput--cenario--tarifa-associada-servico-errado-versao-normativa-e-funda--7ce544ec18bd
+      input:
+        tarifa: tarifa_associada_servico_errado
+        fundamento: versao_normativa_e_fundamento_registrados
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-015-caput--caso-teste--tarifa-associada-servico-errado-incompatibilidade-normat--3ae9831528f9
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-015-caput--cenario--tarifa-associada-servico-errado-incompatibilidade-normat--ab2df436dbf8
+      input:
+        tarifa: tarifa_associada_servico_errado
+        fundamento: incompatibilidade_normativa_documentada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-015-caput--caso-teste--tarifa-associada-servico-errado-previsao-nao-confirmada--8e53326badde
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-015-caput--cenario--tarifa-associada-servico-errado-previsao-nao-confirmada--1b3e7e19dbb9
+      input:
+        tarifa: tarifa_associada_servico_errado
+        fundamento: previsao_nao_confirmada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-015-caput--caso-teste--tarifa-nao-identificada-versao-normativa-e-fundamento-re--e6701c1e11b9
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-015-caput--cenario--tarifa-nao-identificada-versao-normativa-e-fundamento-re--372ad3af31e7
+      input:
+        tarifa: tarifa_nao_identificada
+        fundamento: versao_normativa_e_fundamento_registrados
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-015-caput--caso-teste--tarifa-nao-identificada-incompatibilidade-normativa-docu--06fdccccca92
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-015-caput--cenario--tarifa-nao-identificada-incompatibilidade-normativa-docu--db498fecb66f
+      input:
+        tarifa: tarifa_nao_identificada
+        fundamento: incompatibilidade_normativa_documentada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-015-caput--caso-teste--tarifa-nao-identificada-previsao-nao-confirmada--6f873510a9ff
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-015-caput--cenario--tarifa-nao-identificada-previsao-nao-confirmada--8a15f61ac12d
+      input:
+        tarifa: tarifa_nao_identificada
+        fundamento: previsao_nao_confirmada
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R63
+  - relation: governed-by
+    target: BR-RC16-R63
+  - relation: governed-by
+    target: BR-RC16-art-15-caput-base

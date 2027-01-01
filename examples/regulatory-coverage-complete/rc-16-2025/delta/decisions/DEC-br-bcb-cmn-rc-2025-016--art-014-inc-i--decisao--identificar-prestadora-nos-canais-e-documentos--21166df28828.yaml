@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-014-inc-i--decisao--identificar-prestadora-nos-canais-e-documentos--21166df28828
+  title: Identificar prestadora nos canais e documentos
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: superficie
+      type: string
+      values:
+        - canal_ou_documento_inventariado
+        - superficie_identificada_errada
+        - superficie_nao_inventariada
+    - name: identificacao
+      type: string
+      values:
+        - prestadora_visivel_acessivel_documentada
+        - ausencia_ou_dificuldade_observada
+        - identificacao_nao_avaliada
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-i--linha-decisao--identificar-prestadora-nos-canais-e-documentos-canal-ou--adeba913435d
+      when:
+        superficie: canal_ou_documento_inventariado
+        identificacao: prestadora_visivel_acessivel_documentada
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-i--linha-decisao--identificar-prestadora-nos-canais-e-documentos-canal-ou--3280080cff0f
+      when:
+        superficie: canal_ou_documento_inventariado
+        identificacao: ausencia_ou_dificuldade_observada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-i--linha-decisao--identificar-prestadora-nos-canais-e-documentos-canal-ou--847f0bcc19e2
+      when:
+        superficie: canal_ou_documento_inventariado
+        identificacao: identificacao_nao_avaliada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-i--linha-decisao--identificar-prestadora-nos-canais-e-documentos-superfici--3bc8db1b9068
+      when:
+        superficie: superficie_identificada_errada
+        identificacao: prestadora_visivel_acessivel_documentada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-i--linha-decisao--identificar-prestadora-nos-canais-e-documentos-superfici--1f1dcbbe3eb9
+      when:
+        superficie: superficie_identificada_errada
+        identificacao: ausencia_ou_dificuldade_observada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-i--linha-decisao--identificar-prestadora-nos-canais-e-documentos-superfici--ab67b79913a3
+      when:
+        superficie: superficie_identificada_errada
+        identificacao: identificacao_nao_avaliada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-i--linha-decisao--identificar-prestadora-nos-canais-e-documentos-superfici--406b05742426
+      when:
+        superficie: superficie_nao_inventariada
+        identificacao: prestadora_visivel_acessivel_documentada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-i--linha-decisao--identificar-prestadora-nos-canais-e-documentos-superfici--842d65f4acaa
+      when:
+        superficie: superficie_nao_inventariada
+        identificacao: ausencia_ou_dificuldade_observada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-i--linha-decisao--identificar-prestadora-nos-canais-e-documentos-superfici--50402a5ed89b
+      when:
+        superficie: superficie_nao_inventariada
+        identificacao: identificacao_nao_avaliada
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-i--caso-teste--canal-ou-documento-inventariado-prestadora-visivel-acess--456069bab3c6
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-i--cenario--canal-ou-documento-inventariado-prestadora-visivel-acess--ff06f456b882
+      input:
+        superficie: canal_ou_documento_inventariado
+        identificacao: prestadora_visivel_acessivel_documentada
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-i--caso-teste--canal-ou-documento-inventariado-ausencia-ou-dificuldade--e95fe3b7f97d
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-i--cenario--canal-ou-documento-inventariado-ausencia-ou-dificuldade--8d474ee8400d
+      input:
+        superficie: canal_ou_documento_inventariado
+        identificacao: ausencia_ou_dificuldade_observada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-i--caso-teste--canal-ou-documento-inventariado-identificacao-nao-avalia--6099a78331ac
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-i--cenario--canal-ou-documento-inventariado-identificacao-nao-avalia--c43518f64872
+      input:
+        superficie: canal_ou_documento_inventariado
+        identificacao: identificacao_nao_avaliada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-i--caso-teste--superficie-identificada-errada-prestadora-visivel-acessi--42c8d786e873
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-i--cenario--superficie-identificada-errada-prestadora-visivel-acessi--9c86cec8ed72
+      input:
+        superficie: superficie_identificada_errada
+        identificacao: prestadora_visivel_acessivel_documentada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-i--caso-teste--superficie-identificada-errada-ausencia-ou-dificuldade-o--f053d947beb9
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-i--cenario--superficie-identificada-errada-ausencia-ou-dificuldade-o--db854bcbc042
+      input:
+        superficie: superficie_identificada_errada
+        identificacao: ausencia_ou_dificuldade_observada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-i--caso-teste--superficie-identificada-errada-identificacao-nao-avaliad--32ef6a5d0928
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-i--cenario--superficie-identificada-errada-identificacao-nao-avaliad--103d1dcae8af
+      input:
+        superficie: superficie_identificada_errada
+        identificacao: identificacao_nao_avaliada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-i--caso-teste--superficie-nao-inventariada-prestadora-visivel-acessivel--b0a510196904
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-i--cenario--superficie-nao-inventariada-prestadora-visivel-acessivel--182c97a1c159
+      input:
+        superficie: superficie_nao_inventariada
+        identificacao: prestadora_visivel_acessivel_documentada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-i--caso-teste--superficie-nao-inventariada-ausencia-ou-dificuldade-obse--b973833c1e7e
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-i--cenario--superficie-nao-inventariada-ausencia-ou-dificuldade-obse--c4561ad9fe9f
+      input:
+        superficie: superficie_nao_inventariada
+        identificacao: ausencia_ou_dificuldade_observada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-i--caso-teste--superficie-nao-inventariada-identificacao-nao-avaliada--25c565b95222
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-i--cenario--superficie-nao-inventariada-identificacao-nao-avaliada--6a4f5921a8d2
+      input:
+        superficie: superficie_nao_inventariada
+        identificacao: identificacao_nao_avaliada
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R59
+  - relation: governed-by
+    target: BR-RC16-R59
+  - relation: governed-by
+    target: BR-RC16-art-14-inc-I-base

@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-012-caput--decisao--mapear-requisitos-de-credito--8044a77617c6
+  title: Mapear requisitos de crédito
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: norma_credito
+      type: string
+      values:
+        - fonte_por_servico_registrada
+        - fonte_inaplicavel_confirmada
+        - norma_nao_verificada
+    - name: controle
+      type: string
+      values:
+        - controle_interno_e_risco_vinculados
+        - controle_dispensado_por_baas
+        - controle_nao_identificado
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-012-caput--linha-decisao--mapear-requisitos-de-credito-fonte-por-servico-registrad--115d70d8801d
+      when:
+        norma_credito: fonte_por_servico_registrada
+        controle: controle_interno_e_risco_vinculados
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-012-caput--linha-decisao--mapear-requisitos-de-credito-fonte-por-servico-registrad--9be468a1e71f
+      when:
+        norma_credito: fonte_por_servico_registrada
+        controle: controle_dispensado_por_baas
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-012-caput--linha-decisao--mapear-requisitos-de-credito-fonte-por-servico-registrad--803ce35a2c92
+      when:
+        norma_credito: fonte_por_servico_registrada
+        controle: controle_nao_identificado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-012-caput--linha-decisao--mapear-requisitos-de-credito-fonte-inaplicavel-confirmad--38cbea9639e2
+      when:
+        norma_credito: fonte_inaplicavel_confirmada
+        controle: controle_interno_e_risco_vinculados
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-012-caput--linha-decisao--mapear-requisitos-de-credito-fonte-inaplicavel-confirmad--6b03858b0d27
+      when:
+        norma_credito: fonte_inaplicavel_confirmada
+        controle: controle_dispensado_por_baas
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-012-caput--linha-decisao--mapear-requisitos-de-credito-fonte-inaplicavel-confirmad--87e8c87ca344
+      when:
+        norma_credito: fonte_inaplicavel_confirmada
+        controle: controle_nao_identificado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-012-caput--linha-decisao--mapear-requisitos-de-credito-norma-nao-verificada-contro--0233763525ff
+      when:
+        norma_credito: norma_nao_verificada
+        controle: controle_interno_e_risco_vinculados
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-012-caput--linha-decisao--mapear-requisitos-de-credito-norma-nao-verificada-contro--ae48729d9818
+      when:
+        norma_credito: norma_nao_verificada
+        controle: controle_dispensado_por_baas
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-012-caput--linha-decisao--mapear-requisitos-de-credito-norma-nao-verificada-contro--96478f2f2802
+      when:
+        norma_credito: norma_nao_verificada
+        controle: controle_nao_identificado
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-012-caput--caso-teste--fonte-por-servico-registrada-controle-interno-e-risco-vi--751c5a85d2be
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-012-caput--cenario--fonte-por-servico-registrada-controle-interno-e-risco-vi--b2a8373016ef
+      input:
+        norma_credito: fonte_por_servico_registrada
+        controle: controle_interno_e_risco_vinculados
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-012-caput--caso-teste--fonte-por-servico-registrada-controle-dispensado-por-baa--d4c024e280fd
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-012-caput--cenario--fonte-por-servico-registrada-controle-dispensado-por-baa--f0655d996b4b
+      input:
+        norma_credito: fonte_por_servico_registrada
+        controle: controle_dispensado_por_baas
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-012-caput--caso-teste--fonte-por-servico-registrada-controle-nao-identificado--9bf97f99ef33
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-012-caput--cenario--fonte-por-servico-registrada-controle-nao-identificado--814657406527
+      input:
+        norma_credito: fonte_por_servico_registrada
+        controle: controle_nao_identificado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-012-caput--caso-teste--fonte-inaplicavel-confirmada-controle-interno-e-risco-vi--ab851c25d8c4
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-012-caput--cenario--fonte-inaplicavel-confirmada-controle-interno-e-risco-vi--8a3aba7b77bb
+      input:
+        norma_credito: fonte_inaplicavel_confirmada
+        controle: controle_interno_e_risco_vinculados
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-012-caput--caso-teste--fonte-inaplicavel-confirmada-controle-dispensado-por-baa--8d14d399b65f
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-012-caput--cenario--fonte-inaplicavel-confirmada-controle-dispensado-por-baa--513cfa206a91
+      input:
+        norma_credito: fonte_inaplicavel_confirmada
+        controle: controle_dispensado_por_baas
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-012-caput--caso-teste--fonte-inaplicavel-confirmada-controle-nao-identificado--35f0dc4a8812
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-012-caput--cenario--fonte-inaplicavel-confirmada-controle-nao-identificado--29ed65921d78
+      input:
+        norma_credito: fonte_inaplicavel_confirmada
+        controle: controle_nao_identificado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-012-caput--caso-teste--norma-nao-verificada-controle-interno-e-risco-vinculados--b63e8ebbc76a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-012-caput--cenario--norma-nao-verificada-controle-interno-e-risco-vinculados--a74561de00bb
+      input:
+        norma_credito: norma_nao_verificada
+        controle: controle_interno_e_risco_vinculados
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-012-caput--caso-teste--norma-nao-verificada-controle-dispensado-por-baas--be4a0f0e46cf
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-012-caput--cenario--norma-nao-verificada-controle-dispensado-por-baas--5da7a586eca3
+      input:
+        norma_credito: norma_nao_verificada
+        controle: controle_dispensado_por_baas
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-012-caput--caso-teste--norma-nao-verificada-controle-nao-identificado--68f7bd7fccbc
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-012-caput--cenario--norma-nao-verificada-controle-nao-identificado--467f5fe7dd8f
+      input:
+        norma_credito: norma_nao_verificada
+        controle: controle_nao_identificado
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R56
+  - relation: governed-by
+    target: BR-RC16-R56
+  - relation: governed-by
+    target: BR-RC16-art-12-caput-base

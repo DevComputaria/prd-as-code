@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-016-caput--decisao--acompanhar-demandas-do-cliente--ac966cfca7e7
+  title: Acompanhar demandas do cliente
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: demanda
+      type: string
+      values:
+        - cliente_servico_andamento_e_resultado_quando_fechada
+        - fechada_sem_resultado_confirmado
+        - historico_incompleto
+    - name: prestadora
+      type: string
+      values:
+        - responsavel_prestadora_preservada
+        - responsabilidade_transferida
+        - responsavel_nao_identificado
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-016-caput--linha-decisao--acompanhar-demandas-do-cliente-cliente-servico-andamento--f7c2b8f64d98
+      when:
+        demanda: cliente_servico_andamento_e_resultado_quando_fechada
+        prestadora: responsavel_prestadora_preservada
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-016-caput--linha-decisao--acompanhar-demandas-do-cliente-cliente-servico-andamento--84846e25d52d
+      when:
+        demanda: cliente_servico_andamento_e_resultado_quando_fechada
+        prestadora: responsabilidade_transferida
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-016-caput--linha-decisao--acompanhar-demandas-do-cliente-cliente-servico-andamento--5aef97681aa4
+      when:
+        demanda: cliente_servico_andamento_e_resultado_quando_fechada
+        prestadora: responsavel_nao_identificado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-016-caput--linha-decisao--acompanhar-demandas-do-cliente-fechada-sem-resultado-con--ea7ab7998118
+      when:
+        demanda: fechada_sem_resultado_confirmado
+        prestadora: responsavel_prestadora_preservada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-016-caput--linha-decisao--acompanhar-demandas-do-cliente-fechada-sem-resultado-con--bb7c5f68308d
+      when:
+        demanda: fechada_sem_resultado_confirmado
+        prestadora: responsabilidade_transferida
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-016-caput--linha-decisao--acompanhar-demandas-do-cliente-fechada-sem-resultado-con--0bb2c0f39d75
+      when:
+        demanda: fechada_sem_resultado_confirmado
+        prestadora: responsavel_nao_identificado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-016-caput--linha-decisao--acompanhar-demandas-do-cliente-historico-incompleto-resp--019211a8adbb
+      when:
+        demanda: historico_incompleto
+        prestadora: responsavel_prestadora_preservada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-016-caput--linha-decisao--acompanhar-demandas-do-cliente-historico-incompleto-resp--8f7110c22980
+      when:
+        demanda: historico_incompleto
+        prestadora: responsabilidade_transferida
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-016-caput--linha-decisao--acompanhar-demandas-do-cliente-historico-incompleto-resp--db8ff16c54c5
+      when:
+        demanda: historico_incompleto
+        prestadora: responsavel_nao_identificado
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-016-caput--caso-teste--cliente-servico-andamento-e-resultado-quando-fechada-res--470cc951b0a0
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-016-caput--cenario--cliente-servico-andamento-e-resultado-quando-fechada-res--e391cae2dbcd
+      input:
+        demanda: cliente_servico_andamento_e_resultado_quando_fechada
+        prestadora: responsavel_prestadora_preservada
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-016-caput--caso-teste--cliente-servico-andamento-e-resultado-quando-fechada-res--f55439130f89
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-016-caput--cenario--cliente-servico-andamento-e-resultado-quando-fechada-res--106b13d68774
+      input:
+        demanda: cliente_servico_andamento_e_resultado_quando_fechada
+        prestadora: responsabilidade_transferida
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-016-caput--caso-teste--cliente-servico-andamento-e-resultado-quando-fechada-res--e9a079b0df0b
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-016-caput--cenario--cliente-servico-andamento-e-resultado-quando-fechada-res--25e3e1124443
+      input:
+        demanda: cliente_servico_andamento_e_resultado_quando_fechada
+        prestadora: responsavel_nao_identificado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-016-caput--caso-teste--fechada-sem-resultado-confirmado-responsavel-prestadora--6ebe2585d8a6
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-016-caput--cenario--fechada-sem-resultado-confirmado-responsavel-prestadora--f0c3f838f6c2
+      input:
+        demanda: fechada_sem_resultado_confirmado
+        prestadora: responsavel_prestadora_preservada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-016-caput--caso-teste--fechada-sem-resultado-confirmado-responsabilidade-transf--f2ea1d5a7742
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-016-caput--cenario--fechada-sem-resultado-confirmado-responsabilidade-transf--00090725285e
+      input:
+        demanda: fechada_sem_resultado_confirmado
+        prestadora: responsabilidade_transferida
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-016-caput--caso-teste--fechada-sem-resultado-confirmado-responsavel-nao-identif--1f1af307acd6
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-016-caput--cenario--fechada-sem-resultado-confirmado-responsavel-nao-identif--7bfd3f748aba
+      input:
+        demanda: fechada_sem_resultado_confirmado
+        prestadora: responsavel_nao_identificado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-016-caput--caso-teste--historico-incompleto-responsavel-prestadora-preservada--049e41b76794
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-016-caput--cenario--historico-incompleto-responsavel-prestadora-preservada--2f773cef5694
+      input:
+        demanda: historico_incompleto
+        prestadora: responsavel_prestadora_preservada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-016-caput--caso-teste--historico-incompleto-responsabilidade-transferida--282d28ab6b97
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-016-caput--cenario--historico-incompleto-responsabilidade-transferida--babf25b26162
+      input:
+        demanda: historico_incompleto
+        prestadora: responsabilidade_transferida
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-016-caput--caso-teste--historico-incompleto-responsavel-nao-identificado--c56815dbbe49
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-016-caput--cenario--historico-incompleto-responsavel-nao-identificado--f8b4f2d31581
+      input:
+        demanda: historico_incompleto
+        prestadora: responsavel_nao_identificado
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R65
+  - relation: governed-by
+    target: BR-RC16-R65
+  - relation: governed-by
+    target: BR-RC16-art-16-caput-base

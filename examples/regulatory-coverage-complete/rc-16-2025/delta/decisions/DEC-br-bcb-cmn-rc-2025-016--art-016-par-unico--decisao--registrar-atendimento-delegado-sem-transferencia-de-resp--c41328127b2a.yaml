@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-016-par-unico--decisao--registrar-atendimento-delegado-sem-transferencia-de-resp--c41328127b2a
+  title: Registrar atendimento delegado sem transferência de responsabilidade
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: atendimento
+      type: string
+      values:
+        - agente_e_informacao_compartilhada_documentados
+        - agente_incorreto_registrado
+        - delegacao_ou_dados_incerto
+    - name: responsavel
+      type: string
+      values:
+        - prestadora_preservada
+        - prestadora_excluida_responsabilidade
+        - responsavel_nao_documentado
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-016-par-unico--linha-decisao--registrar-atendimento-delegado-sem-transferencia-de-resp--7debe93a8ee3
+      when:
+        atendimento: agente_e_informacao_compartilhada_documentados
+        responsavel: prestadora_preservada
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-016-par-unico--linha-decisao--registrar-atendimento-delegado-sem-transferencia-de-resp--c45f8dfee960
+      when:
+        atendimento: agente_e_informacao_compartilhada_documentados
+        responsavel: prestadora_excluida_responsabilidade
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-016-par-unico--linha-decisao--registrar-atendimento-delegado-sem-transferencia-de-resp--79fd5f3e8832
+      when:
+        atendimento: agente_e_informacao_compartilhada_documentados
+        responsavel: responsavel_nao_documentado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-016-par-unico--linha-decisao--registrar-atendimento-delegado-sem-transferencia-de-resp--f0a14603ac58
+      when:
+        atendimento: agente_incorreto_registrado
+        responsavel: prestadora_preservada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-016-par-unico--linha-decisao--registrar-atendimento-delegado-sem-transferencia-de-resp--bad8369de416
+      when:
+        atendimento: agente_incorreto_registrado
+        responsavel: prestadora_excluida_responsabilidade
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-016-par-unico--linha-decisao--registrar-atendimento-delegado-sem-transferencia-de-resp--a1334a80e672
+      when:
+        atendimento: agente_incorreto_registrado
+        responsavel: responsavel_nao_documentado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-016-par-unico--linha-decisao--registrar-atendimento-delegado-sem-transferencia-de-resp--4fadefb0bac3
+      when:
+        atendimento: delegacao_ou_dados_incerto
+        responsavel: prestadora_preservada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-016-par-unico--linha-decisao--registrar-atendimento-delegado-sem-transferencia-de-resp--f8c21e8090e9
+      when:
+        atendimento: delegacao_ou_dados_incerto
+        responsavel: prestadora_excluida_responsabilidade
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-016-par-unico--linha-decisao--registrar-atendimento-delegado-sem-transferencia-de-resp--6c94134a5cf2
+      when:
+        atendimento: delegacao_ou_dados_incerto
+        responsavel: responsavel_nao_documentado
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-016-par-unico--caso-teste--agente-e-informacao-compartilhada-documentados-prestador--20b148912a4c
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-016-par-unico--cenario--agente-e-informacao-compartilhada-documentados-prestador--f250c4a59412
+      input:
+        atendimento: agente_e_informacao_compartilhada_documentados
+        responsavel: prestadora_preservada
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-016-par-unico--caso-teste--agente-e-informacao-compartilhada-documentados-prestador--9448821cd346
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-016-par-unico--cenario--agente-e-informacao-compartilhada-documentados-prestador--c704f0e50573
+      input:
+        atendimento: agente_e_informacao_compartilhada_documentados
+        responsavel: prestadora_excluida_responsabilidade
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-016-par-unico--caso-teste--agente-e-informacao-compartilhada-documentados-responsav--3542a7dfdf8d
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-016-par-unico--cenario--agente-e-informacao-compartilhada-documentados-responsav--dc5472d404a5
+      input:
+        atendimento: agente_e_informacao_compartilhada_documentados
+        responsavel: responsavel_nao_documentado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-016-par-unico--caso-teste--agente-incorreto-registrado-prestadora-preservada--b62a4f79cc45
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-016-par-unico--cenario--agente-incorreto-registrado-prestadora-preservada--896e8a043f04
+      input:
+        atendimento: agente_incorreto_registrado
+        responsavel: prestadora_preservada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-016-par-unico--caso-teste--agente-incorreto-registrado-prestadora-excluida-responsa--47cc2148889e
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-016-par-unico--cenario--agente-incorreto-registrado-prestadora-excluida-responsa--51be19baa71c
+      input:
+        atendimento: agente_incorreto_registrado
+        responsavel: prestadora_excluida_responsabilidade
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-016-par-unico--caso-teste--agente-incorreto-registrado-responsavel-nao-documentado--48d2d059797e
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-016-par-unico--cenario--agente-incorreto-registrado-responsavel-nao-documentado--8bc5ce985f96
+      input:
+        atendimento: agente_incorreto_registrado
+        responsavel: responsavel_nao_documentado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-016-par-unico--caso-teste--delegacao-ou-dados-incerto-prestadora-preservada--e312e01e5c6e
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-016-par-unico--cenario--delegacao-ou-dados-incerto-prestadora-preservada--197bc39d6a06
+      input:
+        atendimento: delegacao_ou_dados_incerto
+        responsavel: prestadora_preservada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-016-par-unico--caso-teste--delegacao-ou-dados-incerto-prestadora-excluida-responsab--abbaa8dd5a73
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-016-par-unico--cenario--delegacao-ou-dados-incerto-prestadora-excluida-responsab--83fb6f838a5c
+      input:
+        atendimento: delegacao_ou_dados_incerto
+        responsavel: prestadora_excluida_responsabilidade
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-016-par-unico--caso-teste--delegacao-ou-dados-incerto-responsavel-nao-documentado--2bde6402c874
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-016-par-unico--cenario--delegacao-ou-dados-incerto-responsavel-nao-documentado--1a1de1626ac9
+      input:
+        atendimento: delegacao_ou_dados_incerto
+        responsavel: responsavel_nao_documentado
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R66
+  - relation: governed-by
+    target: BR-RC16-R66
+  - relation: governed-by
+    target: BR-RC16-art-16-par-unico-base

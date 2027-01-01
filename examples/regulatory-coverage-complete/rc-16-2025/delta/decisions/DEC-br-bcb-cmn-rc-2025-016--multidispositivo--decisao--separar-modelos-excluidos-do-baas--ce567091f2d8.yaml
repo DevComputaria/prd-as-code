@@ -1,0 +1,135 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--multidispositivo--decisao--separar-modelos-excluidos-do-baas--ce567091f2d8
+  title: Separar modelos excluídos do BaaS
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: categoria
+      type: string
+      values:
+        - excluida_identificada
+        - hibrido_rotulado_elegivel
+        - classificacao_incerta
+    - name: fundamento
+      type: string
+      values:
+        - fonte_anexada
+        - fonte_contradiz_categoria
+        - fonte_ausente
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--separar-modelos-excluidos-do-baas-excluida-identificada--9996f68ea9f2
+      when:
+        categoria: excluida_identificada
+        fundamento: fonte_anexada
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--separar-modelos-excluidos-do-baas-excluida-identificada--176c402b01a4
+      when:
+        categoria: excluida_identificada
+        fundamento: fonte_contradiz_categoria
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--separar-modelos-excluidos-do-baas-excluida-identificada--aee20a909016
+      when:
+        categoria: excluida_identificada
+        fundamento: fonte_ausente
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--separar-modelos-excluidos-do-baas-hibrido-rotulado-elegi--a87e21f58cb3
+      when:
+        categoria: hibrido_rotulado_elegivel
+        fundamento: fonte_anexada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--separar-modelos-excluidos-do-baas-hibrido-rotulado-elegi--93929ad4d59e
+      when:
+        categoria: hibrido_rotulado_elegivel
+        fundamento: fonte_contradiz_categoria
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--separar-modelos-excluidos-do-baas-hibrido-rotulado-elegi--785522a40f3b
+      when:
+        categoria: hibrido_rotulado_elegivel
+        fundamento: fonte_ausente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--separar-modelos-excluidos-do-baas-classificacao-incerta--3d90f61dd737
+      when:
+        categoria: classificacao_incerta
+        fundamento: fonte_anexada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--separar-modelos-excluidos-do-baas-classificacao-incerta--65ebd982d907
+      when:
+        categoria: classificacao_incerta
+        fundamento: fonte_contradiz_categoria
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--separar-modelos-excluidos-do-baas-classificacao-incerta--ee7c0835ce08
+      when:
+        categoria: classificacao_incerta
+        fundamento: fonte_ausente
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--excluida-identificada-fonte-anexada--1b958d6c9903
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--excluida-identificada-fonte-anexada--8c5139d604b9
+      input:
+        categoria: excluida_identificada
+        fundamento: fonte_anexada
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--excluida-identificada-fonte-contradiz-categoria--d723898517d9
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--excluida-identificada-fonte-contradiz-categoria--0cf95ff5f3ce
+      input:
+        categoria: excluida_identificada
+        fundamento: fonte_contradiz_categoria
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--excluida-identificada-fonte-ausente--e89aa32a0a93
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--excluida-identificada-fonte-ausente--315eb0c92547
+      input:
+        categoria: excluida_identificada
+        fundamento: fonte_ausente
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--hibrido-rotulado-elegivel-fonte-anexada--4b65607e937e
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--hibrido-rotulado-elegivel-fonte-anexada--8503be3be883
+      input:
+        categoria: hibrido_rotulado_elegivel
+        fundamento: fonte_anexada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--hibrido-rotulado-elegivel-fonte-contradiz-categoria--b165a8971075
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--hibrido-rotulado-elegivel-fonte-contradiz-categoria--69ab67864292
+      input:
+        categoria: hibrido_rotulado_elegivel
+        fundamento: fonte_contradiz_categoria
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--hibrido-rotulado-elegivel-fonte-ausente--c99c5055ca99
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--hibrido-rotulado-elegivel-fonte-ausente--5d034efdb727
+      input:
+        categoria: hibrido_rotulado_elegivel
+        fundamento: fonte_ausente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--classificacao-incerta-fonte-anexada--347c0fbc0918
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--classificacao-incerta-fonte-anexada--98e6f762501b
+      input:
+        categoria: classificacao_incerta
+        fundamento: fonte_anexada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--classificacao-incerta-fonte-contradiz-categoria--6e1bd39b0d33
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--classificacao-incerta-fonte-contradiz-categoria--510268f69f0b
+      input:
+        categoria: classificacao_incerta
+        fundamento: fonte_contradiz_categoria
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--classificacao-incerta-fonte-ausente--e708843df5d9
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--classificacao-incerta-fonte-ausente--ca390e12a0b7
+      input:
+        categoria: classificacao_incerta
+        fundamento: fonte_ausente
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R07
+  - relation: governed-by
+    target: BR-RC16-R07

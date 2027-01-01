@@ -1,0 +1,135 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-009-caput--decisao--a-prestadora-deve-garantir-o-sigilo-dos-servicos-baas-ab--5ae604332a72
+  title: A prestadora deve garantir o sigilo dos serviços BaaS abrangidos.
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: criterio
+      type: string
+      values:
+        - criterio_sigilo_registrado
+        - criterio_de_outra_dimensao
+        - criterio_nao_revisado
+    - name: evidencia
+      type: string
+      values:
+        - evidencia_protecao_sigilo_revisada
+        - exposicao_indevida_confirmada
+        - sigilo_nao_avaliado
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-o-sigilo-dos-servicos-baas-ab--edc17a08a3d7
+      when:
+        criterio: criterio_sigilo_registrado
+        evidencia: evidencia_protecao_sigilo_revisada
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-o-sigilo-dos-servicos-baas-ab--e6c179242052
+      when:
+        criterio: criterio_sigilo_registrado
+        evidencia: exposicao_indevida_confirmada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-o-sigilo-dos-servicos-baas-ab--1381b90ba593
+      when:
+        criterio: criterio_sigilo_registrado
+        evidencia: sigilo_nao_avaliado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-o-sigilo-dos-servicos-baas-ab--fad2b1f1a2cd
+      when:
+        criterio: criterio_de_outra_dimensao
+        evidencia: evidencia_protecao_sigilo_revisada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-o-sigilo-dos-servicos-baas-ab--7ca91a8d019f
+      when:
+        criterio: criterio_de_outra_dimensao
+        evidencia: exposicao_indevida_confirmada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-o-sigilo-dos-servicos-baas-ab--74e30f5596da
+      when:
+        criterio: criterio_de_outra_dimensao
+        evidencia: sigilo_nao_avaliado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-o-sigilo-dos-servicos-baas-ab--a5714aad8fd8
+      when:
+        criterio: criterio_nao_revisado
+        evidencia: evidencia_protecao_sigilo_revisada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-o-sigilo-dos-servicos-baas-ab--c413cd44b798
+      when:
+        criterio: criterio_nao_revisado
+        evidencia: exposicao_indevida_confirmada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-o-sigilo-dos-servicos-baas-ab--d5643cae94ea
+      when:
+        criterio: criterio_nao_revisado
+        evidencia: sigilo_nao_avaliado
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-sigilo-registrado-evidencia-protecao-sigilo-rev--1741eb1bbc81
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-sigilo-registrado-evidencia-protecao-sigilo-rev--abe2ad3f48f6
+      input:
+        criterio: criterio_sigilo_registrado
+        evidencia: evidencia_protecao_sigilo_revisada
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-sigilo-registrado-exposicao-indevida-confirmada--73ccd2ed60cd
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-sigilo-registrado-exposicao-indevida-confirmada--86e6043624ca
+      input:
+        criterio: criterio_sigilo_registrado
+        evidencia: exposicao_indevida_confirmada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-sigilo-registrado-sigilo-nao-avaliado--ade9643888ea
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-sigilo-registrado-sigilo-nao-avaliado--bca4d8958b0a
+      input:
+        criterio: criterio_sigilo_registrado
+        evidencia: sigilo_nao_avaliado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-de-outra-dimensao-evidencia-protecao-sigilo-rev--685440abef0f
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-de-outra-dimensao-evidencia-protecao-sigilo-rev--876121777140
+      input:
+        criterio: criterio_de_outra_dimensao
+        evidencia: evidencia_protecao_sigilo_revisada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-de-outra-dimensao-exposicao-indevida-confirmada--c34378ca4ad8
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-de-outra-dimensao-exposicao-indevida-confirmada--9efbfb17b11d
+      input:
+        criterio: criterio_de_outra_dimensao
+        evidencia: exposicao_indevida_confirmada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-de-outra-dimensao-sigilo-nao-avaliado--f09bd133294a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-de-outra-dimensao-sigilo-nao-avaliado--421e72aa0e31
+      input:
+        criterio: criterio_de_outra_dimensao
+        evidencia: sigilo_nao_avaliado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-nao-revisado-evidencia-protecao-sigilo-revisada--c7c4010951d6
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-nao-revisado-evidencia-protecao-sigilo-revisada--62436e41a6a3
+      input:
+        criterio: criterio_nao_revisado
+        evidencia: evidencia_protecao_sigilo_revisada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-nao-revisado-exposicao-indevida-confirmada--5e6e02ad0244
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-nao-revisado-exposicao-indevida-confirmada--97649084a37e
+      input:
+        criterio: criterio_nao_revisado
+        evidencia: exposicao_indevida_confirmada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-nao-revisado-sigilo-nao-avaliado--57328bd0f469
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-nao-revisado-sigilo-nao-avaliado--9c50a154dd34
+      input:
+        criterio: criterio_nao_revisado
+        evidencia: sigilo_nao_avaliado
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-art-9-caput-confidentiality-QUALITY
+  - relation: governed-by
+    target: BR-RC16-art-9-caput-confidentiality

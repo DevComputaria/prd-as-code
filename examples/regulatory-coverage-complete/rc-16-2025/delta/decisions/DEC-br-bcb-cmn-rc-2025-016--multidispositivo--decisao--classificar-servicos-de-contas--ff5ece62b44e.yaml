@@ -1,0 +1,135 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--multidispositivo--decisao--classificar-servicos-de-contas--ff5ece62b44e
+  title: Classificar serviços de contas
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: tipo_conta
+      type: string
+      values:
+        - modalidade_prevista
+        - tipo_incompativel_confirmado
+        - tipo_nao_classificado
+    - name: servico
+      type: string
+      values:
+        - abertura_manutencao_ou_encerramento
+        - servico_distinto_confirmado
+        - servico_nao_informado
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--classificar-servicos-de-contas-modalidade-prevista-abert--67896be4190c
+      when:
+        tipo_conta: modalidade_prevista
+        servico: abertura_manutencao_ou_encerramento
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--classificar-servicos-de-contas-modalidade-prevista-servi--608a4d76a1ae
+      when:
+        tipo_conta: modalidade_prevista
+        servico: servico_distinto_confirmado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--classificar-servicos-de-contas-modalidade-prevista-servi--ade918f135fc
+      when:
+        tipo_conta: modalidade_prevista
+        servico: servico_nao_informado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--classificar-servicos-de-contas-tipo-incompativel-confirm--60deb5bc0588
+      when:
+        tipo_conta: tipo_incompativel_confirmado
+        servico: abertura_manutencao_ou_encerramento
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--classificar-servicos-de-contas-tipo-incompativel-confirm--eb6768d2ee67
+      when:
+        tipo_conta: tipo_incompativel_confirmado
+        servico: servico_distinto_confirmado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--classificar-servicos-de-contas-tipo-incompativel-confirm--ab31f2ba59c4
+      when:
+        tipo_conta: tipo_incompativel_confirmado
+        servico: servico_nao_informado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--classificar-servicos-de-contas-tipo-nao-classificado-abe--b22397c3696c
+      when:
+        tipo_conta: tipo_nao_classificado
+        servico: abertura_manutencao_ou_encerramento
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--classificar-servicos-de-contas-tipo-nao-classificado-ser--541ec2f0fa34
+      when:
+        tipo_conta: tipo_nao_classificado
+        servico: servico_distinto_confirmado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--classificar-servicos-de-contas-tipo-nao-classificado-ser--5f6fa192d09c
+      when:
+        tipo_conta: tipo_nao_classificado
+        servico: servico_nao_informado
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--modalidade-prevista-abertura-manutencao-ou-encerramento--ba8044a40540
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--modalidade-prevista-abertura-manutencao-ou-encerramento--21b0cd004cba
+      input:
+        tipo_conta: modalidade_prevista
+        servico: abertura_manutencao_ou_encerramento
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--modalidade-prevista-servico-distinto-confirmado--f45ce190c894
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--modalidade-prevista-servico-distinto-confirmado--e4640481995b
+      input:
+        tipo_conta: modalidade_prevista
+        servico: servico_distinto_confirmado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--modalidade-prevista-servico-nao-informado--3a3775a73e50
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--modalidade-prevista-servico-nao-informado--c0d177b59d28
+      input:
+        tipo_conta: modalidade_prevista
+        servico: servico_nao_informado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--tipo-incompativel-confirmado-abertura-manutencao-ou-ence--f903bdec39ac
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--tipo-incompativel-confirmado-abertura-manutencao-ou-ence--6ecef66ccff0
+      input:
+        tipo_conta: tipo_incompativel_confirmado
+        servico: abertura_manutencao_ou_encerramento
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--tipo-incompativel-confirmado-servico-distinto-confirmado--58a2bb035498
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--tipo-incompativel-confirmado-servico-distinto-confirmado--0de42a68369a
+      input:
+        tipo_conta: tipo_incompativel_confirmado
+        servico: servico_distinto_confirmado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--tipo-incompativel-confirmado-servico-nao-informado--3f07686c6cb3
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--tipo-incompativel-confirmado-servico-nao-informado--63436c250c33
+      input:
+        tipo_conta: tipo_incompativel_confirmado
+        servico: servico_nao_informado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--tipo-nao-classificado-abertura-manutencao-ou-encerrament--b697414c19a5
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--tipo-nao-classificado-abertura-manutencao-ou-encerrament--200c7e04147c
+      input:
+        tipo_conta: tipo_nao_classificado
+        servico: abertura_manutencao_ou_encerramento
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--tipo-nao-classificado-servico-distinto-confirmado--9c72f5590065
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--tipo-nao-classificado-servico-distinto-confirmado--56afdfa74915
+      input:
+        tipo_conta: tipo_nao_classificado
+        servico: servico_distinto_confirmado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--tipo-nao-classificado-servico-nao-informado--3cc7aaa3bdce
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--tipo-nao-classificado-servico-nao-informado--263c16eb80db
+      input:
+        tipo_conta: tipo_nao_classificado
+        servico: servico_nao_informado
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R09
+  - relation: governed-by
+    target: BR-RC16-R09

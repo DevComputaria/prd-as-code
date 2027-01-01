@@ -1,0 +1,89 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-i--decisao--documentacao-da-hipotese-de-microcredito--c14de9bcb0c4
+  title: Documentação da hipótese de microcrédito
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: identificacaoExcecao
+      type: string
+      values:
+        - ENTIDADE_CONTRATO_E_FUNDAMENTO_REFERENCIADOS
+        - FUNDAMENTO_LEGAL_AUSENTE
+        - ENTIDADE_OU_CONTRATO_INDETERMINADO
+    - name: evidenciaEnquadramento
+      type: string
+      values:
+        - JUSTIFICATIVA_E_EVIDENCIAS_REFERENCIADAS
+        - EVIDENCIA_DOCUMENTADA_CONTRADIZ_JUSTIFICATIVA
+        - SOMENTE_AUTODECLARACAO_OU_JUSTIFICATIVA_AUSENTE
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-i--linha-decisao--documentacao-da-hipotese-de-microcredito-entidade-contra--725f33a59a0d
+      when:
+        identificacaoExcecao: ENTIDADE_CONTRATO_E_FUNDAMENTO_REFERENCIADOS
+        evidenciaEnquadramento: JUSTIFICATIVA_E_EVIDENCIAS_REFERENCIADAS
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-i--linha-decisao--documentacao-da-hipotese-de-microcredito-entidade-contra--74d3bd084afe
+      when:
+        identificacaoExcecao: ENTIDADE_CONTRATO_E_FUNDAMENTO_REFERENCIADOS
+        evidenciaEnquadramento: EVIDENCIA_DOCUMENTADA_CONTRADIZ_JUSTIFICATIVA
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-i--linha-decisao--documentacao-da-hipotese-de-microcredito-entidade-contra--e0634d39eb61
+      when:
+        identificacaoExcecao: ENTIDADE_CONTRATO_E_FUNDAMENTO_REFERENCIADOS
+        evidenciaEnquadramento: SOMENTE_AUTODECLARACAO_OU_JUSTIFICATIVA_AUSENTE
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-i--linha-decisao--documentacao-da-hipotese-de-microcredito-fundamento-lega--bd53e4c212bd
+      when:
+        identificacaoExcecao: FUNDAMENTO_LEGAL_AUSENTE
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-i--linha-decisao--documentacao-da-hipotese-de-microcredito-entidade-ou-con--03414e07cf13
+      when:
+        identificacaoExcecao: ENTIDADE_OU_CONTRATO_INDETERMINADO
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-i--caso-teste--justificativa-e-referencias-disponiveis--4fd53be913fb
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-i--cenario--justificativa-e-referencias-disponiveis--e194fae741da
+      input:
+        identificacaoExcecao: ENTIDADE_CONTRATO_E_FUNDAMENTO_REFERENCIADOS
+        evidenciaEnquadramento: JUSTIFICATIVA_E_EVIDENCIAS_REFERENCIADAS
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-i--caso-teste--evidencia-externa-contradiz-declaracao--705aef5fbc2d
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-i--cenario--evidencia-externa-contradiz-declaracao--ef21eff752b8
+      input:
+        identificacaoExcecao: ENTIDADE_CONTRATO_E_FUNDAMENTO_REFERENCIADOS
+        evidenciaEnquadramento: EVIDENCIA_DOCUMENTADA_CONTRADIZ_JUSTIFICATIVA
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-i--caso-teste--so-autodeclaracao--8fca18b2b95c
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-i--cenario--so-autodeclaracao--b2a6931ab7a7
+      input:
+        identificacaoExcecao: ENTIDADE_CONTRATO_E_FUNDAMENTO_REFERENCIADOS
+        evidenciaEnquadramento: SOMENTE_AUTODECLARACAO_OU_JUSTIFICATIVA_AUSENTE
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-i--caso-teste--fundamento-legal-ausente--19335c986663
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-i--cenario--fundamento-legal-ausente--712bb213935a
+      input:
+        identificacaoExcecao: FUNDAMENTO_LEGAL_AUSENTE
+        evidenciaEnquadramento: JUSTIFICATIVA_E_EVIDENCIAS_REFERENCIADAS
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-i--caso-teste--entidade-nao-identificada--7a93d2111510
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-i--cenario--entidade-nao-identificada--f98d603471c9
+      input:
+        identificacaoExcecao: ENTIDADE_OU_CONTRATO_INDETERMINADO
+        evidenciaEnquadramento: EVIDENCIA_DOCUMENTADA_CONTRADIZ_JUSTIFICATIVA
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R20
+  - relation: governed-by
+    target: BR-RC17-R20

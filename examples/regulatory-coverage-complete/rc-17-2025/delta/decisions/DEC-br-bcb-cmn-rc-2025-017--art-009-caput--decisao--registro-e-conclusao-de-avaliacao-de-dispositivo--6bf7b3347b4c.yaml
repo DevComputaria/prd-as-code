@@ -1,0 +1,91 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--art-009-caput--decisao--registro-e-conclusao-de-avaliacao-de-dispositivo--6bf7b3347b4c
+  title: Registro e conclusão de avaliação de dispositivo
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: registroAvaliacao
+      type: string
+      values:
+        - VERSAO_DATA_RESPONSAVEL_ORIGEM_E_JUSTIFICATIVA_PRESENTES
+        - REFERENCIA_OU_JUSTIFICATIVA_AUSENTE
+        - VERSAO_OU_RESPONSAVEL_AUSENTE
+    - name: estadoDispositivo
+      type: string
+      values:
+        - RESULTADO_DOCUMENTADO_COM_TRILHA
+        - DESACORDO_DOCUMENTADO
+        - LACUNA_OU_EVIDENCIA_INSUFICIENTE
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-caput--linha-decisao--registro-e-conclusao-de-avaliacao-de-dispositivo-versao--3d8b3ff89e60
+      when:
+        registroAvaliacao: VERSAO_DATA_RESPONSAVEL_ORIGEM_E_JUSTIFICATIVA_PRESENTES
+        estadoDispositivo: RESULTADO_DOCUMENTADO_COM_TRILHA
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-caput--linha-decisao--registro-e-conclusao-de-avaliacao-de-dispositivo-versao--48dcf5a15afe
+      when:
+        registroAvaliacao: VERSAO_DATA_RESPONSAVEL_ORIGEM_E_JUSTIFICATIVA_PRESENTES
+        estadoDispositivo: DESACORDO_DOCUMENTADO
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-caput--linha-decisao--registro-e-conclusao-de-avaliacao-de-dispositivo-versao--de6b99894e5d
+      when:
+        registroAvaliacao: VERSAO_DATA_RESPONSAVEL_ORIGEM_E_JUSTIFICATIVA_PRESENTES
+        estadoDispositivo: LACUNA_OU_EVIDENCIA_INSUFICIENTE
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-caput--linha-decisao--registro-e-conclusao-de-avaliacao-de-dispositivo-referen--db94553ebc38
+      when:
+        registroAvaliacao: REFERENCIA_OU_JUSTIFICATIVA_AUSENTE
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-caput--linha-decisao--registro-e-conclusao-de-avaliacao-de-dispositivo-versao--7f11d7846921
+      when:
+        registroAvaliacao: VERSAO_OU_RESPONSAVEL_AUSENTE
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-caput--caso-teste--resultado-com-trilha-de-revisao--fe4132f5a9ab
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-caput--cenario--resultado-com-trilha-de-revisao--c47c252e78a1
+      input:
+        registroAvaliacao: VERSAO_DATA_RESPONSAVEL_ORIGEM_E_JUSTIFICATIVA_PRESENTES
+        estadoDispositivo: RESULTADO_DOCUMENTADO_COM_TRILHA
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-caput--caso-teste--desacordo-documentado--7caa5975ddaa
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-caput--cenario--desacordo-documentado--41f08d4b387f
+      input:
+        registroAvaliacao: VERSAO_DATA_RESPONSAVEL_ORIGEM_E_JUSTIFICATIVA_PRESENTES
+        estadoDispositivo: DESACORDO_DOCUMENTADO
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-caput--caso-teste--lacuna-ou-evidencia-insuficiente--e8b916333739
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-caput--cenario--lacuna-ou-evidencia-insuficiente--02fedb6234df
+      input:
+        registroAvaliacao: VERSAO_DATA_RESPONSAVEL_ORIGEM_E_JUSTIFICATIVA_PRESENTES
+        estadoDispositivo: LACUNA_OU_EVIDENCIA_INSUFICIENTE
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-caput--caso-teste--origem-ausente-mesmo-com-resultado--5056b4817046
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-caput--cenario--origem-ausente-mesmo-com-resultado--75b82deb2f7a
+      input:
+        registroAvaliacao: REFERENCIA_OU_JUSTIFICATIVA_AUSENTE
+        estadoDispositivo: RESULTADO_DOCUMENTADO_COM_TRILHA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-caput--caso-teste--responsavel-ausente-apesar-de-desacordo-alegado--026d7be842f7
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-caput--cenario--responsavel-ausente-apesar-de-desacordo-alegado--61c1ef87c846
+      input:
+        registroAvaliacao: VERSAO_OU_RESPONSAVEL_AUSENTE
+        estadoDispositivo: DESACORDO_DOCUMENTADO
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R22
+  - relation: governed-by
+    target: BR-RC17-R22
+  - relation: governed-by
+    target: BR-RC17-art-9-caput-base

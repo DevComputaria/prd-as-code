@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-007-par-004--decisao--individualizar-procedimentos-segundo-perfil-da-tomadora--befe476adb91
+  title: Individualizar procedimentos segundo perfil da tomadora
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: perfil
+      type: string
+      values:
+        - oito_fatores_avaliados_ou_justificados
+        - fator_confirmadamente_omitido
+        - fatores_nao_verificados
+    - name: mudanca
+      type: string
+      values:
+        - sem_mudanca_ou_revisao_registrada
+        - mudanca_conhecida_sem_registro
+        - mudanca_desconhecida
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-004--linha-decisao--individualizar-procedimentos-segundo-perfil-da-tomadora--0b2001f543eb
+      when:
+        perfil: oito_fatores_avaliados_ou_justificados
+        mudanca: sem_mudanca_ou_revisao_registrada
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-004--linha-decisao--individualizar-procedimentos-segundo-perfil-da-tomadora--aa8393a73e6b
+      when:
+        perfil: oito_fatores_avaliados_ou_justificados
+        mudanca: mudanca_conhecida_sem_registro
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-004--linha-decisao--individualizar-procedimentos-segundo-perfil-da-tomadora--a5e6124c3837
+      when:
+        perfil: oito_fatores_avaliados_ou_justificados
+        mudanca: mudanca_desconhecida
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-004--linha-decisao--individualizar-procedimentos-segundo-perfil-da-tomadora--bc3b94334e58
+      when:
+        perfil: fator_confirmadamente_omitido
+        mudanca: sem_mudanca_ou_revisao_registrada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-004--linha-decisao--individualizar-procedimentos-segundo-perfil-da-tomadora--f7a2ae30db32
+      when:
+        perfil: fator_confirmadamente_omitido
+        mudanca: mudanca_conhecida_sem_registro
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-004--linha-decisao--individualizar-procedimentos-segundo-perfil-da-tomadora--ffaec7cdcbd8
+      when:
+        perfil: fator_confirmadamente_omitido
+        mudanca: mudanca_desconhecida
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-004--linha-decisao--individualizar-procedimentos-segundo-perfil-da-tomadora--0c7916d44bec
+      when:
+        perfil: fatores_nao_verificados
+        mudanca: sem_mudanca_ou_revisao_registrada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-004--linha-decisao--individualizar-procedimentos-segundo-perfil-da-tomadora--9b1028abfd89
+      when:
+        perfil: fatores_nao_verificados
+        mudanca: mudanca_conhecida_sem_registro
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-004--linha-decisao--individualizar-procedimentos-segundo-perfil-da-tomadora--5c30f7339777
+      when:
+        perfil: fatores_nao_verificados
+        mudanca: mudanca_desconhecida
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-004--caso-teste--oito-fatores-avaliados-ou-justificados-sem-mudanca-ou-re--8eca824f4dfc
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-004--cenario--oito-fatores-avaliados-ou-justificados-sem-mudanca-ou-re--633968615f90
+      input:
+        perfil: oito_fatores_avaliados_ou_justificados
+        mudanca: sem_mudanca_ou_revisao_registrada
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-004--caso-teste--oito-fatores-avaliados-ou-justificados-mudanca-conhecida--9b9a89a53c9d
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-004--cenario--oito-fatores-avaliados-ou-justificados-mudanca-conhecida--e561d29286b9
+      input:
+        perfil: oito_fatores_avaliados_ou_justificados
+        mudanca: mudanca_conhecida_sem_registro
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-004--caso-teste--oito-fatores-avaliados-ou-justificados-mudanca-desconhec--914a369dd999
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-004--cenario--oito-fatores-avaliados-ou-justificados-mudanca-desconhec--cd4876e6a09f
+      input:
+        perfil: oito_fatores_avaliados_ou_justificados
+        mudanca: mudanca_desconhecida
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-004--caso-teste--fator-confirmadamente-omitido-sem-mudanca-ou-revisao-reg--471aa332e309
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-004--cenario--fator-confirmadamente-omitido-sem-mudanca-ou-revisao-reg--97d35f56f712
+      input:
+        perfil: fator_confirmadamente_omitido
+        mudanca: sem_mudanca_ou_revisao_registrada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-004--caso-teste--fator-confirmadamente-omitido-mudanca-conhecida-sem-regi--1c95d683ee18
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-004--cenario--fator-confirmadamente-omitido-mudanca-conhecida-sem-regi--3f635972dad0
+      input:
+        perfil: fator_confirmadamente_omitido
+        mudanca: mudanca_conhecida_sem_registro
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-004--caso-teste--fator-confirmadamente-omitido-mudanca-desconhecida--0bfc43b8fac2
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-004--cenario--fator-confirmadamente-omitido-mudanca-desconhecida--fbd95d732cf0
+      input:
+        perfil: fator_confirmadamente_omitido
+        mudanca: mudanca_desconhecida
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-004--caso-teste--fatores-nao-verificados-sem-mudanca-ou-revisao-registrad--2f1f0163bcc5
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-004--cenario--fatores-nao-verificados-sem-mudanca-ou-revisao-registrad--000588e877bf
+      input:
+        perfil: fatores_nao_verificados
+        mudanca: sem_mudanca_ou_revisao_registrada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-004--caso-teste--fatores-nao-verificados-mudanca-conhecida-sem-registro--9071c9cd6430
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-004--cenario--fatores-nao-verificados-mudanca-conhecida-sem-registro--8f7581a828a6
+      input:
+        perfil: fatores_nao_verificados
+        mudanca: mudanca_conhecida_sem_registro
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-004--caso-teste--fatores-nao-verificados-mudanca-desconhecida--a5a1039edefd
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-004--cenario--fatores-nao-verificados-mudanca-desconhecida--77d04610c81f
+      input:
+        perfil: fatores_nao_verificados
+        mudanca: mudanca_desconhecida
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R38
+  - relation: governed-by
+    target: BR-RC16-R38
+  - relation: governed-by
+    target: BR-RC16-art-7-par-4-base

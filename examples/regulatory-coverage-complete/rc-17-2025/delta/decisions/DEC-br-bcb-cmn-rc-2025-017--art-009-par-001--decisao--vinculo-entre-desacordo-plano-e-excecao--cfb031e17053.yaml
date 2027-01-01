@@ -1,0 +1,91 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--art-009-par-001--decisao--vinculo-entre-desacordo-plano-e-excecao--cfb031e17053
+  title: Vínculo entre desacordo, plano e exceção
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: desacordoRastreado
+      type: string
+      values:
+        - DISPOSITIVO_E_AVALIACAO_DO_DESACORDO_REFERENCIADOS
+        - SEM_DESACORDO_DOCUMENTADO
+        - DISPOSITIVOS_AFETADOS_INDETERMINADOS
+    - name: registroTratamento
+      type: string
+      values:
+        - PLANO_VINCULADO_OU_FUNDAMENTO_EXCECAO_DOCUMENTADO
+        - DESACORDO_SEM_PLANO_NEM_FUNDAMENTO_DOCUMENTADO
+        - EXCECAO_PENDENTE_OU_VINCULO_INDETERMINADO
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-par-001--linha-decisao--vinculo-entre-desacordo-plano-e-excecao-dispositivo-e-av--0f88f63ff3a3
+      when:
+        desacordoRastreado: DISPOSITIVO_E_AVALIACAO_DO_DESACORDO_REFERENCIADOS
+        registroTratamento: PLANO_VINCULADO_OU_FUNDAMENTO_EXCECAO_DOCUMENTADO
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-par-001--linha-decisao--vinculo-entre-desacordo-plano-e-excecao-dispositivo-e-av--7eeefceda632
+      when:
+        desacordoRastreado: DISPOSITIVO_E_AVALIACAO_DO_DESACORDO_REFERENCIADOS
+        registroTratamento: DESACORDO_SEM_PLANO_NEM_FUNDAMENTO_DOCUMENTADO
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-par-001--linha-decisao--vinculo-entre-desacordo-plano-e-excecao-dispositivo-e-av--11134fbd32ac
+      when:
+        desacordoRastreado: DISPOSITIVO_E_AVALIACAO_DO_DESACORDO_REFERENCIADOS
+        registroTratamento: EXCECAO_PENDENTE_OU_VINCULO_INDETERMINADO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-par-001--linha-decisao--vinculo-entre-desacordo-plano-e-excecao-sem-desacordo-do--7262b95c9d32
+      when:
+        desacordoRastreado: SEM_DESACORDO_DOCUMENTADO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-par-001--linha-decisao--vinculo-entre-desacordo-plano-e-excecao-dispositivos-afe--acf74d2be777
+      when:
+        desacordoRastreado: DISPOSITIVOS_AFETADOS_INDETERMINADOS
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-par-001--caso-teste--plano-ou-fundamento-especifico-referenciado--ed8c8dfa4edf
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-par-001--cenario--plano-ou-fundamento-especifico-referenciado--a8fe986e1130
+      input:
+        desacordoRastreado: DISPOSITIVO_E_AVALIACAO_DO_DESACORDO_REFERENCIADOS
+        registroTratamento: PLANO_VINCULADO_OU_FUNDAMENTO_EXCECAO_DOCUMENTADO
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-par-001--caso-teste--desacordo-sem-tratamento-identificado--b0ce40f05818
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-par-001--cenario--desacordo-sem-tratamento-identificado--868b3e9a20dc
+      input:
+        desacordoRastreado: DISPOSITIVO_E_AVALIACAO_DO_DESACORDO_REFERENCIADOS
+        registroTratamento: DESACORDO_SEM_PLANO_NEM_FUNDAMENTO_DOCUMENTADO
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-par-001--caso-teste--excecao-sem-revisao-concluida--585706b9f8a7
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-par-001--cenario--excecao-sem-revisao-concluida--9eb6e8a42a25
+      input:
+        desacordoRastreado: DISPOSITIVO_E_AVALIACAO_DO_DESACORDO_REFERENCIADOS
+        registroTratamento: EXCECAO_PENDENTE_OU_VINCULO_INDETERMINADO
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-par-001--caso-teste--ausencia-de-desacordo-exige-outra-avaliacao--b21ffd4544a1
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-par-001--cenario--ausencia-de-desacordo-exige-outra-avaliacao--6283d1af190a
+      input:
+        desacordoRastreado: SEM_DESACORDO_DOCUMENTADO
+        registroTratamento: PLANO_VINCULADO_OU_FUNDAMENTO_EXCECAO_DOCUMENTADO
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-par-001--caso-teste--dispositivo-afetado-nao-definido--24460ade32f5
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-par-001--cenario--dispositivo-afetado-nao-definido--d6a41c613534
+      input:
+        desacordoRastreado: DISPOSITIVOS_AFETADOS_INDETERMINADOS
+        registroTratamento: DESACORDO_SEM_PLANO_NEM_FUNDAMENTO_DOCUMENTADO
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R23
+  - relation: governed-by
+    target: BR-RC17-R23
+  - relation: governed-by
+    target: BR-RC17-art-9-par-1-base

@@ -1,0 +1,2694 @@
+[
+  {
+    "requirementId": "REQ-RC17-R02",
+    "slug": "rc17-reg14-nome-objeto",
+    "title": "Correspondência documental do nome empresarial",
+    "sourceFragments": [
+      "art-2-caput"
+    ],
+    "acceptanceRefs": [
+      1,
+      2,
+      3
+    ],
+    "rationale": "Triagem de versão, referência de autorização e avaliação humana justificada; não determina clareza nem aprova nomenclatura.",
+    "inputs": [
+      {
+        "name": "versaoEReferencia",
+        "type": "string",
+        "values": [
+          "NOME_E_AUTORIZACAO_REFERENCIADOS",
+          "AUTORIZACAO_AUSENTE",
+          "VERSAO_NAO_IDENTIFICADA"
+        ]
+      },
+      {
+        "name": "comparacaoNome",
+        "type": "string",
+        "values": [
+          "CORRESPONDENCIA_DOCUMENTADA_COM_RESPONSAVEL",
+          "DIVERGENCIA_DOCUMENTADA_COM_RESPONSAVEL",
+          "AMBIGUIDADE_OU_JUSTIFICATIVA_AUSENTE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "versaoEReferencia": "NOME_E_AUTORIZACAO_REFERENCIADOS",
+          "comparacaoNome": "CORRESPONDENCIA_DOCUMENTADA_COM_RESPONSAVEL"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "versaoEReferencia": "NOME_E_AUTORIZACAO_REFERENCIADOS",
+          "comparacaoNome": "DIVERGENCIA_DOCUMENTADA_COM_RESPONSAVEL"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "versaoEReferencia": "NOME_E_AUTORIZACAO_REFERENCIADOS",
+          "comparacaoNome": "AMBIGUIDADE_OU_JUSTIFICATIVA_AUSENTE"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "versaoEReferencia": "AUTORIZACAO_AUSENTE",
+          "comparacaoNome": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "versaoEReferencia": "VERSAO_NAO_IDENTIFICADA",
+          "comparacaoNome": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Correspondência da versão revisada",
+        "input": {
+          "versaoEReferencia": "NOME_E_AUTORIZACAO_REFERENCIADOS",
+          "comparacaoNome": "CORRESPONDENCIA_DOCUMENTADA_COM_RESPONSAVEL"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Divergência explicitamente identificada",
+        "input": {
+          "versaoEReferencia": "NOME_E_AUTORIZACAO_REFERENCIADOS",
+          "comparacaoNome": "DIVERGENCIA_DOCUMENTADA_COM_RESPONSAVEL"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Termo ambíguo ou revisão sem responsável",
+        "input": {
+          "versaoEReferencia": "NOME_E_AUTORIZACAO_REFERENCIADOS",
+          "comparacaoNome": "AMBIGUIDADE_OU_JUSTIFICATIVA_AUSENTE"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Autorização ausente apesar de alegação de correspondência",
+        "input": {
+          "versaoEReferencia": "AUTORIZACAO_AUSENTE",
+          "comparacaoNome": "CORRESPONDENCIA_DOCUMENTADA_COM_RESPONSAVEL"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Versão indeterminada apesar de indicação de divergência",
+        "input": {
+          "versaoEReferencia": "VERSAO_NAO_IDENTIFICADA",
+          "comparacaoNome": "DIVERGENCIA_DOCUMENTADA_COM_RESPONSAVEL"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC17-R04",
+    "slug": "rc17-reg14-conglomerado-clareza",
+    "title": "Registro de filiação e clareza do tipo ao cliente",
+    "sourceFragments": [
+      "art-3-par-1-inc-I"
+    ],
+    "acceptanceRefs": [
+      1,
+      2,
+      3
+    ],
+    "rationale": "A filiação documentada e avaliação de clareza vinculada aos dispositivos são evidências distintas; não compõe condições de permissão do §1.",
+    "inputs": [
+      {
+        "name": "filiacaoPrudencial",
+        "type": "string",
+        "values": [
+          "NOME_INSTITUICAO_CONGLOMERADO_E_FILIACAO_DOCUMENTADOS",
+          "FILIACAO_NAO_COMPROVADA",
+          "FILIACAO_INDETERMINADA"
+        ]
+      },
+      {
+        "name": "revisaoTipoVinculada",
+        "type": "string",
+        "values": [
+          "TIPO_CLARO_COM_REVISOES_VINCULADAS",
+          "REVISAO_IDENTIFICA_TIPO_NAO_CLARO",
+          "CLAREZA_OU_VINCULO_DE_REVISAO_AUSENTE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "filiacaoPrudencial": "NOME_INSTITUICAO_CONGLOMERADO_E_FILIACAO_DOCUMENTADOS",
+          "revisaoTipoVinculada": "TIPO_CLARO_COM_REVISOES_VINCULADAS"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "filiacaoPrudencial": "NOME_INSTITUICAO_CONGLOMERADO_E_FILIACAO_DOCUMENTADOS",
+          "revisaoTipoVinculada": "REVISAO_IDENTIFICA_TIPO_NAO_CLARO"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "filiacaoPrudencial": "NOME_INSTITUICAO_CONGLOMERADO_E_FILIACAO_DOCUMENTADOS",
+          "revisaoTipoVinculada": "CLAREZA_OU_VINCULO_DE_REVISAO_AUSENTE"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "filiacaoPrudencial": "FILIACAO_NAO_COMPROVADA",
+          "revisaoTipoVinculada": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "filiacaoPrudencial": "FILIACAO_INDETERMINADA",
+          "revisaoTipoVinculada": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Filiação e clareza documentadas",
+        "input": {
+          "filiacaoPrudencial": "NOME_INSTITUICAO_CONGLOMERADO_E_FILIACAO_DOCUMENTADOS",
+          "revisaoTipoVinculada": "TIPO_CLARO_COM_REVISOES_VINCULADAS"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Cliente não reconhece tipo segundo avaliação",
+        "input": {
+          "filiacaoPrudencial": "NOME_INSTITUICAO_CONGLOMERADO_E_FILIACAO_DOCUMENTADOS",
+          "revisaoTipoVinculada": "REVISAO_IDENTIFICA_TIPO_NAO_CLARO"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Revisão do inciso II ou art2 ausente",
+        "input": {
+          "filiacaoPrudencial": "NOME_INSTITUICAO_CONGLOMERADO_E_FILIACAO_DOCUMENTADOS",
+          "revisaoTipoVinculada": "CLAREZA_OU_VINCULO_DE_REVISAO_AUSENTE"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Nome apresentado sem evidência de filiação",
+        "input": {
+          "filiacaoPrudencial": "FILIACAO_NAO_COMPROVADA",
+          "revisaoTipoVinculada": "TIPO_CLARO_COM_REVISOES_VINCULADAS"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Filiação indeterminada e clareza desfavorável",
+        "input": {
+          "filiacaoPrudencial": "FILIACAO_INDETERMINADA",
+          "revisaoTipoVinculada": "REVISAO_IDENTIFICA_TIPO_NAO_CLARO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC17-R06",
+    "slug": "rc17-reg14-termo-cooperativo",
+    "title": "Identificação do sistema cooperativo na nomenclatura",
+    "sourceFragments": [
+      "art-3-par-2"
+    ],
+    "acceptanceRefs": [
+      1,
+      2,
+      3
+    ],
+    "rationale": "Distingue filiação comprovada e pertinência do termo; não confirma a permissão jurídica nem a identidade de um sistema por semelhança.",
+    "inputs": [
+      {
+        "name": "registroFiliacao",
+        "type": "string",
+        "values": [
+          "INSTITUICAO_SISTEMA_E_FILIACAO_REFERENCIADOS",
+          "FILIACAO_AUSENTE",
+          "SISTEMA_INDETERMINADO"
+        ]
+      },
+      {
+        "name": "termoNomenclatura",
+        "type": "string",
+        "values": [
+          "TERMO_IDENTIFICA_SISTEMA_DOCUMENTADO",
+          "TERMO_IDENTIFICA_OUTRO_SISTEMA_DOCUMENTADO",
+          "PERTINENCIA_NAO_AVALIADA"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "registroFiliacao": "INSTITUICAO_SISTEMA_E_FILIACAO_REFERENCIADOS",
+          "termoNomenclatura": "TERMO_IDENTIFICA_SISTEMA_DOCUMENTADO"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "registroFiliacao": "INSTITUICAO_SISTEMA_E_FILIACAO_REFERENCIADOS",
+          "termoNomenclatura": "TERMO_IDENTIFICA_OUTRO_SISTEMA_DOCUMENTADO"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "registroFiliacao": "INSTITUICAO_SISTEMA_E_FILIACAO_REFERENCIADOS",
+          "termoNomenclatura": "PERTINENCIA_NAO_AVALIADA"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "registroFiliacao": "FILIACAO_AUSENTE",
+          "termoNomenclatura": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "registroFiliacao": "SISTEMA_INDETERMINADO",
+          "termoNomenclatura": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Termo aponta sistema cuja filiação consta",
+        "input": {
+          "registroFiliacao": "INSTITUICAO_SISTEMA_E_FILIACAO_REFERENCIADOS",
+          "termoNomenclatura": "TERMO_IDENTIFICA_SISTEMA_DOCUMENTADO"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Termo aponta sistema distinto",
+        "input": {
+          "registroFiliacao": "INSTITUICAO_SISTEMA_E_FILIACAO_REFERENCIADOS",
+          "termoNomenclatura": "TERMO_IDENTIFICA_OUTRO_SISTEMA_DOCUMENTADO"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Termo sem avaliação",
+        "input": {
+          "registroFiliacao": "INSTITUICAO_SISTEMA_E_FILIACAO_REFERENCIADOS",
+          "termoNomenclatura": "PERTINENCIA_NAO_AVALIADA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Filiação ausente embora termo alegado",
+        "input": {
+          "registroFiliacao": "FILIACAO_AUSENTE",
+          "termoNomenclatura": "TERMO_IDENTIFICA_SISTEMA_DOCUMENTADO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Sistema indeterminado apesar de termo divergente",
+        "input": {
+          "registroFiliacao": "SISTEMA_INDETERMINADO",
+          "termoNomenclatura": "TERMO_IDENTIFICA_OUTRO_SISTEMA_DOCUMENTADO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC17-R08",
+    "slug": "rc17-reg14-termo-apresentacao",
+    "title": "Indício de atividade sem autorização na apresentação",
+    "sourceFragments": [
+      "art-5-caput"
+    ],
+    "acceptanceRefs": [
+      1,
+      2,
+      3
+    ],
+    "rationale": "Recorte de termo com contexto e autorização identificados; indício documentado demanda triagem, com exame separado das exceções do art.5. Não decide a vedação nem a aplicação de exceção.",
+    "inputs": [
+      {
+        "name": "referenciaApresentacao",
+        "type": "string",
+        "values": [
+          "TERMO_CONTEXTO_E_AUTORIZACOES_IDENTIFICADOS",
+          "CANAL_SEM_ESCOPO",
+          "AUTORIZACAO_INDETERMINADA"
+        ]
+      },
+      {
+        "name": "achadoTermo",
+        "type": "string",
+        "values": [
+          "SEM_INDICIO_DOCUMENTADO_E_EXCECAO_REGISTRADA",
+          "INDICIO_ATIVIDADE_NAO_AUTORIZADA",
+          "SUGESTAO_OU_EXCECAO_INDETERMINADA"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "referenciaApresentacao": "TERMO_CONTEXTO_E_AUTORIZACOES_IDENTIFICADOS",
+          "achadoTermo": "SEM_INDICIO_DOCUMENTADO_E_EXCECAO_REGISTRADA"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "referenciaApresentacao": "TERMO_CONTEXTO_E_AUTORIZACOES_IDENTIFICADOS",
+          "achadoTermo": "INDICIO_ATIVIDADE_NAO_AUTORIZADA"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "referenciaApresentacao": "TERMO_CONTEXTO_E_AUTORIZACOES_IDENTIFICADOS",
+          "achadoTermo": "SUGESTAO_OU_EXCECAO_INDETERMINADA"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "referenciaApresentacao": "CANAL_SEM_ESCOPO",
+          "achadoTermo": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "referenciaApresentacao": "AUTORIZACAO_INDETERMINADA",
+          "achadoTermo": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Recorte documentado sem indício na peça",
+        "input": {
+          "referenciaApresentacao": "TERMO_CONTEXTO_E_AUTORIZACOES_IDENTIFICADOS",
+          "achadoTermo": "SEM_INDICIO_DOCUMENTADO_E_EXCECAO_REGISTRADA"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Indício explícito exige revisão e exame da exceção",
+        "input": {
+          "referenciaApresentacao": "TERMO_CONTEXTO_E_AUTORIZACOES_IDENTIFICADOS",
+          "achadoTermo": "INDICIO_ATIVIDADE_NAO_AUTORIZADA"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Sugestão ou exceção ainda indefinida",
+        "input": {
+          "referenciaApresentacao": "TERMO_CONTEXTO_E_AUTORIZACOES_IDENTIFICADOS",
+          "achadoTermo": "SUGESTAO_OU_EXCECAO_INDETERMINADA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Escopo do canal desconhecido",
+        "input": {
+          "referenciaApresentacao": "CANAL_SEM_ESCOPO",
+          "achadoTermo": "SEM_INDICIO_DOCUMENTADO_E_EXCECAO_REGISTRADA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Autorização indeterminada e indício não conclusivo",
+        "input": {
+          "referenciaApresentacao": "AUTORIZACAO_INDETERMINADA",
+          "achadoTermo": "INDICIO_ATIVIDADE_NAO_AUTORIZADA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC17-R09",
+    "slug": "rc17-reg14-apresentacao-integrante",
+    "title": "Apresentação de outra instituição do conglomerado",
+    "sourceFragments": [
+      "art-5-par-1"
+    ],
+    "acceptanceRefs": [
+      1,
+      2,
+      3
+    ],
+    "rationale": "Identidades da apresentante e referida, autorização específica e filiação comum devem ter evidência. Não confirma autorização de uso.",
+    "inputs": [
+      {
+        "name": "identidadeEAtoAutorizativo",
+        "type": "string",
+        "values": [
+          "DUAS_INSTITUICOES_E_AUTORIZACAO_REFERENCIADAS",
+          "INSTITUICAO_REFERIDA_NAO_IDENTIFICADA",
+          "AUTORIZACAO_AUSENTE"
+        ]
+      },
+      {
+        "name": "filiacaoComum",
+        "type": "string",
+        "values": [
+          "AMBAS_INTEGRAM_MESMO_CONGLOMERADO_COM_PROVA",
+          "INSTITUICAO_FORA_DO_CONGLOMERADO_COM_PROVA",
+          "FILIACAO_NAO_COMPROVADA"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "identidadeEAtoAutorizativo": "DUAS_INSTITUICOES_E_AUTORIZACAO_REFERENCIADAS",
+          "filiacaoComum": "AMBAS_INTEGRAM_MESMO_CONGLOMERADO_COM_PROVA"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "identidadeEAtoAutorizativo": "DUAS_INSTITUICOES_E_AUTORIZACAO_REFERENCIADAS",
+          "filiacaoComum": "INSTITUICAO_FORA_DO_CONGLOMERADO_COM_PROVA"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "identidadeEAtoAutorizativo": "DUAS_INSTITUICOES_E_AUTORIZACAO_REFERENCIADAS",
+          "filiacaoComum": "FILIACAO_NAO_COMPROVADA"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "identidadeEAtoAutorizativo": "INSTITUICAO_REFERIDA_NAO_IDENTIFICADA",
+          "filiacaoComum": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "identidadeEAtoAutorizativo": "AUTORIZACAO_AUSENTE",
+          "filiacaoComum": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Composição comum comprovada",
+        "input": {
+          "identidadeEAtoAutorizativo": "DUAS_INSTITUICOES_E_AUTORIZACAO_REFERENCIADAS",
+          "filiacaoComum": "AMBAS_INTEGRAM_MESMO_CONGLOMERADO_COM_PROVA"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Instituição indicada fora da composição",
+        "input": {
+          "identidadeEAtoAutorizativo": "DUAS_INSTITUICOES_E_AUTORIZACAO_REFERENCIADAS",
+          "filiacaoComum": "INSTITUICAO_FORA_DO_CONGLOMERADO_COM_PROVA"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Filiação sem comprovação",
+        "input": {
+          "identidadeEAtoAutorizativo": "DUAS_INSTITUICOES_E_AUTORIZACAO_REFERENCIADAS",
+          "filiacaoComum": "FILIACAO_NAO_COMPROVADA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Referida não identificada apesar de alegação de filiação",
+        "input": {
+          "identidadeEAtoAutorizativo": "INSTITUICAO_REFERIDA_NAO_IDENTIFICADA",
+          "filiacaoComum": "AMBAS_INTEGRAM_MESMO_CONGLOMERADO_COM_PROVA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Autorização ausente e composição divergente",
+        "input": {
+          "identidadeEAtoAutorizativo": "AUTORIZACAO_AUSENTE",
+          "filiacaoComum": "INSTITUICAO_FORA_DO_CONGLOMERADO_COM_PROVA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC17-R10",
+    "slug": "rc17-reg14-apresentacao-proprio-conglomerado",
+    "title": "Identidade do agente da apresentação",
+    "sourceFragments": [
+      "art-5-par-2"
+    ],
+    "acceptanceRefs": [
+      1,
+      2,
+      3
+    ],
+    "rationale": "A hipótese §2 exige distinguir apresentação do próprio conglomerado de instituição integrante. Vínculo termo, instituição, autorização e composição permanece documental.",
+    "inputs": [
+      {
+        "name": "agenteDaApresentacao",
+        "type": "string",
+        "values": [
+          "CONGLOMERADO_IDENTIFICADO_COMO_AGENTE",
+          "INSTITUICAO_INTEGRANTE_COMO_AGENTE",
+          "AGENTE_INDETERMINADO"
+        ]
+      },
+      {
+        "name": "vinculoTermo",
+        "type": "string",
+        "values": [
+          "TERMO_INSTITUICAO_AUTORIZACAO_E_COMPOSICAO_REFERENCIADOS",
+          "TERMO_REFERENCIA_INSTITUICAO_NAO_INTEGRANTE_COMPROVADA",
+          "VINCULO_OU_AUTORIZACAO_SEM_PROVA"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "agenteDaApresentacao": "CONGLOMERADO_IDENTIFICADO_COMO_AGENTE",
+          "vinculoTermo": "TERMO_INSTITUICAO_AUTORIZACAO_E_COMPOSICAO_REFERENCIADOS"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "agenteDaApresentacao": "CONGLOMERADO_IDENTIFICADO_COMO_AGENTE",
+          "vinculoTermo": "TERMO_REFERENCIA_INSTITUICAO_NAO_INTEGRANTE_COMPROVADA"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "agenteDaApresentacao": "CONGLOMERADO_IDENTIFICADO_COMO_AGENTE",
+          "vinculoTermo": "VINCULO_OU_AUTORIZACAO_SEM_PROVA"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "agenteDaApresentacao": "INSTITUICAO_INTEGRANTE_COMO_AGENTE",
+          "vinculoTermo": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "agenteDaApresentacao": "AGENTE_INDETERMINADO",
+          "vinculoTermo": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Apresentação pelo conglomerado com vínculo comprovado",
+        "input": {
+          "agenteDaApresentacao": "CONGLOMERADO_IDENTIFICADO_COMO_AGENTE",
+          "vinculoTermo": "TERMO_INSTITUICAO_AUTORIZACAO_E_COMPOSICAO_REFERENCIADOS"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Referência comprovadamente externa ao conglomerado",
+        "input": {
+          "agenteDaApresentacao": "CONGLOMERADO_IDENTIFICADO_COMO_AGENTE",
+          "vinculoTermo": "TERMO_REFERENCIA_INSTITUICAO_NAO_INTEGRANTE_COMPROVADA"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Vínculo sem comprovação",
+        "input": {
+          "agenteDaApresentacao": "CONGLOMERADO_IDENTIFICADO_COMO_AGENTE",
+          "vinculoTermo": "VINCULO_OU_AUTORIZACAO_SEM_PROVA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Agente é integrante e exige análise de hipótese distinta",
+        "input": {
+          "agenteDaApresentacao": "INSTITUICAO_INTEGRANTE_COMO_AGENTE",
+          "vinculoTermo": "TERMO_INSTITUICAO_AUTORIZACAO_E_COMPOSICAO_REFERENCIADOS"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Agente incerto apesar de indicação externa",
+        "input": {
+          "agenteDaApresentacao": "AGENTE_INDETERMINADO",
+          "vinculoTermo": "TERMO_REFERENCIA_INSTITUICAO_NAO_INTEGRANTE_COMPROVADA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC17-R11",
+    "slug": "rc17-reg14-cooperativa-apresentacao",
+    "title": "Termo de sistema cooperativo em peça pública",
+    "sourceFragments": [
+      "art-5-par-3"
+    ],
+    "acceptanceRefs": [
+      1,
+      2,
+      3
+    ],
+    "rationale": "Peça/canal público é distinta de nome empresarial; filiação e correspondência do termo precisam ser verificadas.",
+    "inputs": [
+      {
+        "name": "pecaEFiliacao",
+        "type": "string",
+        "values": [
+          "PECA_PUBLICA_SISTEMA_FILIACAO_REFERENCIADOS",
+          "SO_NOMENCLATURA_IDENTIFICADA",
+          "FILIACAO_OU_PECA_AUSENTE"
+        ]
+      },
+      {
+        "name": "correspondenciaTermo",
+        "type": "string",
+        "values": [
+          "TERMO_CORRESPONDE_SISTEMA_DOCUMENTADO",
+          "TERMO_APONTA_SISTEMA_DIFERENTE_DOCUMENTADO",
+          "CORRESPONDENCIA_INCERTA"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "pecaEFiliacao": "PECA_PUBLICA_SISTEMA_FILIACAO_REFERENCIADOS",
+          "correspondenciaTermo": "TERMO_CORRESPONDE_SISTEMA_DOCUMENTADO"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "pecaEFiliacao": "PECA_PUBLICA_SISTEMA_FILIACAO_REFERENCIADOS",
+          "correspondenciaTermo": "TERMO_APONTA_SISTEMA_DIFERENTE_DOCUMENTADO"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "pecaEFiliacao": "PECA_PUBLICA_SISTEMA_FILIACAO_REFERENCIADOS",
+          "correspondenciaTermo": "CORRESPONDENCIA_INCERTA"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "pecaEFiliacao": "SO_NOMENCLATURA_IDENTIFICADA",
+          "correspondenciaTermo": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "pecaEFiliacao": "FILIACAO_OU_PECA_AUSENTE",
+          "correspondenciaTermo": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Peça pública e termo correspondente",
+        "input": {
+          "pecaEFiliacao": "PECA_PUBLICA_SISTEMA_FILIACAO_REFERENCIADOS",
+          "correspondenciaTermo": "TERMO_CORRESPONDE_SISTEMA_DOCUMENTADO"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Termo aponta sistema diferente",
+        "input": {
+          "pecaEFiliacao": "PECA_PUBLICA_SISTEMA_FILIACAO_REFERENCIADOS",
+          "correspondenciaTermo": "TERMO_APONTA_SISTEMA_DIFERENTE_DOCUMENTADO"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Termo inconclusivo",
+        "input": {
+          "pecaEFiliacao": "PECA_PUBLICA_SISTEMA_FILIACAO_REFERENCIADOS",
+          "correspondenciaTermo": "CORRESPONDENCIA_INCERTA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Apenas nomenclatura não é apresentação pública",
+        "input": {
+          "pecaEFiliacao": "SO_NOMENCLATURA_IDENTIFICADA",
+          "correspondenciaTermo": "TERMO_CORRESPONDE_SISTEMA_DOCUMENTADO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Peça ou filiação ausente",
+        "input": {
+          "pecaEFiliacao": "FILIACAO_OU_PECA_AUSENTE",
+          "correspondenciaTermo": "TERMO_APONTA_SISTEMA_DIFERENTE_DOCUMENTADO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC17-R20",
+    "slug": "rc17-reg14-excecao-microcredito",
+    "title": "Documentação da hipótese de microcrédito",
+    "sourceFragments": [
+      "art-8-par-2-inc-I"
+    ],
+    "acceptanceRefs": [
+      1,
+      2,
+      3
+    ],
+    "rationale": "Verifica identificação do contrato, entidade, fundamento e evidência da justificativa humana; não julga enquadramento PNMPO/economia solidária nem dispensa outras normas.",
+    "inputs": [
+      {
+        "name": "identificacaoExcecao",
+        "type": "string",
+        "values": [
+          "ENTIDADE_CONTRATO_E_FUNDAMENTO_REFERENCIADOS",
+          "FUNDAMENTO_LEGAL_AUSENTE",
+          "ENTIDADE_OU_CONTRATO_INDETERMINADO"
+        ]
+      },
+      {
+        "name": "evidenciaEnquadramento",
+        "type": "string",
+        "values": [
+          "JUSTIFICATIVA_E_EVIDENCIAS_REFERENCIADAS",
+          "EVIDENCIA_DOCUMENTADA_CONTRADIZ_JUSTIFICATIVA",
+          "SOMENTE_AUTODECLARACAO_OU_JUSTIFICATIVA_AUSENTE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "identificacaoExcecao": "ENTIDADE_CONTRATO_E_FUNDAMENTO_REFERENCIADOS",
+          "evidenciaEnquadramento": "JUSTIFICATIVA_E_EVIDENCIAS_REFERENCIADAS"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "identificacaoExcecao": "ENTIDADE_CONTRATO_E_FUNDAMENTO_REFERENCIADOS",
+          "evidenciaEnquadramento": "EVIDENCIA_DOCUMENTADA_CONTRADIZ_JUSTIFICATIVA"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "identificacaoExcecao": "ENTIDADE_CONTRATO_E_FUNDAMENTO_REFERENCIADOS",
+          "evidenciaEnquadramento": "SOMENTE_AUTODECLARACAO_OU_JUSTIFICATIVA_AUSENTE"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "identificacaoExcecao": "FUNDAMENTO_LEGAL_AUSENTE",
+          "evidenciaEnquadramento": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "identificacaoExcecao": "ENTIDADE_OU_CONTRATO_INDETERMINADO",
+          "evidenciaEnquadramento": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Justificativa e referências disponíveis",
+        "input": {
+          "identificacaoExcecao": "ENTIDADE_CONTRATO_E_FUNDAMENTO_REFERENCIADOS",
+          "evidenciaEnquadramento": "JUSTIFICATIVA_E_EVIDENCIAS_REFERENCIADAS"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Evidência externa contradiz declaração",
+        "input": {
+          "identificacaoExcecao": "ENTIDADE_CONTRATO_E_FUNDAMENTO_REFERENCIADOS",
+          "evidenciaEnquadramento": "EVIDENCIA_DOCUMENTADA_CONTRADIZ_JUSTIFICATIVA"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Só autodeclaração",
+        "input": {
+          "identificacaoExcecao": "ENTIDADE_CONTRATO_E_FUNDAMENTO_REFERENCIADOS",
+          "evidenciaEnquadramento": "SOMENTE_AUTODECLARACAO_OU_JUSTIFICATIVA_AUSENTE"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Fundamento legal ausente",
+        "input": {
+          "identificacaoExcecao": "FUNDAMENTO_LEGAL_AUSENTE",
+          "evidenciaEnquadramento": "JUSTIFICATIVA_E_EVIDENCIAS_REFERENCIADAS"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Entidade não identificada",
+        "input": {
+          "identificacaoExcecao": "ENTIDADE_OU_CONTRATO_INDETERMINADO",
+          "evidenciaEnquadramento": "EVIDENCIA_DOCUMENTADA_CONTRADIZ_JUSTIFICATIVA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC17-R21",
+    "slug": "rc17-reg14-servico-acessorio",
+    "title": "Evidência do vínculo operacional do serviço",
+    "sourceFragments": [
+      "art-8-par-2-inc-II"
+    ],
+    "acceptanceRefs": [
+      1,
+      2,
+      3
+    ],
+    "rationale": "Verifica objeto e documentação do vínculo com oferta e justificativa de natureza acessória; não converte rol exemplificativo em classificador nem decide exceção.",
+    "inputs": [
+      {
+        "name": "objetoContrato",
+        "type": "string",
+        "values": [
+          "SERVICO_E_VINCULO_OPERACIONAL_DESCRITOS",
+          "OBJETO_NAO_DESCRITO",
+          "VINCULO_COM_OFERTA_INDETERMINADO"
+        ]
+      },
+      {
+        "name": "fundamentacaoNatureza",
+        "type": "string",
+        "values": [
+          "EVIDENCIA_OPERACIONAL_E_JUSTIFICATIVA_REFERENCIADAS",
+          "EVIDENCIA_CONTRADIZ_NATUREZA_ALEGADA",
+          "CLASSIFICACAO_DUVIDOSA_OU_SEM_EVIDENCIA"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "objetoContrato": "SERVICO_E_VINCULO_OPERACIONAL_DESCRITOS",
+          "fundamentacaoNatureza": "EVIDENCIA_OPERACIONAL_E_JUSTIFICATIVA_REFERENCIADAS"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "objetoContrato": "SERVICO_E_VINCULO_OPERACIONAL_DESCRITOS",
+          "fundamentacaoNatureza": "EVIDENCIA_CONTRADIZ_NATUREZA_ALEGADA"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "objetoContrato": "SERVICO_E_VINCULO_OPERACIONAL_DESCRITOS",
+          "fundamentacaoNatureza": "CLASSIFICACAO_DUVIDOSA_OU_SEM_EVIDENCIA"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "objetoContrato": "OBJETO_NAO_DESCRITO",
+          "fundamentacaoNatureza": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "objetoContrato": "VINCULO_COM_OFERTA_INDETERMINADO",
+          "fundamentacaoNatureza": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Fundamentação documentada",
+        "input": {
+          "objetoContrato": "SERVICO_E_VINCULO_OPERACIONAL_DESCRITOS",
+          "fundamentacaoNatureza": "EVIDENCIA_OPERACIONAL_E_JUSTIFICATIVA_REFERENCIADAS"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Evidência contradiz natureza declarada",
+        "input": {
+          "objetoContrato": "SERVICO_E_VINCULO_OPERACIONAL_DESCRITOS",
+          "fundamentacaoNatureza": "EVIDENCIA_CONTRADIZ_NATUREZA_ALEGADA"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Natureza duvidosa",
+        "input": {
+          "objetoContrato": "SERVICO_E_VINCULO_OPERACIONAL_DESCRITOS",
+          "fundamentacaoNatureza": "CLASSIFICACAO_DUVIDOSA_OU_SEM_EVIDENCIA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Objeto do contrato ausente",
+        "input": {
+          "objetoContrato": "OBJETO_NAO_DESCRITO",
+          "fundamentacaoNatureza": "EVIDENCIA_OPERACIONAL_E_JUSTIFICATIVA_REFERENCIADAS"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Vínculo operacional indefinido",
+        "input": {
+          "objetoContrato": "VINCULO_COM_OFERTA_INDETERMINADO",
+          "fundamentacaoNatureza": "EVIDENCIA_CONTRADIZ_NATUREZA_ALEGADA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC17-R22",
+    "slug": "rc17-reg14-avaliacao-dispositivo",
+    "title": "Registro e conclusão de avaliação de dispositivo",
+    "sourceFragments": [
+      "art-9-caput"
+    ],
+    "acceptanceRefs": [
+      1,
+      2,
+      3
+    ],
+    "rationale": "Testa metadados e diferencia estado documentado de lacuna/desacordo. Não certifica aderência, nem prova cobertura integral do universo.",
+    "inputs": [
+      {
+        "name": "registroAvaliacao",
+        "type": "string",
+        "values": [
+          "VERSAO_DATA_RESPONSAVEL_ORIGEM_E_JUSTIFICATIVA_PRESENTES",
+          "REFERENCIA_OU_JUSTIFICATIVA_AUSENTE",
+          "VERSAO_OU_RESPONSAVEL_AUSENTE"
+        ]
+      },
+      {
+        "name": "estadoDispositivo",
+        "type": "string",
+        "values": [
+          "RESULTADO_DOCUMENTADO_COM_TRILHA",
+          "DESACORDO_DOCUMENTADO",
+          "LACUNA_OU_EVIDENCIA_INSUFICIENTE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "registroAvaliacao": "VERSAO_DATA_RESPONSAVEL_ORIGEM_E_JUSTIFICATIVA_PRESENTES",
+          "estadoDispositivo": "RESULTADO_DOCUMENTADO_COM_TRILHA"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "registroAvaliacao": "VERSAO_DATA_RESPONSAVEL_ORIGEM_E_JUSTIFICATIVA_PRESENTES",
+          "estadoDispositivo": "DESACORDO_DOCUMENTADO"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "registroAvaliacao": "VERSAO_DATA_RESPONSAVEL_ORIGEM_E_JUSTIFICATIVA_PRESENTES",
+          "estadoDispositivo": "LACUNA_OU_EVIDENCIA_INSUFICIENTE"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "registroAvaliacao": "REFERENCIA_OU_JUSTIFICATIVA_AUSENTE",
+          "estadoDispositivo": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "registroAvaliacao": "VERSAO_OU_RESPONSAVEL_AUSENTE",
+          "estadoDispositivo": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Resultado com trilha de revisão",
+        "input": {
+          "registroAvaliacao": "VERSAO_DATA_RESPONSAVEL_ORIGEM_E_JUSTIFICATIVA_PRESENTES",
+          "estadoDispositivo": "RESULTADO_DOCUMENTADO_COM_TRILHA"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Desacordo documentado",
+        "input": {
+          "registroAvaliacao": "VERSAO_DATA_RESPONSAVEL_ORIGEM_E_JUSTIFICATIVA_PRESENTES",
+          "estadoDispositivo": "DESACORDO_DOCUMENTADO"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Lacuna ou evidência insuficiente",
+        "input": {
+          "registroAvaliacao": "VERSAO_DATA_RESPONSAVEL_ORIGEM_E_JUSTIFICATIVA_PRESENTES",
+          "estadoDispositivo": "LACUNA_OU_EVIDENCIA_INSUFICIENTE"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Origem ausente mesmo com resultado",
+        "input": {
+          "registroAvaliacao": "REFERENCIA_OU_JUSTIFICATIVA_AUSENTE",
+          "estadoDispositivo": "RESULTADO_DOCUMENTADO_COM_TRILHA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Responsável ausente apesar de desacordo alegado",
+        "input": {
+          "registroAvaliacao": "VERSAO_OU_RESPONSAVEL_AUSENTE",
+          "estadoDispositivo": "DESACORDO_DOCUMENTADO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC17-R23",
+    "slug": "rc17-reg14-plano-desacordo",
+    "title": "Vínculo entre desacordo, plano e exceção",
+    "sourceFragments": [
+      "art-9-par-1"
+    ],
+    "acceptanceRefs": [
+      1,
+      2,
+      3
+    ],
+    "rationale": "Mantém desacordo registrado e revisão de exceção; evidência de plano ou fundamento específico é observada, não decide se exceção é juridicamente válida. Não apaga outras lacunas.",
+    "inputs": [
+      {
+        "name": "desacordoRastreado",
+        "type": "string",
+        "values": [
+          "DISPOSITIVO_E_AVALIACAO_DO_DESACORDO_REFERENCIADOS",
+          "SEM_DESACORDO_DOCUMENTADO",
+          "DISPOSITIVOS_AFETADOS_INDETERMINADOS"
+        ]
+      },
+      {
+        "name": "registroTratamento",
+        "type": "string",
+        "values": [
+          "PLANO_VINCULADO_OU_FUNDAMENTO_EXCECAO_DOCUMENTADO",
+          "DESACORDO_SEM_PLANO_NEM_FUNDAMENTO_DOCUMENTADO",
+          "EXCECAO_PENDENTE_OU_VINCULO_INDETERMINADO"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "desacordoRastreado": "DISPOSITIVO_E_AVALIACAO_DO_DESACORDO_REFERENCIADOS",
+          "registroTratamento": "PLANO_VINCULADO_OU_FUNDAMENTO_EXCECAO_DOCUMENTADO"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "desacordoRastreado": "DISPOSITIVO_E_AVALIACAO_DO_DESACORDO_REFERENCIADOS",
+          "registroTratamento": "DESACORDO_SEM_PLANO_NEM_FUNDAMENTO_DOCUMENTADO"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "desacordoRastreado": "DISPOSITIVO_E_AVALIACAO_DO_DESACORDO_REFERENCIADOS",
+          "registroTratamento": "EXCECAO_PENDENTE_OU_VINCULO_INDETERMINADO"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "desacordoRastreado": "SEM_DESACORDO_DOCUMENTADO",
+          "registroTratamento": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "desacordoRastreado": "DISPOSITIVOS_AFETADOS_INDETERMINADOS",
+          "registroTratamento": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Plano ou fundamento específico referenciado",
+        "input": {
+          "desacordoRastreado": "DISPOSITIVO_E_AVALIACAO_DO_DESACORDO_REFERENCIADOS",
+          "registroTratamento": "PLANO_VINCULADO_OU_FUNDAMENTO_EXCECAO_DOCUMENTADO"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Desacordo sem tratamento identificado",
+        "input": {
+          "desacordoRastreado": "DISPOSITIVO_E_AVALIACAO_DO_DESACORDO_REFERENCIADOS",
+          "registroTratamento": "DESACORDO_SEM_PLANO_NEM_FUNDAMENTO_DOCUMENTADO"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Exceção sem revisão concluída",
+        "input": {
+          "desacordoRastreado": "DISPOSITIVO_E_AVALIACAO_DO_DESACORDO_REFERENCIADOS",
+          "registroTratamento": "EXCECAO_PENDENTE_OU_VINCULO_INDETERMINADO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Ausência de desacordo exige outra avaliação",
+        "input": {
+          "desacordoRastreado": "SEM_DESACORDO_DOCUMENTADO",
+          "registroTratamento": "PLANO_VINCULADO_OU_FUNDAMENTO_EXCECAO_DOCUMENTADO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Dispositivo afetado não definido",
+        "input": {
+          "desacordoRastreado": "DISPOSITIVOS_AFETADOS_INDETERMINADOS",
+          "registroTratamento": "DESACORDO_SEM_PLANO_NEM_FUNDAMENTO_DOCUMENTADO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC17-R28",
+    "slug": "rc17-reg14-contrato-adequacao",
+    "title": "Encaminhamento de adequação contratual separado",
+    "sourceFragments": [
+      "art-9-par-4-inc-II"
+    ],
+    "acceptanceRefs": [
+      1,
+      2,
+      3
+    ],
+    "rationale": "Registra contratos afetados e fundamento, preservando prazo/medidas de art.8 §1; distingue apagamento comprovado de outras lacunas. Não julga a exceção.",
+    "inputs": [
+      {
+        "name": "contratoFundamento",
+        "type": "string",
+        "values": [
+          "CONTRATO_E_FUNDAMENTO_ESPECIFICO_IDENTIFICADOS",
+          "CONTRATO_INDETERMINADO",
+          "FUNDAMENTO_AUSENTE"
+        ]
+      },
+      {
+        "name": "registroAcompanhamento",
+        "type": "string",
+        "values": [
+          "PRAZO_MEDIDAS_E_OUTRAS_LACUNAS_PRESERVADOS",
+          "OUTRA_LACUNA_EXISTENTE_APAGADA_DO_REGISTRO",
+          "PRAZO_MEDIDAS_OU_HISTORICO_NAO_VERIFICADOS"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "contratoFundamento": "CONTRATO_E_FUNDAMENTO_ESPECIFICO_IDENTIFICADOS",
+          "registroAcompanhamento": "PRAZO_MEDIDAS_E_OUTRAS_LACUNAS_PRESERVADOS"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "contratoFundamento": "CONTRATO_E_FUNDAMENTO_ESPECIFICO_IDENTIFICADOS",
+          "registroAcompanhamento": "OUTRA_LACUNA_EXISTENTE_APAGADA_DO_REGISTRO"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "contratoFundamento": "CONTRATO_E_FUNDAMENTO_ESPECIFICO_IDENTIFICADOS",
+          "registroAcompanhamento": "PRAZO_MEDIDAS_OU_HISTORICO_NAO_VERIFICADOS"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "contratoFundamento": "CONTRATO_INDETERMINADO",
+          "registroAcompanhamento": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "contratoFundamento": "FUNDAMENTO_AUSENTE",
+          "registroAcompanhamento": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Fluxo contratual preserva outras lacunas",
+        "input": {
+          "contratoFundamento": "CONTRATO_E_FUNDAMENTO_ESPECIFICO_IDENTIFICADOS",
+          "registroAcompanhamento": "PRAZO_MEDIDAS_E_OUTRAS_LACUNAS_PRESERVADOS"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Outra lacuna apagada indevidamente",
+        "input": {
+          "contratoFundamento": "CONTRATO_E_FUNDAMENTO_ESPECIFICO_IDENTIFICADOS",
+          "registroAcompanhamento": "OUTRA_LACUNA_EXISTENTE_APAGADA_DO_REGISTRO"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Prazo ou histórico não verificado",
+        "input": {
+          "contratoFundamento": "CONTRATO_E_FUNDAMENTO_ESPECIFICO_IDENTIFICADOS",
+          "registroAcompanhamento": "PRAZO_MEDIDAS_OU_HISTORICO_NAO_VERIFICADOS"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Contrato não identificado",
+        "input": {
+          "contratoFundamento": "CONTRATO_INDETERMINADO",
+          "registroAcompanhamento": "PRAZO_MEDIDAS_E_OUTRAS_LACUNAS_PRESERVADOS"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Fundamento ausente apesar de relato de lacuna apagada",
+        "input": {
+          "contratoFundamento": "FUNDAMENTO_AUSENTE",
+          "registroAcompanhamento": "OUTRA_LACUNA_EXISTENTE_APAGADA_DO_REGISTRO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC17-R29",
+    "slug": "rc17-reg14-comunicacao-inicial",
+    "title": "Rastreabilidade da comunicação inicial ao BCB",
+    "sourceFragments": [
+      "art-9-par-5"
+    ],
+    "acceptanceRefs": [
+      1,
+      2,
+      3
+    ],
+    "rationale": "Distingue condição de aderência/alteração exclusiva e documentação específica; não calcula prazo nem presume equivalência da comunicação posterior.",
+    "inputs": [
+      {
+        "name": "condicaoEClassificacao",
+        "type": "string",
+        "values": [
+          "ADERENCIA_OU_NOME_EXCLUSIVO_COM_EVIDENCIA",
+          "CONDICAO_DIFERENTE_DOCUMENTADA",
+          "CONDICAO_INDETERMINADA"
+        ]
+      },
+      {
+        "name": "registroComunicacao",
+        "type": "string",
+        "values": [
+          "COMPROVANTE_DATA_MARCO_E_FORMA_IDENTIFICADOS",
+          "SO_COMUNICACAO_POSTERIOR_USADA_COMO_INICIAL",
+          "COMPROVANTE_FORMA_OU_SOBREPOSICAO_INDETERMINADOS"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "condicaoEClassificacao": "ADERENCIA_OU_NOME_EXCLUSIVO_COM_EVIDENCIA",
+          "registroComunicacao": "COMPROVANTE_DATA_MARCO_E_FORMA_IDENTIFICADOS"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "condicaoEClassificacao": "ADERENCIA_OU_NOME_EXCLUSIVO_COM_EVIDENCIA",
+          "registroComunicacao": "SO_COMUNICACAO_POSTERIOR_USADA_COMO_INICIAL"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "condicaoEClassificacao": "ADERENCIA_OU_NOME_EXCLUSIVO_COM_EVIDENCIA",
+          "registroComunicacao": "COMPROVANTE_FORMA_OU_SOBREPOSICAO_INDETERMINADOS"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "condicaoEClassificacao": "CONDICAO_DIFERENTE_DOCUMENTADA",
+          "registroComunicacao": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "condicaoEClassificacao": "CONDICAO_INDETERMINADA",
+          "registroComunicacao": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Comunicação própria possui referências",
+        "input": {
+          "condicaoEClassificacao": "ADERENCIA_OU_NOME_EXCLUSIVO_COM_EVIDENCIA",
+          "registroComunicacao": "COMPROVANTE_DATA_MARCO_E_FORMA_IDENTIFICADOS"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Comunicação posterior não substitui inicial",
+        "input": {
+          "condicaoEClassificacao": "ADERENCIA_OU_NOME_EXCLUSIVO_COM_EVIDENCIA",
+          "registroComunicacao": "SO_COMUNICACAO_POSTERIOR_USADA_COMO_INICIAL"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Forma ou sobreposição incerta",
+        "input": {
+          "condicaoEClassificacao": "ADERENCIA_OU_NOME_EXCLUSIVO_COM_EVIDENCIA",
+          "registroComunicacao": "COMPROVANTE_FORMA_OU_SOBREPOSICAO_INDETERMINADOS"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Condição fora da hipótese requer outra revisão",
+        "input": {
+          "condicaoEClassificacao": "CONDICAO_DIFERENTE_DOCUMENTADA",
+          "registroComunicacao": "COMPROVANTE_DATA_MARCO_E_FORMA_IDENTIFICADOS"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Condição não determinada",
+        "input": {
+          "condicaoEClassificacao": "CONDICAO_INDETERMINADA",
+          "registroComunicacao": "SO_COMUNICACAO_POSTERIOR_USADA_COMO_INICIAL"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC17-R33",
+    "slug": "rc17-reg14-pedido-protocolizado",
+    "title": "Cobertura de pedido anteriormente protocolizado",
+    "sourceFragments": [
+      "art-11-caput"
+    ],
+    "acceptanceRefs": [
+      1,
+      2,
+      3
+    ],
+    "rationale": "Vínculo documental de protocolo e capítulos I–IV; não determina marco processual nem providência complementar.",
+    "inputs": [
+      {
+        "name": "pedidoAutorizacao",
+        "type": "string",
+        "values": [
+          "PROTOCOLO_CONTEUDO_E_SITUACAO_DOCUMENTADOS",
+          "PROTOCOLO_AUSENTE",
+          "SITUACAO_PROCESSUAL_INDETERMINADA"
+        ]
+      },
+      {
+        "name": "referenciasCapitulos",
+        "type": "string",
+        "values": [
+          "CAPITULOS_I_A_IV_E_LACUNAS_REGISTRADOS",
+          "CAPITULO_OMITIDO_DA_ANALISE_DOCUMENTADAMENTE",
+          "ANALISE_DE_CAPITULOS_INCOMPLETA"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "pedidoAutorizacao": "PROTOCOLO_CONTEUDO_E_SITUACAO_DOCUMENTADOS",
+          "referenciasCapitulos": "CAPITULOS_I_A_IV_E_LACUNAS_REGISTRADOS"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "pedidoAutorizacao": "PROTOCOLO_CONTEUDO_E_SITUACAO_DOCUMENTADOS",
+          "referenciasCapitulos": "CAPITULO_OMITIDO_DA_ANALISE_DOCUMENTADAMENTE"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "pedidoAutorizacao": "PROTOCOLO_CONTEUDO_E_SITUACAO_DOCUMENTADOS",
+          "referenciasCapitulos": "ANALISE_DE_CAPITULOS_INCOMPLETA"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "pedidoAutorizacao": "PROTOCOLO_AUSENTE",
+          "referenciasCapitulos": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "pedidoAutorizacao": "SITUACAO_PROCESSUAL_INDETERMINADA",
+          "referenciasCapitulos": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Capítulos e lacunas registrados",
+        "input": {
+          "pedidoAutorizacao": "PROTOCOLO_CONTEUDO_E_SITUACAO_DOCUMENTADOS",
+          "referenciasCapitulos": "CAPITULOS_I_A_IV_E_LACUNAS_REGISTRADOS"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Capítulo omitido do registro",
+        "input": {
+          "pedidoAutorizacao": "PROTOCOLO_CONTEUDO_E_SITUACAO_DOCUMENTADOS",
+          "referenciasCapitulos": "CAPITULO_OMITIDO_DA_ANALISE_DOCUMENTADAMENTE"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Revisão incompleta",
+        "input": {
+          "pedidoAutorizacao": "PROTOCOLO_CONTEUDO_E_SITUACAO_DOCUMENTADOS",
+          "referenciasCapitulos": "ANALISE_DE_CAPITULOS_INCOMPLETA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Protocolo ausente",
+        "input": {
+          "pedidoAutorizacao": "PROTOCOLO_AUSENTE",
+          "referenciasCapitulos": "CAPITULOS_I_A_IV_E_LACUNAS_REGISTRADOS"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Situação processual indefinida",
+        "input": {
+          "pedidoAutorizacao": "SITUACAO_PROCESSUAL_INDETERMINADA",
+          "referenciasCapitulos": "CAPITULO_OMITIDO_DA_ANALISE_DOCUMENTADAMENTE"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC17-art-4-caput-base-QUALITY",
+    "slug": "rc17-reg14-q-clareza-tipo",
+    "title": "Cobertura de revisão humana de clareza do tipo",
+    "sourceFragments": [
+      "art-4-caput"
+    ],
+    "acceptanceRefs": [
+      1
+    ],
+    "rationale": "Foco no registro de revisão humana por apresentação abrangida; não mede clareza nem inventa escore. Não aplicabilidade requer revisão própria.",
+    "inputs": [
+      {
+        "name": "apresentacaoAbrangida",
+        "type": "string",
+        "values": [
+          "PECA_ABRANGIDA_IDENTIFICADA",
+          "FORA_DO_ESCOPO_DOCUMENTADO",
+          "ESCOPO_INDETERMINADO"
+        ]
+      },
+      {
+        "name": "registroRevisaoClareza",
+        "type": "string",
+        "values": [
+          "REVISAO_HUMANA_DO_TIPO_REGISTRADA",
+          "REVISAO_HUMANA_COMPROVA_IDENTIFICACAO_DEFICIENTE",
+          "REVISAO_HUMANA_AUSENTE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "apresentacaoAbrangida": "PECA_ABRANGIDA_IDENTIFICADA",
+          "registroRevisaoClareza": "REVISAO_HUMANA_DO_TIPO_REGISTRADA"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "apresentacaoAbrangida": "PECA_ABRANGIDA_IDENTIFICADA",
+          "registroRevisaoClareza": "REVISAO_HUMANA_COMPROVA_IDENTIFICACAO_DEFICIENTE"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "apresentacaoAbrangida": "PECA_ABRANGIDA_IDENTIFICADA",
+          "registroRevisaoClareza": "REVISAO_HUMANA_AUSENTE"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "apresentacaoAbrangida": "FORA_DO_ESCOPO_DOCUMENTADO",
+          "registroRevisaoClareza": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "apresentacaoAbrangida": "ESCOPO_INDETERMINADO",
+          "registroRevisaoClareza": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Revisão humana da identificação registrada",
+        "input": {
+          "apresentacaoAbrangida": "PECA_ABRANGIDA_IDENTIFICADA",
+          "registroRevisaoClareza": "REVISAO_HUMANA_DO_TIPO_REGISTRADA"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Revisão indica deficiência na identificação",
+        "input": {
+          "apresentacaoAbrangida": "PECA_ABRANGIDA_IDENTIFICADA",
+          "registroRevisaoClareza": "REVISAO_HUMANA_COMPROVA_IDENTIFICACAO_DEFICIENTE"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Sem revisão humana",
+        "input": {
+          "apresentacaoAbrangida": "PECA_ABRANGIDA_IDENTIFICADA",
+          "registroRevisaoClareza": "REVISAO_HUMANA_AUSENTE"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Peça fora de escopo requer revisão própria",
+        "input": {
+          "apresentacaoAbrangida": "FORA_DO_ESCOPO_DOCUMENTADO",
+          "registroRevisaoClareza": "REVISAO_HUMANA_DO_TIPO_REGISTRADA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Escopo indeterminado",
+        "input": {
+          "apresentacaoAbrangida": "ESCOPO_INDETERMINADO",
+          "registroRevisaoClareza": "REVISAO_HUMANA_COMPROVA_IDENTIFICACAO_DEFICIENTE"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC17-art-7-caput-base-QUALITY",
+    "slug": "rc17-reg14-q-clareza-itens",
+    "title": "Cobertura da avaliação de clareza dos incisos I–III",
+    "sourceFragments": [
+      "art-7-caput"
+    ],
+    "acceptanceRefs": [
+      1
+    ],
+    "rationale": "Modela revisão dos itens de informação aplicáveis e justificativa de filiação; cobertura de canais e julgamento substantivo da clareza continuam externos.",
+    "inputs": [
+      {
+        "name": "filiacaoAplicabilidade",
+        "type": "string",
+        "values": [
+          "FILIACAO_OU_NAO_APLICABILIDADE_JUSTIFICADA",
+          "FILIACAO_SEM_EVIDENCIA",
+          "APLICABILIDADE_INDETERMINADA"
+        ]
+      },
+      {
+        "name": "avaliacaoItens",
+        "type": "string",
+        "values": [
+          "REVISAO_ITENS_I_II_E_III_APLICAVEL_REGISTRADA",
+          "ITEM_APLICAVEL_COM_DEFICIENCIA_DOCUMENTADA",
+          "REVISAO_DE_ITEM_AUSENTE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "filiacaoAplicabilidade": "FILIACAO_OU_NAO_APLICABILIDADE_JUSTIFICADA",
+          "avaliacaoItens": "REVISAO_ITENS_I_II_E_III_APLICAVEL_REGISTRADA"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "filiacaoAplicabilidade": "FILIACAO_OU_NAO_APLICABILIDADE_JUSTIFICADA",
+          "avaliacaoItens": "ITEM_APLICAVEL_COM_DEFICIENCIA_DOCUMENTADA"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "filiacaoAplicabilidade": "FILIACAO_OU_NAO_APLICABILIDADE_JUSTIFICADA",
+          "avaliacaoItens": "REVISAO_DE_ITEM_AUSENTE"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "filiacaoAplicabilidade": "FILIACAO_SEM_EVIDENCIA",
+          "avaliacaoItens": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "filiacaoAplicabilidade": "APLICABILIDADE_INDETERMINADA",
+          "avaliacaoItens": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Revisão dos itens aplicáveis registrada",
+        "input": {
+          "filiacaoAplicabilidade": "FILIACAO_OU_NAO_APLICABILIDADE_JUSTIFICADA",
+          "avaliacaoItens": "REVISAO_ITENS_I_II_E_III_APLICAVEL_REGISTRADA"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Deficiência identificada em item aplicável",
+        "input": {
+          "filiacaoAplicabilidade": "FILIACAO_OU_NAO_APLICABILIDADE_JUSTIFICADA",
+          "avaliacaoItens": "ITEM_APLICAVEL_COM_DEFICIENCIA_DOCUMENTADA"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Item sem revisão",
+        "input": {
+          "filiacaoAplicabilidade": "FILIACAO_OU_NAO_APLICABILIDADE_JUSTIFICADA",
+          "avaliacaoItens": "REVISAO_DE_ITEM_AUSENTE"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Filiação sem prova",
+        "input": {
+          "filiacaoAplicabilidade": "FILIACAO_SEM_EVIDENCIA",
+          "avaliacaoItens": "REVISAO_ITENS_I_II_E_III_APLICAVEL_REGISTRADA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Aplicabilidade indeterminada",
+        "input": {
+          "filiacaoAplicabilidade": "APLICABILIDADE_INDETERMINADA",
+          "avaliacaoItens": "ITEM_APLICAVEL_COM_DEFICIENCIA_DOCUMENTADA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC17-art-6-caput-email-CONSTRAINT",
+    "slug": "rc17-reg14-c-email-dominio",
+    "title": "Cobertura e evidência de domínio em e-mails abrangidos",
+    "sourceFragments": [
+      "art-6-caput"
+    ],
+    "acceptanceRefs": [
+      1
+    ],
+    "rationale": "Observa inventário de e-mails em canais e avaliação documental de domínio próprio; não equipara domínio observado a titularidade ou resolve A03/A04. Não altera ReviewRecord.",
+    "inputs": [
+      {
+        "name": "inventarioEmails",
+        "type": "string",
+        "values": [
+          "EMAIL_ABRANGIDO_E_CANAL_IDENTIFICADOS",
+          "EMAIL_FORA_ESCOPO_DOCUMENTADO",
+          "INVENTARIO_OU_ESCOPO_INDETERMINADO"
+        ]
+      },
+      {
+        "name": "evidenciaDominioEmail",
+        "type": "string",
+        "values": [
+          "DOMINIO_PROPRIO_COMPROVADO_NA_REVISAO",
+          "DOMINIO_NAO_PROPRIO_COMPROVADO_NA_REVISAO",
+          "DOMINIO_OU_TITULARIDADE_INDETERMINADOS"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "inventarioEmails": "EMAIL_ABRANGIDO_E_CANAL_IDENTIFICADOS",
+          "evidenciaDominioEmail": "DOMINIO_PROPRIO_COMPROVADO_NA_REVISAO"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "inventarioEmails": "EMAIL_ABRANGIDO_E_CANAL_IDENTIFICADOS",
+          "evidenciaDominioEmail": "DOMINIO_NAO_PROPRIO_COMPROVADO_NA_REVISAO"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "inventarioEmails": "EMAIL_ABRANGIDO_E_CANAL_IDENTIFICADOS",
+          "evidenciaDominioEmail": "DOMINIO_OU_TITULARIDADE_INDETERMINADOS"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "inventarioEmails": "EMAIL_FORA_ESCOPO_DOCUMENTADO",
+          "evidenciaDominioEmail": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "inventarioEmails": "INVENTARIO_OU_ESCOPO_INDETERMINADO",
+          "evidenciaDominioEmail": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "E-mail identificado com evidência de domínio próprio",
+        "input": {
+          "inventarioEmails": "EMAIL_ABRANGIDO_E_CANAL_IDENTIFICADOS",
+          "evidenciaDominioEmail": "DOMINIO_PROPRIO_COMPROVADO_NA_REVISAO"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Domínio comprovadamente não próprio",
+        "input": {
+          "inventarioEmails": "EMAIL_ABRANGIDO_E_CANAL_IDENTIFICADOS",
+          "evidenciaDominioEmail": "DOMINIO_NAO_PROPRIO_COMPROVADO_NA_REVISAO"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Titularidade indeterminada",
+        "input": {
+          "inventarioEmails": "EMAIL_ABRANGIDO_E_CANAL_IDENTIFICADOS",
+          "evidenciaDominioEmail": "DOMINIO_OU_TITULARIDADE_INDETERMINADOS"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "E-mail fora de escopo requer revisão",
+        "input": {
+          "inventarioEmails": "EMAIL_FORA_ESCOPO_DOCUMENTADO",
+          "evidenciaDominioEmail": "DOMINIO_PROPRIO_COMPROVADO_NA_REVISAO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Inventário incompleto",
+        "input": {
+          "inventarioEmails": "INVENTARIO_OU_ESCOPO_INDETERMINADO",
+          "evidenciaDominioEmail": "DOMINIO_NAO_PROPRIO_COMPROVADO_NA_REVISAO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC17-art-6-caput-link-CONSTRAINT",
+    "slug": "rc17-reg14-c-link-dominio",
+    "title": "Cobertura e evidência de domínio em hiperlinks abrangidos",
+    "sourceFragments": [
+      "art-6-caput"
+    ],
+    "acceptanceRefs": [
+      1
+    ],
+    "rationale": "Observa link e contexto identificados e evidência revisada de domínio próprio. Redirecionamento/encurtador sem prova não é automaticamente aceito ou rejeitado. Não altera ReviewRecord.",
+    "inputs": [
+      {
+        "name": "inventarioHiperlinks",
+        "type": "string",
+        "values": [
+          "HIPERLINK_ABRANGIDO_E_CANAL_IDENTIFICADOS",
+          "HIPERLINK_FORA_ESCOPO_DOCUMENTADO",
+          "ESCOPO_OU_CADEIA_REDIRECIONAMENTO_INDETERMINADOS"
+        ]
+      },
+      {
+        "name": "evidenciaDominioLink",
+        "type": "string",
+        "values": [
+          "DOMINIO_PROPRIO_COMPROVADO_NA_REVISAO",
+          "DOMINIO_NAO_PROPRIO_COMPROVADO_NA_REVISAO",
+          "DOMINIO_OU_TITULARIDADE_INDETERMINADOS"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "inventarioHiperlinks": "HIPERLINK_ABRANGIDO_E_CANAL_IDENTIFICADOS",
+          "evidenciaDominioLink": "DOMINIO_PROPRIO_COMPROVADO_NA_REVISAO"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "inventarioHiperlinks": "HIPERLINK_ABRANGIDO_E_CANAL_IDENTIFICADOS",
+          "evidenciaDominioLink": "DOMINIO_NAO_PROPRIO_COMPROVADO_NA_REVISAO"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "inventarioHiperlinks": "HIPERLINK_ABRANGIDO_E_CANAL_IDENTIFICADOS",
+          "evidenciaDominioLink": "DOMINIO_OU_TITULARIDADE_INDETERMINADOS"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "inventarioHiperlinks": "HIPERLINK_FORA_ESCOPO_DOCUMENTADO",
+          "evidenciaDominioLink": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "inventarioHiperlinks": "ESCOPO_OU_CADEIA_REDIRECIONAMENTO_INDETERMINADOS",
+          "evidenciaDominioLink": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Link identificado e domínio próprio documentado",
+        "input": {
+          "inventarioHiperlinks": "HIPERLINK_ABRANGIDO_E_CANAL_IDENTIFICADOS",
+          "evidenciaDominioLink": "DOMINIO_PROPRIO_COMPROVADO_NA_REVISAO"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Domínio avaliado como não próprio com prova",
+        "input": {
+          "inventarioHiperlinks": "HIPERLINK_ABRANGIDO_E_CANAL_IDENTIFICADOS",
+          "evidenciaDominioLink": "DOMINIO_NAO_PROPRIO_COMPROVADO_NA_REVISAO"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Redirecionamento ou titularidade incertos",
+        "input": {
+          "inventarioHiperlinks": "HIPERLINK_ABRANGIDO_E_CANAL_IDENTIFICADOS",
+          "evidenciaDominioLink": "DOMINIO_OU_TITULARIDADE_INDETERMINADOS"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Link fora de escopo requer revisão",
+        "input": {
+          "inventarioHiperlinks": "HIPERLINK_FORA_ESCOPO_DOCUMENTADO",
+          "evidenciaDominioLink": "DOMINIO_PROPRIO_COMPROVADO_NA_REVISAO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Escopo ou cadeia de destino indeterminados",
+        "input": {
+          "inventarioHiperlinks": "ESCOPO_OU_CADEIA_REDIRECIONAMENTO_INDETERMINADOS",
+          "evidenciaDominioLink": "DOMINIO_NAO_PROPRIO_COMPROVADO_NA_REVISAO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC17-art-8-par-1-base-CONSTRAINT",
+    "slug": "rc17-reg14-c-adequacao-contrato",
+    "title": "Evidência do prazo de adequação de vínculo anterior",
+    "sourceFragments": [
+      "art-8-par-1"
+    ],
+    "acceptanceRefs": [
+      1
+    ],
+    "rationale": "Distingue marco inicial/vigência, vínculo anterior e revisão das hipóteses aplicáveis de evidência da conclusão temporal; não resolve A11 ou exceções e não calcula prazo legal.",
+    "inputs": [
+      {
+        "name": "marcoHipoteseVinculo",
+        "type": "string",
+        "values": [
+          "VINCULO_ANTERIOR_VIGENCIA_E_HIPOTESE_REVISADOS",
+          "VINCULO_POSTERIOR_OU_HIPOTESE_FORA_ESCOPO",
+          "MARCO_OU_HIPOTESE_INDETERMINADOS"
+        ]
+      },
+      {
+        "name": "evidenciaConclusaoPrazo",
+        "type": "string",
+        "values": [
+          "ADEQUACAO_COM_DATA_NO_INTERVALO_ANUAL",
+          "SEM_ADEQUACAO_COM_TERMO_FINAL_VENCIDO_DOCUMENTADO",
+          "CONCLUSAO_OU_CONTAGEM_NAO_CONFIRMADA"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "marcoHipoteseVinculo": "VINCULO_ANTERIOR_VIGENCIA_E_HIPOTESE_REVISADOS",
+          "evidenciaConclusaoPrazo": "ADEQUACAO_COM_DATA_NO_INTERVALO_ANUAL"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "marcoHipoteseVinculo": "VINCULO_ANTERIOR_VIGENCIA_E_HIPOTESE_REVISADOS",
+          "evidenciaConclusaoPrazo": "SEM_ADEQUACAO_COM_TERMO_FINAL_VENCIDO_DOCUMENTADO"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "marcoHipoteseVinculo": "VINCULO_ANTERIOR_VIGENCIA_E_HIPOTESE_REVISADOS",
+          "evidenciaConclusaoPrazo": "CONCLUSAO_OU_CONTAGEM_NAO_CONFIRMADA"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "marcoHipoteseVinculo": "VINCULO_POSTERIOR_OU_HIPOTESE_FORA_ESCOPO",
+          "evidenciaConclusaoPrazo": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "marcoHipoteseVinculo": "MARCO_OU_HIPOTESE_INDETERMINADOS",
+          "evidenciaConclusaoPrazo": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Adequação concluída no intervalo documentado",
+        "input": {
+          "marcoHipoteseVinculo": "VINCULO_ANTERIOR_VIGENCIA_E_HIPOTESE_REVISADOS",
+          "evidenciaConclusaoPrazo": "ADEQUACAO_COM_DATA_NO_INTERVALO_ANUAL"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Vencimento documentado sem adequação",
+        "input": {
+          "marcoHipoteseVinculo": "VINCULO_ANTERIOR_VIGENCIA_E_HIPOTESE_REVISADOS",
+          "evidenciaConclusaoPrazo": "SEM_ADEQUACAO_COM_TERMO_FINAL_VENCIDO_DOCUMENTADO"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Conclusão ou contagem não confirmada",
+        "input": {
+          "marcoHipoteseVinculo": "VINCULO_ANTERIOR_VIGENCIA_E_HIPOTESE_REVISADOS",
+          "evidenciaConclusaoPrazo": "CONCLUSAO_OU_CONTAGEM_NAO_CONFIRMADA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Hipótese fora de escopo exige revisão",
+        "input": {
+          "marcoHipoteseVinculo": "VINCULO_POSTERIOR_OU_HIPOTESE_FORA_ESCOPO",
+          "evidenciaConclusaoPrazo": "ADEQUACAO_COM_DATA_NO_INTERVALO_ANUAL"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Marco ou incidência indeterminados",
+        "input": {
+          "marcoHipoteseVinculo": "MARCO_OU_HIPOTESE_INDETERMINADOS",
+          "evidenciaConclusaoPrazo": "SEM_ADEQUACAO_COM_TERMO_FINAL_VENCIDO_DOCUMENTADO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC17-art-9-par-2-inc-II-base-CONSTRAINT",
+    "slug": "rc17-reg14-c-plano-apresentacao",
+    "title": "Eventos de elaboração e apresentação do plano",
+    "sourceFragments": [
+      "art-9-par-2-inc-II"
+    ],
+    "acceptanceRefs": [
+      1
+    ],
+    "rationale": "Elaboração e apresentação são atos distintos; evidências e incidência revisada antecedem avaliação de intervalo de 120 dias. Contagem jurídica e exceções são externas.",
+    "inputs": [
+      {
+        "name": "registroEventosPlano",
+        "type": "string",
+        "values": [
+          "ELABORACAO_APRESENTACAO_VIGENCIA_E_INCIDENCIA_REFERENCIADAS",
+          "SO_ELABORACAO_DOCUMENTADA",
+          "INCIDENCIA_OU_MARCO_INDETERMINADOS"
+        ]
+      },
+      {
+        "name": "intervaloApresentacao",
+        "type": "string",
+        "values": [
+          "DIAS_ATE_120_DOCUMENTADOS",
+          "DIAS_ACIMA_DE_120_DOCUMENTADOS",
+          "CONTAGEM_OU_DATA_NAO_CONFIRMADAS"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "registroEventosPlano": "ELABORACAO_APRESENTACAO_VIGENCIA_E_INCIDENCIA_REFERENCIADAS",
+          "intervaloApresentacao": "DIAS_ATE_120_DOCUMENTADOS"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "registroEventosPlano": "ELABORACAO_APRESENTACAO_VIGENCIA_E_INCIDENCIA_REFERENCIADAS",
+          "intervaloApresentacao": "DIAS_ACIMA_DE_120_DOCUMENTADOS"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "registroEventosPlano": "ELABORACAO_APRESENTACAO_VIGENCIA_E_INCIDENCIA_REFERENCIADAS",
+          "intervaloApresentacao": "CONTAGEM_OU_DATA_NAO_CONFIRMADAS"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "registroEventosPlano": "SO_ELABORACAO_DOCUMENTADA",
+          "intervaloApresentacao": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "registroEventosPlano": "INCIDENCIA_OU_MARCO_INDETERMINADOS",
+          "intervaloApresentacao": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Dois eventos e intervalo até 120 documentados",
+        "input": {
+          "registroEventosPlano": "ELABORACAO_APRESENTACAO_VIGENCIA_E_INCIDENCIA_REFERENCIADAS",
+          "intervaloApresentacao": "DIAS_ATE_120_DOCUMENTADOS"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Intervalo de apresentação acima de 120 documentado",
+        "input": {
+          "registroEventosPlano": "ELABORACAO_APRESENTACAO_VIGENCIA_E_INCIDENCIA_REFERENCIADAS",
+          "intervaloApresentacao": "DIAS_ACIMA_DE_120_DOCUMENTADOS"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Contagem não confirmada",
+        "input": {
+          "registroEventosPlano": "ELABORACAO_APRESENTACAO_VIGENCIA_E_INCIDENCIA_REFERENCIADAS",
+          "intervaloApresentacao": "CONTAGEM_OU_DATA_NAO_CONFIRMADAS"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Elaboração sem evidência de apresentação",
+        "input": {
+          "registroEventosPlano": "SO_ELABORACAO_DOCUMENTADA",
+          "intervaloApresentacao": "DIAS_ATE_120_DOCUMENTADOS"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Incidência ou marco indefinido",
+        "input": {
+          "registroEventosPlano": "INCIDENCIA_OU_MARCO_INDETERMINADOS",
+          "intervaloApresentacao": "DIAS_ACIMA_DE_120_DOCUMENTADOS"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC17-art-9-par-3-base-CONSTRAINT",
+    "slug": "rc17-reg14-c-duracao-prevista",
+    "title": "Limite documentado de duração do plano",
+    "sourceFragments": [
+      "art-9-par-3"
+    ],
+    "acceptanceRefs": [
+      1
+    ],
+    "rationale": "Distingue duração prevista no plano e prazo de apresentação; apenas comparação documentada com limite anual. Não determina termo inicial.",
+    "inputs": [
+      {
+        "name": "referenciaPrazo",
+        "type": "string",
+        "values": [
+          "PRAZO_PREVISTO_E_FUNDAMENTO_DOCUMENTADOS",
+          "SO_PRAZO_DE_APRESENTACAO_REFERENCIADO",
+          "PRAZO_PREVISTO_AUSENTE"
+        ]
+      },
+      {
+        "name": "intervaloDuracao",
+        "type": "string",
+        "values": [
+          "ATE_UM_ANO_DOCUMENTADO",
+          "SUPERIOR_A_UM_ANO_DOCUMENTADO",
+          "CONTAGEM_INDETERMINADA"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "referenciaPrazo": "PRAZO_PREVISTO_E_FUNDAMENTO_DOCUMENTADOS",
+          "intervaloDuracao": "ATE_UM_ANO_DOCUMENTADO"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "referenciaPrazo": "PRAZO_PREVISTO_E_FUNDAMENTO_DOCUMENTADOS",
+          "intervaloDuracao": "SUPERIOR_A_UM_ANO_DOCUMENTADO"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "referenciaPrazo": "PRAZO_PREVISTO_E_FUNDAMENTO_DOCUMENTADOS",
+          "intervaloDuracao": "CONTAGEM_INDETERMINADA"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "referenciaPrazo": "SO_PRAZO_DE_APRESENTACAO_REFERENCIADO",
+          "intervaloDuracao": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "referenciaPrazo": "PRAZO_PREVISTO_AUSENTE",
+          "intervaloDuracao": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Duração do plano até um ano",
+        "input": {
+          "referenciaPrazo": "PRAZO_PREVISTO_E_FUNDAMENTO_DOCUMENTADOS",
+          "intervaloDuracao": "ATE_UM_ANO_DOCUMENTADO"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Duração acima de um ano",
+        "input": {
+          "referenciaPrazo": "PRAZO_PREVISTO_E_FUNDAMENTO_DOCUMENTADOS",
+          "intervaloDuracao": "SUPERIOR_A_UM_ANO_DOCUMENTADO"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Contagem indeterminada",
+        "input": {
+          "referenciaPrazo": "PRAZO_PREVISTO_E_FUNDAMENTO_DOCUMENTADOS",
+          "intervaloDuracao": "CONTAGEM_INDETERMINADA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Referência é prazo de apresentação, não duração",
+        "input": {
+          "referenciaPrazo": "SO_PRAZO_DE_APRESENTACAO_REFERENCIADO",
+          "intervaloDuracao": "ATE_UM_ANO_DOCUMENTADO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Prazo previsto ausente",
+        "input": {
+          "referenciaPrazo": "PRAZO_PREVISTO_AUSENTE",
+          "intervaloDuracao": "SUPERIOR_A_UM_ANO_DOCUMENTADO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC17-art-9-par-5-base-CONSTRAINT",
+    "slug": "rc17-reg14-c-comunicacao-condicao",
+    "title": "Evidência de comunicação da condição em 90 dias",
+    "sourceFragments": [
+      "art-9-par-5"
+    ],
+    "acceptanceRefs": [
+      1
+    ],
+    "rationale": "Registro de enquadramento, forma específica e comunicação inicial com data e vigência; intervalo comparado documentalmente. Não julga forma, não presume quitação por comunicação posterior.",
+    "inputs": [
+      {
+        "name": "eventosEnquadramento",
+        "type": "string",
+        "values": [
+          "ENQUADRAMENTO_FORMA_COMPROVANTE_E_VIGENCIA_IDENTIFICADOS",
+          "SO_COMUNICACAO_POSTERIOR_DOCUMENTADA",
+          "FORMA_OU_ENQUADRAMENTO_INDETERMINADOS"
+        ]
+      },
+      {
+        "name": "intervaloInicial",
+        "type": "string",
+        "values": [
+          "DIAS_ATE_90_DESDE_VIGENCIA_DOCUMENTADOS",
+          "DIAS_ACIMA_90_DESDE_VIGENCIA_DOCUMENTADOS",
+          "MARCO_OU_CONTAGEM_INDETERMINADOS"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "eventosEnquadramento": "ENQUADRAMENTO_FORMA_COMPROVANTE_E_VIGENCIA_IDENTIFICADOS",
+          "intervaloInicial": "DIAS_ATE_90_DESDE_VIGENCIA_DOCUMENTADOS"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "eventosEnquadramento": "ENQUADRAMENTO_FORMA_COMPROVANTE_E_VIGENCIA_IDENTIFICADOS",
+          "intervaloInicial": "DIAS_ACIMA_90_DESDE_VIGENCIA_DOCUMENTADOS"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "eventosEnquadramento": "ENQUADRAMENTO_FORMA_COMPROVANTE_E_VIGENCIA_IDENTIFICADOS",
+          "intervaloInicial": "MARCO_OU_CONTAGEM_INDETERMINADOS"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "eventosEnquadramento": "SO_COMUNICACAO_POSTERIOR_DOCUMENTADA",
+          "intervaloInicial": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "eventosEnquadramento": "FORMA_OU_ENQUADRAMENTO_INDETERMINADOS",
+          "intervaloInicial": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Comunicação inicial e intervalo até 90 documentados",
+        "input": {
+          "eventosEnquadramento": "ENQUADRAMENTO_FORMA_COMPROVANTE_E_VIGENCIA_IDENTIFICADOS",
+          "intervaloInicial": "DIAS_ATE_90_DESDE_VIGENCIA_DOCUMENTADOS"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Intervalo inicial acima de 90 documentado",
+        "input": {
+          "eventosEnquadramento": "ENQUADRAMENTO_FORMA_COMPROVANTE_E_VIGENCIA_IDENTIFICADOS",
+          "intervaloInicial": "DIAS_ACIMA_90_DESDE_VIGENCIA_DOCUMENTADOS"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Marco não confirmado",
+        "input": {
+          "eventosEnquadramento": "ENQUADRAMENTO_FORMA_COMPROVANTE_E_VIGENCIA_IDENTIFICADOS",
+          "intervaloInicial": "MARCO_OU_CONTAGEM_INDETERMINADOS"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Só comunicação posterior documentada",
+        "input": {
+          "eventosEnquadramento": "SO_COMUNICACAO_POSTERIOR_DOCUMENTADA",
+          "intervaloInicial": "DIAS_ATE_90_DESDE_VIGENCIA_DOCUMENTADOS"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Forma ou enquadramento indefinidos",
+        "input": {
+          "eventosEnquadramento": "FORMA_OU_ENQUADRAMENTO_INDETERMINADOS",
+          "intervaloInicial": "DIAS_ACIMA_90_DESDE_VIGENCIA_DOCUMENTADOS"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC17-art-10-inc-I-base-CONSTRAINT",
+    "slug": "rc17-reg14-c-efetivacao-exclusiva",
+    "title": "Evidência da efetivação em um ano",
+    "sourceFragments": [
+      "art-10-inc-I"
+    ],
+    "acceptanceRefs": [
+      1
+    ],
+    "rationale": "Hipótese exclusiva, marco inicial e efetivação são dados distintos; comparar intervalo documental anual não calcula vencimento nem declara conformidade.",
+    "inputs": [
+      {
+        "name": "escopoEEvento",
+        "type": "string",
+        "values": [
+          "EXCLUSIVIDADE_VIGENCIA_E_EFETIVACAO_COM_EVIDENCIA",
+          "ALTERACAO_NAO_EXCLUSIVA_DOCUMENTADA",
+          "EXCLUSIVIDADE_OU_EFETIVACAO_INDETERMINADA"
+        ]
+      },
+      {
+        "name": "intervaloEfetivacao",
+        "type": "string",
+        "values": [
+          "ATE_UM_ANO_DOCUMENTADO",
+          "ACIMA_DE_UM_ANO_DOCUMENTADO",
+          "CONTAGEM_INDETERMINADA"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "escopoEEvento": "EXCLUSIVIDADE_VIGENCIA_E_EFETIVACAO_COM_EVIDENCIA",
+          "intervaloEfetivacao": "ATE_UM_ANO_DOCUMENTADO"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "escopoEEvento": "EXCLUSIVIDADE_VIGENCIA_E_EFETIVACAO_COM_EVIDENCIA",
+          "intervaloEfetivacao": "ACIMA_DE_UM_ANO_DOCUMENTADO"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "escopoEEvento": "EXCLUSIVIDADE_VIGENCIA_E_EFETIVACAO_COM_EVIDENCIA",
+          "intervaloEfetivacao": "CONTAGEM_INDETERMINADA"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "escopoEEvento": "ALTERACAO_NAO_EXCLUSIVA_DOCUMENTADA",
+          "intervaloEfetivacao": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "escopoEEvento": "EXCLUSIVIDADE_OU_EFETIVACAO_INDETERMINADA",
+          "intervaloEfetivacao": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Efetivação exclusiva no intervalo documentado",
+        "input": {
+          "escopoEEvento": "EXCLUSIVIDADE_VIGENCIA_E_EFETIVACAO_COM_EVIDENCIA",
+          "intervaloEfetivacao": "ATE_UM_ANO_DOCUMENTADO"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Efetivação exclusiva acima de um ano documentada",
+        "input": {
+          "escopoEEvento": "EXCLUSIVIDADE_VIGENCIA_E_EFETIVACAO_COM_EVIDENCIA",
+          "intervaloEfetivacao": "ACIMA_DE_UM_ANO_DOCUMENTADO"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Intervalo indeterminado",
+        "input": {
+          "escopoEEvento": "EXCLUSIVIDADE_VIGENCIA_E_EFETIVACAO_COM_EVIDENCIA",
+          "intervaloEfetivacao": "CONTAGEM_INDETERMINADA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Alteração não exclusiva requer revisão própria",
+        "input": {
+          "escopoEEvento": "ALTERACAO_NAO_EXCLUSIVA_DOCUMENTADA",
+          "intervaloEfetivacao": "ATE_UM_ANO_DOCUMENTADO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Evento ou escopo não comprovado",
+        "input": {
+          "escopoEEvento": "EXCLUSIVIDADE_OU_EFETIVACAO_INDETERMINADA",
+          "intervaloEfetivacao": "ACIMA_DE_UM_ANO_DOCUMENTADO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC17-art-10-inc-II-base-CONSTRAINT",
+    "slug": "rc17-reg14-c-comunicacao-efetivacao",
+    "title": "Evidência da comunicação após efetivação",
+    "sourceFragments": [
+      "art-10-inc-II"
+    ],
+    "acceptanceRefs": [
+      1
+    ],
+    "rationale": "A comunicação desta obrigação tem marco na efetivação e comprovante próprio, não vigência nem comunicação inicial. Compara intervalo documentado sem cálculo jurídico nem resolver sobreposição.",
+    "inputs": [
+      {
+        "name": "eventosEfetivacao",
+        "type": "string",
+        "values": [
+          "EFETIVACAO_COMUNICACAO_PROPRIA_E_INCIDENCIA_REFERENCIADAS",
+          "SO_COMUNICACAO_INICIAL_DOCUMENTADA",
+          "EFETIVACAO_OU_INCIDENCIA_INDETERMINADA"
+        ]
+      },
+      {
+        "name": "intervaloPosterior",
+        "type": "string",
+        "values": [
+          "DIAS_ATE_90_DESDE_EFETIVACAO_DOCUMENTADOS",
+          "DIAS_ACIMA_90_DESDE_EFETIVACAO_DOCUMENTADOS",
+          "MARCO_OU_CONTAGEM_INDETERMINADOS"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "eventosEfetivacao": "EFETIVACAO_COMUNICACAO_PROPRIA_E_INCIDENCIA_REFERENCIADAS",
+          "intervaloPosterior": "DIAS_ATE_90_DESDE_EFETIVACAO_DOCUMENTADOS"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "eventosEfetivacao": "EFETIVACAO_COMUNICACAO_PROPRIA_E_INCIDENCIA_REFERENCIADAS",
+          "intervaloPosterior": "DIAS_ACIMA_90_DESDE_EFETIVACAO_DOCUMENTADOS"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "eventosEfetivacao": "EFETIVACAO_COMUNICACAO_PROPRIA_E_INCIDENCIA_REFERENCIADAS",
+          "intervaloPosterior": "MARCO_OU_CONTAGEM_INDETERMINADOS"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "eventosEfetivacao": "SO_COMUNICACAO_INICIAL_DOCUMENTADA",
+          "intervaloPosterior": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "eventosEfetivacao": "EFETIVACAO_OU_INCIDENCIA_INDETERMINADA",
+          "intervaloPosterior": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Comunicação própria no intervalo até 90",
+        "input": {
+          "eventosEfetivacao": "EFETIVACAO_COMUNICACAO_PROPRIA_E_INCIDENCIA_REFERENCIADAS",
+          "intervaloPosterior": "DIAS_ATE_90_DESDE_EFETIVACAO_DOCUMENTADOS"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Intervalo desde efetivação acima de 90",
+        "input": {
+          "eventosEfetivacao": "EFETIVACAO_COMUNICACAO_PROPRIA_E_INCIDENCIA_REFERENCIADAS",
+          "intervaloPosterior": "DIAS_ACIMA_90_DESDE_EFETIVACAO_DOCUMENTADOS"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Marco ou contagem indeterminados",
+        "input": {
+          "eventosEfetivacao": "EFETIVACAO_COMUNICACAO_PROPRIA_E_INCIDENCIA_REFERENCIADAS",
+          "intervaloPosterior": "MARCO_OU_CONTAGEM_INDETERMINADOS"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Só comunicação inicial documentada",
+        "input": {
+          "eventosEfetivacao": "SO_COMUNICACAO_INICIAL_DOCUMENTADA",
+          "intervaloPosterior": "DIAS_ATE_90_DESDE_EFETIVACAO_DOCUMENTADOS"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Efetivação ou incidência indefinida",
+        "input": {
+          "eventosEfetivacao": "EFETIVACAO_OU_INCIDENCIA_INDETERMINADA",
+          "intervaloPosterior": "DIAS_ACIMA_90_DESDE_EFETIVACAO_DOCUMENTADOS"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  }
+]

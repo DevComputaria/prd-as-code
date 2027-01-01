@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-007-par-001--decisao--versionar-procedimentos-e-verificacoes--17eafb711e4b
+  title: Versionar procedimentos e verificações
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: revisao
+      type: string
+      values:
+        - data_responsavel_versao_e_evidencia
+        - versao_anterior_referenciada_errada
+        - metadados_incompletos
+    - name: historico
+      type: string
+      values:
+        - versoes_anteriores_consultaveis
+        - versao_anterior_perdida
+        - historico_nao_verificado
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-001--linha-decisao--versionar-procedimentos-e-verificacoes-data-responsavel--c3ca7e75970c
+      when:
+        revisao: data_responsavel_versao_e_evidencia
+        historico: versoes_anteriores_consultaveis
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-001--linha-decisao--versionar-procedimentos-e-verificacoes-data-responsavel--40ddab43013a
+      when:
+        revisao: data_responsavel_versao_e_evidencia
+        historico: versao_anterior_perdida
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-001--linha-decisao--versionar-procedimentos-e-verificacoes-data-responsavel--a61cd1ef8e44
+      when:
+        revisao: data_responsavel_versao_e_evidencia
+        historico: historico_nao_verificado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-001--linha-decisao--versionar-procedimentos-e-verificacoes-versao-anterior-r--db9045523a94
+      when:
+        revisao: versao_anterior_referenciada_errada
+        historico: versoes_anteriores_consultaveis
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-001--linha-decisao--versionar-procedimentos-e-verificacoes-versao-anterior-r--7fad5030863c
+      when:
+        revisao: versao_anterior_referenciada_errada
+        historico: versao_anterior_perdida
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-001--linha-decisao--versionar-procedimentos-e-verificacoes-versao-anterior-r--4ca2c9b496b5
+      when:
+        revisao: versao_anterior_referenciada_errada
+        historico: historico_nao_verificado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-001--linha-decisao--versionar-procedimentos-e-verificacoes-metadados-incompl--f4249d921a91
+      when:
+        revisao: metadados_incompletos
+        historico: versoes_anteriores_consultaveis
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-001--linha-decisao--versionar-procedimentos-e-verificacoes-metadados-incompl--6f40528de9dd
+      when:
+        revisao: metadados_incompletos
+        historico: versao_anterior_perdida
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-001--linha-decisao--versionar-procedimentos-e-verificacoes-metadados-incompl--00f10edd335a
+      when:
+        revisao: metadados_incompletos
+        historico: historico_nao_verificado
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-001--caso-teste--data-responsavel-versao-e-evidencia-versoes-anteriores-c--6c0fa6467878
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-001--cenario--data-responsavel-versao-e-evidencia-versoes-anteriores-c--29dfbb12ea20
+      input:
+        revisao: data_responsavel_versao_e_evidencia
+        historico: versoes_anteriores_consultaveis
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-001--caso-teste--data-responsavel-versao-e-evidencia-versao-anterior-perd--310a9252e96c
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-001--cenario--data-responsavel-versao-e-evidencia-versao-anterior-perd--bdb99711c1b0
+      input:
+        revisao: data_responsavel_versao_e_evidencia
+        historico: versao_anterior_perdida
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-001--caso-teste--data-responsavel-versao-e-evidencia-historico-nao-verifi--7b6a5f6c9894
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-001--cenario--data-responsavel-versao-e-evidencia-historico-nao-verifi--82dff32ca8af
+      input:
+        revisao: data_responsavel_versao_e_evidencia
+        historico: historico_nao_verificado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-001--caso-teste--versao-anterior-referenciada-errada-versoes-anteriores-c--137e7ca86493
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-001--cenario--versao-anterior-referenciada-errada-versoes-anteriores-c--afd3c5ce81c6
+      input:
+        revisao: versao_anterior_referenciada_errada
+        historico: versoes_anteriores_consultaveis
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-001--caso-teste--versao-anterior-referenciada-errada-versao-anterior-perd--1fe07dc490ea
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-001--cenario--versao-anterior-referenciada-errada-versao-anterior-perd--d305c64f1437
+      input:
+        revisao: versao_anterior_referenciada_errada
+        historico: versao_anterior_perdida
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-001--caso-teste--versao-anterior-referenciada-errada-historico-nao-verifi--5ec5ec62f39a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-001--cenario--versao-anterior-referenciada-errada-historico-nao-verifi--d8d8c883e17e
+      input:
+        revisao: versao_anterior_referenciada_errada
+        historico: historico_nao_verificado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-001--caso-teste--metadados-incompletos-versoes-anteriores-consultaveis--4c29d3c6aab5
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-001--cenario--metadados-incompletos-versoes-anteriores-consultaveis--dc882ade8022
+      input:
+        revisao: metadados_incompletos
+        historico: versoes_anteriores_consultaveis
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-001--caso-teste--metadados-incompletos-versao-anterior-perdida--adcc9d3cdfbc
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-001--cenario--metadados-incompletos-versao-anterior-perdida--b004f383ce57
+      input:
+        revisao: metadados_incompletos
+        historico: versao_anterior_perdida
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-001--caso-teste--metadados-incompletos-historico-nao-verificado--2256fb6a932b
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-001--cenario--metadados-incompletos-historico-nao-verificado--e5ba91a14781
+      input:
+        revisao: metadados_incompletos
+        historico: historico_nao_verificado
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R35
+  - relation: governed-by
+    target: BR-RC16-R35
+  - relation: governed-by
+    target: BR-RC16-art-7-par-1-base

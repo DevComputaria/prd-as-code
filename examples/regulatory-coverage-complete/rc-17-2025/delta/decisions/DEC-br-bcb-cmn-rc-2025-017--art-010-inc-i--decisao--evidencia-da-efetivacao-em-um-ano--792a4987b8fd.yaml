@@ -1,0 +1,89 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--art-010-inc-i--decisao--evidencia-da-efetivacao-em-um-ano--792a4987b8fd
+  title: Evidência da efetivação em um ano
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: escopoEEvento
+      type: string
+      values:
+        - EXCLUSIVIDADE_VIGENCIA_E_EFETIVACAO_COM_EVIDENCIA
+        - ALTERACAO_NAO_EXCLUSIVA_DOCUMENTADA
+        - EXCLUSIVIDADE_OU_EFETIVACAO_INDETERMINADA
+    - name: intervaloEfetivacao
+      type: string
+      values:
+        - ATE_UM_ANO_DOCUMENTADO
+        - ACIMA_DE_UM_ANO_DOCUMENTADO
+        - CONTAGEM_INDETERMINADA
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-010-inc-i--linha-decisao--evidencia-da-efetivacao-em-um-ano-exclusividade-vigencia--1440d7480d3e
+      when:
+        escopoEEvento: EXCLUSIVIDADE_VIGENCIA_E_EFETIVACAO_COM_EVIDENCIA
+        intervaloEfetivacao: ATE_UM_ANO_DOCUMENTADO
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-010-inc-i--linha-decisao--evidencia-da-efetivacao-em-um-ano-exclusividade-vigencia--8b2583b25c8e
+      when:
+        escopoEEvento: EXCLUSIVIDADE_VIGENCIA_E_EFETIVACAO_COM_EVIDENCIA
+        intervaloEfetivacao: ACIMA_DE_UM_ANO_DOCUMENTADO
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-010-inc-i--linha-decisao--evidencia-da-efetivacao-em-um-ano-exclusividade-vigencia--04cb908a8e69
+      when:
+        escopoEEvento: EXCLUSIVIDADE_VIGENCIA_E_EFETIVACAO_COM_EVIDENCIA
+        intervaloEfetivacao: CONTAGEM_INDETERMINADA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-010-inc-i--linha-decisao--evidencia-da-efetivacao-em-um-ano-alteracao-nao-exclusiv--0b0f8b0add52
+      when:
+        escopoEEvento: ALTERACAO_NAO_EXCLUSIVA_DOCUMENTADA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-010-inc-i--linha-decisao--evidencia-da-efetivacao-em-um-ano-exclusividade-ou-efeti--b345e2850608
+      when:
+        escopoEEvento: EXCLUSIVIDADE_OU_EFETIVACAO_INDETERMINADA
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-010-inc-i--caso-teste--efetivacao-exclusiva-no-intervalo-documentado--9aa30451b5b8
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-010-inc-i--cenario--efetivacao-exclusiva-no-intervalo-documentado--42ba720aa761
+      input:
+        escopoEEvento: EXCLUSIVIDADE_VIGENCIA_E_EFETIVACAO_COM_EVIDENCIA
+        intervaloEfetivacao: ATE_UM_ANO_DOCUMENTADO
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-010-inc-i--caso-teste--efetivacao-exclusiva-acima-de-um-ano-documentada--dbed2674c395
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-010-inc-i--cenario--efetivacao-exclusiva-acima-de-um-ano-documentada--e37e73e48bbd
+      input:
+        escopoEEvento: EXCLUSIVIDADE_VIGENCIA_E_EFETIVACAO_COM_EVIDENCIA
+        intervaloEfetivacao: ACIMA_DE_UM_ANO_DOCUMENTADO
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-010-inc-i--caso-teste--intervalo-indeterminado--8f901547f2e3
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-010-inc-i--cenario--intervalo-indeterminado--34c520304628
+      input:
+        escopoEEvento: EXCLUSIVIDADE_VIGENCIA_E_EFETIVACAO_COM_EVIDENCIA
+        intervaloEfetivacao: CONTAGEM_INDETERMINADA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-010-inc-i--caso-teste--alteracao-nao-exclusiva-requer-revisao-propria--b4d5d73e7172
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-010-inc-i--cenario--alteracao-nao-exclusiva-requer-revisao-propria--99b9b548e4d7
+      input:
+        escopoEEvento: ALTERACAO_NAO_EXCLUSIVA_DOCUMENTADA
+        intervaloEfetivacao: ATE_UM_ANO_DOCUMENTADO
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-010-inc-i--caso-teste--evento-ou-escopo-nao-comprovado--808aa1206aa1
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-010-inc-i--cenario--evento-ou-escopo-nao-comprovado--267f27e14c4b
+      input:
+        escopoEEvento: EXCLUSIVIDADE_OU_EFETIVACAO_INDETERMINADA
+        intervaloEfetivacao: ACIMA_DE_UM_ANO_DOCUMENTADO
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-art-10-inc-I-base-CONSTRAINT
+  - relation: governed-by
+    target: BR-RC17-art-10-inc-I-base

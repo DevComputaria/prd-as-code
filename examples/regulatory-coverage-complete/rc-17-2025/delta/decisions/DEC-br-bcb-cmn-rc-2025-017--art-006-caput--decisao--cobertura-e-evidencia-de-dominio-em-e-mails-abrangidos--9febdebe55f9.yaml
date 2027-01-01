@@ -1,0 +1,89 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--art-006-caput--decisao--cobertura-e-evidencia-de-dominio-em-e-mails-abrangidos--9febdebe55f9
+  title: Cobertura e evidência de domínio em e-mails abrangidos
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: inventarioEmails
+      type: string
+      values:
+        - EMAIL_ABRANGIDO_E_CANAL_IDENTIFICADOS
+        - EMAIL_FORA_ESCOPO_DOCUMENTADO
+        - INVENTARIO_OU_ESCOPO_INDETERMINADO
+    - name: evidenciaDominioEmail
+      type: string
+      values:
+        - DOMINIO_PROPRIO_COMPROVADO_NA_REVISAO
+        - DOMINIO_NAO_PROPRIO_COMPROVADO_NA_REVISAO
+        - DOMINIO_OU_TITULARIDADE_INDETERMINADOS
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-006-caput--linha-decisao--cobertura-e-evidencia-de-dominio-em-e-mails-abrangidos-e--3b1840853577
+      when:
+        inventarioEmails: EMAIL_ABRANGIDO_E_CANAL_IDENTIFICADOS
+        evidenciaDominioEmail: DOMINIO_PROPRIO_COMPROVADO_NA_REVISAO
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-006-caput--linha-decisao--cobertura-e-evidencia-de-dominio-em-e-mails-abrangidos-e--4369aeb56387
+      when:
+        inventarioEmails: EMAIL_ABRANGIDO_E_CANAL_IDENTIFICADOS
+        evidenciaDominioEmail: DOMINIO_NAO_PROPRIO_COMPROVADO_NA_REVISAO
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-006-caput--linha-decisao--cobertura-e-evidencia-de-dominio-em-e-mails-abrangidos-e--6e643bb809dc
+      when:
+        inventarioEmails: EMAIL_ABRANGIDO_E_CANAL_IDENTIFICADOS
+        evidenciaDominioEmail: DOMINIO_OU_TITULARIDADE_INDETERMINADOS
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-006-caput--linha-decisao--cobertura-e-evidencia-de-dominio-em-e-mails-abrangidos-e--b3b98462d867
+      when:
+        inventarioEmails: EMAIL_FORA_ESCOPO_DOCUMENTADO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-006-caput--linha-decisao--cobertura-e-evidencia-de-dominio-em-e-mails-abrangidos-i--b5fba33c8a39
+      when:
+        inventarioEmails: INVENTARIO_OU_ESCOPO_INDETERMINADO
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-006-caput--caso-teste--e-mail-identificado-com-evidencia-de-dominio-proprio--827d6c0a9ca5
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-006-caput--cenario--e-mail-identificado-com-evidencia-de-dominio-proprio--3537d20092c0
+      input:
+        inventarioEmails: EMAIL_ABRANGIDO_E_CANAL_IDENTIFICADOS
+        evidenciaDominioEmail: DOMINIO_PROPRIO_COMPROVADO_NA_REVISAO
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-006-caput--caso-teste--dominio-comprovadamente-nao-proprio--b23640273d0d
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-006-caput--cenario--dominio-comprovadamente-nao-proprio--3ba2a579b48d
+      input:
+        inventarioEmails: EMAIL_ABRANGIDO_E_CANAL_IDENTIFICADOS
+        evidenciaDominioEmail: DOMINIO_NAO_PROPRIO_COMPROVADO_NA_REVISAO
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-006-caput--caso-teste--titularidade-indeterminada--2d58ec90adba
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-006-caput--cenario--titularidade-indeterminada--c27b8841dd24
+      input:
+        inventarioEmails: EMAIL_ABRANGIDO_E_CANAL_IDENTIFICADOS
+        evidenciaDominioEmail: DOMINIO_OU_TITULARIDADE_INDETERMINADOS
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-006-caput--caso-teste--e-mail-fora-de-escopo-requer-revisao--e619632bf1ff
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-006-caput--cenario--e-mail-fora-de-escopo-requer-revisao--8f69cef02085
+      input:
+        inventarioEmails: EMAIL_FORA_ESCOPO_DOCUMENTADO
+        evidenciaDominioEmail: DOMINIO_PROPRIO_COMPROVADO_NA_REVISAO
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-006-caput--caso-teste--inventario-incompleto--5ead7ebe187d
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-006-caput--cenario--inventario-incompleto--e0862829cb15
+      input:
+        inventarioEmails: INVENTARIO_OU_ESCOPO_INDETERMINADO
+        evidenciaDominioEmail: DOMINIO_NAO_PROPRIO_COMPROVADO_NA_REVISAO
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-art-6-caput-email-CONSTRAINT
+  - relation: governed-by
+    target: BR-RC17-art-6-caput-email

@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-022-caput--decisao--acompanhar-adequacao-de-contratos-vigentes-na-entrada-em--67bcdcf10c90
+  title: Acompanhar adequação de contratos vigentes na entrada em vigor
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: vigencia
+      type: string
+      values:
+        - contrato_abrangido_vigente_na_entrada
+        - contrato_novo_classificado_transicao
+        - vigencia_ou_escopo_incerto
+    - name: adequacao
+      type: string
+      values:
+        - plano_status_e_evidencia_ate_2026_12_31
+        - atraso_documentado
+        - data_ou_evidencia_nao_disponivel
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-022-caput--linha-decisao--acompanhar-adequacao-de-contratos-vigentes-na-entrada-em--ce199f49c79d
+      when:
+        vigencia: contrato_abrangido_vigente_na_entrada
+        adequacao: plano_status_e_evidencia_ate_2026_12_31
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-022-caput--linha-decisao--acompanhar-adequacao-de-contratos-vigentes-na-entrada-em--242d74499f54
+      when:
+        vigencia: contrato_abrangido_vigente_na_entrada
+        adequacao: atraso_documentado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-022-caput--linha-decisao--acompanhar-adequacao-de-contratos-vigentes-na-entrada-em--08334c7004f1
+      when:
+        vigencia: contrato_abrangido_vigente_na_entrada
+        adequacao: data_ou_evidencia_nao_disponivel
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-022-caput--linha-decisao--acompanhar-adequacao-de-contratos-vigentes-na-entrada-em--92ea3061e7af
+      when:
+        vigencia: contrato_novo_classificado_transicao
+        adequacao: plano_status_e_evidencia_ate_2026_12_31
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-022-caput--linha-decisao--acompanhar-adequacao-de-contratos-vigentes-na-entrada-em--7c572c6468d2
+      when:
+        vigencia: contrato_novo_classificado_transicao
+        adequacao: atraso_documentado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-022-caput--linha-decisao--acompanhar-adequacao-de-contratos-vigentes-na-entrada-em--703e2d78cebd
+      when:
+        vigencia: contrato_novo_classificado_transicao
+        adequacao: data_ou_evidencia_nao_disponivel
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-022-caput--linha-decisao--acompanhar-adequacao-de-contratos-vigentes-na-entrada-em--75ec753afddc
+      when:
+        vigencia: vigencia_ou_escopo_incerto
+        adequacao: plano_status_e_evidencia_ate_2026_12_31
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-022-caput--linha-decisao--acompanhar-adequacao-de-contratos-vigentes-na-entrada-em--a4363c248644
+      when:
+        vigencia: vigencia_ou_escopo_incerto
+        adequacao: atraso_documentado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-022-caput--linha-decisao--acompanhar-adequacao-de-contratos-vigentes-na-entrada-em--bd67b583a331
+      when:
+        vigencia: vigencia_ou_escopo_incerto
+        adequacao: data_ou_evidencia_nao_disponivel
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-022-caput--caso-teste--contrato-abrangido-vigente-na-entrada-plano-status-e-evi--9a4786fe961e
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-022-caput--cenario--contrato-abrangido-vigente-na-entrada-plano-status-e-evi--b92d1511a2c3
+      input:
+        vigencia: contrato_abrangido_vigente_na_entrada
+        adequacao: plano_status_e_evidencia_ate_2026_12_31
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-022-caput--caso-teste--contrato-abrangido-vigente-na-entrada-atraso-documentado--95669ee34e98
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-022-caput--cenario--contrato-abrangido-vigente-na-entrada-atraso-documentado--675e6bd7d5ef
+      input:
+        vigencia: contrato_abrangido_vigente_na_entrada
+        adequacao: atraso_documentado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-022-caput--caso-teste--contrato-abrangido-vigente-na-entrada-data-ou-evidencia--0c0b3ccafc68
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-022-caput--cenario--contrato-abrangido-vigente-na-entrada-data-ou-evidencia--95ec146b1971
+      input:
+        vigencia: contrato_abrangido_vigente_na_entrada
+        adequacao: data_ou_evidencia_nao_disponivel
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-022-caput--caso-teste--contrato-novo-classificado-transicao-plano-status-e-evid--7d893cea5a11
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-022-caput--cenario--contrato-novo-classificado-transicao-plano-status-e-evid--7f18f33a5044
+      input:
+        vigencia: contrato_novo_classificado_transicao
+        adequacao: plano_status_e_evidencia_ate_2026_12_31
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-022-caput--caso-teste--contrato-novo-classificado-transicao-atraso-documentado--87010ad8b79b
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-022-caput--cenario--contrato-novo-classificado-transicao-atraso-documentado--d85350aaa78b
+      input:
+        vigencia: contrato_novo_classificado_transicao
+        adequacao: atraso_documentado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-022-caput--caso-teste--contrato-novo-classificado-transicao-data-ou-evidencia-n--9352b364b397
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-022-caput--cenario--contrato-novo-classificado-transicao-data-ou-evidencia-n--6c86613360f5
+      input:
+        vigencia: contrato_novo_classificado_transicao
+        adequacao: data_ou_evidencia_nao_disponivel
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-022-caput--caso-teste--vigencia-ou-escopo-incerto-plano-status-e-evidencia-ate--e02bcf9f2bf9
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-022-caput--cenario--vigencia-ou-escopo-incerto-plano-status-e-evidencia-ate--08dc24fb7e4b
+      input:
+        vigencia: vigencia_ou_escopo_incerto
+        adequacao: plano_status_e_evidencia_ate_2026_12_31
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-022-caput--caso-teste--vigencia-ou-escopo-incerto-atraso-documentado--902d5dfb4f4b
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-022-caput--cenario--vigencia-ou-escopo-incerto-atraso-documentado--bf497c3bc213
+      input:
+        vigencia: vigencia_ou_escopo_incerto
+        adequacao: atraso_documentado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-022-caput--caso-teste--vigencia-ou-escopo-incerto-data-ou-evidencia-nao-disponi--0947f33069cc
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-022-caput--cenario--vigencia-ou-escopo-incerto-data-ou-evidencia-nao-disponi--23a5b437d3ce
+      input:
+        vigencia: vigencia_ou_escopo_incerto
+        adequacao: data_ou_evidencia_nao_disponivel
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R76
+  - relation: governed-by
+    target: BR-RC16-R76
+  - relation: governed-by
+    target: BR-RC16-art-22-caput-base

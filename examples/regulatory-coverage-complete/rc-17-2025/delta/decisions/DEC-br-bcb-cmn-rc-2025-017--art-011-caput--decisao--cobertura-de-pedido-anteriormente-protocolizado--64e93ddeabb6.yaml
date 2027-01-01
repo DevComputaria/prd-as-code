@@ -1,0 +1,89 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--art-011-caput--decisao--cobertura-de-pedido-anteriormente-protocolizado--64e93ddeabb6
+  title: Cobertura de pedido anteriormente protocolizado
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: pedidoAutorizacao
+      type: string
+      values:
+        - PROTOCOLO_CONTEUDO_E_SITUACAO_DOCUMENTADOS
+        - PROTOCOLO_AUSENTE
+        - SITUACAO_PROCESSUAL_INDETERMINADA
+    - name: referenciasCapitulos
+      type: string
+      values:
+        - CAPITULOS_I_A_IV_E_LACUNAS_REGISTRADOS
+        - CAPITULO_OMITIDO_DA_ANALISE_DOCUMENTADAMENTE
+        - ANALISE_DE_CAPITULOS_INCOMPLETA
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-011-caput--linha-decisao--cobertura-de-pedido-anteriormente-protocolizado-protocol--c7b83574de82
+      when:
+        pedidoAutorizacao: PROTOCOLO_CONTEUDO_E_SITUACAO_DOCUMENTADOS
+        referenciasCapitulos: CAPITULOS_I_A_IV_E_LACUNAS_REGISTRADOS
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-011-caput--linha-decisao--cobertura-de-pedido-anteriormente-protocolizado-protocol--0c39c6493b4f
+      when:
+        pedidoAutorizacao: PROTOCOLO_CONTEUDO_E_SITUACAO_DOCUMENTADOS
+        referenciasCapitulos: CAPITULO_OMITIDO_DA_ANALISE_DOCUMENTADAMENTE
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-011-caput--linha-decisao--cobertura-de-pedido-anteriormente-protocolizado-protocol--c376854d899c
+      when:
+        pedidoAutorizacao: PROTOCOLO_CONTEUDO_E_SITUACAO_DOCUMENTADOS
+        referenciasCapitulos: ANALISE_DE_CAPITULOS_INCOMPLETA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-011-caput--linha-decisao--cobertura-de-pedido-anteriormente-protocolizado-protocol--d0a2344668f4
+      when:
+        pedidoAutorizacao: PROTOCOLO_AUSENTE
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-011-caput--linha-decisao--cobertura-de-pedido-anteriormente-protocolizado-situacao--4068177b02bc
+      when:
+        pedidoAutorizacao: SITUACAO_PROCESSUAL_INDETERMINADA
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-011-caput--caso-teste--capitulos-e-lacunas-registrados--63f70336c56c
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-011-caput--cenario--capitulos-e-lacunas-registrados--5907a3186a4b
+      input:
+        pedidoAutorizacao: PROTOCOLO_CONTEUDO_E_SITUACAO_DOCUMENTADOS
+        referenciasCapitulos: CAPITULOS_I_A_IV_E_LACUNAS_REGISTRADOS
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-011-caput--caso-teste--capitulo-omitido-do-registro--48909ff54680
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-011-caput--cenario--capitulo-omitido-do-registro--5517ef61657a
+      input:
+        pedidoAutorizacao: PROTOCOLO_CONTEUDO_E_SITUACAO_DOCUMENTADOS
+        referenciasCapitulos: CAPITULO_OMITIDO_DA_ANALISE_DOCUMENTADAMENTE
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-011-caput--caso-teste--revisao-incompleta--b7b33da62100
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-011-caput--cenario--revisao-incompleta--73fea6313c85
+      input:
+        pedidoAutorizacao: PROTOCOLO_CONTEUDO_E_SITUACAO_DOCUMENTADOS
+        referenciasCapitulos: ANALISE_DE_CAPITULOS_INCOMPLETA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-011-caput--caso-teste--protocolo-ausente--b5f48746c3c2
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-011-caput--cenario--protocolo-ausente--cd9f0e13bb79
+      input:
+        pedidoAutorizacao: PROTOCOLO_AUSENTE
+        referenciasCapitulos: CAPITULOS_I_A_IV_E_LACUNAS_REGISTRADOS
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-011-caput--caso-teste--situacao-processual-indefinida--41de327c2abd
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-011-caput--cenario--situacao-processual-indefinida--fadef573ca61
+      input:
+        pedidoAutorizacao: SITUACAO_PROCESSUAL_INDETERMINADA
+        referenciasCapitulos: CAPITULO_OMITIDO_DA_ANALISE_DOCUMENTADAMENTE
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R33
+  - relation: governed-by
+    target: BR-RC17-R33

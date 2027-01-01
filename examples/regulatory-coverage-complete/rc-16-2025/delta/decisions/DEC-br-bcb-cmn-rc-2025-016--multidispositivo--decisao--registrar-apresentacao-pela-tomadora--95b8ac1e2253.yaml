@@ -1,0 +1,135 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--multidispositivo--decisao--registrar-apresentacao-pela-tomadora--95b8ac1e2253
+  title: Registrar apresentação pela tomadora
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: multiplas_prestadoras
+      type: string
+      values:
+        - nao_exercida_ou_prestadora_por_servico_identificada
+        - informacao_atribui_prestadora_errada
+        - exercicio_ou_identificacao_incerta
+    - name: identificacao_propria
+      type: string
+      values:
+        - nao_exercida_ou_visivel_acessivel
+        - tomadora_identificada_em_substituicao_prestadora
+        - evidencia_incerta
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--registrar-apresentacao-pela-tomadora-nao-exercida-ou-pre--fba49c7a4030
+      when:
+        multiplas_prestadoras: nao_exercida_ou_prestadora_por_servico_identificada
+        identificacao_propria: nao_exercida_ou_visivel_acessivel
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--registrar-apresentacao-pela-tomadora-nao-exercida-ou-pre--8ae57b1ef389
+      when:
+        multiplas_prestadoras: nao_exercida_ou_prestadora_por_servico_identificada
+        identificacao_propria: tomadora_identificada_em_substituicao_prestadora
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--registrar-apresentacao-pela-tomadora-nao-exercida-ou-pre--413f052a80ee
+      when:
+        multiplas_prestadoras: nao_exercida_ou_prestadora_por_servico_identificada
+        identificacao_propria: evidencia_incerta
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--registrar-apresentacao-pela-tomadora-informacao-atribui--e846dc32c73d
+      when:
+        multiplas_prestadoras: informacao_atribui_prestadora_errada
+        identificacao_propria: nao_exercida_ou_visivel_acessivel
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--registrar-apresentacao-pela-tomadora-informacao-atribui--87594c0cbd20
+      when:
+        multiplas_prestadoras: informacao_atribui_prestadora_errada
+        identificacao_propria: tomadora_identificada_em_substituicao_prestadora
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--registrar-apresentacao-pela-tomadora-informacao-atribui--83d435ae7db4
+      when:
+        multiplas_prestadoras: informacao_atribui_prestadora_errada
+        identificacao_propria: evidencia_incerta
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--registrar-apresentacao-pela-tomadora-exercicio-ou-identi--7732c287483a
+      when:
+        multiplas_prestadoras: exercicio_ou_identificacao_incerta
+        identificacao_propria: nao_exercida_ou_visivel_acessivel
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--registrar-apresentacao-pela-tomadora-exercicio-ou-identi--feb96e8e0f87
+      when:
+        multiplas_prestadoras: exercicio_ou_identificacao_incerta
+        identificacao_propria: tomadora_identificada_em_substituicao_prestadora
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--registrar-apresentacao-pela-tomadora-exercicio-ou-identi--144dd85f76c1
+      when:
+        multiplas_prestadoras: exercicio_ou_identificacao_incerta
+        identificacao_propria: evidencia_incerta
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--nao-exercida-ou-prestadora-por-servico-identificada-nao--c7fd3251fb5c
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--nao-exercida-ou-prestadora-por-servico-identificada-nao--ff5960019265
+      input:
+        multiplas_prestadoras: nao_exercida_ou_prestadora_por_servico_identificada
+        identificacao_propria: nao_exercida_ou_visivel_acessivel
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--nao-exercida-ou-prestadora-por-servico-identificada-toma--3013a1ce3c5b
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--nao-exercida-ou-prestadora-por-servico-identificada-toma--e1fb5e3fcdae
+      input:
+        multiplas_prestadoras: nao_exercida_ou_prestadora_por_servico_identificada
+        identificacao_propria: tomadora_identificada_em_substituicao_prestadora
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--nao-exercida-ou-prestadora-por-servico-identificada-evid--96f5db900b7e
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--nao-exercida-ou-prestadora-por-servico-identificada-evid--508000ca54a7
+      input:
+        multiplas_prestadoras: nao_exercida_ou_prestadora_por_servico_identificada
+        identificacao_propria: evidencia_incerta
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--informacao-atribui-prestadora-errada-nao-exercida-ou-vis--b4d8c0d4f3bb
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--informacao-atribui-prestadora-errada-nao-exercida-ou-vis--61acfc0a2699
+      input:
+        multiplas_prestadoras: informacao_atribui_prestadora_errada
+        identificacao_propria: nao_exercida_ou_visivel_acessivel
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--informacao-atribui-prestadora-errada-tomadora-identifica--50f97e520205
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--informacao-atribui-prestadora-errada-tomadora-identifica--12fafa63f41c
+      input:
+        multiplas_prestadoras: informacao_atribui_prestadora_errada
+        identificacao_propria: tomadora_identificada_em_substituicao_prestadora
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--informacao-atribui-prestadora-errada-evidencia-incerta--fdfbd82f4b4c
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--informacao-atribui-prestadora-errada-evidencia-incerta--2bcaa1a274c7
+      input:
+        multiplas_prestadoras: informacao_atribui_prestadora_errada
+        identificacao_propria: evidencia_incerta
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--exercicio-ou-identificacao-incerta-nao-exercida-ou-visiv--07271497a807
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--exercicio-ou-identificacao-incerta-nao-exercida-ou-visiv--4bb749b9aa9e
+      input:
+        multiplas_prestadoras: exercicio_ou_identificacao_incerta
+        identificacao_propria: nao_exercida_ou_visivel_acessivel
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--exercicio-ou-identificacao-incerta-tomadora-identificada--ec5074ee38c6
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--exercicio-ou-identificacao-incerta-tomadora-identificada--f9c8d8a6f8a0
+      input:
+        multiplas_prestadoras: exercicio_ou_identificacao_incerta
+        identificacao_propria: tomadora_identificada_em_substituicao_prestadora
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--exercicio-ou-identificacao-incerta-evidencia-incerta--f09ee7d93f0f
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--exercicio-ou-identificacao-incerta-evidencia-incerta--5ff675a56c35
+      input:
+        multiplas_prestadoras: exercicio_ou_identificacao_incerta
+        identificacao_propria: evidencia_incerta
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R62
+  - relation: governed-by
+    target: BR-RC16-R62

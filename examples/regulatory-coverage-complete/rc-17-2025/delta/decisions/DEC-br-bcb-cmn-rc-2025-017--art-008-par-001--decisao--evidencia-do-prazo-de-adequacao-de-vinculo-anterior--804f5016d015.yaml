@@ -1,0 +1,89 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--art-008-par-001--decisao--evidencia-do-prazo-de-adequacao-de-vinculo-anterior--804f5016d015
+  title: Evidência do prazo de adequação de vínculo anterior
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: marcoHipoteseVinculo
+      type: string
+      values:
+        - VINCULO_ANTERIOR_VIGENCIA_E_HIPOTESE_REVISADOS
+        - VINCULO_POSTERIOR_OU_HIPOTESE_FORA_ESCOPO
+        - MARCO_OU_HIPOTESE_INDETERMINADOS
+    - name: evidenciaConclusaoPrazo
+      type: string
+      values:
+        - ADEQUACAO_COM_DATA_NO_INTERVALO_ANUAL
+        - SEM_ADEQUACAO_COM_TERMO_FINAL_VENCIDO_DOCUMENTADO
+        - CONCLUSAO_OU_CONTAGEM_NAO_CONFIRMADA
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-008-par-001--linha-decisao--evidencia-do-prazo-de-adequacao-de-vinculo-anterior-vinc--f10851a7c288
+      when:
+        marcoHipoteseVinculo: VINCULO_ANTERIOR_VIGENCIA_E_HIPOTESE_REVISADOS
+        evidenciaConclusaoPrazo: ADEQUACAO_COM_DATA_NO_INTERVALO_ANUAL
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-008-par-001--linha-decisao--evidencia-do-prazo-de-adequacao-de-vinculo-anterior-vinc--4e2489037408
+      when:
+        marcoHipoteseVinculo: VINCULO_ANTERIOR_VIGENCIA_E_HIPOTESE_REVISADOS
+        evidenciaConclusaoPrazo: SEM_ADEQUACAO_COM_TERMO_FINAL_VENCIDO_DOCUMENTADO
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-008-par-001--linha-decisao--evidencia-do-prazo-de-adequacao-de-vinculo-anterior-vinc--23b2f4d493a7
+      when:
+        marcoHipoteseVinculo: VINCULO_ANTERIOR_VIGENCIA_E_HIPOTESE_REVISADOS
+        evidenciaConclusaoPrazo: CONCLUSAO_OU_CONTAGEM_NAO_CONFIRMADA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-008-par-001--linha-decisao--evidencia-do-prazo-de-adequacao-de-vinculo-anterior-vinc--4b08f654dfa5
+      when:
+        marcoHipoteseVinculo: VINCULO_POSTERIOR_OU_HIPOTESE_FORA_ESCOPO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-008-par-001--linha-decisao--evidencia-do-prazo-de-adequacao-de-vinculo-anterior-marc--a9dc980158b2
+      when:
+        marcoHipoteseVinculo: MARCO_OU_HIPOTESE_INDETERMINADOS
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-008-par-001--caso-teste--adequacao-concluida-no-intervalo-documentado--580a5d75bb71
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-008-par-001--cenario--adequacao-concluida-no-intervalo-documentado--f0b091016e52
+      input:
+        marcoHipoteseVinculo: VINCULO_ANTERIOR_VIGENCIA_E_HIPOTESE_REVISADOS
+        evidenciaConclusaoPrazo: ADEQUACAO_COM_DATA_NO_INTERVALO_ANUAL
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-008-par-001--caso-teste--vencimento-documentado-sem-adequacao--467703cf5250
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-008-par-001--cenario--vencimento-documentado-sem-adequacao--d4bed5665d75
+      input:
+        marcoHipoteseVinculo: VINCULO_ANTERIOR_VIGENCIA_E_HIPOTESE_REVISADOS
+        evidenciaConclusaoPrazo: SEM_ADEQUACAO_COM_TERMO_FINAL_VENCIDO_DOCUMENTADO
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-008-par-001--caso-teste--conclusao-ou-contagem-nao-confirmada--6a29e2da9858
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-008-par-001--cenario--conclusao-ou-contagem-nao-confirmada--662495af993d
+      input:
+        marcoHipoteseVinculo: VINCULO_ANTERIOR_VIGENCIA_E_HIPOTESE_REVISADOS
+        evidenciaConclusaoPrazo: CONCLUSAO_OU_CONTAGEM_NAO_CONFIRMADA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-008-par-001--caso-teste--hipotese-fora-de-escopo-exige-revisao--cf7e64701266
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-008-par-001--cenario--hipotese-fora-de-escopo-exige-revisao--6e165b5f32fd
+      input:
+        marcoHipoteseVinculo: VINCULO_POSTERIOR_OU_HIPOTESE_FORA_ESCOPO
+        evidenciaConclusaoPrazo: ADEQUACAO_COM_DATA_NO_INTERVALO_ANUAL
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-008-par-001--caso-teste--marco-ou-incidencia-indeterminados--c2ec2cb09140
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-008-par-001--cenario--marco-ou-incidencia-indeterminados--e5c190b4f66e
+      input:
+        marcoHipoteseVinculo: MARCO_OU_HIPOTESE_INDETERMINADOS
+        evidenciaConclusaoPrazo: SEM_ADEQUACAO_COM_TERMO_FINAL_VENCIDO_DOCUMENTADO
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-art-8-par-1-base-CONSTRAINT
+  - relation: governed-by
+    target: BR-RC17-art-8-par-1-base

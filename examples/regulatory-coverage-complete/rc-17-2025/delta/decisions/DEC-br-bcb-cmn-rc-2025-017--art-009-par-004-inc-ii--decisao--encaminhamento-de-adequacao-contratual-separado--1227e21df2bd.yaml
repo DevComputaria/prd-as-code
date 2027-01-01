@@ -1,0 +1,89 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--art-009-par-004-inc-ii--decisao--encaminhamento-de-adequacao-contratual-separado--1227e21df2bd
+  title: Encaminhamento de adequação contratual separado
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: contratoFundamento
+      type: string
+      values:
+        - CONTRATO_E_FUNDAMENTO_ESPECIFICO_IDENTIFICADOS
+        - CONTRATO_INDETERMINADO
+        - FUNDAMENTO_AUSENTE
+    - name: registroAcompanhamento
+      type: string
+      values:
+        - PRAZO_MEDIDAS_E_OUTRAS_LACUNAS_PRESERVADOS
+        - OUTRA_LACUNA_EXISTENTE_APAGADA_DO_REGISTRO
+        - PRAZO_MEDIDAS_OU_HISTORICO_NAO_VERIFICADOS
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-par-004-inc-ii--linha-decisao--encaminhamento-de-adequacao-contratual-separado-contrato--be7bdad930fe
+      when:
+        contratoFundamento: CONTRATO_E_FUNDAMENTO_ESPECIFICO_IDENTIFICADOS
+        registroAcompanhamento: PRAZO_MEDIDAS_E_OUTRAS_LACUNAS_PRESERVADOS
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-par-004-inc-ii--linha-decisao--encaminhamento-de-adequacao-contratual-separado-contrato--65724d6f6efa
+      when:
+        contratoFundamento: CONTRATO_E_FUNDAMENTO_ESPECIFICO_IDENTIFICADOS
+        registroAcompanhamento: OUTRA_LACUNA_EXISTENTE_APAGADA_DO_REGISTRO
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-par-004-inc-ii--linha-decisao--encaminhamento-de-adequacao-contratual-separado-contrato--aafe0cce52f5
+      when:
+        contratoFundamento: CONTRATO_E_FUNDAMENTO_ESPECIFICO_IDENTIFICADOS
+        registroAcompanhamento: PRAZO_MEDIDAS_OU_HISTORICO_NAO_VERIFICADOS
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-par-004-inc-ii--linha-decisao--encaminhamento-de-adequacao-contratual-separado-contrato--82861e1b124e
+      when:
+        contratoFundamento: CONTRATO_INDETERMINADO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-par-004-inc-ii--linha-decisao--encaminhamento-de-adequacao-contratual-separado-fundamen--8fe49691e7fa
+      when:
+        contratoFundamento: FUNDAMENTO_AUSENTE
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-par-004-inc-ii--caso-teste--fluxo-contratual-preserva-outras-lacunas--f4fd8337cdda
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-par-004-inc-ii--cenario--fluxo-contratual-preserva-outras-lacunas--45b9443d35da
+      input:
+        contratoFundamento: CONTRATO_E_FUNDAMENTO_ESPECIFICO_IDENTIFICADOS
+        registroAcompanhamento: PRAZO_MEDIDAS_E_OUTRAS_LACUNAS_PRESERVADOS
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-par-004-inc-ii--caso-teste--outra-lacuna-apagada-indevidamente--c4fbb4c1d45f
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-par-004-inc-ii--cenario--outra-lacuna-apagada-indevidamente--8cb59cbab17e
+      input:
+        contratoFundamento: CONTRATO_E_FUNDAMENTO_ESPECIFICO_IDENTIFICADOS
+        registroAcompanhamento: OUTRA_LACUNA_EXISTENTE_APAGADA_DO_REGISTRO
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-par-004-inc-ii--caso-teste--prazo-ou-historico-nao-verificado--1bc726a6c1d8
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-par-004-inc-ii--cenario--prazo-ou-historico-nao-verificado--357ef5342ea9
+      input:
+        contratoFundamento: CONTRATO_E_FUNDAMENTO_ESPECIFICO_IDENTIFICADOS
+        registroAcompanhamento: PRAZO_MEDIDAS_OU_HISTORICO_NAO_VERIFICADOS
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-par-004-inc-ii--caso-teste--contrato-nao-identificado--936396b6226e
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-par-004-inc-ii--cenario--contrato-nao-identificado--6889334b4cef
+      input:
+        contratoFundamento: CONTRATO_INDETERMINADO
+        registroAcompanhamento: PRAZO_MEDIDAS_E_OUTRAS_LACUNAS_PRESERVADOS
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-par-004-inc-ii--caso-teste--fundamento-ausente-apesar-de-relato-de-lacuna-apagada--64bb031e78d7
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-par-004-inc-ii--cenario--fundamento-ausente-apesar-de-relato-de-lacuna-apagada--e0a7a418e85f
+      input:
+        contratoFundamento: FUNDAMENTO_AUSENTE
+        registroAcompanhamento: OUTRA_LACUNA_EXISTENTE_APAGADA_DO_REGISTRO
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R28
+  - relation: governed-by
+    target: BR-RC17-R28

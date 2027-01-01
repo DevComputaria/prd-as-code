@@ -1,0 +1,143 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--multidispositivo--decisao--mapear-controles-de-identificacao-fraude-e-pld-ft--4d09c043321b
+  title: Mapear controles de identificação, fraude e PLD-FT
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: controles
+      type: string
+      values:
+        - politica_e_dominios_identificados
+        - dominio_confirmadamente_omitido
+        - politicas_nao_disponiveis
+    - name: responsavel
+      type: string
+      values:
+        - prestadora_preservada
+        - responsabilidade_transferida_a_tomadora
+        - responsabilidade_nao_documentada
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--mapear-controles-de-identificacao-fraude-e-pld-ft-politi--9ca1769e3020
+      when:
+        controles: politica_e_dominios_identificados
+        responsavel: prestadora_preservada
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--mapear-controles-de-identificacao-fraude-e-pld-ft-politi--577a3e4d311a
+      when:
+        controles: politica_e_dominios_identificados
+        responsavel: responsabilidade_transferida_a_tomadora
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--mapear-controles-de-identificacao-fraude-e-pld-ft-politi--9fac8ad484f1
+      when:
+        controles: politica_e_dominios_identificados
+        responsavel: responsabilidade_nao_documentada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--mapear-controles-de-identificacao-fraude-e-pld-ft-domini--aca74ac34500
+      when:
+        controles: dominio_confirmadamente_omitido
+        responsavel: prestadora_preservada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--mapear-controles-de-identificacao-fraude-e-pld-ft-domini--a4b4a7f652a6
+      when:
+        controles: dominio_confirmadamente_omitido
+        responsavel: responsabilidade_transferida_a_tomadora
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--mapear-controles-de-identificacao-fraude-e-pld-ft-domini--d66961b85e10
+      when:
+        controles: dominio_confirmadamente_omitido
+        responsavel: responsabilidade_nao_documentada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--mapear-controles-de-identificacao-fraude-e-pld-ft-politi--27b3249fe305
+      when:
+        controles: politicas_nao_disponiveis
+        responsavel: prestadora_preservada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--mapear-controles-de-identificacao-fraude-e-pld-ft-politi--e078bc764242
+      when:
+        controles: politicas_nao_disponiveis
+        responsavel: responsabilidade_transferida_a_tomadora
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--mapear-controles-de-identificacao-fraude-e-pld-ft-politi--6eecaae42a52
+      when:
+        controles: politicas_nao_disponiveis
+        responsavel: responsabilidade_nao_documentada
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--politica-e-dominios-identificados-prestadora-preservada--e923188009c6
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--politica-e-dominios-identificados-prestadora-preservada--8a31e9772075
+      input:
+        controles: politica_e_dominios_identificados
+        responsavel: prestadora_preservada
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--politica-e-dominios-identificados-responsabilidade-trans--a7b5ade88e76
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--politica-e-dominios-identificados-responsabilidade-trans--18a9dd457dfd
+      input:
+        controles: politica_e_dominios_identificados
+        responsavel: responsabilidade_transferida_a_tomadora
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--politica-e-dominios-identificados-responsabilidade-nao-d--e6ac363f9e1a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--politica-e-dominios-identificados-responsabilidade-nao-d--e90d4ea7c216
+      input:
+        controles: politica_e_dominios_identificados
+        responsavel: responsabilidade_nao_documentada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--dominio-confirmadamente-omitido-prestadora-preservada--94e5c3982182
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--dominio-confirmadamente-omitido-prestadora-preservada--5f20e0475f12
+      input:
+        controles: dominio_confirmadamente_omitido
+        responsavel: prestadora_preservada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--dominio-confirmadamente-omitido-responsabilidade-transfe--f6a1d7aa1ff0
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--dominio-confirmadamente-omitido-responsabilidade-transfe--60bfd72634bf
+      input:
+        controles: dominio_confirmadamente_omitido
+        responsavel: responsabilidade_transferida_a_tomadora
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--dominio-confirmadamente-omitido-responsabilidade-nao-doc--43827e61ffdb
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--dominio-confirmadamente-omitido-responsabilidade-nao-doc--074b0e1ce786
+      input:
+        controles: dominio_confirmadamente_omitido
+        responsavel: responsabilidade_nao_documentada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--politicas-nao-disponiveis-prestadora-preservada--35ba97ca1880
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--politicas-nao-disponiveis-prestadora-preservada--2c6ffad437ff
+      input:
+        controles: politicas_nao_disponiveis
+        responsavel: prestadora_preservada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--politicas-nao-disponiveis-responsabilidade-transferida-a--2d26b3f09deb
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--politicas-nao-disponiveis-responsabilidade-transferida-a--a190acf254c0
+      input:
+        controles: politicas_nao_disponiveis
+        responsavel: responsabilidade_transferida_a_tomadora
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--politicas-nao-disponiveis-responsabilidade-nao-documenta--64c546a32b64
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--politicas-nao-disponiveis-responsabilidade-nao-documenta--4a1d67cb7cb7
+      input:
+        controles: politicas_nao_disponiveis
+        responsavel: responsabilidade_nao_documentada
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R51
+  - relation: governed-by
+    target: BR-RC16-R51
+  - relation: governed-by
+    target: BR-RC16-art-10-caput-base
+  - relation: governed-by
+    target: BR-RC16-art-10-inc-I-base
+  - relation: governed-by
+    target: BR-RC16-art-10-inc-II-base
+  - relation: governed-by
+    target: BR-RC16-art-10-inc-III-base

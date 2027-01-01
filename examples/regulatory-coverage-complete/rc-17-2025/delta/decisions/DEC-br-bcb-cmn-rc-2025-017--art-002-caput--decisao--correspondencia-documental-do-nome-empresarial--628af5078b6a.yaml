@@ -1,0 +1,91 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--art-002-caput--decisao--correspondencia-documental-do-nome-empresarial--628af5078b6a
+  title: Correspondência documental do nome empresarial
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: versaoEReferencia
+      type: string
+      values:
+        - NOME_E_AUTORIZACAO_REFERENCIADOS
+        - AUTORIZACAO_AUSENTE
+        - VERSAO_NAO_IDENTIFICADA
+    - name: comparacaoNome
+      type: string
+      values:
+        - CORRESPONDENCIA_DOCUMENTADA_COM_RESPONSAVEL
+        - DIVERGENCIA_DOCUMENTADA_COM_RESPONSAVEL
+        - AMBIGUIDADE_OU_JUSTIFICATIVA_AUSENTE
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-002-caput--linha-decisao--correspondencia-documental-do-nome-empresarial-nome-e-au--34e8fdd1b543
+      when:
+        versaoEReferencia: NOME_E_AUTORIZACAO_REFERENCIADOS
+        comparacaoNome: CORRESPONDENCIA_DOCUMENTADA_COM_RESPONSAVEL
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-002-caput--linha-decisao--correspondencia-documental-do-nome-empresarial-nome-e-au--5b9cb1b3d4d8
+      when:
+        versaoEReferencia: NOME_E_AUTORIZACAO_REFERENCIADOS
+        comparacaoNome: DIVERGENCIA_DOCUMENTADA_COM_RESPONSAVEL
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-002-caput--linha-decisao--correspondencia-documental-do-nome-empresarial-nome-e-au--5edd41e06d93
+      when:
+        versaoEReferencia: NOME_E_AUTORIZACAO_REFERENCIADOS
+        comparacaoNome: AMBIGUIDADE_OU_JUSTIFICATIVA_AUSENTE
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-002-caput--linha-decisao--correspondencia-documental-do-nome-empresarial-autorizac--f18328fd0211
+      when:
+        versaoEReferencia: AUTORIZACAO_AUSENTE
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-002-caput--linha-decisao--correspondencia-documental-do-nome-empresarial-versao-na--5461750c1b66
+      when:
+        versaoEReferencia: VERSAO_NAO_IDENTIFICADA
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-002-caput--caso-teste--correspondencia-da-versao-revisada--4a5fd21938f2
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-002-caput--cenario--correspondencia-da-versao-revisada--0596cc538ae1
+      input:
+        versaoEReferencia: NOME_E_AUTORIZACAO_REFERENCIADOS
+        comparacaoNome: CORRESPONDENCIA_DOCUMENTADA_COM_RESPONSAVEL
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-002-caput--caso-teste--divergencia-explicitamente-identificada--a83f9b0c0a13
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-002-caput--cenario--divergencia-explicitamente-identificada--b7076439082f
+      input:
+        versaoEReferencia: NOME_E_AUTORIZACAO_REFERENCIADOS
+        comparacaoNome: DIVERGENCIA_DOCUMENTADA_COM_RESPONSAVEL
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-002-caput--caso-teste--termo-ambiguo-ou-revisao-sem-responsavel--612a2ba65379
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-002-caput--cenario--termo-ambiguo-ou-revisao-sem-responsavel--ae31eb335e21
+      input:
+        versaoEReferencia: NOME_E_AUTORIZACAO_REFERENCIADOS
+        comparacaoNome: AMBIGUIDADE_OU_JUSTIFICATIVA_AUSENTE
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-002-caput--caso-teste--autorizacao-ausente-apesar-de-alegacao-de-correspondenci--436551a81b78
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-002-caput--cenario--autorizacao-ausente-apesar-de-alegacao-de-correspondenci--88e11bb0effb
+      input:
+        versaoEReferencia: AUTORIZACAO_AUSENTE
+        comparacaoNome: CORRESPONDENCIA_DOCUMENTADA_COM_RESPONSAVEL
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-002-caput--caso-teste--versao-indeterminada-apesar-de-indicacao-de-divergencia--b88d1f119412
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-002-caput--cenario--versao-indeterminada-apesar-de-indicacao-de-divergencia--b8257cfd5e7c
+      input:
+        versaoEReferencia: VERSAO_NAO_IDENTIFICADA
+        comparacaoNome: DIVERGENCIA_DOCUMENTADA_COM_RESPONSAVEL
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R02
+  - relation: governed-by
+    target: BR-RC17-R02
+  - relation: governed-by
+    target: BR-RC17-art-2-caput-base

@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-006-inc-i--decisao--revisar-finalidade-de-correspondente--a0c3b44dba6f
+  title: Revisar finalidade de correspondente
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: objeto
+      type: string
+      values:
+        - objeto_baas_sem_finalidade_correspondente_documentado
+        - finalidade_correspondente_identificada
+        - objeto_hibrido_ou_incerto
+    - name: evidencia
+      type: string
+      values:
+        - trecho_contratual_localizado
+        - trecho_contradiz_finalidade_declarada
+        - trecho_ausente
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-i--linha-decisao--revisar-finalidade-de-correspondente-objeto-baas-sem-fin--154d4e4bc17a
+      when:
+        objeto: objeto_baas_sem_finalidade_correspondente_documentado
+        evidencia: trecho_contratual_localizado
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-i--linha-decisao--revisar-finalidade-de-correspondente-objeto-baas-sem-fin--93bac9410cdc
+      when:
+        objeto: objeto_baas_sem_finalidade_correspondente_documentado
+        evidencia: trecho_contradiz_finalidade_declarada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-i--linha-decisao--revisar-finalidade-de-correspondente-objeto-baas-sem-fin--936beb30ff59
+      when:
+        objeto: objeto_baas_sem_finalidade_correspondente_documentado
+        evidencia: trecho_ausente
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-i--linha-decisao--revisar-finalidade-de-correspondente-finalidade-correspo--2f7b2c28f635
+      when:
+        objeto: finalidade_correspondente_identificada
+        evidencia: trecho_contratual_localizado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-i--linha-decisao--revisar-finalidade-de-correspondente-finalidade-correspo--39b4fa96b96a
+      when:
+        objeto: finalidade_correspondente_identificada
+        evidencia: trecho_contradiz_finalidade_declarada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-i--linha-decisao--revisar-finalidade-de-correspondente-finalidade-correspo--53194206435f
+      when:
+        objeto: finalidade_correspondente_identificada
+        evidencia: trecho_ausente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-i--linha-decisao--revisar-finalidade-de-correspondente-objeto-hibrido-ou-i--6ee408d138f9
+      when:
+        objeto: objeto_hibrido_ou_incerto
+        evidencia: trecho_contratual_localizado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-i--linha-decisao--revisar-finalidade-de-correspondente-objeto-hibrido-ou-i--e276c2200d47
+      when:
+        objeto: objeto_hibrido_ou_incerto
+        evidencia: trecho_contradiz_finalidade_declarada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-i--linha-decisao--revisar-finalidade-de-correspondente-objeto-hibrido-ou-i--1b7a3bbd0e5c
+      when:
+        objeto: objeto_hibrido_ou_incerto
+        evidencia: trecho_ausente
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-i--caso-teste--objeto-baas-sem-finalidade-correspondente-documentado-tr--5a5d09232bf5
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-i--cenario--objeto-baas-sem-finalidade-correspondente-documentado-tr--a5fa6cb4dd09
+      input:
+        objeto: objeto_baas_sem_finalidade_correspondente_documentado
+        evidencia: trecho_contratual_localizado
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-i--caso-teste--objeto-baas-sem-finalidade-correspondente-documentado-tr--3d7cd254bab8
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-i--cenario--objeto-baas-sem-finalidade-correspondente-documentado-tr--743d3dfe4fd8
+      input:
+        objeto: objeto_baas_sem_finalidade_correspondente_documentado
+        evidencia: trecho_contradiz_finalidade_declarada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-i--caso-teste--objeto-baas-sem-finalidade-correspondente-documentado-tr--644f3c4530d6
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-i--cenario--objeto-baas-sem-finalidade-correspondente-documentado-tr--2295cbec2677
+      input:
+        objeto: objeto_baas_sem_finalidade_correspondente_documentado
+        evidencia: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-i--caso-teste--finalidade-correspondente-identificada-trecho-contratual--3f8ba3039a59
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-i--cenario--finalidade-correspondente-identificada-trecho-contratual--1feee767f9f3
+      input:
+        objeto: finalidade_correspondente_identificada
+        evidencia: trecho_contratual_localizado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-i--caso-teste--finalidade-correspondente-identificada-trecho-contradiz--93121badd2a2
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-i--cenario--finalidade-correspondente-identificada-trecho-contradiz--0736cdaf829b
+      input:
+        objeto: finalidade_correspondente_identificada
+        evidencia: trecho_contradiz_finalidade_declarada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-i--caso-teste--finalidade-correspondente-identificada-trecho-ausente--8398661de7e4
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-i--cenario--finalidade-correspondente-identificada-trecho-ausente--41a5962b98dd
+      input:
+        objeto: finalidade_correspondente_identificada
+        evidencia: trecho_ausente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-i--caso-teste--objeto-hibrido-ou-incerto-trecho-contratual-localizado--5f93a1fa4f93
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-i--cenario--objeto-hibrido-ou-incerto-trecho-contratual-localizado--cbd520d58e60
+      input:
+        objeto: objeto_hibrido_ou_incerto
+        evidencia: trecho_contratual_localizado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-i--caso-teste--objeto-hibrido-ou-incerto-trecho-contradiz-finalidade-de--681473153336
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-i--cenario--objeto-hibrido-ou-incerto-trecho-contradiz-finalidade-de--278ea6bc6629
+      input:
+        objeto: objeto_hibrido_ou_incerto
+        evidencia: trecho_contradiz_finalidade_declarada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-i--caso-teste--objeto-hibrido-ou-incerto-trecho-ausente--a15ba402132e
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-i--cenario--objeto-hibrido-ou-incerto-trecho-ausente--a362a5d38f63
+      input:
+        objeto: objeto_hibrido_ou_incerto
+        evidencia: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R25
+  - relation: governed-by
+    target: BR-RC16-R25
+  - relation: governed-by
+    target: BR-RC16-art-6-inc-I-base

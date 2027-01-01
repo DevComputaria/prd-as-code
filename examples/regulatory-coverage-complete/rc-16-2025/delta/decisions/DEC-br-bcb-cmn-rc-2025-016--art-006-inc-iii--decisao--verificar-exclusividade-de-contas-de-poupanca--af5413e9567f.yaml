@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-006-inc-iii--decisao--verificar-exclusividade-de-contas-de-poupanca--af5413e9567f
+  title: Verificar exclusividade de contas de poupança
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: contratos_poupanca
+      type: string
+      values:
+        - nenhum_conflito_documentado
+        - conflito_confirmado_sem_excecao
+        - consulta_incompleta_ou_excecao_invocada
+    - name: tipo_e_vigencia
+      type: string
+      values:
+        - tipo_e_vigencia_confirmados
+        - classificacao_ou_vigencia_incorreta
+        - tipo_ou_vigencia_desconhecidos
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-iii--linha-decisao--verificar-exclusividade-de-contas-de-poupanca-nenhum-con--12bcada622d8
+      when:
+        contratos_poupanca: nenhum_conflito_documentado
+        tipo_e_vigencia: tipo_e_vigencia_confirmados
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-iii--linha-decisao--verificar-exclusividade-de-contas-de-poupanca-nenhum-con--345ed6c466b7
+      when:
+        contratos_poupanca: nenhum_conflito_documentado
+        tipo_e_vigencia: classificacao_ou_vigencia_incorreta
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-iii--linha-decisao--verificar-exclusividade-de-contas-de-poupanca-nenhum-con--8777da6eb6b1
+      when:
+        contratos_poupanca: nenhum_conflito_documentado
+        tipo_e_vigencia: tipo_ou_vigencia_desconhecidos
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-iii--linha-decisao--verificar-exclusividade-de-contas-de-poupanca-conflito-c--3d385bb551ef
+      when:
+        contratos_poupanca: conflito_confirmado_sem_excecao
+        tipo_e_vigencia: tipo_e_vigencia_confirmados
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-iii--linha-decisao--verificar-exclusividade-de-contas-de-poupanca-conflito-c--3c271f30d529
+      when:
+        contratos_poupanca: conflito_confirmado_sem_excecao
+        tipo_e_vigencia: classificacao_ou_vigencia_incorreta
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-iii--linha-decisao--verificar-exclusividade-de-contas-de-poupanca-conflito-c--4d429dc9a843
+      when:
+        contratos_poupanca: conflito_confirmado_sem_excecao
+        tipo_e_vigencia: tipo_ou_vigencia_desconhecidos
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-iii--linha-decisao--verificar-exclusividade-de-contas-de-poupanca-consulta-i--12dbd9a7e856
+      when:
+        contratos_poupanca: consulta_incompleta_ou_excecao_invocada
+        tipo_e_vigencia: tipo_e_vigencia_confirmados
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-iii--linha-decisao--verificar-exclusividade-de-contas-de-poupanca-consulta-i--7c7121313cc4
+      when:
+        contratos_poupanca: consulta_incompleta_ou_excecao_invocada
+        tipo_e_vigencia: classificacao_ou_vigencia_incorreta
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-iii--linha-decisao--verificar-exclusividade-de-contas-de-poupanca-consulta-i--5aed2fc99d68
+      when:
+        contratos_poupanca: consulta_incompleta_ou_excecao_invocada
+        tipo_e_vigencia: tipo_ou_vigencia_desconhecidos
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-iii--caso-teste--nenhum-conflito-documentado-tipo-e-vigencia-confirmados--f2a379f5178b
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-iii--cenario--nenhum-conflito-documentado-tipo-e-vigencia-confirmados--5e3cfa314ca1
+      input:
+        contratos_poupanca: nenhum_conflito_documentado
+        tipo_e_vigencia: tipo_e_vigencia_confirmados
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-iii--caso-teste--nenhum-conflito-documentado-classificacao-ou-vigencia-in--33641ee362a7
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-iii--cenario--nenhum-conflito-documentado-classificacao-ou-vigencia-in--33599022b2dd
+      input:
+        contratos_poupanca: nenhum_conflito_documentado
+        tipo_e_vigencia: classificacao_ou_vigencia_incorreta
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-iii--caso-teste--nenhum-conflito-documentado-tipo-ou-vigencia-desconhecid--1da88418f281
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-iii--cenario--nenhum-conflito-documentado-tipo-ou-vigencia-desconhecid--3c283e95f5ed
+      input:
+        contratos_poupanca: nenhum_conflito_documentado
+        tipo_e_vigencia: tipo_ou_vigencia_desconhecidos
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-iii--caso-teste--conflito-confirmado-sem-excecao-tipo-e-vigencia-confirma--c875e2379539
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-iii--cenario--conflito-confirmado-sem-excecao-tipo-e-vigencia-confirma--bb4a19ab064f
+      input:
+        contratos_poupanca: conflito_confirmado_sem_excecao
+        tipo_e_vigencia: tipo_e_vigencia_confirmados
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-iii--caso-teste--conflito-confirmado-sem-excecao-classificacao-ou-vigenci--179abb872e74
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-iii--cenario--conflito-confirmado-sem-excecao-classificacao-ou-vigenci--c2fa20b103b8
+      input:
+        contratos_poupanca: conflito_confirmado_sem_excecao
+        tipo_e_vigencia: classificacao_ou_vigencia_incorreta
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-iii--caso-teste--conflito-confirmado-sem-excecao-tipo-ou-vigencia-desconh--8e4fbf094266
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-iii--cenario--conflito-confirmado-sem-excecao-tipo-ou-vigencia-desconh--b65e8c787330
+      input:
+        contratos_poupanca: conflito_confirmado_sem_excecao
+        tipo_e_vigencia: tipo_ou_vigencia_desconhecidos
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-iii--caso-teste--consulta-incompleta-ou-excecao-invocada-tipo-e-vigencia--949143175d76
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-iii--cenario--consulta-incompleta-ou-excecao-invocada-tipo-e-vigencia--be571455dd1c
+      input:
+        contratos_poupanca: consulta_incompleta_ou_excecao_invocada
+        tipo_e_vigencia: tipo_e_vigencia_confirmados
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-iii--caso-teste--consulta-incompleta-ou-excecao-invocada-classificacao-ou--e882f0aa7012
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-iii--cenario--consulta-incompleta-ou-excecao-invocada-classificacao-ou--d886dac8eee6
+      input:
+        contratos_poupanca: consulta_incompleta_ou_excecao_invocada
+        tipo_e_vigencia: classificacao_ou_vigencia_incorreta
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-iii--caso-teste--consulta-incompleta-ou-excecao-invocada-tipo-ou-vigencia--4071efe83be5
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-iii--cenario--consulta-incompleta-ou-excecao-invocada-tipo-ou-vigencia--f57d8109e5e3
+      input:
+        contratos_poupanca: consulta_incompleta_ou_excecao_invocada
+        tipo_e_vigencia: tipo_ou_vigencia_desconhecidos
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R27
+  - relation: governed-by
+    target: BR-RC16-R27
+  - relation: governed-by
+    target: BR-RC16-art-6-inc-III-base

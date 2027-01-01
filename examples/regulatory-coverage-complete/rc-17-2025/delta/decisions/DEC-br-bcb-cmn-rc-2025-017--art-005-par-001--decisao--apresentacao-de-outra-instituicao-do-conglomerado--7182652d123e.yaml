@@ -1,0 +1,91 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--art-005-par-001--decisao--apresentacao-de-outra-instituicao-do-conglomerado--7182652d123e
+  title: Apresentação de outra instituição do conglomerado
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: identidadeEAtoAutorizativo
+      type: string
+      values:
+        - DUAS_INSTITUICOES_E_AUTORIZACAO_REFERENCIADAS
+        - INSTITUICAO_REFERIDA_NAO_IDENTIFICADA
+        - AUTORIZACAO_AUSENTE
+    - name: filiacaoComum
+      type: string
+      values:
+        - AMBAS_INTEGRAM_MESMO_CONGLOMERADO_COM_PROVA
+        - INSTITUICAO_FORA_DO_CONGLOMERADO_COM_PROVA
+        - FILIACAO_NAO_COMPROVADA
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-005-par-001--linha-decisao--apresentacao-de-outra-instituicao-do-conglomerado-duas-i--fa8bdcb81e2e
+      when:
+        identidadeEAtoAutorizativo: DUAS_INSTITUICOES_E_AUTORIZACAO_REFERENCIADAS
+        filiacaoComum: AMBAS_INTEGRAM_MESMO_CONGLOMERADO_COM_PROVA
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-005-par-001--linha-decisao--apresentacao-de-outra-instituicao-do-conglomerado-duas-i--22ffe1e6d165
+      when:
+        identidadeEAtoAutorizativo: DUAS_INSTITUICOES_E_AUTORIZACAO_REFERENCIADAS
+        filiacaoComum: INSTITUICAO_FORA_DO_CONGLOMERADO_COM_PROVA
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-005-par-001--linha-decisao--apresentacao-de-outra-instituicao-do-conglomerado-duas-i--55a8e7662c3f
+      when:
+        identidadeEAtoAutorizativo: DUAS_INSTITUICOES_E_AUTORIZACAO_REFERENCIADAS
+        filiacaoComum: FILIACAO_NAO_COMPROVADA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-005-par-001--linha-decisao--apresentacao-de-outra-instituicao-do-conglomerado-instit--823df2fdb7e7
+      when:
+        identidadeEAtoAutorizativo: INSTITUICAO_REFERIDA_NAO_IDENTIFICADA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-005-par-001--linha-decisao--apresentacao-de-outra-instituicao-do-conglomerado-autori--82e7c30292f1
+      when:
+        identidadeEAtoAutorizativo: AUTORIZACAO_AUSENTE
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-005-par-001--caso-teste--composicao-comum-comprovada--edd775174af8
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-005-par-001--cenario--composicao-comum-comprovada--e5c2451381b8
+      input:
+        identidadeEAtoAutorizativo: DUAS_INSTITUICOES_E_AUTORIZACAO_REFERENCIADAS
+        filiacaoComum: AMBAS_INTEGRAM_MESMO_CONGLOMERADO_COM_PROVA
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-005-par-001--caso-teste--instituicao-indicada-fora-da-composicao--5db44af16f0e
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-005-par-001--cenario--instituicao-indicada-fora-da-composicao--0cf548f3b3d6
+      input:
+        identidadeEAtoAutorizativo: DUAS_INSTITUICOES_E_AUTORIZACAO_REFERENCIADAS
+        filiacaoComum: INSTITUICAO_FORA_DO_CONGLOMERADO_COM_PROVA
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-005-par-001--caso-teste--filiacao-sem-comprovacao--2195f532c191
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-005-par-001--cenario--filiacao-sem-comprovacao--83f08e31b994
+      input:
+        identidadeEAtoAutorizativo: DUAS_INSTITUICOES_E_AUTORIZACAO_REFERENCIADAS
+        filiacaoComum: FILIACAO_NAO_COMPROVADA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-005-par-001--caso-teste--referida-nao-identificada-apesar-de-alegacao-de-filiacao--15f6963153a0
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-005-par-001--cenario--referida-nao-identificada-apesar-de-alegacao-de-filiacao--196baf5b12bd
+      input:
+        identidadeEAtoAutorizativo: INSTITUICAO_REFERIDA_NAO_IDENTIFICADA
+        filiacaoComum: AMBAS_INTEGRAM_MESMO_CONGLOMERADO_COM_PROVA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-005-par-001--caso-teste--autorizacao-ausente-e-composicao-divergente--d131ce2a3bf5
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-005-par-001--cenario--autorizacao-ausente-e-composicao-divergente--c74f836eb6a4
+      input:
+        identidadeEAtoAutorizativo: AUTORIZACAO_AUSENTE
+        filiacaoComum: INSTITUICAO_FORA_DO_CONGLOMERADO_COM_PROVA
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R09
+  - relation: governed-by
+    target: BR-RC17-R09
+  - relation: governed-by
+    target: BR-RC17-art-5-par-1-base

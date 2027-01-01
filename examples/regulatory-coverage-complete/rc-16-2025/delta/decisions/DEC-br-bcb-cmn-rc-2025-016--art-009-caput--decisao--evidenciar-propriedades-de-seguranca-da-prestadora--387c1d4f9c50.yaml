@@ -1,0 +1,149 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-009-caput--decisao--evidenciar-propriedades-de-seguranca-da-prestadora--387c1d4f9c50
+  title: Evidenciar propriedades de segurança da prestadora
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: dimensoes
+      type: string
+      values:
+        - cinco_dimensoes_e_regulacao_com_responsaveis
+        - dimensao_confirmadamente_omitida
+        - matriz_incompleta
+    - name: evidencias
+      type: string
+      values:
+        - evidencias_distintas_por_dimensao
+        - disponibilidade_usada_como_prova_sigilo
+        - evidencia_nao_revisada
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--evidenciar-propriedades-de-seguranca-da-prestadora-cinco--b28215a3ee7f
+      when:
+        dimensoes: cinco_dimensoes_e_regulacao_com_responsaveis
+        evidencias: evidencias_distintas_por_dimensao
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--evidenciar-propriedades-de-seguranca-da-prestadora-cinco--2c79840d9230
+      when:
+        dimensoes: cinco_dimensoes_e_regulacao_com_responsaveis
+        evidencias: disponibilidade_usada_como_prova_sigilo
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--evidenciar-propriedades-de-seguranca-da-prestadora-cinco--f7e829aa259e
+      when:
+        dimensoes: cinco_dimensoes_e_regulacao_com_responsaveis
+        evidencias: evidencia_nao_revisada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--evidenciar-propriedades-de-seguranca-da-prestadora-dimen--d38465b526da
+      when:
+        dimensoes: dimensao_confirmadamente_omitida
+        evidencias: evidencias_distintas_por_dimensao
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--evidenciar-propriedades-de-seguranca-da-prestadora-dimen--b05e543ad381
+      when:
+        dimensoes: dimensao_confirmadamente_omitida
+        evidencias: disponibilidade_usada_como_prova_sigilo
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--evidenciar-propriedades-de-seguranca-da-prestadora-dimen--fa374600915f
+      when:
+        dimensoes: dimensao_confirmadamente_omitida
+        evidencias: evidencia_nao_revisada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--evidenciar-propriedades-de-seguranca-da-prestadora-matri--c390650af5f6
+      when:
+        dimensoes: matriz_incompleta
+        evidencias: evidencias_distintas_por_dimensao
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--evidenciar-propriedades-de-seguranca-da-prestadora-matri--d950b0472aaf
+      when:
+        dimensoes: matriz_incompleta
+        evidencias: disponibilidade_usada_como_prova_sigilo
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--evidenciar-propriedades-de-seguranca-da-prestadora-matri--a704f0f74b06
+      when:
+        dimensoes: matriz_incompleta
+        evidencias: evidencia_nao_revisada
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--cinco-dimensoes-e-regulacao-com-responsaveis-evidencias--5fd08ffcb8be
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--cinco-dimensoes-e-regulacao-com-responsaveis-evidencias--09e3a85664ed
+      input:
+        dimensoes: cinco_dimensoes_e_regulacao_com_responsaveis
+        evidencias: evidencias_distintas_por_dimensao
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--cinco-dimensoes-e-regulacao-com-responsaveis-disponibili--1628b201c079
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--cinco-dimensoes-e-regulacao-com-responsaveis-disponibili--b95b6dcedbca
+      input:
+        dimensoes: cinco_dimensoes_e_regulacao_com_responsaveis
+        evidencias: disponibilidade_usada_como_prova_sigilo
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--cinco-dimensoes-e-regulacao-com-responsaveis-evidencia-n--d6241d978f94
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--cinco-dimensoes-e-regulacao-com-responsaveis-evidencia-n--27118920bab5
+      input:
+        dimensoes: cinco_dimensoes_e_regulacao_com_responsaveis
+        evidencias: evidencia_nao_revisada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--dimensao-confirmadamente-omitida-evidencias-distintas-po--91bba0aebd86
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--dimensao-confirmadamente-omitida-evidencias-distintas-po--dac095692ca4
+      input:
+        dimensoes: dimensao_confirmadamente_omitida
+        evidencias: evidencias_distintas_por_dimensao
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--dimensao-confirmadamente-omitida-disponibilidade-usada-c--622964fcd2e2
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--dimensao-confirmadamente-omitida-disponibilidade-usada-c--e12c2a7f85d7
+      input:
+        dimensoes: dimensao_confirmadamente_omitida
+        evidencias: disponibilidade_usada_como_prova_sigilo
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--dimensao-confirmadamente-omitida-evidencia-nao-revisada--c426f386566e
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--dimensao-confirmadamente-omitida-evidencia-nao-revisada--464eb23eb6b6
+      input:
+        dimensoes: dimensao_confirmadamente_omitida
+        evidencias: evidencia_nao_revisada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--matriz-incompleta-evidencias-distintas-por-dimensao--94ec334619fe
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--matriz-incompleta-evidencias-distintas-por-dimensao--a6592008b5be
+      input:
+        dimensoes: matriz_incompleta
+        evidencias: evidencias_distintas_por_dimensao
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--matriz-incompleta-disponibilidade-usada-como-prova-sigil--ddc044915f0e
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--matriz-incompleta-disponibilidade-usada-como-prova-sigil--f909347b0d0f
+      input:
+        dimensoes: matriz_incompleta
+        evidencias: disponibilidade_usada_como_prova_sigilo
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--matriz-incompleta-evidencia-nao-revisada--288e6ccaebc0
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--matriz-incompleta-evidencia-nao-revisada--912081e89786
+      input:
+        dimensoes: matriz_incompleta
+        evidencias: evidencia_nao_revisada
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R49
+  - relation: governed-by
+    target: BR-RC16-R49
+  - relation: governed-by
+    target: BR-RC16-art-9-caput-base
+  - relation: governed-by
+    target: BR-RC16-art-9-caput-reliability
+  - relation: governed-by
+    target: BR-RC16-art-9-caput-integrity
+  - relation: governed-by
+    target: BR-RC16-art-9-caput-availability
+  - relation: governed-by
+    target: BR-RC16-art-9-caput-security
+  - relation: governed-by
+    target: BR-RC16-art-9-caput-confidentiality
+  - relation: governed-by
+    target: BR-RC16-art-9-caput-regulation

@@ -1,0 +1,135 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-010-par-003--decisao--nas-tarefas-acessorias-de-credito-do-art-4o-iv-e-vedado--38e9ada22fbf
+  title: Nas tarefas acessórias de crédito do art. 4º, IV, é vedado disponibilizar acesso ao SCR à tomadora.
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: tarefa
+      type: string
+      values:
+        - tarefa_acessoria_credito_documentada
+        - tarefa_classificada_credito_incorretamente
+        - escopo_incerto
+    - name: acesso_scr
+      type: string
+      values:
+        - ausencia_disponibilizacao_evidenciada
+        - acesso_scr_disponibilizado_confirmado
+        - acesso_nao_verificado
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-003--linha-decisao--nas-tarefas-acessorias-de-credito-do-art-4o-iv-e-vedado--3941b593275a
+      when:
+        tarefa: tarefa_acessoria_credito_documentada
+        acesso_scr: ausencia_disponibilizacao_evidenciada
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-003--linha-decisao--nas-tarefas-acessorias-de-credito-do-art-4o-iv-e-vedado--13537e41c47e
+      when:
+        tarefa: tarefa_acessoria_credito_documentada
+        acesso_scr: acesso_scr_disponibilizado_confirmado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-003--linha-decisao--nas-tarefas-acessorias-de-credito-do-art-4o-iv-e-vedado--638f8e5ffeb9
+      when:
+        tarefa: tarefa_acessoria_credito_documentada
+        acesso_scr: acesso_nao_verificado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-003--linha-decisao--nas-tarefas-acessorias-de-credito-do-art-4o-iv-e-vedado--739dec95e396
+      when:
+        tarefa: tarefa_classificada_credito_incorretamente
+        acesso_scr: ausencia_disponibilizacao_evidenciada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-003--linha-decisao--nas-tarefas-acessorias-de-credito-do-art-4o-iv-e-vedado--a547cbf094cc
+      when:
+        tarefa: tarefa_classificada_credito_incorretamente
+        acesso_scr: acesso_scr_disponibilizado_confirmado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-003--linha-decisao--nas-tarefas-acessorias-de-credito-do-art-4o-iv-e-vedado--792b46dd1eb7
+      when:
+        tarefa: tarefa_classificada_credito_incorretamente
+        acesso_scr: acesso_nao_verificado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-003--linha-decisao--nas-tarefas-acessorias-de-credito-do-art-4o-iv-e-vedado--4d62949bd536
+      when:
+        tarefa: escopo_incerto
+        acesso_scr: ausencia_disponibilizacao_evidenciada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-003--linha-decisao--nas-tarefas-acessorias-de-credito-do-art-4o-iv-e-vedado--6965b20a3156
+      when:
+        tarefa: escopo_incerto
+        acesso_scr: acesso_scr_disponibilizado_confirmado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-003--linha-decisao--nas-tarefas-acessorias-de-credito-do-art-4o-iv-e-vedado--e0ff3c87602c
+      when:
+        tarefa: escopo_incerto
+        acesso_scr: acesso_nao_verificado
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-003--caso-teste--tarefa-acessoria-credito-documentada-ausencia-disponibil--b760d295d2a8
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-003--cenario--tarefa-acessoria-credito-documentada-ausencia-disponibil--169d8d01b02e
+      input:
+        tarefa: tarefa_acessoria_credito_documentada
+        acesso_scr: ausencia_disponibilizacao_evidenciada
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-003--caso-teste--tarefa-acessoria-credito-documentada-acesso-scr-disponib--4d84a108edde
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-003--cenario--tarefa-acessoria-credito-documentada-acesso-scr-disponib--86c4d0222b50
+      input:
+        tarefa: tarefa_acessoria_credito_documentada
+        acesso_scr: acesso_scr_disponibilizado_confirmado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-003--caso-teste--tarefa-acessoria-credito-documentada-acesso-nao-verifica--ad5e5f119eef
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-003--cenario--tarefa-acessoria-credito-documentada-acesso-nao-verifica--7348beab1c29
+      input:
+        tarefa: tarefa_acessoria_credito_documentada
+        acesso_scr: acesso_nao_verificado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-003--caso-teste--tarefa-classificada-credito-incorretamente-ausencia-disp--a24398402d47
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-003--cenario--tarefa-classificada-credito-incorretamente-ausencia-disp--98e5f3dd2b2b
+      input:
+        tarefa: tarefa_classificada_credito_incorretamente
+        acesso_scr: ausencia_disponibilizacao_evidenciada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-003--caso-teste--tarefa-classificada-credito-incorretamente-acesso-scr-di--caae86eb4ab3
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-003--cenario--tarefa-classificada-credito-incorretamente-acesso-scr-di--8fcf003b6f47
+      input:
+        tarefa: tarefa_classificada_credito_incorretamente
+        acesso_scr: acesso_scr_disponibilizado_confirmado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-003--caso-teste--tarefa-classificada-credito-incorretamente-acesso-nao-ve--2addd7e4bf00
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-003--cenario--tarefa-classificada-credito-incorretamente-acesso-nao-ve--1066ee068eaa
+      input:
+        tarefa: tarefa_classificada_credito_incorretamente
+        acesso_scr: acesso_nao_verificado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-003--caso-teste--escopo-incerto-ausencia-disponibilizacao-evidenciada--3909201409d6
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-003--cenario--escopo-incerto-ausencia-disponibilizacao-evidenciada--ae6156ee467c
+      input:
+        tarefa: escopo_incerto
+        acesso_scr: ausencia_disponibilizacao_evidenciada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-003--caso-teste--escopo-incerto-acesso-scr-disponibilizado-confirmado--c93c5d20427c
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-003--cenario--escopo-incerto-acesso-scr-disponibilizado-confirmado--97d0c5dccbac
+      input:
+        tarefa: escopo_incerto
+        acesso_scr: acesso_scr_disponibilizado_confirmado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-003--caso-teste--escopo-incerto-acesso-nao-verificado--0d5009b6ef70
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-003--cenario--escopo-incerto-acesso-nao-verificado--5ffa88c4891a
+      input:
+        tarefa: escopo_incerto
+        acesso_scr: acesso_nao_verificado
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-art-10-par-3-scr-access-CONSTRAINT
+  - relation: governed-by
+    target: BR-RC16-art-10-par-3-scr-access

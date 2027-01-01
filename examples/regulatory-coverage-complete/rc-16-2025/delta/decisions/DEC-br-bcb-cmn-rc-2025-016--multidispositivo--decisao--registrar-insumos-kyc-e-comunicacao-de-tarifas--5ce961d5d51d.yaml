@@ -1,0 +1,141 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--multidispositivo--decisao--registrar-insumos-kyc-e-comunicacao-de-tarifas--5ce961d5d51d
+  title: Registrar insumos KYC e comunicação de tarifas
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: dados
+      type: string
+      values:
+        - categorias_kyc_risco_fraude_pld_vinculadas_prestadora
+        - responsavel_errado
+        - categorias_nao_mapeadas
+    - name: tarifa
+      type: string
+      values:
+        - evidencia_comunicacao_localizada
+        - falha_clareza_registrada
+        - comunicacao_nao_documentada
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--registrar-insumos-kyc-e-comunicacao-de-tarifas-categoria--8ba07a9553f4
+      when:
+        dados: categorias_kyc_risco_fraude_pld_vinculadas_prestadora
+        tarifa: evidencia_comunicacao_localizada
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--registrar-insumos-kyc-e-comunicacao-de-tarifas-categoria--5f96d7133af3
+      when:
+        dados: categorias_kyc_risco_fraude_pld_vinculadas_prestadora
+        tarifa: falha_clareza_registrada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--registrar-insumos-kyc-e-comunicacao-de-tarifas-categoria--909d05890142
+      when:
+        dados: categorias_kyc_risco_fraude_pld_vinculadas_prestadora
+        tarifa: comunicacao_nao_documentada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--registrar-insumos-kyc-e-comunicacao-de-tarifas-responsav--f3255c4e1f39
+      when:
+        dados: responsavel_errado
+        tarifa: evidencia_comunicacao_localizada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--registrar-insumos-kyc-e-comunicacao-de-tarifas-responsav--63fb49b456a1
+      when:
+        dados: responsavel_errado
+        tarifa: falha_clareza_registrada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--registrar-insumos-kyc-e-comunicacao-de-tarifas-responsav--17407e9f515a
+      when:
+        dados: responsavel_errado
+        tarifa: comunicacao_nao_documentada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--registrar-insumos-kyc-e-comunicacao-de-tarifas-categoria--459678e19a0b
+      when:
+        dados: categorias_nao_mapeadas
+        tarifa: evidencia_comunicacao_localizada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--registrar-insumos-kyc-e-comunicacao-de-tarifas-categoria--bb0f708484a9
+      when:
+        dados: categorias_nao_mapeadas
+        tarifa: falha_clareza_registrada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--registrar-insumos-kyc-e-comunicacao-de-tarifas-categoria--829e0bfcc22b
+      when:
+        dados: categorias_nao_mapeadas
+        tarifa: comunicacao_nao_documentada
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--categorias-kyc-risco-fraude-pld-vinculadas-prestadora-ev--5f2f6cfd3cf2
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--categorias-kyc-risco-fraude-pld-vinculadas-prestadora-ev--d615b278b091
+      input:
+        dados: categorias_kyc_risco_fraude_pld_vinculadas_prestadora
+        tarifa: evidencia_comunicacao_localizada
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--categorias-kyc-risco-fraude-pld-vinculadas-prestadora-fa--da7691bcb2b9
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--categorias-kyc-risco-fraude-pld-vinculadas-prestadora-fa--a6424500d1ac
+      input:
+        dados: categorias_kyc_risco_fraude_pld_vinculadas_prestadora
+        tarifa: falha_clareza_registrada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--categorias-kyc-risco-fraude-pld-vinculadas-prestadora-co--64fc1d181ad3
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--categorias-kyc-risco-fraude-pld-vinculadas-prestadora-co--75b931197b4a
+      input:
+        dados: categorias_kyc_risco_fraude_pld_vinculadas_prestadora
+        tarifa: comunicacao_nao_documentada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--responsavel-errado-evidencia-comunicacao-localizada--aa888016483c
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--responsavel-errado-evidencia-comunicacao-localizada--0786d777367a
+      input:
+        dados: responsavel_errado
+        tarifa: evidencia_comunicacao_localizada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--responsavel-errado-falha-clareza-registrada--61384129b44d
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--responsavel-errado-falha-clareza-registrada--4aae3d6a81ae
+      input:
+        dados: responsavel_errado
+        tarifa: falha_clareza_registrada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--responsavel-errado-comunicacao-nao-documentada--cd26c6f0394e
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--responsavel-errado-comunicacao-nao-documentada--7a62c1892c45
+      input:
+        dados: responsavel_errado
+        tarifa: comunicacao_nao_documentada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--categorias-nao-mapeadas-evidencia-comunicacao-localizada--98ce2e4f71f5
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--categorias-nao-mapeadas-evidencia-comunicacao-localizada--05a38c7975f6
+      input:
+        dados: categorias_nao_mapeadas
+        tarifa: evidencia_comunicacao_localizada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--categorias-nao-mapeadas-falha-clareza-registrada--856a0fef5a64
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--categorias-nao-mapeadas-falha-clareza-registrada--ed8571963711
+      input:
+        dados: categorias_nao_mapeadas
+        tarifa: falha_clareza_registrada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--categorias-nao-mapeadas-comunicacao-nao-documentada--21cbf05d03fc
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--categorias-nao-mapeadas-comunicacao-nao-documentada--38807844893c
+      input:
+        dados: categorias_nao_mapeadas
+        tarifa: comunicacao_nao_documentada
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R43
+  - relation: governed-by
+    target: BR-RC16-R43
+  - relation: governed-by
+    target: BR-RC16-art-8-par-2-inc-V-base
+  - relation: governed-by
+    target: BR-RC16-art-8-par-2-inc-V-al-a-base
+  - relation: governed-by
+    target: BR-RC16-art-8-par-2-inc-V-al-b-base

@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-008-inc-vii--decisao--clausula-vii-acesso-do-bcb-a-contratos-e-informacoes--b69006a0e8a2
+  title: Cláusula VII — Acesso do BCB a contratos e informações
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: acesso_bcb
+      type: string
+      values:
+        - contrato_documentos_informacoes_procedimentos_codigos
+        - acesso_autoridade_excluido
+        - escopo_acesso_incerto
+    - name: localizacao
+      type: string
+      values:
+        - trecho_localizado
+        - trecho_de_outro_inciso
+        - trecho_ausente
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-vii--linha-decisao--clausula-vii-acesso-do-bcb-a-contratos-e-informacoes-con--5fd02d79452e
+      when:
+        acesso_bcb: contrato_documentos_informacoes_procedimentos_codigos
+        localizacao: trecho_localizado
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-vii--linha-decisao--clausula-vii-acesso-do-bcb-a-contratos-e-informacoes-con--95c846773855
+      when:
+        acesso_bcb: contrato_documentos_informacoes_procedimentos_codigos
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-vii--linha-decisao--clausula-vii-acesso-do-bcb-a-contratos-e-informacoes-con--545563d2cc47
+      when:
+        acesso_bcb: contrato_documentos_informacoes_procedimentos_codigos
+        localizacao: trecho_ausente
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-vii--linha-decisao--clausula-vii-acesso-do-bcb-a-contratos-e-informacoes-ace--290416cab189
+      when:
+        acesso_bcb: acesso_autoridade_excluido
+        localizacao: trecho_localizado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-vii--linha-decisao--clausula-vii-acesso-do-bcb-a-contratos-e-informacoes-ace--0bb3aa9c2870
+      when:
+        acesso_bcb: acesso_autoridade_excluido
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-vii--linha-decisao--clausula-vii-acesso-do-bcb-a-contratos-e-informacoes-ace--733fd10c10fb
+      when:
+        acesso_bcb: acesso_autoridade_excluido
+        localizacao: trecho_ausente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-vii--linha-decisao--clausula-vii-acesso-do-bcb-a-contratos-e-informacoes-esc--7db0c415d713
+      when:
+        acesso_bcb: escopo_acesso_incerto
+        localizacao: trecho_localizado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-vii--linha-decisao--clausula-vii-acesso-do-bcb-a-contratos-e-informacoes-esc--cba1b20caa9f
+      when:
+        acesso_bcb: escopo_acesso_incerto
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-vii--linha-decisao--clausula-vii-acesso-do-bcb-a-contratos-e-informacoes-esc--83a3d477acd2
+      when:
+        acesso_bcb: escopo_acesso_incerto
+        localizacao: trecho_ausente
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-vii--caso-teste--contrato-documentos-informacoes-procedimentos-codigos-tr--1426c7d0cb7a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-vii--cenario--contrato-documentos-informacoes-procedimentos-codigos-tr--af9a47bb4e2d
+      input:
+        acesso_bcb: contrato_documentos_informacoes_procedimentos_codigos
+        localizacao: trecho_localizado
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-vii--caso-teste--contrato-documentos-informacoes-procedimentos-codigos-tr--c5a7ddfc3aa6
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-vii--cenario--contrato-documentos-informacoes-procedimentos-codigos-tr--aff1e04c1784
+      input:
+        acesso_bcb: contrato_documentos_informacoes_procedimentos_codigos
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-vii--caso-teste--contrato-documentos-informacoes-procedimentos-codigos-tr--d82b6688a0c9
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-vii--cenario--contrato-documentos-informacoes-procedimentos-codigos-tr--a9e81020b50e
+      input:
+        acesso_bcb: contrato_documentos_informacoes_procedimentos_codigos
+        localizacao: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-vii--caso-teste--acesso-autoridade-excluido-trecho-localizado--36b7745a93e6
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-vii--cenario--acesso-autoridade-excluido-trecho-localizado--d06fc3e41741
+      input:
+        acesso_bcb: acesso_autoridade_excluido
+        localizacao: trecho_localizado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-vii--caso-teste--acesso-autoridade-excluido-trecho-de-outro-inciso--0915f8a2ab91
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-vii--cenario--acesso-autoridade-excluido-trecho-de-outro-inciso--5425eef9d97c
+      input:
+        acesso_bcb: acesso_autoridade_excluido
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-vii--caso-teste--acesso-autoridade-excluido-trecho-ausente--2f41e0fe3862
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-vii--cenario--acesso-autoridade-excluido-trecho-ausente--dbcbdfc244af
+      input:
+        acesso_bcb: acesso_autoridade_excluido
+        localizacao: trecho_ausente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-vii--caso-teste--escopo-acesso-incerto-trecho-localizado--cef230e20d61
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-vii--cenario--escopo-acesso-incerto-trecho-localizado--a5a33626d1bb
+      input:
+        acesso_bcb: escopo_acesso_incerto
+        localizacao: trecho_localizado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-vii--caso-teste--escopo-acesso-incerto-trecho-de-outro-inciso--eaf050791fed
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-vii--cenario--escopo-acesso-incerto-trecho-de-outro-inciso--05c672fe75b7
+      input:
+        acesso_bcb: escopo_acesso_incerto
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-vii--caso-teste--escopo-acesso-incerto-trecho-ausente--188cfffe4879
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-vii--cenario--escopo-acesso-incerto-trecho-ausente--90101869b9a2
+      input:
+        acesso_bcb: escopo_acesso_incerto
+        localizacao: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R40-VII
+  - relation: governed-by
+    target: BR-RC16-R40
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-VII-base

@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-008-inc-iv--decisao--clausula-iv-seguranca-de-recepcao-e-armazenamento--e06759820c93
+  title: Cláusula IV — Segurança de recepção e armazenamento
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: dados_e_medidas
+      type: string
+      values:
+        - dados_servicos_e_clientes_recepcao_armazenamento
+        - classe_ou_etapa_confirmadamente_omitida
+        - medidas_inconclusivas
+    - name: localizacao
+      type: string
+      values:
+        - trecho_localizado
+        - trecho_de_outro_inciso
+        - trecho_ausente
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-iv--linha-decisao--clausula-iv-seguranca-de-recepcao-e-armazenamento-dados--a12bfa6cb0d4
+      when:
+        dados_e_medidas: dados_servicos_e_clientes_recepcao_armazenamento
+        localizacao: trecho_localizado
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-iv--linha-decisao--clausula-iv-seguranca-de-recepcao-e-armazenamento-dados--7674169304cd
+      when:
+        dados_e_medidas: dados_servicos_e_clientes_recepcao_armazenamento
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-iv--linha-decisao--clausula-iv-seguranca-de-recepcao-e-armazenamento-dados--b5ec6daf4200
+      when:
+        dados_e_medidas: dados_servicos_e_clientes_recepcao_armazenamento
+        localizacao: trecho_ausente
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-iv--linha-decisao--clausula-iv-seguranca-de-recepcao-e-armazenamento-classe--9f268075c7cb
+      when:
+        dados_e_medidas: classe_ou_etapa_confirmadamente_omitida
+        localizacao: trecho_localizado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-iv--linha-decisao--clausula-iv-seguranca-de-recepcao-e-armazenamento-classe--0f9dd228120b
+      when:
+        dados_e_medidas: classe_ou_etapa_confirmadamente_omitida
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-iv--linha-decisao--clausula-iv-seguranca-de-recepcao-e-armazenamento-classe--ecdb66271a1d
+      when:
+        dados_e_medidas: classe_ou_etapa_confirmadamente_omitida
+        localizacao: trecho_ausente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-iv--linha-decisao--clausula-iv-seguranca-de-recepcao-e-armazenamento-medida--bea4beba1f20
+      when:
+        dados_e_medidas: medidas_inconclusivas
+        localizacao: trecho_localizado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-iv--linha-decisao--clausula-iv-seguranca-de-recepcao-e-armazenamento-medida--694c67b2e88e
+      when:
+        dados_e_medidas: medidas_inconclusivas
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-iv--linha-decisao--clausula-iv-seguranca-de-recepcao-e-armazenamento-medida--e88fd753efb3
+      when:
+        dados_e_medidas: medidas_inconclusivas
+        localizacao: trecho_ausente
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-iv--caso-teste--dados-servicos-e-clientes-recepcao-armazenamento-trecho--ff8f3028f1f3
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-iv--cenario--dados-servicos-e-clientes-recepcao-armazenamento-trecho--3bf9d6ae0e79
+      input:
+        dados_e_medidas: dados_servicos_e_clientes_recepcao_armazenamento
+        localizacao: trecho_localizado
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-iv--caso-teste--dados-servicos-e-clientes-recepcao-armazenamento-trecho--6120b03df610
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-iv--cenario--dados-servicos-e-clientes-recepcao-armazenamento-trecho--6fa43f93467e
+      input:
+        dados_e_medidas: dados_servicos_e_clientes_recepcao_armazenamento
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-iv--caso-teste--dados-servicos-e-clientes-recepcao-armazenamento-trecho--e34dfd3f4778
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-iv--cenario--dados-servicos-e-clientes-recepcao-armazenamento-trecho--1997b345dd92
+      input:
+        dados_e_medidas: dados_servicos_e_clientes_recepcao_armazenamento
+        localizacao: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-iv--caso-teste--classe-ou-etapa-confirmadamente-omitida-trecho-localizad--2a07b2edfbb0
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-iv--cenario--classe-ou-etapa-confirmadamente-omitida-trecho-localizad--5a7a014972cf
+      input:
+        dados_e_medidas: classe_ou_etapa_confirmadamente_omitida
+        localizacao: trecho_localizado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-iv--caso-teste--classe-ou-etapa-confirmadamente-omitida-trecho-de-outro--23be1cbc96f4
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-iv--cenario--classe-ou-etapa-confirmadamente-omitida-trecho-de-outro--12526490ec43
+      input:
+        dados_e_medidas: classe_ou_etapa_confirmadamente_omitida
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-iv--caso-teste--classe-ou-etapa-confirmadamente-omitida-trecho-ausente--413655a20ab5
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-iv--cenario--classe-ou-etapa-confirmadamente-omitida-trecho-ausente--2ff095e8b68c
+      input:
+        dados_e_medidas: classe_ou_etapa_confirmadamente_omitida
+        localizacao: trecho_ausente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-iv--caso-teste--medidas-inconclusivas-trecho-localizado--8582b2daf21e
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-iv--cenario--medidas-inconclusivas-trecho-localizado--cd6514da5d5b
+      input:
+        dados_e_medidas: medidas_inconclusivas
+        localizacao: trecho_localizado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-iv--caso-teste--medidas-inconclusivas-trecho-de-outro-inciso--3ba5f83cfb1f
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-iv--cenario--medidas-inconclusivas-trecho-de-outro-inciso--39dcb226841a
+      input:
+        dados_e_medidas: medidas_inconclusivas
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-iv--caso-teste--medidas-inconclusivas-trecho-ausente--81546dc987e2
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-iv--cenario--medidas-inconclusivas-trecho-ausente--894b66ef82fd
+      input:
+        dados_e_medidas: medidas_inconclusivas
+        localizacao: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R40-IV
+  - relation: governed-by
+    target: BR-RC16-R40
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-IV-base
