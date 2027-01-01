@@ -1,0 +1,86 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: RuleFormalization
+metadata:
+  id: RFORM-br-bcb-cmn-rc-2025-016--art-020-caput--regra--art-20-caput-informacao-bcb-e-sitio-eletronico--f3a6e5b1a316
+  title: Art. 20 caput — informação BCB e sítio eletrônico
+  status: draft
+spec:
+  profile: sbvr-typed/v3
+  target:
+    ref: BR-RC16-art-20-caput-base
+    digest: sha256:19d45c8602a28c8abf2683669d73f60ca19f20ab4d93ed7700370fcf13b9530c
+  sourceIdentity:
+    candidateId: RC16-art-20-caput-base
+    sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-20-caput
+    sourceTextSha256: 86b8536e1764121011b76d7f2be94253de1047be80b15c9f6fb4c6b20780c091
+    canonicalCandidate: br-bcb-cmn-rc-2025-016--art-020-caput--candidato--manter-atualizadas-informacoes-sobre-tomadoras-com-contr--12bbbd47f5ed
+  branches:
+    - id: bcb
+      sourceFragmentRef: art-20-caput
+      modality: obligation
+      bind:
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: t
+          conceptRef: TERM-RC16-C-TOMADORA
+        - variable: c
+          conceptRef: TERM-RC16-C-CONTRATO
+      when:
+        op: all
+        operands:
+          - op: fact
+            factRef: FACT-RC16-F-PARTES-CONTRATO
+            bindings:
+              contrato: c
+              prestadora: p
+              tomadora: t
+          - op: fact
+            factRef: FACT-RC16-F-CONTRATO-VIGENTE
+            bindings:
+              contrato: c
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-INFO-TOMADORA-BCB
+        bindings:
+          prestadora: p
+          tomadora: t
+    - id: site
+      sourceFragmentRef: art-20-caput
+      modality: obligation
+      bind:
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: t
+          conceptRef: TERM-RC16-C-TOMADORA
+        - variable: c
+          conceptRef: TERM-RC16-C-CONTRATO
+      when:
+        op: all
+        operands:
+          - op: fact
+            factRef: FACT-RC16-F-PARTES-CONTRATO
+            bindings:
+              contrato: c
+              prestadora: p
+              tomadora: t
+          - op: fact
+            factRef: FACT-RC16-F-CONTRATO-VIGENTE
+            bindings:
+              contrato: c
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-INFO-TOMADORA-SITE
+        bindings:
+          prestadora: p
+          tomadora: t
+  review:
+    status: pending
+  claim: candidate-factual-observation-only
+  strictGate: blocked
+  limitations:
+    - Duas destinações distintas; forma de reporte externo pendente.
+    - O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.
+    - Atualização é fato sintético; meio, periodicidade e conteúdo efetivo de reporte BCB não resolvidos. Não implica obrigação para contrato não vigente ou parte não identificada.
+    - "REG23: experimental recorte migrated to native candidate; own source fragment only, no additional legal interpretation or Evidence."
+  questionRefs: []

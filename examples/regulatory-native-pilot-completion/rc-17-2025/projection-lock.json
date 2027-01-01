@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "regulatory-native-pilot-completion-lock/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "catalogSha256": {
+      "16": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "17": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d"
+    },
+    "reg15LockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "pins": {
+    "merge": "c152949d5e76ba852d9007fb3aa6fd25ef65149f",
+    "reg16Locks": {
+      "16": "4f39f2d1b6867bac1a482d4136e1507c5ec46ad5bdcca66b91a23bbc2d6500bc",
+      "17": "8f43896bb1c938c2069fc807539c3b96af7911dde84fa42d1a3ae15b0fdf0eba"
+    },
+    "reg17Locks": {
+      "16": "70ba5bcad842a3de4b73a687464e0998351411292e3e6d58d131a6cfa81318f4",
+      "17": "88331f38a667d3a6cc385f11ab8192cbb672a83d777d90c56126c3b500840fa7"
+    },
+    "reg21Locks": {
+      "16": "b6643d7eb306326ee4a4a9fc69e6a4fdbb92547ae268b0be53b073f88e44a013",
+      "17": "b430f8b9c4977badf883a6c13b9986ea75cdd82b4f4597f1a19444e9d12b6935"
+    },
+    "reg22Locks": {
+      "16": "ac261c72378706f767518efcf03afebb60902d4839291d18ea55ed2b443f0e99",
+      "17": "1431056a7fadcc9db2f05c2a1aa0c4323f85e3af5b26bc87064193544602a868"
+    }
+  },
+  "resolution": 17,
+  "reportSha256": "e8594636332818fac6e76e07137198eba06075bec09050ac1570031bea77e5cb",
+  "artifacts": {
+    "formalizations/br-bcb-cmn-rc-2025-017--art-003-caput--regra--recorte-factual-de-nomenclatura-e-autorizacao-especifica--ed382cf8a8bb.yaml": "54863c612aa63364e7751a9811743e08d83499aa1fd68d56dab114c0cc225145",
+    "formalizations/br-bcb-cmn-rc-2025-017--art-005-caput--regra--recorte-factual-de-apresentacao-publica-e-autorizacao-es--276cefded4e6.yaml": "94bc9255e800657853819d0b8346c5732f98db6868c97e5d39b0a5e0ab8076fa",
+    "formalizations/br-bcb-cmn-rc-2025-017--art-009-par-001--regra--testemunha-local-do-plano-no-recorte-de-desacordo--d13be7c2b321.yaml": "9f6b14b9672a74424cb3c04ae4e93ae5054cafe50312727f373f4d33f5e8dbe7",
+    "formalizations/br-bcb-cmn-rc-2025-017--art-009-par-002-inc-i--regra--composicao-do-conteudo-minimo-por-testemunhas-locais--5aa9ea7fb11d.yaml": "44cb4c7a240446f5bf3e4f2d89f7ba18d7dea932f0b67be9a935c6d015b7715f"
+  },
+  "snapshots": {
+    "snapshots/br-bcb-cmn-rc-2025-017--art-003-caput--cenario--snapshot-sintetico-rc17-art-3-caput-base-ausencia-compro--0beb73523fdc.json": "f4011ccb2358937e6484a04e17ac6a57cd8640a87bebf605e6bd205e99f79ca2",
+    "snapshots/br-bcb-cmn-rc-2025-017--art-005-caput--cenario--snapshot-sintetico-rc17-art-5-caput-base-ausencia-compro--e0e42401c3fa.json": "ddcab4ba10192a79ec91da7e0d3975531a4143df06fcb3dc791f7d58709f62ed",
+    "snapshots/br-bcb-cmn-rc-2025-017--art-009-par-001--cenario--snapshot-sintetico-rc17-art-9-par-1-base-testemunha-plan--1429b4e0cb79.json": "029a8bfa04362f252e864c73c140445b626ecad1511850ece05c227addf99915",
+    "snapshots/br-bcb-cmn-rc-2025-017--art-009-par-002-inc-i--cenario--snapshot-sintetico-rc17-art-9-par-2-inc-i-base-mesma-com--afd477c27f2b.json": "2140578539de726fba6850cecb821a4a4af71ded8dacc8c5f785aa9584db3305"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-003-caput--regra--recorte-factual-de-nomenclatura-e-autorizacao-especifica--ed382cf8a8bb",
+    "digest": "sha256:01f717c7ac979443fb0f3604d1a8a96498142cb4ed8a7ff05dad6dfd47b74ad2"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC17-C-INST": {
+        "members": [
+          "INST-A"
+        ],
+        "complete": true
+      },
+      "TERM-RC17-C-TERMO": {
+        "members": [
+          "TERMO-A"
+        ],
+        "complete": true
+      },
+      "TERM-RC17-C-OBJETO": {
+        "members": [
+          "OBJETO-A"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC17-F-SUGERE-OBJETO",
+        "bindings": {
+          "termo": "TERMO-A",
+          "objeto": "OBJETO-A"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC17-F-SEM-AUSENCIA-AUTORIZACAO-ESPECIFICA-COMPROVADA",
+        "bindings": {
+          "instituicao": "INST-A",
+          "objeto": "OBJETO-A"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC17-F-NOMENCLATURA-TERMO",
+        "bindings": {
+          "instituicao": "INST-A",
+          "termo": "TERMO-A"
+        },
+        "value": "T"
+      }
+    ],
+    "events": []
+  }
+}

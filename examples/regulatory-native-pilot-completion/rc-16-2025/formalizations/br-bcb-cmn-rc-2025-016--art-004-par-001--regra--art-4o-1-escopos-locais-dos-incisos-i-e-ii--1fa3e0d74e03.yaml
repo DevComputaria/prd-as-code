@@ -1,0 +1,102 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: RuleFormalization
+metadata:
+  id: RFORM-br-bcb-cmn-rc-2025-016--art-004-par-001--regra--art-4o-1-escopos-locais-dos-incisos-i-e-ii--1fa3e0d74e03
+  title: Art. 4º §1 — escopos locais dos incisos I e II
+  status: draft
+spec:
+  profile: sbvr-typed/v3
+  target:
+    ref: BR-RC16-art-4-par-1-base
+    digest: sha256:b0d44706ad6980e8ba2be8cebdc6f5f5df5f3727abf6b7d08a03d984c3be7c36
+  sourceIdentity:
+    candidateId: RC16-art-4-par-1-base
+    sourceRevision: 8129ac2fece8fe04e83133f8525bfbf56719f734
+    sourceLocator: 2025/normativos_52766#art-4-par-1
+    sourceTextSha256: afb5a5bd6b2ce666d6aefc16e3f06afad3d1243696d3d52a4c0975ff935fb51f
+    canonicalCandidate: br-bcb-cmn-rc-2025-016--art-004-par-001--candidato--restringir-condicoes-de-prestacao-dos-servicos--fc9c39d589df
+  branches:
+    - id: inc-I
+      sourceFragmentRef: art-4-par-1
+      modality: obligation
+      bind:
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: s
+          conceptRef: TERM-RC16-C-SERVICO
+      when:
+        op: fact
+        factRef: FACT-RC16-F-SERVICO-PRESTADORA
+        bindings:
+          prestadora: p
+          servico: s
+      assertion:
+        op: all
+        operands:
+          - op: fact
+            factRef: FACT-RC16-F-PRESTADORA-INSTITUICAO-ART1
+            bindings:
+              prestadora: p
+          - op: fact
+            factRef: FACT-RC16-F-AUTORIZACAO-SERVICO
+            bindings:
+              prestadora: p
+              servico: s
+          - op: implies
+            antecedent:
+              op: fact
+              factRef: FACT-RC16-F-SEGMENTO-ROL-EXAUSTIVO
+              bindings:
+                prestadora: p
+            consequent:
+              op: fact
+              factRef: FACT-RC16-F-SERVICO-ROL-SEGMENTO
+              bindings:
+                prestadora: p
+                servico: s
+          - op: fact
+            factRef: FACT-RC16-F-LEGISLACAO-SERVICO-OBSERVADA
+            bindings:
+              prestadora: p
+              servico: s
+    - id: inc-II
+      sourceFragmentRef: art-4-par-1
+      modality: obligation
+      bind:
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: s
+          conceptRef: TERM-RC16-C-SERVICO
+        - variable: t
+          conceptRef: TERM-RC16-C-TOMADORA
+      when:
+        op: fact
+        factRef: FACT-RC16-F-SERVICO-PARTES
+        bindings:
+          prestadora: p
+          tomadora: t
+          servico: s
+      assertion:
+        op: all
+        operands:
+          - op: fact
+            factRef: FACT-RC16-F-CANAL-ELETRONICO-INTEGRADO
+            bindings:
+              prestadora: p
+              tomadora: t
+              servico: s
+          - op: fact
+            factRef: FACT-RC16-F-PROCEDIMENTO-CONTRATUAL-OBSERVADO
+            bindings:
+              prestadora: p
+              tomadora: t
+              servico: s
+  review:
+    status: pending
+  claim: candidate-factual-observation-only
+  strictGate: blocked
+  limitations:
+    - Agrega as condições tipadas de autorização/segmento/regulação e canal eletrônico integrado dos incisos; não resolve as normas externas nem pressupõe existência dos serviços. Quantificação compartilhada é aproximação estrutural.
+    - "Projeção experimental separa quantificadores por inciso: o inciso I independe de tomadora enumerada. Sem prova de completude dos universos, autorização material ou cobertura de legislação externa."
+    - "REG23: experimental recorte migrated to native candidate; own source fragment only, no additional legal interpretation or Evidence."
+  questionRefs: []

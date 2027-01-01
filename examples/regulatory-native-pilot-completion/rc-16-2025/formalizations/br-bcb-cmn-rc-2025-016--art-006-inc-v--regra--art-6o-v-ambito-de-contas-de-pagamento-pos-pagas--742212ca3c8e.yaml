@@ -1,0 +1,69 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: RuleFormalization
+metadata:
+  id: RFORM-br-bcb-cmn-rc-2025-016--art-006-inc-v--regra--art-6o-v-ambito-de-contas-de-pagamento-pos-pagas--742212ca3c8e
+  title: Art. 6º V — âmbito de contas de pagamento pós-pagas
+  status: draft
+spec:
+  profile: sbvr-typed/v3
+  target:
+    ref: BR-RC16-art-6-inc-V-base
+    digest: sha256:c65349f94db23b1627e557a5a8c7ecf12d515006f2bf0506a665d4b225e8248e
+  sourceIdentity:
+    candidateId: RC16-art-6-inc-V-base
+    sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-6-inc-V
+    sourceTextSha256: acbcbb9e6ead8593222a3977384aae3c1d7b1ac00afb4fc3c48bc36d68cc8620
+    canonicalCandidate: br-bcb-cmn-rc-2025-016--art-006-inc-v--candidato--formalizar-contrato-tomadora-com-contrato-vigente-de-con--43f941a513eb
+  branches:
+    - id: inc-V
+      sourceFragmentRef: art-6-inc-V
+      modality: prohibition
+      bind:
+        - variable: c
+          conceptRef: TERM-RC16-C-PROPOSTA
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: t
+          conceptRef: TERM-RC16-C-TOMADORA
+      when:
+        op: all
+        operands:
+          - op: fact
+            factRef: FACT-RC16-F-PARTES-PROPOSTA
+            bindings:
+              proposta: c
+              prestadora: p
+              tomadora: t
+          - op: fact
+            factRef: FACT-RC16-F-VIGENTE-OUTRA-POSPAGA
+            bindings:
+              tomadora: t
+              prestadora: p
+      unless:
+        op: all
+        operands:
+          - op: fact
+            factRef: FACT-RC16-F-TOMADORA-ART1
+            bindings:
+              tomadora: t
+          - op: fact
+            factRef: FACT-RC16-F-MESMO-CONGLOMERADO
+            bindings:
+              prestadora: p
+              tomadora: t
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-FORMALIZA-PROPOSTA
+        bindings:
+          prestadora: p
+          proposta: c
+  review:
+    status: pending
+  claim: candidate-factual-observation-only
+  strictGate: blocked
+  limitations:
+    - Art. 6º, parágrafo único, é exceção cumulativa e restrita aos incisos II a V; não autoriza automaticamente a contratação. Vigência, escopo e conglomerado exigem comprovação. O texto explicita a categoria do contrato vigente com outra prestadora; a composição do escopo da nova proposta não recebe condição adicional sem revisão.
+    - Fato de formalização é ocorrência; T não é autorização; F não prova conformidade integral. Inexistência de relacionamento não é deduzida por inventário incompleto.
+    - "REG23: experimental recorte migrated to native candidate; own source fragment only, no additional legal interpretation or Evidence."
+  questionRefs: []

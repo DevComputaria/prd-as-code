@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- REG-23: portados os nove pilotos restantes (5 RC16/4 RC17) para
+  RuleFormalization nativa aditiva, 45 novos casos reexecutados e
+  43 anteriores novamente verificados. 17 RFORM, 80/85 paridades
+  históricas + 8 casos corrigidos, 88 execuções, 146 observações e
+  1 rejeição esperada. 992 digests anteriores e ReviewRecord
+  preservados; nenhuma promoção, evidência real ou aceite integral.
+
 - REG-22 / NATIVE-04: exclusividade explícita de fatos com assinatura
   igual e eventos sintéticos vinculados a FactType e registro temporal
   documental P90D. Dois RFORM RC16 art.5§2 e RC17 art.10 II,
