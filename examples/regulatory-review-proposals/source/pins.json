@@ -1,0 +1,556 @@
+{
+  "schemaVersion": "lexflow-regulatory-review-pins/v1",
+  "sourceRevision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+  "prdRevision": "c6ddf8f3bccb2f9b1356e92d379c1a7baf55f47b",
+  "resolutions": [
+    {
+      "resolution": 16,
+      "issue": 24,
+      "questions": [
+        {
+          "id": "Q-RC16-A01",
+          "question": "Como delimitar os modelos híbridos perante o rol não exaustivo?",
+          "digest": "sha256:c2a9d4e3a83ca21e8f9813034b96ba430553cd3e30c1d7f068c69616165d658f",
+          "alternatives": [
+            "Avaliar o serviço e papel contratual caso a caso",
+            "Usar classificação por modelo, com revisão de casos fronteiriços"
+          ],
+          "fragments": [
+            "2025/normativos_52766#art-3-par-unico",
+            "2025/normativos_52766#art-3-par-unico-inc-I",
+            "2025/normativos_52766#art-3-par-unico-inc-II",
+            "2025/normativos_52766#art-3-par-unico-inc-III",
+            "2025/normativos_52766#art-3-par-unico-inc-IV"
+          ],
+          "directRules": []
+        },
+        {
+          "id": "Q-RC16-A02",
+          "question": "Como enquadrar novos serviços e comprovar a inclusão pelo BCB?",
+          "digest": "sha256:620e9b15074702bc73adf8ffcce01ecf2170912cc5322991cb8dc51585cf62b8",
+          "alternatives": [
+            "Tratar como pendente até ato específico de inclusão",
+            "Registrar manifestação regulatória aplicável e revisão do enquadramento"
+          ],
+          "fragments": [
+            "2025/normativos_52766#art-4-caput",
+            "2025/normativos_52766#art-4-inc-I",
+            "2025/normativos_52766#art-4-inc-I-al-a",
+            "2025/normativos_52766#art-4-inc-I-al-b",
+            "2025/normativos_52766#art-4-inc-I-al-c",
+            "2025/normativos_52766#art-4-inc-I-al-d",
+            "2025/normativos_52766#art-4-inc-II",
+            "2025/normativos_52766#art-4-inc-III",
+            "2025/normativos_52766#art-4-inc-IV",
+            "2025/normativos_52766#art-4-inc-V",
+            "2025/normativos_52766#art-4-par-6-inc-I",
+            "2025/normativos_52766#art-4-par-6-inc-II",
+            "2025/normativos_52766#art-4-par-6-inc-III"
+          ],
+          "directRules": [
+            "BR-RC16-art-4-caput-base",
+            "BR-RC16-art-4-par-6-inc-III-base"
+          ]
+        },
+        {
+          "id": "Q-RC16-A03",
+          "question": "Como evidenciar compatibilidade de pagamento com a norma do arranjo?",
+          "digest": "sha256:a53b3f75e32fc976eb12ad0887238e8ec49df4edc206c5f7c0e433f9349b0f60",
+          "alternatives": [
+            "Matriz de normas por arranjo e serviço",
+            "Parecer especializado e evidência de interoperabilidade por arranjo"
+          ],
+          "fragments": [
+            "2025/normativos_52766#art-4-par-3"
+          ],
+          "directRules": [
+            "BR-RC16-art-4-par-3-base"
+          ]
+        },
+        {
+          "id": "Q-RC16-A04",
+          "question": "Como distinguir atuar em nome da prestadora de disponibilizar serviços BaaS?",
+          "digest": "sha256:bafc9b05675d9af93ccb50941b60ba54f91b0fd2ef8a15d1d79c1b3b8166bd20",
+          "alternatives": [
+            "Analisar deveres e fluxos de atendimento contratados",
+            "Analisar comportamento efetivo dos canais e interface com clientes"
+          ],
+          "fragments": [
+            "2025/normativos_52766#art-6-inc-I",
+            "2025/normativos_52766#art-8-par-1"
+          ],
+          "directRules": [
+            "BR-RC16-art-6-inc-I-base",
+            "BR-RC16-art-8-par-1-base"
+          ]
+        },
+        {
+          "id": "Q-RC16-A05",
+          "question": "Como identificar nomenclatura característica do SFN/SPB ou similar?",
+          "digest": "sha256:0d5481772821e4b88c2240ea701d3bcfb8d9b64afa334b5ae0e5def4481cf2bf",
+          "alternatives": [
+            "Revisar termos identificados por catálogo documentado",
+            "Submeter semelhanças e idiomas à avaliação humana contextual"
+          ],
+          "fragments": [
+            "2025/normativos_52766#art-6-inc-VI"
+          ],
+          "directRules": [
+            "BR-RC16-art-6-inc-VI-base"
+          ]
+        },
+        {
+          "id": "Q-RC16-A06",
+          "question": "Qual profundidade de verificação e prova de capacidade é suficiente?",
+          "digest": "sha256:a1c801f30cebb6e672087654b15aabede5d62dedaab7eac5ffe6a8f8707105cc",
+          "alternatives": [
+            "Dossiê de evidências por dimensão de capacidade",
+            "Certificação/auditoria com avaliação explícita do escopo e lacunas"
+          ],
+          "fragments": [
+            "2025/normativos_52766#art-7-inc-II",
+            "2025/normativos_52766#art-7-inc-II-al-a",
+            "2025/normativos_52766#art-7-inc-II-al-b",
+            "2025/normativos_52766#art-7-inc-II-al-c",
+            "2025/normativos_52766#art-7-inc-II-al-d",
+            "2025/normativos_52766#art-7-inc-II-al-e",
+            "2025/normativos_52766#art-7-inc-II-al-f",
+            "2025/normativos_52766#art-7-inc-II-al-g",
+            "2025/normativos_52766#art-7-inc-II-al-h",
+            "2025/normativos_52766#art-7-par-5"
+          ],
+          "directRules": [
+            "BR-RC16-art-7-inc-II-al-a-base",
+            "BR-RC16-art-7-inc-II-al-b-base",
+            "BR-RC16-art-7-inc-II-al-c-availability",
+            "BR-RC16-art-7-inc-II-al-c-base",
+            "BR-RC16-art-7-inc-II-al-c-confidentiality",
+            "BR-RC16-art-7-inc-II-al-c-integrity",
+            "BR-RC16-art-7-inc-II-al-c-recovery",
+            "BR-RC16-art-7-inc-II-al-d-base",
+            "BR-RC16-art-7-inc-II-al-e-base",
+            "BR-RC16-art-7-inc-II-al-f-base",
+            "BR-RC16-art-7-inc-II-al-g-base",
+            "BR-RC16-art-7-inc-II-al-h-base",
+            "BR-RC16-art-7-inc-II-base",
+            "BR-RC16-art-7-par-5-base"
+          ]
+        },
+        {
+          "id": "Q-RC16-A07",
+          "question": "Como determinar relevância de dados ou serviços terceirizados?",
+          "digest": "sha256:8d02c3904ffdd6082cb778d0d95d3c64b201b7210c32b3dbd22dcb5856b1cc26",
+          "alternatives": [
+            "Avaliar classificação existente de nuvem/processamento",
+            "Definir critérios de contratação revisados para serviços não classificados"
+          ],
+          "fragments": [
+            "2025/normativos_52766#art-8-par-4",
+            "2025/normativos_52766#art-8-par-4-inc-I",
+            "2025/normativos_52766#art-8-par-4-inc-II"
+          ],
+          "directRules": [
+            "BR-RC16-art-8-par-4-base",
+            "BR-RC16-art-8-par-4-inc-I-base",
+            "BR-RC16-art-8-par-4-inc-II-base"
+          ]
+        },
+        {
+          "id": "Q-RC16-A08",
+          "question": "O que configura barreira à portabilidade no caso concreto?",
+          "digest": "sha256:fd8d927ef8ece0693d01dff5a2a99cc86e46f6e70dd50df92478699fab610025",
+          "alternatives": [
+            "Avaliar condições e etapas contratuais",
+            "Testar fluxos e evidências de atendimento/portabilidade"
+          ],
+          "fragments": [
+            "2025/normativos_52766#art-8-par-3"
+          ],
+          "directRules": [
+            "BR-RC16-art-8-par-3-base"
+          ]
+        },
+        {
+          "id": "Q-RC16-A09",
+          "question": "Como verificar clareza e precisão nas informações de tarifas?",
+          "digest": "sha256:0252e31451fcc85e65b26517152c72878ffe7e9e8c683c5bf04cdb6d7e666863",
+          "alternatives": [
+            "Revisão humana de conteúdo e contexto",
+            "Testes qualitativos de compreensão e rastreio das fontes tarifárias"
+          ],
+          "fragments": [
+            "2025/normativos_52766#art-8-par-2-inc-V",
+            "2025/normativos_52766#art-8-par-2-inc-V-al-a",
+            "2025/normativos_52766#art-8-par-2-inc-V-al-b",
+            "2025/normativos_52766#art-15-par-unico"
+          ],
+          "directRules": [
+            "BR-RC16-art-15-par-unico-base",
+            "BR-RC16-art-8-par-2-inc-V-al-a-base",
+            "BR-RC16-art-8-par-2-inc-V-al-b-base",
+            "BR-RC16-art-8-par-2-inc-V-base"
+          ]
+        },
+        {
+          "id": "Q-RC16-A10",
+          "question": "Como documentar critérios de segurança e higidez SFN/SPB para medidas do BCB?",
+          "digest": "sha256:a827e5ce71d1727a9cdcbf55ff8ff11f8de0edf4cc4025e42809ef0a43af85e8",
+          "alternatives": [
+            "Registrar fundamentação específica de ato supervisor",
+            "Manter sinais de risco como insumos sem concluir a competência discricionária"
+          ],
+          "fragments": [
+            "2025/normativos_52766#art-24-caput",
+            "2025/normativos_52766#art-24-inc-I",
+            "2025/normativos_52766#art-24-inc-II"
+          ],
+          "directRules": [
+            "BR-RC16-art-24-caput-base",
+            "BR-RC16-art-24-inc-I-base",
+            "BR-RC16-art-24-inc-II-base"
+          ]
+        },
+        {
+          "id": "Q-RC16-A11",
+          "question": "Quais evidências demonstram compatibilidade de governança e procedimentos com exposição e perfil da tomadora?",
+          "digest": "sha256:3ea500855f717ec47e0f07ff19e145319c1021b8b0b977c24bdf337a96e796db",
+          "alternatives": [
+            "Avaliar cada fator de exposição e perfil individualmente",
+            "Avaliar matriz de risco agregada, explicitando lacunas por fator"
+          ],
+          "fragments": [
+            "2025/normativos_52766#art-7-inc-I",
+            "2025/normativos_52766#art-7-par-4"
+          ],
+          "directRules": [
+            "BR-RC16-art-7-inc-I-base",
+            "BR-RC16-art-7-par-4-base"
+          ]
+        },
+        {
+          "id": "Q-RC16-A12",
+          "question": "Como repartir responsabilidade e evidências de segurança entre prestadora e tomadora autorizada?",
+          "digest": "sha256:0893e9bd662ded0f8e46cafbfa2a606e17c68a724a0cf39cd4adee6b03c7bf2e",
+          "alternatives": [
+            "Mapear controles por ambiente e responsável",
+            "Mapear controles compartilhados com evidência e alçadas de cada parte"
+          ],
+          "fragments": [
+            "2025/normativos_52766#art-9-caput",
+            "2025/normativos_52766#art-9-par-unico"
+          ],
+          "directRules": [
+            "BR-RC16-art-9-caput-availability",
+            "BR-RC16-art-9-caput-base",
+            "BR-RC16-art-9-caput-confidentiality",
+            "BR-RC16-art-9-caput-integrity",
+            "BR-RC16-art-9-caput-regulation",
+            "BR-RC16-art-9-caput-reliability",
+            "BR-RC16-art-9-caput-security",
+            "BR-RC16-art-9-par-unico-base"
+          ]
+        },
+        {
+          "id": "Q-RC16-A13",
+          "question": "Como avaliar conflito de interesses nas funções acumuladas pelo diretor?",
+          "digest": "sha256:7ab52531f5f8c0c44a1a3860312e114eef5f1feb5f6f20ade721838da3d967af",
+          "alternatives": [
+            "Avaliar atribuições e segregação por função",
+            "Avaliar cenários de conflito e revisão formal de alçadas"
+          ],
+          "fragments": [
+            "2025/normativos_52766#art-13-par-unico"
+          ],
+          "directRules": [
+            "BR-RC16-art-13-par-unico-base"
+          ]
+        },
+        {
+          "id": "Q-RC16-A14",
+          "question": "Como demonstrar identificação acessível, visibilidade, qualidade e tempestividade em cada canal/fluxo?",
+          "digest": "sha256:fa300f197ce9fa9f1e72e51bc3d2734c55201f0070bab57b6c5ce7db4a766b32",
+          "alternatives": [
+            "Inventariar canais e fluxos com evidências de cada dimensão",
+            "Avaliar amostras de acesso e entrega, com revisão explícita de suficiência"
+          ],
+          "fragments": [
+            "2025/normativos_52766#art-14-inc-I",
+            "2025/normativos_52766#art-14-inc-II"
+          ],
+          "directRules": [
+            "BR-RC16-art-14-inc-I-base",
+            "BR-RC16-art-14-inc-II-base"
+          ]
+        },
+        {
+          "id": "Q-RC16-A15",
+          "question": "Como definir adequação de métricas e gravidade de irregularidades para medidas contratuais?",
+          "digest": "sha256:d19c8f9d6b786827edd15c9244d96ca000324794f9402f13ba6a3519f3aaaf1e",
+          "alternatives": [
+            "Adotar critérios e padrões pactuados revisados e versionados",
+            "Avaliar gravidade caso a caso com evidência, sem limiar inventado"
+          ],
+          "fragments": [
+            "2025/normativos_52766#art-17-inc-II",
+            "2025/normativos_52766#art-17-inc-III",
+            "2025/normativos_52766#art-18-caput",
+            "2025/normativos_52766#art-18-inc-I",
+            "2025/normativos_52766#art-18-inc-II",
+            "2025/normativos_52766#art-18-par-1"
+          ],
+          "directRules": [
+            "BR-RC16-art-17-inc-II-base",
+            "BR-RC16-art-17-inc-III-base",
+            "BR-RC16-art-17-inc-III-correct",
+            "BR-RC16-art-17-inc-III-detect",
+            "BR-RC16-art-18-caput-base",
+            "BR-RC16-art-18-inc-I-base",
+            "BR-RC16-art-18-inc-II-base",
+            "BR-RC16-art-18-par-1-base",
+            "BR-RC16-art-18-par-1-formalize",
+            "BR-RC16-art-18-par-1-measures"
+          ]
+        },
+        {
+          "id": "Q-RC16-A16",
+          "question": "Quais eventos comprovam início e término dos prazos de notificação, extensão e retenção?",
+          "digest": "sha256:24464340a01ecdd2de47b61f61119ed5dfed2075066ea8790e307abb9233d8d1",
+          "alternatives": [
+            "Registrar datas e eventos com prova documental",
+            "Submeter casos de interrupção/contagem controversa à revisão regulatória"
+          ],
+          "fragments": [
+            "2025/normativos_52766#art-8-par-6-inc-I-al-b",
+            "2025/normativos_52766#art-8-par-6-inc-I-al-b-item-1",
+            "2025/normativos_52766#art-8-par-6-inc-I-al-b-item-2",
+            "2025/normativos_52766#art-21-inc-I-al-a",
+            "2025/normativos_52766#art-21-inc-I-al-b",
+            "2025/normativos_52766#art-21-inc-II"
+          ],
+          "directRules": [
+            "BR-RC16-art-21-inc-I-al-a-base",
+            "BR-RC16-art-21-inc-I-al-b-base",
+            "BR-RC16-art-21-inc-II-base",
+            "BR-RC16-art-8-par-6-inc-I-al-b-base",
+            "BR-RC16-art-8-par-6-inc-I-al-b-item-1-base",
+            "BR-RC16-art-8-par-6-inc-I-al-b-item-2-base"
+          ]
+        }
+      ],
+      "catalogPath": "normative/catalogs/rc16-normative-catalog.yaml",
+      "catalogSha256": "9a107d719200009cc99ce90b58f57126f787d8b42e25646f174e0f5686ab4a57",
+      "projectionSha256": "5bb4de4e5534d24007548bc9a617fca49201bbf53cf3f8b7cf024c6bed92d92e",
+      "receiptPath": "reviews/reg25/receipts/8273821320-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e.json",
+      "receiptSha256": "014166b999d0c9884da7a327f3305715be3365462f45ddefd278811107b060f2",
+      "commentId": 8273821320,
+      "bodySha256": "6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e"
+    },
+    {
+      "resolution": 17,
+      "issue": 25,
+      "questions": [
+        {
+          "id": "Q-RC17-A01",
+          "question": "Como comprovar clareza da referência ao objeto autorizado e tipo institucional?",
+          "digest": "sha256:07f9d2460a56c239b939fab638178f183b1171e45d1364464de5e1be16407bc1",
+          "alternatives": [
+            "Avaliação humana do nome e peças por contexto",
+            "Avaliação de compreensão com evidência por canal"
+          ],
+          "fragments": [
+            "2025/normativos_52767#art-2-caput",
+            "2025/normativos_52767#art-3-par-1-inc-I",
+            "2025/normativos_52767#art-4-caput",
+            "2025/normativos_52767#art-7-inc-I",
+            "2025/normativos_52767#art-7-inc-II",
+            "2025/normativos_52767#art-7-inc-III"
+          ],
+          "directRules": [
+            "BR-RC17-art-2-caput-base",
+            "BR-RC17-art-4-caput-base",
+            "BR-RC17-art-7-inc-I-base",
+            "BR-RC17-art-7-inc-II-base",
+            "BR-RC17-art-7-inc-III-base"
+          ]
+        },
+        {
+          "id": "Q-RC17-A02",
+          "question": "Como aferir semelhança morfológica ou fonética sem limiar normativo explícito?",
+          "digest": "sha256:e97d337731c584d8564d8f1d35ce7bd245b57222bcb034455feca4bead0d1ebf",
+          "alternatives": [
+            "Triagem linguística com revisão de casos",
+            "Avaliação contextual dos termos por especialistas"
+          ],
+          "fragments": [
+            "2025/normativos_52767#art-3-caput"
+          ],
+          "directRules": [
+            "BR-RC17-art-3-caput-base"
+          ]
+        },
+        {
+          "id": "Q-RC17-A05",
+          "question": "Como distinguir atividade relacionada à oferta de serviço acessório?",
+          "digest": "sha256:5900a5e3423f8ce3fd9f1b4ba3724135c79d26331574fcea77f26a891c5921a4",
+          "alternatives": [
+            "Avaliar objeto e papel na cadeia de oferta",
+            "Avaliar função efetiva e risco de confusão ao cliente"
+          ],
+          "fragments": [
+            "2025/normativos_52767#art-8-inc-I",
+            "2025/normativos_52767#art-8-inc-II"
+          ],
+          "directRules": []
+        },
+        {
+          "id": "Q-RC17-A06",
+          "question": "Como aplicar exceção de serviços acessórios ou operacionais em rol exemplificativo?",
+          "digest": "sha256:a41176a051af46453fd9991dedce85ad1de1eff12e6be2e1c5d96c98693d1c1c",
+          "alternatives": [
+            "Avaliar analogia funcional com exemplos do texto",
+            "Avaliar cada contrato com fundamentação de papel acessório"
+          ],
+          "fragments": [
+            "2025/normativos_52767#art-8-par-2-inc-II"
+          ],
+          "directRules": []
+        },
+        {
+          "id": "Q-RC17-A07",
+          "question": "Como justificar complexidade, procedimentos, etapas e prazo do plano?",
+          "digest": "sha256:6005a13445ac71719c538cb584f0f76b84abd35328c7fd4abb0c2a4cd8cc4622",
+          "alternatives": [
+            "Avaliação individual de dependências e marcos",
+            "Plano documentado com revisão de complexidade e evidências"
+          ],
+          "fragments": [
+            "2025/normativos_52767#art-9-par-2-inc-I"
+          ],
+          "directRules": [
+            "BR-RC17-art-9-par-2-inc-I-base",
+            "BR-RC17-art-9-par-2-inc-I-duration",
+            "BR-RC17-art-9-par-2-inc-I-procedures",
+            "BR-RC17-art-9-par-2-inc-I-steps"
+          ]
+        },
+        {
+          "id": "Q-RC17-A08",
+          "question": "Como coordenar comunicações de 90 dias com marcos distintos?",
+          "digest": "sha256:d0a2df177feaa3ed102bfaa98ba04de9bce66d757fcb6aaae053cc8d067bee6d",
+          "alternatives": [
+            "Eventos e evidências separados por obrigação",
+            "Linha do tempo por instituição com revisão de cada marco"
+          ],
+          "fragments": [
+            "2025/normativos_52767#art-9-par-5",
+            "2025/normativos_52767#art-10-inc-II"
+          ],
+          "directRules": [
+            "BR-RC17-art-10-inc-II-base",
+            "BR-RC17-art-9-par-5-base"
+          ]
+        },
+        {
+          "id": "Q-RC17-A09",
+          "question": "Como tratar pedidos já protocolizados sem marco processual específico?",
+          "digest": "sha256:6bb43aae8d7aa54f586f9c4840f96e043f6bfa84017e5cf0fd4aaeb9ff144053",
+          "alternatives": [
+            "Avaliar por fase do pedido",
+            "Obter orientação sobre adequação e complementação documental"
+          ],
+          "fragments": [
+            "2025/normativos_52767#art-11-caput"
+          ],
+          "directRules": []
+        },
+        {
+          "id": "Q-RC17-A10",
+          "question": "Como provar simultaneamente as condições do art. 3 §1 sem transformar uma evidência isolada em permissão?",
+          "digest": "sha256:7b56be56acea0822f1e2719d30cc4d6d70f6cdc8b655212903a24c3dd2434bc4",
+          "alternatives": [
+            "Composição cumulativa como Conjunto de condições a revisar",
+            "Registrar verificações separadas e só avaliar permissão após validação jurídica da composição"
+          ],
+          "fragments": [
+            "2025/normativos_52767#art-3-par-1",
+            "2025/normativos_52767#art-3-par-1-inc-I",
+            "2025/normativos_52767#art-3-par-1-inc-II"
+          ],
+          "directRules": [
+            "BR-RC17-art-3-par-1-base"
+          ]
+        },
+        {
+          "id": "Q-RC17-A11",
+          "question": "Como interpretar a relação entre incisos I e II do art. 8 caput?",
+          "digest": "sha256:cb4dcfcad204517f0f534359178a4a4cefab05b6df1c8d0473762913e679c0d0",
+          "alternatives": [
+            "Avaliar incidência conjunta das duas condições",
+            "Avaliar incidência independente de cada condição, sem automatizar até revisão"
+          ],
+          "fragments": [
+            "2025/normativos_52767#art-8-caput",
+            "2025/normativos_52767#art-8-inc-I",
+            "2025/normativos_52767#art-8-inc-II"
+          ],
+          "directRules": [
+            "BR-RC17-art-8-caput-base"
+          ]
+        },
+        {
+          "id": "Q-RC17-A12",
+          "question": "Como avaliar termos sugestivos na apresentação pública e aplicar cada exceção correta?",
+          "digest": "sha256:5b921d102fdbd9e0be4073659caef64954e5371b0416106f26e1966c37269887",
+          "alternatives": [
+            "Triagem contextual por atividade e tipo",
+            "Revisão do conteúdo, pertencimento e hipótese específica"
+          ],
+          "fragments": [
+            "2025/normativos_52767#art-5-caput",
+            "2025/normativos_52767#art-5-par-1",
+            "2025/normativos_52767#art-5-par-2",
+            "2025/normativos_52767#art-5-par-3"
+          ],
+          "directRules": [
+            "BR-RC17-art-5-caput-base",
+            "BR-RC17-art-5-par-1-base",
+            "BR-RC17-art-5-par-2-base",
+            "BR-RC17-art-5-par-3-base"
+          ]
+        },
+        {
+          "id": "Q-RC17-A13",
+          "question": "Como comprovar os eventos e contagem dos prazos de plano, adequação e comunicação?",
+          "digest": "sha256:7ce6b28bf3201c8845df631714b6addee84851651a4df40a6df1906e27fe0074",
+          "alternatives": [
+            "Eventos separados com cálculo revisado",
+            "Linha do tempo auditável e revisão de casos controversos"
+          ],
+          "fragments": [
+            "2025/normativos_52767#art-9-par-2-inc-II",
+            "2025/normativos_52767#art-9-par-3",
+            "2025/normativos_52767#art-9-par-5",
+            "2025/normativos_52767#art-10-inc-I",
+            "2025/normativos_52767#art-10-inc-II"
+          ],
+          "directRules": [
+            "BR-RC17-art-10-inc-I-base",
+            "BR-RC17-art-10-inc-II-base",
+            "BR-RC17-art-9-par-2-inc-II-base",
+            "BR-RC17-art-9-par-2-inc-II-prepare",
+            "BR-RC17-art-9-par-2-inc-II-submit",
+            "BR-RC17-art-9-par-3-base",
+            "BR-RC17-art-9-par-5-base"
+          ]
+        }
+      ],
+      "catalogPath": "normative/catalogs/rc17-normative-catalog.yaml",
+      "catalogSha256": "035594798bc0d3a636b8ab7de2596c31e93993e65a44cf895d243aae9eec3e36",
+      "projectionSha256": "9e5597b9f2e665d0283bc87ab3f29afd55d30afe2bcfc2680ba1ed61b708f0cd",
+      "receiptPath": "reviews/reg25/receipts/8287712126-cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d.json",
+      "receiptSha256": "0e06cde99f73cf35195fc58c2c5eabb2af4a26edb420a97a59444378e5b85b7f",
+      "commentId": 8287712126,
+      "bodySha256": "cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d"
+    }
+  ]
+}

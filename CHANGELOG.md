@@ -1,5 +1,11 @@
 # Changelog
 
+## REG-25B — ReviewRecord nativo das propostas RC16/17
+
+- Importador fixado por commit e digests, recibos, PROV-O e 27 respostas; 2 ReviewRecords draft.
+- Impacto por referência direta e fragmento, digests canônicos, testes de preservação e rejeição. Strict bloqueado.
+
+
 ## Unreleased
 
 - REG-24: 23 recortes técnicos RC16 qualificados na REG18 implementados

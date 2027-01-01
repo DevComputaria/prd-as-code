@@ -37,6 +37,7 @@
     "refinement:check": "npm run build --silent && node examples/regulatory-refinement/project.mjs --check",
     "formalization:check": "npm run build --silent && node examples/regulatory-formalization/project.mjs --check",
     "review:check": "npm run build --silent && node examples/regulatory-review/import-reviews.mjs --check",
+    "review:proposals:check": "npm run build --silent && node examples/regulatory-review-proposals/import-reviews.mjs --check",
     "regulatory:check": "npm run build --silent && node examples/regulatory-v2/check.mjs",
     "features:test": "npm run build && node scripts/test-feature.mjs"
   },

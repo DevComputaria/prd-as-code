@@ -1,0 +1,1090 @@
+{
+  "schemaVersion": "regulatory-review-proposals-report/v1",
+  "resolution": 16,
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "b07a418c5c5f8ffb51af1a83e8e43865a9a73975",
+    "exportPath": "preview-ui/public/provenance/reg25-regulatory-reviews.json",
+    "exportSha256": "1294ac7ca7b62878026d92d09f01bea7990df00adc941059432b386a7521a360",
+    "graphPath": "preview-ui/public/provenance/reg25-regulatory-reviews.jsonld",
+    "graphSha256": "9f0f08144531d9ff21d572b2610fd9091d5d24e2c72fcd6cec68090e1b0fc9de",
+    "pinsPath": "reviews/reg25/pins.json",
+    "pinsSha256": "0aa15b3c13b4ef1b82c94f18e253103f85489d0ba1a515779dc8136a2e919944",
+    "prdRevision": "c6ddf8f3bccb2f9b1356e92d379c1a7baf55f47b",
+    "catalogRevision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "projectionHashes": {
+      "16": "5bb4de4e5534d24007548bc9a617fca49201bbf53cf3f8b7cf024c6bed92d92e",
+      "17": "9e5597b9f2e665d0283bc87ab3f29afd55d30afe2bcfc2680ba1ed61b708f0cd"
+    }
+  },
+  "record": {
+    "id": "REV-RC16-8273821320-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e",
+    "sha256": "2bde8083e4fc67b4c69a7e63779011f4b7d9aa3a1250b83174400d6c235fcc74"
+  },
+  "originalRecommendation": "encaminhar-para-revisao-independente",
+  "normalizedRecommendation": "requer-revisao",
+  "competence": "not-verified",
+  "legalApproval": "not-granted",
+  "operationalEvidence": "not-collected",
+  "strictGate": "blocked",
+  "preservedArtifacts": 744,
+  "reviewRecords": 1,
+  "questions": 16,
+  "targets": 116,
+  "impactByQuestion": [
+    {
+      "question": {
+        "ref": "Q-RC16-A01",
+        "kind": "OpenQuestion",
+        "digest": "sha256:c2a9d4e3a83ca21e8f9813034b96ba430553cd3e30c1d7f068c69616165d658f"
+      },
+      "directRules": [],
+      "fragmentRules": [],
+      "requirements": [
+        {
+          "ref": "REQ-RC16-R07",
+          "kind": "Requirement",
+          "digest": "sha256:545467b17825ceb0dea9d26f0d0b022cb045de5928ad37aa3c0714f31d127f54"
+        }
+      ],
+      "ruleImpactStatus": "no-native-rule-found-review-required",
+      "requirementImpactStatus": "candidate-references",
+      "scope": "candidate-impact-not-material-approval"
+    },
+    {
+      "question": {
+        "ref": "Q-RC16-A02",
+        "kind": "OpenQuestion",
+        "digest": "sha256:620e9b15074702bc73adf8ffcce01ecf2170912cc5322991cb8dc51585cf62b8"
+      },
+      "directRules": [
+        {
+          "ref": "BR-RC16-art-4-caput-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:e3b76c7a46e289b39b52cb0ba1d5c35e67b210abecf5d9df51ee9b823d3629d5"
+        },
+        {
+          "ref": "BR-RC16-art-4-par-6-inc-III-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:b17f824bfca45ec38a876eca38fc53002a748ab46fba1c8f998074950c0318ab"
+        }
+      ],
+      "fragmentRules": [
+        {
+          "ref": "BR-RC16-art-4-caput-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:e3b76c7a46e289b39b52cb0ba1d5c35e67b210abecf5d9df51ee9b823d3629d5"
+        },
+        {
+          "ref": "BR-RC16-art-4-par-6-inc-III-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:b17f824bfca45ec38a876eca38fc53002a748ab46fba1c8f998074950c0318ab"
+        }
+      ],
+      "requirements": [
+        {
+          "ref": "REQ-RC16-R08",
+          "kind": "Requirement",
+          "digest": "sha256:0898190c1f1b4c5f8754b066c06859b9d33a8bfc76d6ee4becca10d7356270d3"
+        },
+        {
+          "ref": "REQ-RC16-R09",
+          "kind": "Requirement",
+          "digest": "sha256:dda6b2403852939e969c5e5aa2b01365f85927be47cbe687f6e328ec50ba8b8d"
+        },
+        {
+          "ref": "REQ-RC16-R10",
+          "kind": "Requirement",
+          "digest": "sha256:73b9d5a2a74cef275953098eb9b07161b1ea2c5ab0ad27f1913ff1cea210b9ad"
+        },
+        {
+          "ref": "REQ-RC16-R11",
+          "kind": "Requirement",
+          "digest": "sha256:65c8288a2935350fbaa70d5caf55b1507490a3bd3404ad7ff6b9848144c7fc99"
+        },
+        {
+          "ref": "REQ-RC16-R12",
+          "kind": "Requirement",
+          "digest": "sha256:a322d50acf631ba36656e1184382c46c648697646b8b8c054d9d2e5a579a69eb"
+        },
+        {
+          "ref": "REQ-RC16-R13",
+          "kind": "Requirement",
+          "digest": "sha256:34696f680253a04590bbadd3de221d98782d1cbb56131451a9ab4d3d644803bf"
+        },
+        {
+          "ref": "REQ-RC16-R20",
+          "kind": "Requirement",
+          "digest": "sha256:8fb28216404fdad0a9e4c3e2ab70a64ae2f7fbf902e5e05d64d6acd922348230"
+        },
+        {
+          "ref": "REQ-RC16-R21",
+          "kind": "Requirement",
+          "digest": "sha256:d52f520ee4888100f9f26e14aab32bb417c5a06e7e6280a56278ff065c519f64"
+        }
+      ],
+      "ruleImpactStatus": "explicit-reference",
+      "requirementImpactStatus": "candidate-references",
+      "scope": "candidate-impact-not-material-approval"
+    },
+    {
+      "question": {
+        "ref": "Q-RC16-A03",
+        "kind": "OpenQuestion",
+        "digest": "sha256:a53b3f75e32fc976eb12ad0887238e8ec49df4edc206c5f7c0e433f9349b0f60"
+      },
+      "directRules": [
+        {
+          "ref": "BR-RC16-art-4-par-3-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:023c480900439c75250d839c6532eec716b66cf1b0383d1469f47984b1c8e123"
+        }
+      ],
+      "fragmentRules": [
+        {
+          "ref": "BR-RC16-art-4-par-3-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:023c480900439c75250d839c6532eec716b66cf1b0383d1469f47984b1c8e123"
+        }
+      ],
+      "requirements": [
+        {
+          "ref": "REQ-RC16-R17",
+          "kind": "Requirement",
+          "digest": "sha256:346efebf85325a73c15c8e1897af4f90dd2e1f88807e3a5be481c5e2f425cd8e"
+        }
+      ],
+      "ruleImpactStatus": "explicit-reference",
+      "requirementImpactStatus": "candidate-references",
+      "scope": "candidate-impact-not-material-approval"
+    },
+    {
+      "question": {
+        "ref": "Q-RC16-A04",
+        "kind": "OpenQuestion",
+        "digest": "sha256:bafc9b05675d9af93ccb50941b60ba54f91b0fd2ef8a15d1d79c1b3b8166bd20"
+      },
+      "directRules": [
+        {
+          "ref": "BR-RC16-art-6-inc-I-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:0216766b22ace46ec87b0c348c144787ddf563250b9ef000fec7c0e4256a404f"
+        },
+        {
+          "ref": "BR-RC16-art-8-par-1-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:c5c4692d67b4ab6668bf94c81d9fbc0c00560f9bd79e16bc491e1ef1c60351e8"
+        }
+      ],
+      "fragmentRules": [
+        {
+          "ref": "BR-RC16-art-6-inc-I-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:0216766b22ace46ec87b0c348c144787ddf563250b9ef000fec7c0e4256a404f"
+        },
+        {
+          "ref": "BR-RC16-art-8-par-1-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:c5c4692d67b4ab6668bf94c81d9fbc0c00560f9bd79e16bc491e1ef1c60351e8"
+        }
+      ],
+      "requirements": [
+        {
+          "ref": "REQ-RC16-R25",
+          "kind": "Requirement",
+          "digest": "sha256:d35e1201f59122437e7715b9817621f07492e82e73f310af9eeadebfcbf79c28"
+        },
+        {
+          "ref": "REQ-RC16-R41",
+          "kind": "Requirement",
+          "digest": "sha256:d404b4a1ab91d402fcf27e403d4d2730eb461a459abbb0dde2ff5f5bc42b880c"
+        }
+      ],
+      "ruleImpactStatus": "explicit-reference",
+      "requirementImpactStatus": "candidate-references",
+      "scope": "candidate-impact-not-material-approval"
+    },
+    {
+      "question": {
+        "ref": "Q-RC16-A05",
+        "kind": "OpenQuestion",
+        "digest": "sha256:0d5481772821e4b88c2240ea701d3bcfb8d9b64afa334b5ae0e5def4481cf2bf"
+      },
+      "directRules": [
+        {
+          "ref": "BR-RC16-art-6-inc-VI-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:2c0d559469324faba6672ceb7a0f8898d4ae99e40bef521559eaca863b3cfbf8"
+        }
+      ],
+      "fragmentRules": [
+        {
+          "ref": "BR-RC16-art-6-inc-VI-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:2c0d559469324faba6672ceb7a0f8898d4ae99e40bef521559eaca863b3cfbf8"
+        }
+      ],
+      "requirements": [
+        {
+          "ref": "REQ-RC16-R30",
+          "kind": "Requirement",
+          "digest": "sha256:50e5a484cdebcb674b6cb104f5aef025fbfffd12fe3034f0dfbb016eaefb5e31"
+        }
+      ],
+      "ruleImpactStatus": "explicit-reference",
+      "requirementImpactStatus": "candidate-references",
+      "scope": "candidate-impact-not-material-approval"
+    },
+    {
+      "question": {
+        "ref": "Q-RC16-A06",
+        "kind": "OpenQuestion",
+        "digest": "sha256:a1c801f30cebb6e672087654b15aabede5d62dedaab7eac5ffe6a8f8707105cc"
+      },
+      "directRules": [
+        {
+          "ref": "BR-RC16-art-7-inc-II-al-a-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:2c85ce5e4d054485012a83ccfd8cbffe9991e443dfea0527bbd9c7e8f0668188"
+        },
+        {
+          "ref": "BR-RC16-art-7-inc-II-al-b-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:99792ab0b4c48f3ad0c35afee4b30d56eeb767636497d91d8bac459b91f7a2a0"
+        },
+        {
+          "ref": "BR-RC16-art-7-inc-II-al-c-availability",
+          "kind": "BusinessRule",
+          "digest": "sha256:d72be6b641afd69967dd9aae638529be24b126dd9421f806185beda4560eee6f"
+        },
+        {
+          "ref": "BR-RC16-art-7-inc-II-al-c-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:d13e84aa6f7e843330fdb29bfe69da7175efd70490e17d8309577294e9617a32"
+        },
+        {
+          "ref": "BR-RC16-art-7-inc-II-al-c-confidentiality",
+          "kind": "BusinessRule",
+          "digest": "sha256:bdb75afea20bc819668ee53c3236a1c38015e3fd8c14f9326489473d5a4fc5eb"
+        },
+        {
+          "ref": "BR-RC16-art-7-inc-II-al-c-integrity",
+          "kind": "BusinessRule",
+          "digest": "sha256:c473c51569e7d3f94d3f1a569a68a53a0553e9f21353574a606efd86d677eca3"
+        },
+        {
+          "ref": "BR-RC16-art-7-inc-II-al-c-recovery",
+          "kind": "BusinessRule",
+          "digest": "sha256:ff59bd95de7f745dd5b28478857bf18071cffb1a72304a160d16ea3e67a9147a"
+        },
+        {
+          "ref": "BR-RC16-art-7-inc-II-al-d-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:7f8724f433af8dc4d8b5780199c8d062488db8a760798ba78c6878d4cc461c11"
+        },
+        {
+          "ref": "BR-RC16-art-7-inc-II-al-e-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:a3814aaea082bcdc399c31abf4d31e74f8574cc6beadd499f8ee175fa5b3c140"
+        },
+        {
+          "ref": "BR-RC16-art-7-inc-II-al-f-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:1795f902b3921b5567abdc4b6b7abc87dfb96d4034ea2d1e00034759b26cd15a"
+        },
+        {
+          "ref": "BR-RC16-art-7-inc-II-al-g-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:5707e7d478bbf66e8298ba8011fc60d7385564d5c69e2fad94a002aafb8f1b58"
+        },
+        {
+          "ref": "BR-RC16-art-7-inc-II-al-h-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:b9a9a571b24bf04c5dc6a8279cedb9f035bbd4d82d47e669bff807c2c812567e"
+        },
+        {
+          "ref": "BR-RC16-art-7-inc-II-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:98f235a2b5581c970d0cb467efa1fd7e674103d56111856605d214a79f206a1d"
+        },
+        {
+          "ref": "BR-RC16-art-7-par-5-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:7abe1aee2d7692c1db6d971687a5dcd31a177ebd0a2e6ee26a87700ec157f514"
+        }
+      ],
+      "fragmentRules": [
+        {
+          "ref": "BR-RC16-art-7-inc-II-al-a-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:2c85ce5e4d054485012a83ccfd8cbffe9991e443dfea0527bbd9c7e8f0668188"
+        },
+        {
+          "ref": "BR-RC16-art-7-inc-II-al-b-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:99792ab0b4c48f3ad0c35afee4b30d56eeb767636497d91d8bac459b91f7a2a0"
+        },
+        {
+          "ref": "BR-RC16-art-7-inc-II-al-c-availability",
+          "kind": "BusinessRule",
+          "digest": "sha256:d72be6b641afd69967dd9aae638529be24b126dd9421f806185beda4560eee6f"
+        },
+        {
+          "ref": "BR-RC16-art-7-inc-II-al-c-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:d13e84aa6f7e843330fdb29bfe69da7175efd70490e17d8309577294e9617a32"
+        },
+        {
+          "ref": "BR-RC16-art-7-inc-II-al-c-confidentiality",
+          "kind": "BusinessRule",
+          "digest": "sha256:bdb75afea20bc819668ee53c3236a1c38015e3fd8c14f9326489473d5a4fc5eb"
+        },
+        {
+          "ref": "BR-RC16-art-7-inc-II-al-c-integrity",
+          "kind": "BusinessRule",
+          "digest": "sha256:c473c51569e7d3f94d3f1a569a68a53a0553e9f21353574a606efd86d677eca3"
+        },
+        {
+          "ref": "BR-RC16-art-7-inc-II-al-c-recovery",
+          "kind": "BusinessRule",
+          "digest": "sha256:ff59bd95de7f745dd5b28478857bf18071cffb1a72304a160d16ea3e67a9147a"
+        },
+        {
+          "ref": "BR-RC16-art-7-inc-II-al-d-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:7f8724f433af8dc4d8b5780199c8d062488db8a760798ba78c6878d4cc461c11"
+        },
+        {
+          "ref": "BR-RC16-art-7-inc-II-al-e-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:a3814aaea082bcdc399c31abf4d31e74f8574cc6beadd499f8ee175fa5b3c140"
+        },
+        {
+          "ref": "BR-RC16-art-7-inc-II-al-f-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:1795f902b3921b5567abdc4b6b7abc87dfb96d4034ea2d1e00034759b26cd15a"
+        },
+        {
+          "ref": "BR-RC16-art-7-inc-II-al-g-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:5707e7d478bbf66e8298ba8011fc60d7385564d5c69e2fad94a002aafb8f1b58"
+        },
+        {
+          "ref": "BR-RC16-art-7-inc-II-al-h-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:b9a9a571b24bf04c5dc6a8279cedb9f035bbd4d82d47e669bff807c2c812567e"
+        },
+        {
+          "ref": "BR-RC16-art-7-inc-II-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:98f235a2b5581c970d0cb467efa1fd7e674103d56111856605d214a79f206a1d"
+        },
+        {
+          "ref": "BR-RC16-art-7-par-5-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:7abe1aee2d7692c1db6d971687a5dcd31a177ebd0a2e6ee26a87700ec157f514"
+        }
+      ],
+      "requirements": [
+        {
+          "ref": "REQ-RC16-R34",
+          "kind": "Requirement",
+          "digest": "sha256:b70a12274abcca2b30d71be8c51a530d24e8ca39ead4e444569e96434da7c19f"
+        },
+        {
+          "ref": "REQ-RC16-R39",
+          "kind": "Requirement",
+          "digest": "sha256:7453538f24df39684f8799b4a4dc620aac8e080368262a23e0ae4a68c382756c"
+        }
+      ],
+      "ruleImpactStatus": "explicit-reference",
+      "requirementImpactStatus": "candidate-references",
+      "scope": "candidate-impact-not-material-approval"
+    },
+    {
+      "question": {
+        "ref": "Q-RC16-A07",
+        "kind": "OpenQuestion",
+        "digest": "sha256:8d02c3904ffdd6082cb778d0d95d3c64b201b7210c32b3dbd22dcb5856b1cc26"
+      },
+      "directRules": [
+        {
+          "ref": "BR-RC16-art-8-par-4-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:b9218ef27b4efa97d2e64d08ddd5934003e414d5b861993590a206f824af38b4"
+        },
+        {
+          "ref": "BR-RC16-art-8-par-4-inc-I-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:9010ddb0cf2ace3ae757a5177c6f00ed6648479c8832f3771b86090094c9b3cf"
+        },
+        {
+          "ref": "BR-RC16-art-8-par-4-inc-II-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:166093919e1bce3b3ae2b416dc1238f15f7665dc801da724d1f681bd1e514a9a"
+        }
+      ],
+      "fragmentRules": [
+        {
+          "ref": "BR-RC16-art-8-par-4-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:b9218ef27b4efa97d2e64d08ddd5934003e414d5b861993590a206f824af38b4"
+        },
+        {
+          "ref": "BR-RC16-art-8-par-4-inc-I-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:9010ddb0cf2ace3ae757a5177c6f00ed6648479c8832f3771b86090094c9b3cf"
+        },
+        {
+          "ref": "BR-RC16-art-8-par-4-inc-II-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:166093919e1bce3b3ae2b416dc1238f15f7665dc801da724d1f681bd1e514a9a"
+        }
+      ],
+      "requirements": [
+        {
+          "ref": "REQ-RC16-R45",
+          "kind": "Requirement",
+          "digest": "sha256:1100130d368119cba87561e93b9e05fd63311922781b497b10b995b237696a8b"
+        }
+      ],
+      "ruleImpactStatus": "explicit-reference",
+      "requirementImpactStatus": "candidate-references",
+      "scope": "candidate-impact-not-material-approval"
+    },
+    {
+      "question": {
+        "ref": "Q-RC16-A08",
+        "kind": "OpenQuestion",
+        "digest": "sha256:fd8d927ef8ece0693d01dff5a2a99cc86e46f6e70dd50df92478699fab610025"
+      },
+      "directRules": [
+        {
+          "ref": "BR-RC16-art-8-par-3-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:a9fd0151f93e8c4534fac6c71f9dabfb25ae306c205bca5ef85755ce248bba1c"
+        }
+      ],
+      "fragmentRules": [
+        {
+          "ref": "BR-RC16-art-8-par-3-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:a9fd0151f93e8c4534fac6c71f9dabfb25ae306c205bca5ef85755ce248bba1c"
+        }
+      ],
+      "requirements": [
+        {
+          "ref": "REQ-RC16-R44",
+          "kind": "Requirement",
+          "digest": "sha256:864e6c52c1f26cdbb2f5530db7be4f9d0dd42b8758439e245711ecd669f0791a"
+        }
+      ],
+      "ruleImpactStatus": "explicit-reference",
+      "requirementImpactStatus": "candidate-references",
+      "scope": "candidate-impact-not-material-approval"
+    },
+    {
+      "question": {
+        "ref": "Q-RC16-A09",
+        "kind": "OpenQuestion",
+        "digest": "sha256:0252e31451fcc85e65b26517152c72878ffe7e9e8c683c5bf04cdb6d7e666863"
+      },
+      "directRules": [
+        {
+          "ref": "BR-RC16-art-15-par-unico-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:1d4218e4e3b320f50c080434309c23819d7c8b1c6da95546b28be30287e81c93"
+        },
+        {
+          "ref": "BR-RC16-art-8-par-2-inc-V-al-a-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:754ec6313c7bb27e6f64fa7c95d441980b1dd63bab0397b6055e97a360cc5567"
+        },
+        {
+          "ref": "BR-RC16-art-8-par-2-inc-V-al-b-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:8f1a2cb0dac73f9c53fcb8568fc473124e3ad4841c6c4cd648c1210ab873a1d8"
+        },
+        {
+          "ref": "BR-RC16-art-8-par-2-inc-V-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:241a1d5c3d71e168b3d22403b6a59bc3afedbdef3c92ef3709938da98a3c79cc"
+        }
+      ],
+      "fragmentRules": [
+        {
+          "ref": "BR-RC16-art-15-par-unico-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:1d4218e4e3b320f50c080434309c23819d7c8b1c6da95546b28be30287e81c93"
+        },
+        {
+          "ref": "BR-RC16-art-8-par-2-inc-V-al-a-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:754ec6313c7bb27e6f64fa7c95d441980b1dd63bab0397b6055e97a360cc5567"
+        },
+        {
+          "ref": "BR-RC16-art-8-par-2-inc-V-al-b-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:8f1a2cb0dac73f9c53fcb8568fc473124e3ad4841c6c4cd648c1210ab873a1d8"
+        },
+        {
+          "ref": "BR-RC16-art-8-par-2-inc-V-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:241a1d5c3d71e168b3d22403b6a59bc3afedbdef3c92ef3709938da98a3c79cc"
+        }
+      ],
+      "requirements": [
+        {
+          "ref": "REQ-RC16-R43",
+          "kind": "Requirement",
+          "digest": "sha256:e043dfe62c599df0d0674d5456563946193e3b682d158418d4ad5c4dec142e0a"
+        },
+        {
+          "ref": "REQ-RC16-R64",
+          "kind": "Requirement",
+          "digest": "sha256:1d7a8f1309ae687d69a7944eba2397a2419e9561a4ba0ed4ef8c8f89126edf14"
+        }
+      ],
+      "ruleImpactStatus": "explicit-reference",
+      "requirementImpactStatus": "candidate-references",
+      "scope": "candidate-impact-not-material-approval"
+    },
+    {
+      "question": {
+        "ref": "Q-RC16-A10",
+        "kind": "OpenQuestion",
+        "digest": "sha256:a827e5ce71d1727a9cdcbf55ff8ff11f8de0edf4cc4025e42809ef0a43af85e8"
+      },
+      "directRules": [
+        {
+          "ref": "BR-RC16-art-24-caput-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:1bd17a87b403d6577b4e7c4cc5693b3a19a6b5facb692f55da231634e9008cda"
+        },
+        {
+          "ref": "BR-RC16-art-24-inc-I-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:c4c79f952b8b689ffda4d3b2c3c92af8aa7f3dfd702cbca5af71168d9ff3fdc1"
+        },
+        {
+          "ref": "BR-RC16-art-24-inc-II-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:40ffc36e93b40e77b880eed46a1527ca8a018c3df4960437d61ff1fcb42ad797"
+        }
+      ],
+      "fragmentRules": [
+        {
+          "ref": "BR-RC16-art-24-caput-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:1bd17a87b403d6577b4e7c4cc5693b3a19a6b5facb692f55da231634e9008cda"
+        },
+        {
+          "ref": "BR-RC16-art-24-inc-I-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:c4c79f952b8b689ffda4d3b2c3c92af8aa7f3dfd702cbca5af71168d9ff3fdc1"
+        },
+        {
+          "ref": "BR-RC16-art-24-inc-II-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:40ffc36e93b40e77b880eed46a1527ca8a018c3df4960437d61ff1fcb42ad797"
+        }
+      ],
+      "requirements": [],
+      "ruleImpactStatus": "explicit-reference",
+      "requirementImpactStatus": "no-native-requirement-found-review-required",
+      "scope": "candidate-impact-not-material-approval"
+    },
+    {
+      "question": {
+        "ref": "Q-RC16-A11",
+        "kind": "OpenQuestion",
+        "digest": "sha256:3ea500855f717ec47e0f07ff19e145319c1021b8b0b977c24bdf337a96e796db"
+      },
+      "directRules": [
+        {
+          "ref": "BR-RC16-art-7-inc-I-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:79b944dc325314e1ce8172055039acbae9ef3466aa794aadb68c8da8aea17ac7"
+        },
+        {
+          "ref": "BR-RC16-art-7-par-4-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:c705a6de32e2239bff970afc9d8aaf9ee03dcc70e0929fc5a68cea4031731a2e"
+        }
+      ],
+      "fragmentRules": [
+        {
+          "ref": "BR-RC16-art-7-inc-I-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:79b944dc325314e1ce8172055039acbae9ef3466aa794aadb68c8da8aea17ac7"
+        },
+        {
+          "ref": "BR-RC16-art-7-par-4-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:c705a6de32e2239bff970afc9d8aaf9ee03dcc70e0929fc5a68cea4031731a2e"
+        }
+      ],
+      "requirements": [
+        {
+          "ref": "REQ-RC16-R33",
+          "kind": "Requirement",
+          "digest": "sha256:6fc3e20c8d3ceeaeb152dd034a5256d2a0df1e10419b1f3f319fda738f4224c9"
+        },
+        {
+          "ref": "REQ-RC16-R38",
+          "kind": "Requirement",
+          "digest": "sha256:6a96188399f4be68444e5dde90669edf65ade3a5ae0f1e9f2a05aeb6845b2b8d"
+        }
+      ],
+      "ruleImpactStatus": "explicit-reference",
+      "requirementImpactStatus": "candidate-references",
+      "scope": "candidate-impact-not-material-approval"
+    },
+    {
+      "question": {
+        "ref": "Q-RC16-A12",
+        "kind": "OpenQuestion",
+        "digest": "sha256:0893e9bd662ded0f8e46cafbfa2a606e17c68a724a0cf39cd4adee6b03c7bf2e"
+      },
+      "directRules": [
+        {
+          "ref": "BR-RC16-art-9-caput-availability",
+          "kind": "BusinessRule",
+          "digest": "sha256:df631d4cc666027be5d4d75f7b7926f07f0573fa95aab52e809c090ad01d4a5f"
+        },
+        {
+          "ref": "BR-RC16-art-9-caput-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:4d80dba6bb659bf93f9490b0b8323853ff4b5c1bfa7774cad87cb3d4f357fa36"
+        },
+        {
+          "ref": "BR-RC16-art-9-caput-confidentiality",
+          "kind": "BusinessRule",
+          "digest": "sha256:86d6e3bfe95d1c9a3f5b8b12607291fb1fd8d0a7f9b9d9139a80bf7bc21b0f73"
+        },
+        {
+          "ref": "BR-RC16-art-9-caput-integrity",
+          "kind": "BusinessRule",
+          "digest": "sha256:a53de2c32ced7d9251b88605880854b5515b5513f7dc58d702987ccbef2f2a90"
+        },
+        {
+          "ref": "BR-RC16-art-9-caput-regulation",
+          "kind": "BusinessRule",
+          "digest": "sha256:544469bb2eb06a37d293cada87909752ff3c6d3c88fd88afa05610f2662efd83"
+        },
+        {
+          "ref": "BR-RC16-art-9-caput-reliability",
+          "kind": "BusinessRule",
+          "digest": "sha256:e222b0f9bb6d5402512b46c9eb5e30fe48f6914e0aa7fd9360f95013d7f74785"
+        },
+        {
+          "ref": "BR-RC16-art-9-caput-security",
+          "kind": "BusinessRule",
+          "digest": "sha256:c86a13b12e3e5bca37ef18a9b067d9d588278d81126dc59a590a8a8e0b59367d"
+        },
+        {
+          "ref": "BR-RC16-art-9-par-unico-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:9ea80f628ee2388f456bdd1de2761deb140ce88c993dffb94d1ad379ff9e6eaa"
+        }
+      ],
+      "fragmentRules": [
+        {
+          "ref": "BR-RC16-art-9-caput-availability",
+          "kind": "BusinessRule",
+          "digest": "sha256:df631d4cc666027be5d4d75f7b7926f07f0573fa95aab52e809c090ad01d4a5f"
+        },
+        {
+          "ref": "BR-RC16-art-9-caput-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:4d80dba6bb659bf93f9490b0b8323853ff4b5c1bfa7774cad87cb3d4f357fa36"
+        },
+        {
+          "ref": "BR-RC16-art-9-caput-confidentiality",
+          "kind": "BusinessRule",
+          "digest": "sha256:86d6e3bfe95d1c9a3f5b8b12607291fb1fd8d0a7f9b9d9139a80bf7bc21b0f73"
+        },
+        {
+          "ref": "BR-RC16-art-9-caput-integrity",
+          "kind": "BusinessRule",
+          "digest": "sha256:a53de2c32ced7d9251b88605880854b5515b5513f7dc58d702987ccbef2f2a90"
+        },
+        {
+          "ref": "BR-RC16-art-9-caput-regulation",
+          "kind": "BusinessRule",
+          "digest": "sha256:544469bb2eb06a37d293cada87909752ff3c6d3c88fd88afa05610f2662efd83"
+        },
+        {
+          "ref": "BR-RC16-art-9-caput-reliability",
+          "kind": "BusinessRule",
+          "digest": "sha256:e222b0f9bb6d5402512b46c9eb5e30fe48f6914e0aa7fd9360f95013d7f74785"
+        },
+        {
+          "ref": "BR-RC16-art-9-caput-security",
+          "kind": "BusinessRule",
+          "digest": "sha256:c86a13b12e3e5bca37ef18a9b067d9d588278d81126dc59a590a8a8e0b59367d"
+        },
+        {
+          "ref": "BR-RC16-art-9-par-unico-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:9ea80f628ee2388f456bdd1de2761deb140ce88c993dffb94d1ad379ff9e6eaa"
+        }
+      ],
+      "requirements": [
+        {
+          "ref": "REQ-RC16-art-9-caput-availability-QUALITY",
+          "kind": "Requirement",
+          "digest": "sha256:cca3639c31b2f98de89da0ee0f945bd22c3063a387928675e045d408c06ea249"
+        },
+        {
+          "ref": "REQ-RC16-art-9-caput-confidentiality-QUALITY",
+          "kind": "Requirement",
+          "digest": "sha256:688ae809f25e49b1b1a389390017cdbd17d7ae99d2a74e92a46ab28165e3b5ce"
+        },
+        {
+          "ref": "REQ-RC16-art-9-caput-integrity-QUALITY",
+          "kind": "Requirement",
+          "digest": "sha256:aae62b89a3e48ecaee51e3489e4badc37366283e4c012b7c7129155b1ffe9e34"
+        },
+        {
+          "ref": "REQ-RC16-art-9-caput-reliability-QUALITY",
+          "kind": "Requirement",
+          "digest": "sha256:b8bf2254f9e840fe166e9fbe919007cec01f50b2ebeb99e5848bb3d6dd0bcb9c"
+        },
+        {
+          "ref": "REQ-RC16-art-9-caput-security-QUALITY",
+          "kind": "Requirement",
+          "digest": "sha256:316c0ee4d138bde3d786bb71ed4ed5757f826eb597120818cfe00b9ed2e64bfb"
+        },
+        {
+          "ref": "REQ-RC16-R49",
+          "kind": "Requirement",
+          "digest": "sha256:20b8c169013e08df67c346626cd1699d790a0bb89861a738cb6e7b05fb7af4d9"
+        },
+        {
+          "ref": "REQ-RC16-R50",
+          "kind": "Requirement",
+          "digest": "sha256:3805a6c724df2535e567e9c20a77c8c3c78a81260bc0311b7aee6666403f5ee8"
+        }
+      ],
+      "ruleImpactStatus": "explicit-reference",
+      "requirementImpactStatus": "candidate-references",
+      "scope": "candidate-impact-not-material-approval"
+    },
+    {
+      "question": {
+        "ref": "Q-RC16-A13",
+        "kind": "OpenQuestion",
+        "digest": "sha256:7ab52531f5f8c0c44a1a3860312e114eef5f1feb5f6f20ade721838da3d967af"
+      },
+      "directRules": [
+        {
+          "ref": "BR-RC16-art-13-par-unico-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:9d24546908ab74191d396bc7a9f179392fbd713695d739d04df94a735f5d11be"
+        }
+      ],
+      "fragmentRules": [
+        {
+          "ref": "BR-RC16-art-13-par-unico-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:9d24546908ab74191d396bc7a9f179392fbd713695d739d04df94a735f5d11be"
+        }
+      ],
+      "requirements": [
+        {
+          "ref": "REQ-RC16-R58",
+          "kind": "Requirement",
+          "digest": "sha256:50190dc3bfff0adb8d92386d333197cb665f69e322dce5622b192a655d34156a"
+        }
+      ],
+      "ruleImpactStatus": "explicit-reference",
+      "requirementImpactStatus": "candidate-references",
+      "scope": "candidate-impact-not-material-approval"
+    },
+    {
+      "question": {
+        "ref": "Q-RC16-A14",
+        "kind": "OpenQuestion",
+        "digest": "sha256:fa300f197ce9fa9f1e72e51bc3d2734c55201f0070bab57b6c5ce7db4a766b32"
+      },
+      "directRules": [
+        {
+          "ref": "BR-RC16-art-14-inc-I-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:5c4b6ce5e66a6180851b9a0375a8417f0d5f0ab57da59b7139e79cdb6938ffae"
+        },
+        {
+          "ref": "BR-RC16-art-14-inc-II-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:312b21c56cdb3b9f49af449c87ff5f9e8dee39f6d1f5dcfe7eb8ae4f9f28ddb2"
+        }
+      ],
+      "fragmentRules": [
+        {
+          "ref": "BR-RC16-art-14-inc-I-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:5c4b6ce5e66a6180851b9a0375a8417f0d5f0ab57da59b7139e79cdb6938ffae"
+        },
+        {
+          "ref": "BR-RC16-art-14-inc-II-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:312b21c56cdb3b9f49af449c87ff5f9e8dee39f6d1f5dcfe7eb8ae4f9f28ddb2"
+        }
+      ],
+      "requirements": [
+        {
+          "ref": "REQ-RC16-art-14-inc-II-base-QUALITY",
+          "kind": "Requirement",
+          "digest": "sha256:9676e4504dda2e1d2c5538d0c79fdf92c275dfbd5e90d25bcfef1529382e266e"
+        },
+        {
+          "ref": "REQ-RC16-R59",
+          "kind": "Requirement",
+          "digest": "sha256:b56f70e8011ed93cde77ac55baa5cf8345ed6eb589bddde48dd9805b3f867c32"
+        },
+        {
+          "ref": "REQ-RC16-R60",
+          "kind": "Requirement",
+          "digest": "sha256:10c09a2050a9460735307b38725d39c7ad3288f77116cfd83e06533456e57ad2"
+        }
+      ],
+      "ruleImpactStatus": "explicit-reference",
+      "requirementImpactStatus": "candidate-references",
+      "scope": "candidate-impact-not-material-approval"
+    },
+    {
+      "question": {
+        "ref": "Q-RC16-A15",
+        "kind": "OpenQuestion",
+        "digest": "sha256:d19c8f9d6b786827edd15c9244d96ca000324794f9402f13ba6a3519f3aaaf1e"
+      },
+      "directRules": [
+        {
+          "ref": "BR-RC16-art-17-inc-II-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:f4a76e23b7c944398685efdb441f29832ea8c46e08b3a6a7c53b289739d24d0d"
+        },
+        {
+          "ref": "BR-RC16-art-17-inc-III-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:18b5e40c842b86c21d0a32f60f61243c12943c10620a8448738df167011a900d"
+        },
+        {
+          "ref": "BR-RC16-art-17-inc-III-correct",
+          "kind": "BusinessRule",
+          "digest": "sha256:78d701b67e2afbaa18f08c44d744ceefaaac6cfaeab8a2e1c2b98c8dd96b0fc9"
+        },
+        {
+          "ref": "BR-RC16-art-17-inc-III-detect",
+          "kind": "BusinessRule",
+          "digest": "sha256:b8e60ac6c1ad5637f6fc392ccf838bd427831abcb3c3ce071f92546f5e10ef50"
+        },
+        {
+          "ref": "BR-RC16-art-18-caput-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:7a19e13621a81979a26a53b587f3979fb72232c28201a31e31963dc746c8fe33"
+        },
+        {
+          "ref": "BR-RC16-art-18-inc-I-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:2580b545bc513f484017a3827115fa5d6b260ae0806a83c9cacd2c323e42e0be"
+        },
+        {
+          "ref": "BR-RC16-art-18-inc-II-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:4e20c56c43d3b3df024837b242ea2933403431cf593595144f3480a467fa5545"
+        },
+        {
+          "ref": "BR-RC16-art-18-par-1-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:2fe74b5830f1476f55a51f6f74e4c88de959460c1c3405807df8258c4737528b"
+        },
+        {
+          "ref": "BR-RC16-art-18-par-1-formalize",
+          "kind": "BusinessRule",
+          "digest": "sha256:4e9e045c665739979e008e64020a9766b30589e1326b97974dd5991fb87332ba"
+        },
+        {
+          "ref": "BR-RC16-art-18-par-1-measures",
+          "kind": "BusinessRule",
+          "digest": "sha256:4053885b3be91dce391d8187e1ad7c6532fdeff8bc5c55e5f983aabb93209a75"
+        }
+      ],
+      "fragmentRules": [
+        {
+          "ref": "BR-RC16-art-17-inc-II-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:f4a76e23b7c944398685efdb441f29832ea8c46e08b3a6a7c53b289739d24d0d"
+        },
+        {
+          "ref": "BR-RC16-art-17-inc-III-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:18b5e40c842b86c21d0a32f60f61243c12943c10620a8448738df167011a900d"
+        },
+        {
+          "ref": "BR-RC16-art-17-inc-III-correct",
+          "kind": "BusinessRule",
+          "digest": "sha256:78d701b67e2afbaa18f08c44d744ceefaaac6cfaeab8a2e1c2b98c8dd96b0fc9"
+        },
+        {
+          "ref": "BR-RC16-art-17-inc-III-detect",
+          "kind": "BusinessRule",
+          "digest": "sha256:b8e60ac6c1ad5637f6fc392ccf838bd427831abcb3c3ce071f92546f5e10ef50"
+        },
+        {
+          "ref": "BR-RC16-art-18-caput-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:7a19e13621a81979a26a53b587f3979fb72232c28201a31e31963dc746c8fe33"
+        },
+        {
+          "ref": "BR-RC16-art-18-inc-I-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:2580b545bc513f484017a3827115fa5d6b260ae0806a83c9cacd2c323e42e0be"
+        },
+        {
+          "ref": "BR-RC16-art-18-inc-II-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:4e20c56c43d3b3df024837b242ea2933403431cf593595144f3480a467fa5545"
+        },
+        {
+          "ref": "BR-RC16-art-18-par-1-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:2fe74b5830f1476f55a51f6f74e4c88de959460c1c3405807df8258c4737528b"
+        },
+        {
+          "ref": "BR-RC16-art-18-par-1-formalize",
+          "kind": "BusinessRule",
+          "digest": "sha256:4e9e045c665739979e008e64020a9766b30589e1326b97974dd5991fb87332ba"
+        },
+        {
+          "ref": "BR-RC16-art-18-par-1-measures",
+          "kind": "BusinessRule",
+          "digest": "sha256:4053885b3be91dce391d8187e1ad7c6532fdeff8bc5c55e5f983aabb93209a75"
+        }
+      ],
+      "requirements": [
+        {
+          "ref": "REQ-RC16-R67",
+          "kind": "Requirement",
+          "digest": "sha256:6fcebbc8b481dd05fdfb4d29f17dba8c17879bc3efb4a9d376708d5b7ba325d1"
+        },
+        {
+          "ref": "REQ-RC16-R69",
+          "kind": "Requirement",
+          "digest": "sha256:1a89dcd466c00a153921bccd4d711e34fc8271bb0699db84beb42412b0ec6067"
+        },
+        {
+          "ref": "REQ-RC16-R70",
+          "kind": "Requirement",
+          "digest": "sha256:89195aa8d2ae5c555ddc33babf9e155ac6e85fafe17712c03c5374b3a8190ed7"
+        }
+      ],
+      "ruleImpactStatus": "explicit-reference",
+      "requirementImpactStatus": "candidate-references",
+      "scope": "candidate-impact-not-material-approval"
+    },
+    {
+      "question": {
+        "ref": "Q-RC16-A16",
+        "kind": "OpenQuestion",
+        "digest": "sha256:24464340a01ecdd2de47b61f61119ed5dfed2075066ea8790e307abb9233d8d1"
+      },
+      "directRules": [
+        {
+          "ref": "BR-RC16-art-21-inc-I-al-a-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:52e63928b1c193ae4e5e33ce9fe2113b5a996273a07b27f0236d6c675ae1d311"
+        },
+        {
+          "ref": "BR-RC16-art-21-inc-I-al-b-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:a20932526da007ff49be2651fb73318da67d7dc3db29fde4e4be4ae88cf85381"
+        },
+        {
+          "ref": "BR-RC16-art-21-inc-II-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:6f4f4b3d1304fd4f609893e498ceb1eb5bbe0a59733900d4397145328b6992ce"
+        },
+        {
+          "ref": "BR-RC16-art-8-par-6-inc-I-al-b-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:20a7ffa8e3d192d4ef1018c82a383c29d01d561e3ac3ee1cb4c5a92c1ab49d2d"
+        },
+        {
+          "ref": "BR-RC16-art-8-par-6-inc-I-al-b-item-1-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:9cb8c26576fc30c973f1df8c4a2934b30daea2ff30b6f826470319d2c03bfb9c"
+        },
+        {
+          "ref": "BR-RC16-art-8-par-6-inc-I-al-b-item-2-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:055b3e03382ecd5b4ea12cda497d0e30f62c3264db277f25127c850807bef39a"
+        }
+      ],
+      "fragmentRules": [
+        {
+          "ref": "BR-RC16-art-21-inc-I-al-a-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:52e63928b1c193ae4e5e33ce9fe2113b5a996273a07b27f0236d6c675ae1d311"
+        },
+        {
+          "ref": "BR-RC16-art-21-inc-I-al-b-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:a20932526da007ff49be2651fb73318da67d7dc3db29fde4e4be4ae88cf85381"
+        },
+        {
+          "ref": "BR-RC16-art-21-inc-II-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:6f4f4b3d1304fd4f609893e498ceb1eb5bbe0a59733900d4397145328b6992ce"
+        },
+        {
+          "ref": "BR-RC16-art-8-par-6-inc-I-al-b-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:20a7ffa8e3d192d4ef1018c82a383c29d01d561e3ac3ee1cb4c5a92c1ab49d2d"
+        },
+        {
+          "ref": "BR-RC16-art-8-par-6-inc-I-al-b-item-1-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:9cb8c26576fc30c973f1df8c4a2934b30daea2ff30b6f826470319d2c03bfb9c"
+        },
+        {
+          "ref": "BR-RC16-art-8-par-6-inc-I-al-b-item-2-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:055b3e03382ecd5b4ea12cda497d0e30f62c3264db277f25127c850807bef39a"
+        }
+      ],
+      "requirements": [
+        {
+          "ref": "REQ-RC16-art-21-inc-I-al-a-base-CONSTRAINT",
+          "kind": "Requirement",
+          "digest": "sha256:f6223b0b4863021aae476d492cab9583231dc863830d0aa60d69ba69c1f84b72"
+        },
+        {
+          "ref": "REQ-RC16-art-21-inc-I-al-b-base-CONSTRAINT",
+          "kind": "Requirement",
+          "digest": "sha256:21d12037b9f6d7f3850f504ca7c3bfd41154d6749b37df3555ec4cb5ab28250f"
+        },
+        {
+          "ref": "REQ-RC16-art-21-inc-II-base-CONSTRAINT",
+          "kind": "Requirement",
+          "digest": "sha256:671c1c2d45f4ffefa861668a5a5ecc8f6c5a87be8ae41cdaec690b1e729ffda7"
+        },
+        {
+          "ref": "REQ-RC16-R47",
+          "kind": "Requirement",
+          "digest": "sha256:857df7e39d6ad331402d71844ba671415ca40641e340c50ee555d3a7bbffaa21"
+        },
+        {
+          "ref": "REQ-RC16-R75",
+          "kind": "Requirement",
+          "digest": "sha256:3d5368940d26a3fea993102208a02a3d4a691632500e01cfdcd2b4e1804d1e25"
+        }
+      ],
+      "ruleImpactStatus": "explicit-reference",
+      "requirementImpactStatus": "candidate-references",
+      "scope": "candidate-impact-not-material-approval"
+    }
+  ],
+  "historicalDecisionCases": 766
+}
