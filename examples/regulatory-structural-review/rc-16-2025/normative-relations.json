@@ -1,0 +1,270 @@
+[
+  {
+    "from": "art-6-par-unico",
+    "relation": "exception-to",
+    "to": [
+      "art-6-inc-II",
+      "art-6-inc-III",
+      "art-6-inc-IV",
+      "art-6-inc-V"
+    ],
+    "interpretation": "Somente os quatro incisos indicados; tomadora autorizada integrante do mesmo conglomerado prudencial",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-6-inc-VI",
+    "relation": "exception-within",
+    "to": [
+      "art-6-inc-VI"
+    ],
+    "interpretation": "Tomadora autorizada, observada regulamentação específica; exceção textual interna, não se confunde com parágrafo único",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-5-par-1",
+    "relation": "extends-scope",
+    "to": [
+      "art-5-caput"
+    ],
+    "interpretation": "Se ambas as partes forem autorizadas",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-7-par-5",
+    "relation": "verification-alternative-for",
+    "to": [
+      "art-7-inc-II"
+    ],
+    "interpretation": "Certificação comprovada ou auditoria independente; eficácia a revisar",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-8-par-1",
+    "relation": "constrains",
+    "to": [
+      "art-8-inc-I"
+    ],
+    "interpretation": "Veda atendimento em nome da prestadora como correspondente no objeto",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-8-par-2",
+    "relation": "elaborates",
+    "to": [
+      "art-8-inc-II"
+    ],
+    "interpretation": "Papéis e responsabilidades previstos contratualmente",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-8-par-4",
+    "relation": "elaborates",
+    "to": [
+      "art-8-inc-VI"
+    ],
+    "interpretation": "Parâmetros de relevância",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-8-par-5",
+    "relation": "elaborates",
+    "to": [
+      "art-8-inc-IX"
+    ],
+    "interpretation": "Incidentes e medidas de segurança",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-8-par-6-inc-I-al-b-item-1",
+    "relation": "extends-condition",
+    "to": [
+      "art-8-par-6-inc-I-al-b"
+    ],
+    "interpretation": "Pedido de prazo adicional de 30 dias",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-8-par-6-inc-I-al-b-item-2",
+    "relation": "extends-scope",
+    "to": [
+      "art-8-par-6-inc-I-al-b"
+    ],
+    "interpretation": "Interrupção motivada por inadimplemento",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-9-par-unico",
+    "relation": "extends-scope",
+    "to": [
+      "art-9-caput"
+    ],
+    "interpretation": "Tomadora autorizada, no que for de sua responsabilidade",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-10-par-1",
+    "relation": "permission-with-responsibility",
+    "to": [
+      "art-10-caput"
+    ],
+    "interpretation": "Tarefas acessórias não transferem responsabilidade",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-10-par-2",
+    "relation": "elaborates",
+    "to": [
+      "art-10-par-1"
+    ],
+    "interpretation": "Instrumentos da prestadora para execução pela tomadora",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-10-par-3",
+    "relation": "constrains",
+    "to": [
+      "art-10-par-1"
+    ],
+    "interpretation": "Tarefas acessórias relacionadas a crédito",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-11-caput",
+    "relation": "depends-on",
+    "to": [
+      "art-10-caput",
+      "art-8-par-2-inc-V-al-a"
+    ],
+    "interpretation": "Cooperação e compartilhamento para políticas e controles",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-13-par-unico",
+    "relation": "permission-with-condition",
+    "to": [
+      "art-13-caput"
+    ],
+    "interpretation": "Sem conflito de interesses",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-14-par-unico",
+    "relation": "nonrestriction-of",
+    "to": [
+      "art-14-inc-I"
+    ],
+    "interpretation": "Não restringe atividades especificadas; não é dispensa geral",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-15-par-unico",
+    "relation": "depends-on",
+    "to": [
+      "art-8-par-2-inc-V-al-b"
+    ],
+    "interpretation": "Informação tarifária ao cliente",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-16-par-unico",
+    "relation": "permission-with-responsibility",
+    "to": [
+      "art-16-caput"
+    ],
+    "interpretation": "Atendimento pela tomadora sem eximir responsabilidade",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-17-par-unico",
+    "relation": "elaborates",
+    "to": [
+      "art-17-caput"
+    ],
+    "interpretation": "Teste periódico mínimo anual pela auditoria interna",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-18-par-1",
+    "relation": "elaborates",
+    "to": [
+      "art-18-caput"
+    ],
+    "interpretation": "Formalização contratual e medidas",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-18-par-2",
+    "relation": "depends-on",
+    "to": [
+      "art-5-caput",
+      "art-18-caput",
+      "art-18-par-1"
+    ],
+    "interpretation": "Critérios de contratação",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-21-inc-I-al-a",
+    "relation": "retention-for",
+    "to": [
+      "art-7-par-1"
+    ],
+    "interpretation": "5 anos da extinção",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-21-inc-I-al-b",
+    "relation": "retention-for",
+    "to": [
+      "art-8-caput"
+    ],
+    "interpretation": "5 anos da extinção",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-21-inc-II",
+    "relation": "retention-for",
+    "to": [
+      "art-17-caput",
+      "art-18-caput"
+    ],
+    "interpretation": "10 anos de cada aplicação",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-23-inc-II",
+    "relation": "authority-for",
+    "to": [
+      "art-4-inc-V"
+    ],
+    "interpretation": "Inclusão de serviços pelo BCB",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-23-inc-III",
+    "relation": "authority-for",
+    "to": [
+      "art-7-inc-II-al-d"
+    ],
+    "interpretation": "Exigência de certificações",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-23-inc-IV",
+    "relation": "authority-for",
+    "to": [
+      "art-7-inc-II-al-e"
+    ],
+    "interpretation": "Escopo de relatório especializado",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-24-par-unico",
+    "relation": "condition-of",
+    "to": [
+      "art-24-caput"
+    ],
+    "interpretation": "Manifestação prévia da prestadora",
+    "reviewStatus": "pending"
+  }
+]

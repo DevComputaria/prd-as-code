@@ -1,0 +1,62 @@
+apiVersion: regulatory-structure/v1
+kind: NonExecutableRuleReference
+metadata:
+  name: br-bcb-cmn-rc-2025-016--art-019-caput--auditoria--estrutura-composta-art-19-caput--ed6b9be5ae9c
+  status: draft
+spec:
+  sourcePin:
+    repository: DevComputaria/LexFlow
+    revision: cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6
+    lockPath: semantic/reg15/revision-lock.json
+    lockSha256: 01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353
+  sourceRecord: RC16-art-19-caput-base
+  canonicalCandidate: br-bcb-cmn-rc-2025-016--art-019-caput--candidato--vedar-papeis-institucionais-enumerados--b5a4a43eb77e
+  target:
+    ref: BR-RC16-art-19-caput-base
+    kind: BusinessRule
+    digest: sha256:79c492b5d222d03b7eb1317a3601839d0ce3889667f25ceaef45df85da8bd1b9
+  source:
+    fragmentId: art-19-caput
+    sourceLocator: 2025/normativos_52766#art-19-caput
+    sourceTextSha256: e8666c83e2f83ba41e92f0f2be547341a51ae04f3c88ecef3f0f40954d236698
+  representation: governing-context
+  reason: O caput introduz proibições distintas; atores e papéis permanecem nos incisos, sem generalização.
+  condition:
+    text: null
+    refs: []
+    exceptionRefs: []
+  modality: prohibition
+  temporal: []
+  questionRefs: []
+  corpusReference: null
+  edges:
+    - relation: introduces-branch
+      sourceBasis: explicit-structural-child
+      nonExecutable: true
+      target:
+        ref: BR-RC16-art-19-inc-I-base
+        kind: BusinessRule
+        digest: sha256:4971a377452b73d5297f28bda06b798f71b8837c1da5634472e95e8e5cba7c1c
+      targetModality: prohibition
+      targetCondition:
+        text: null
+        refs: []
+        exceptionRefs: []
+      targetQuestionRefs: []
+    - relation: introduces-branch
+      sourceBasis: explicit-structural-child
+      nonExecutable: true
+      target:
+        ref: BR-RC16-art-19-inc-II-base
+        kind: BusinessRule
+        digest: sha256:4e1382a0bed4a89d6de2e2ec92bf91b36517d56f65f780fa818a551ca6343bda
+      targetModality: prohibition
+      targetCondition:
+        text: null
+        refs: []
+        exceptionRefs: []
+      targetQuestionRefs: []
+  formula: null
+  executable: false
+  strictGate: blocked
+  reviewStatus: pending

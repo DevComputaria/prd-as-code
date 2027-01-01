@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "regulatory-structural-review-lock/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "lockPath": "semantic/reg15/revision-lock.json",
+    "lockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "basePin": {
+    "repository": "DevComputaria/prd-as-code",
+    "revision": "788066cfae09463ec3cbbd3db45bf43330266e33",
+    "locks": {
+      "16": "c0528f3ab05c60c76b4138826ad131400f363bf1975fb3da1dccbdd2ad7c1182",
+      "17": "901ecdd47abda4bce6721415440c7b78a9c10a29b5d92e30a85896e4d6c6cbe2"
+    }
+  },
+  "resolution": 16,
+  "sourceSha256": "f4363dd80adb61ff9b2eb9575eb635172e92b03215143a4c49cd3fadaa9ef806",
+  "files": {
+    "structure/br-bcb-cmn-rc-2025-016--art-019-caput--auditoria--estrutura-composta-art-19-caput--ed6b9be5ae9c.yaml": "e5546a4e073d36499eb72143257023b14321baaddd3a92a85f9df93d7a75370d",
+    "structure/br-bcb-cmn-rc-2025-016--art-002-caput--auditoria--estrutura-composta-art-2-caput--0823948e3285.yaml": "c113fd03335f712cd2f208c73f0a024bfcb09811ecb84e0e6b725e1cf1dafeae",
+    "structure/br-bcb-cmn-rc-2025-016--art-024-caput--auditoria--estrutura-composta-art-24-caput--809cfd92a2aa.yaml": "4e6edd9a24b8b9f3571ecd1e830c0222270f8bdfa764051c4885e9c6ff47e559",
+    "residual-matrix.json": "dd8a5a626aebd6bceff75c0400a4a9c2b3ef9a6fcc1f0b0de352ea2733c70b6a",
+    "normative-relations.json": "c7db2f9d88f87f06eaad093b68c90aab5ed1f82fbe0114f2f0078728b35a4e43",
+    "report.json": "32cd598e253a9b19dfd80cfef63d33890feb0df7a71fafdcff7662ea160f9e6d"
+  }
+}

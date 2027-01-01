@@ -1,0 +1,40 @@
+{
+  "resolution": 17,
+  "structureRecords": 0,
+  "partialReviewRecords": 33,
+  "normativeRelations": 24,
+  "questions": 13,
+  "directRequirements": 44,
+  "modelCases": 215,
+  "reviewRecords": 2,
+  "strict": "blocked",
+  "operationalEvidence": "not-collected",
+  "nativeArtifactChanges": 0,
+  "counts": {
+    "candidates": 35,
+    "typedFormulations": 35,
+    "partialReviewed": 33,
+    "structuralReferences": 0,
+    "normativeRelations": 24,
+    "ambiguities": 13,
+    "categories": {
+      "composition": 8,
+      "evidence": 31,
+      "exception": 8,
+      "external-norm": 2,
+      "human-interpretation": 24,
+      "profile-expressivity": 3,
+      "scope": 23,
+      "technical-detail": 3,
+      "temporal": 12
+    },
+    "workstreams": {
+      "external-source": 2,
+      "legal-review": 24,
+      "operational-evidence": 31,
+      "profile-engineering": 10,
+      "scope-review": 24,
+      "temporal-engineering": 12
+    }
+  }
+}

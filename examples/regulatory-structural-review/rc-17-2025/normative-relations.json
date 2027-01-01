@@ -1,0 +1,227 @@
+[
+  {
+    "from": "art-3-par-1",
+    "relation": "permission-with-condition",
+    "to": [
+      "art-3-par-1-inc-I",
+      "art-3-par-1-inc-II"
+    ],
+    "interpretation": "Desde que; conectivo e literal; composição cumulativa candidata pendente de revisão A-10",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-3-par-1-inc-I",
+    "relation": "depends-on",
+    "to": [
+      "art-2-caput"
+    ],
+    "interpretation": "Observado art. 2",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-3-par-1",
+    "relation": "exception-to",
+    "to": [
+      "art-3-caput"
+    ],
+    "interpretation": "Hipótese de utilização de nome do conglomerado com condições",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-3-par-2",
+    "relation": "exception-to",
+    "to": [
+      "art-3-caput"
+    ],
+    "interpretation": "Hipótese de sistema cooperativo",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-5-par-1",
+    "relation": "exception-to",
+    "to": [
+      "art-5-caput"
+    ],
+    "interpretation": "Instituição integrante de conglomerado",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-5-par-2",
+    "relation": "exception-to",
+    "to": [
+      "art-5-caput"
+    ],
+    "interpretation": "Conglomerado prudencial",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-5-par-3",
+    "relation": "exception-to",
+    "to": [
+      "art-5-caput"
+    ],
+    "interpretation": "Sistema cooperativo",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-7-par-unico",
+    "relation": "extends-scope",
+    "to": [
+      "art-7-caput"
+    ],
+    "interpretation": "Correspondentes e parcerias",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-8-caput",
+    "relation": "composition-review",
+    "to": [
+      "art-8-inc-I",
+      "art-8-inc-II"
+    ],
+    "interpretation": "Conectivo e literal; incidência conjunta ou independente pendente A-11",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-8-par-1",
+    "relation": "transition-for",
+    "to": [
+      "art-8-caput"
+    ],
+    "interpretation": "Contratos e parcerias anteriores à vigência",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-8-par-2-inc-I",
+    "relation": "exception-to",
+    "to": [
+      "art-8-caput"
+    ],
+    "interpretation": "Microcrédito nas hipóteses legais indicadas",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-8-par-2-inc-II",
+    "relation": "exception-to",
+    "to": [
+      "art-8-caput"
+    ],
+    "interpretation": "Serviços acessórios ou operacionais",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-9-par-2",
+    "relation": "elaborates",
+    "to": [
+      "art-9-par-1"
+    ],
+    "interpretation": "Conteúdo e apresentação do plano",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-9-par-3",
+    "relation": "constrains",
+    "to": [
+      "art-9-par-2-inc-I"
+    ],
+    "interpretation": "Duração máxima do plano, não prazo de apresentação",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-9-par-4-inc-I",
+    "relation": "exception-to",
+    "to": [
+      "art-9-par-1"
+    ],
+    "interpretation": "Somente mudança de nome",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-9-par-4-inc-II",
+    "relation": "exception-to",
+    "to": [
+      "art-9-par-1"
+    ],
+    "interpretation": "Adequação de contratos e parcerias",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-9-par-4-inc-II",
+    "relation": "depends-on",
+    "to": [
+      "art-8-par-1"
+    ],
+    "interpretation": "Observar prazo de adequação de contrato",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-9-par-5",
+    "relation": "depends-on",
+    "to": [
+      "art-9-par-4-inc-I"
+    ],
+    "interpretation": "Comunicar condição de aderência ou alteração exclusiva",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-10-caput",
+    "relation": "elaborates",
+    "to": [
+      "art-9-par-4-inc-I"
+    ],
+    "interpretation": "Alteração exclusivamente do nome empresarial",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-10-inc-II",
+    "relation": "condition-of",
+    "to": [
+      "art-10-inc-I"
+    ],
+    "interpretation": "Comunicação após efetivação, não a comunicação inicial de art. 9 §5",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-11-caput",
+    "relation": "extends-scope",
+    "to": [
+      "art-1-caput",
+      "art-2-caput",
+      "art-3-caput",
+      "art-4-caput",
+      "art-5-caput",
+      "art-6-caput",
+      "art-7-caput",
+      "art-8-caput"
+    ],
+    "interpretation": "Capítulos I-IV, incluindo todos os seus dispositivos, para pedidos já protocolizados",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-9-par-2",
+    "relation": "depends-on",
+    "to": [
+      "art-9-par-1"
+    ],
+    "interpretation": "Conteúdo e prazo vinculados à obrigação de elaborar plano; revisar aplicabilidade do §4",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-9-par-2-inc-I",
+    "relation": "depends-on",
+    "to": [
+      "art-9-par-1"
+    ],
+    "interpretation": "Plano exigível no âmbito do §1; revisão de exceções do §4",
+    "reviewStatus": "pending"
+  },
+  {
+    "from": "art-9-par-2-inc-II",
+    "relation": "depends-on",
+    "to": [
+      "art-9-par-1"
+    ],
+    "interpretation": "Apresentação do plano exigível no âmbito do §1; revisão de exceções do §4",
+    "reviewStatus": "pending"
+  }
+]

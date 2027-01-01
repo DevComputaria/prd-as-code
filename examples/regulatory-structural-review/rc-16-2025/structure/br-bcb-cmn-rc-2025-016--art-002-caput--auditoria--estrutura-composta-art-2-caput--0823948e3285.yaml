@@ -1,0 +1,40 @@
+apiVersion: regulatory-structure/v1
+kind: NonExecutableRuleReference
+metadata:
+  name: br-bcb-cmn-rc-2025-016--art-002-caput--auditoria--estrutura-composta-art-2-caput--0823948e3285
+  status: draft
+spec:
+  sourcePin:
+    repository: DevComputaria/LexFlow
+    revision: cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6
+    lockPath: semantic/reg15/revision-lock.json
+    lockSha256: 01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353
+  sourceRecord: RC16-art-2-caput-base
+  canonicalCandidate: br-bcb-cmn-rc-2025-016--art-002-caput--candidato--observar-disposicoes-da-resolucao--646896d75ca9
+  target:
+    ref: BR-RC16-art-2-caput-base
+    kind: BusinessRule
+    digest: sha256:ac3e7894e698a8072c0cf42a5c61ddb37e245ee23e9effae26e296f52e3ffbc8
+  source:
+    fragmentId: art-2-caput
+    sourceLocator: 2025/normativos_52766#art-2-caput
+    sourceTextSha256: 6e07d779454da01d84c3245ec054f89e9b8b67c69967019db45461e20da93e85
+  representation: normative-reference
+  reason: Remissão expressa às disposições deste ato no contexto da prestação de BaaS; não é conjunção operacional de todas as regras e modalidades.
+  condition:
+    text: na prestação de BaaS
+    refs: []
+    exceptionRefs: []
+  modality: obligation
+  temporal: []
+  questionRefs: []
+  corpusReference:
+    act: br/bcb-cmn/resolucao-conjunta/2025/16/2025-11-28
+    catalogPath: normative/catalogs/rc16-normative-catalog.yaml
+    catalogSha256: 9a107d719200009cc99ce90b58f57126f787d8b42e25646f174e0f5686ab4a57
+    meaning: reference to corpus, not conjunction or rule execution
+  edges: []
+  formula: null
+  executable: false
+  strictGate: blocked
+  reviewStatus: pending

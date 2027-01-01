@@ -1,0 +1,81 @@
+apiVersion: regulatory-structure/v1
+kind: NonExecutableRuleReference
+metadata:
+  name: br-bcb-cmn-rc-2025-016--art-024-caput--auditoria--estrutura-composta-art-24-caput--809cfd92a2aa
+  status: draft
+spec:
+  sourcePin:
+    repository: DevComputaria/LexFlow
+    revision: cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6
+    lockPath: semantic/reg15/revision-lock.json
+    lockSha256: 01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353
+  sourceRecord: RC16-art-24-caput-base
+  canonicalCandidate: br-bcb-cmn-rc-2025-016--art-024-caput--candidato--exercer-competencias-enumeradas--462f3be48f6f
+  target:
+    ref: BR-RC16-art-24-caput-base
+    kind: BusinessRule
+    digest: sha256:1bd17a87b403d6577b4e7c4cc5693b3a19a6b5facb692f55da231634e9008cda
+  source:
+    fragmentId: art-24-caput
+    sourceLocator: 2025/normativos_52766#art-24-caput
+    sourceTextSha256: def853485cb399c967504dc8a4c8a8d6a6ea4b9a94570e58c6b8b4c45e0c8f5e
+  representation: governing-context
+  reason: O caput introduz permissões com gatilhos distintos; o parágrafo único é obrigação procedimental de manifestação prévia, não permissão.
+  condition:
+    text: decisão fundamentada
+    refs:
+      - art-24-par-unico
+    exceptionRefs: []
+  modality: permission
+  temporal: []
+  questionRefs:
+    - ref: Q-RC16-A10
+      kind: OpenQuestion
+      digest: sha256:a827e5ce71d1727a9cdcbf55ff8ff11f8de0edf4cc4025e42809ef0a43af85e8
+  corpusReference: null
+  edges:
+    - relation: introduces-branch
+      sourceBasis: explicit-structural-child
+      nonExecutable: true
+      target:
+        ref: BR-RC16-art-24-inc-I-base
+        kind: BusinessRule
+        digest: sha256:c4c79f952b8b689ffda4d3b2c3c92af8aa7f3dfd702cbca5af71168d9ff3fdc1
+      targetModality: permission
+      targetCondition:
+        text: inobservância da norma e referência textual à limitação da atuação do BCB; composição a revisar
+        refs: []
+        exceptionRefs: []
+      targetQuestionRefs:
+        - Q-RC16-A10
+    - relation: introduces-branch
+      sourceBasis: explicit-structural-child
+      nonExecutable: true
+      target:
+        ref: BR-RC16-art-24-inc-II-base
+        kind: BusinessRule
+        digest: sha256:40ffc36e93b40e77b880eed46a1527ca8a018c3df4960437d61ff1fcb42ad797
+      targetModality: permission
+      targetCondition:
+        text: casos que afetem segurança e higidez SFN/SPB
+        refs: []
+        exceptionRefs: []
+      targetQuestionRefs:
+        - Q-RC16-A10
+    - relation: procedural-precondition-reference
+      sourceBasis: explicit-structural-child
+      nonExecutable: true
+      target:
+        ref: BR-RC16-art-24-par-unico-base
+        kind: BusinessRule
+        digest: sha256:7200471bf9936978805137d1a89fb94905c824182049ed9bf4ae9272df26b302
+      targetModality: obligation
+      targetCondition:
+        text: decisão do art. 24
+        refs: []
+        exceptionRefs: []
+      targetQuestionRefs: []
+  formula: null
+  executable: false
+  strictGate: blocked
+  reviewStatus: pending

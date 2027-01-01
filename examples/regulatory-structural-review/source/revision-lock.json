@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "lexflow-structural-review-lock/v1",
+  "sourceRevision": "a1b0c0ec02545cfa660f90d65aea3251524c88a6",
+  "resolutions": [
+    {
+      "resolution": 16,
+      "path": "semantic/reg15/rc16-structure-review.json",
+      "sha256": "f4363dd80adb61ff9b2eb9575eb635172e92b03215143a4c49cd3fadaa9ef806",
+      "counts": {
+        "candidates": 165,
+        "typedFormulations": 162,
+        "partialReviewed": 126,
+        "structuralReferences": 3,
+        "normativeRelations": 29,
+        "ambiguities": 16,
+        "categories": {
+          "composition": 42,
+          "evidence": 67,
+          "exception": 6,
+          "external-norm": 43,
+          "human-interpretation": 77,
+          "profile-expressivity": 52,
+          "scope": 119,
+          "technical-detail": 35,
+          "temporal": 30,
+          "vocabulary": 8
+        },
+        "workstreams": {
+          "external-source": 43,
+          "legal-review": 77,
+          "operational-evidence": 85,
+          "profile-engineering": 84,
+          "scope-review": 119,
+          "temporal-engineering": 30
+        }
+      }
+    },
+    {
+      "resolution": 17,
+      "path": "semantic/reg15/rc17-structure-review.json",
+      "sha256": "5615372ded605f4e9e4010601b3cf6b8c8f699e9501b146be78320f8099ba1ec",
+      "counts": {
+        "candidates": 35,
+        "typedFormulations": 35,
+        "partialReviewed": 33,
+        "structuralReferences": 0,
+        "normativeRelations": 24,
+        "ambiguities": 13,
+        "categories": {
+          "composition": 8,
+          "evidence": 31,
+          "exception": 8,
+          "external-norm": 2,
+          "human-interpretation": 24,
+          "profile-expressivity": 3,
+          "scope": 23,
+          "technical-detail": 3,
+          "temporal": 12
+        },
+        "workstreams": {
+          "external-source": 2,
+          "legal-review": 24,
+          "operational-evidence": 31,
+          "profile-engineering": 10,
+          "scope-review": 24,
+          "temporal-engineering": 12
+        }
+      }
+    }
+  ]
+}
