@@ -209,6 +209,67 @@
             "body"
           ],
           "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "elapsedDays"
+            },
+            "constraintRef": {
+              "type": "string",
+              "minLength": 1
+            },
+            "start": {
+              "type": "object",
+              "properties": {
+                "eventRef": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9]*-[A-Za-z0-9][A-Za-z0-9-]*$"
+                },
+                "bindings": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "required": [
+                "eventRef",
+                "bindings"
+              ],
+              "additionalProperties": false
+            },
+            "end": {
+              "type": "object",
+              "properties": {
+                "eventRef": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9]*-[A-Za-z0-9][A-Za-z0-9-]*$"
+                },
+                "bindings": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "required": [
+                "eventRef",
+                "bindings"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "op",
+            "constraintRef",
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
         }
       ]
     }
@@ -451,6 +512,158 @@
           },
           "minItems": 0,
           "uniqueItems": true
+        },
+        "exclusiveGroups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "facts": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9]*-[A-Za-z0-9][A-Za-z0-9-]*$"
+                },
+                "minItems": 2,
+                "uniqueItems": true
+              },
+              "sourceFragmentRef": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rationale": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "facts",
+              "sourceFragmentRef",
+              "rationale"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "eventTypes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9]*-[A-Za-z0-9][A-Za-z0-9-]*$"
+              },
+              "factRef": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9]*-[A-Za-z0-9][A-Za-z0-9-]*$"
+              },
+              "sourceFragmentRef": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "factRef",
+              "sourceFragmentRef"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "temporalTests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "policy": {
+                "const": "synthetic-calendar-days-v1"
+              },
+              "maxDays": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 36500
+              },
+              "sourceFragmentRef": {
+                "type": "string",
+                "minLength": 1
+              },
+              "documentary": {
+                "type": "object",
+                "properties": {
+                  "relation": {
+                    "enum": [
+                      "minimum",
+                      "maximum",
+                      "deadline",
+                      "periodicity",
+                      "extension",
+                      "effective"
+                    ]
+                  },
+                  "amount": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^P(?=\\d)(?:\\d+Y)?(?:\\d+M)?(?:\\d+D)?$"
+                  },
+                  "event": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "evidenceFragment": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "note": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "relation",
+                  "amount",
+                  "event",
+                  "date",
+                  "evidenceFragment",
+                  "note"
+                ],
+                "additionalProperties": false
+              },
+              "startEventRef": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9]*-[A-Za-z0-9][A-Za-z0-9-]*$"
+              },
+              "endEventRef": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9]*-[A-Za-z0-9][A-Za-z0-9-]*$"
+              }
+            },
+            "required": [
+              "id",
+              "policy",
+              "maxDays",
+              "sourceFragmentRef",
+              "documentary",
+              "startEventRef",
+              "endEventRef"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
         }
       },
       "required": [

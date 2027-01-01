@@ -1,0 +1,653 @@
+{
+  "schemaVersion": "regulatory-native-04-report/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "catalogSha256": {
+      "16": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "17": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d"
+    },
+    "reg15LockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "pins": {
+    "merge": "bc269aaf47771ac522b1a06d727912476c8bc5cb",
+    "nativeObservationLocks": {
+      "16": "b6643d7eb306326ee4a4a9fc69e6a4fdbb92547ae268b0be53b073f88e44a013",
+      "17": "b430f8b9c4977badf883a6c13b9986ea75cdd82b4f4597f1a19444e9d12b6935"
+    },
+    "experimentalLocks": {
+      "16": "4f39f2d1b6867bac1a482d4136e1507c5ec46ad5bdcca66b91a23bbc2d6500bc",
+      "17": "8f43896bb1c938c2069fc807539c3b96af7911dde84fa42d1a3ae15b0fdf0eba"
+    }
+  },
+  "resolution": 17,
+  "stage": "NATIVE-04",
+  "strictGate": "blocked",
+  "claim": "synthetic-factual-observation-only",
+  "nativeExtensions": "documentary-synthetic-temporal",
+  "priorArtifacts": 275,
+  "added": 1,
+  "reviewRecords": 2,
+  "historicalDecisionCases": 215,
+  "priorCasesReexecuted": 5,
+  "observations": 5,
+  "expectedRejections": 0,
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-010-inc-ii--regra--evento-de-efetivacao-e-comunicacao-prazo-sintetico-de-90--76c7bce433cb",
+    "digest": "sha256:5ecc0692baca423420d40f2104f750559e516704e9405057e8aea2b0ac825285"
+  },
+  "target": {
+    "ref": "BR-RC17-art-10-inc-II-base",
+    "digest": "sha256:4f351d73b1540eb4256ccef44734f3ec5fd551e50cb68e07e5253ee8329d669b"
+  },
+  "experimental": {
+    "file": "models/br-bcb-cmn-rc-2025-017--art-010-inc-ii--regra--evento-de-efetivacao-e-comunicacao-prazo-sintetico-de-90--3cf6c25c4d12.yaml",
+    "digest": "8928f1ec474a4a972c783af50fb66f702cc5e5770c82b4e127d004409401a283"
+  },
+  "rationale": "O recorte do inciso II do art. 10 usa como marco inicial a efetivação da alteração do nome, não a entrada em vigor nem a comunicação inicial do art. 9º §5º. Os eventos usam os mesmos papéis dos FactTypes F-EFETIVA-NOME e F-COMUNICA-NOME, incluindo a mesma instituição e alteração, com autoridade na comunicação; datas são evidências sintéticas independentes dos fatos. Conserva o registro documental P90D sem data final e a guarda factual de alteração exclusiva e efetivação. synthetic-calendar-days-v1 apenas subtrai datas ISO em dias corridos artificiais: intervalo negativo ou data ausente é U, 90 dias T e 91 F no recorte aplicável, sem afirmar calendário legal, vigência, adimplemento ou conformidade. Q-RC17-A08 e Q-RC17-A13 permanecem pendentes; revisão e gate estrito bloqueados.",
+  "snapshotContract": {
+    "schemaVersion": "sbvr-observation/v1",
+    "formalization": {
+      "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-010-inc-ii--regra--evento-de-efetivacao-e-comunicacao-prazo-sintetico-de-90--76c7bce433cb",
+      "digest": "sha256:5ecc0692baca423420d40f2104f750559e516704e9405057e8aea2b0ac825285"
+    },
+    "businessRule": {
+      "ref": "BR-RC17-art-10-inc-II-base",
+      "digest": "sha256:4f351d73b1540eb4256ccef44734f3ec5fd551e50cb68e07e5253ee8329d669b"
+    },
+    "datasetKind": "synthetic",
+    "types": [
+      "TERM-RC17-C-ALTERACAO",
+      "TERM-RC17-C-BCB",
+      "TERM-RC17-C-INST"
+    ],
+    "predicates": {
+      "FACT-RC17-F-ALTERACAO-UNICA": {
+        "instituicao": "TERM-RC17-C-INST",
+        "alteracao": "TERM-RC17-C-ALTERACAO"
+      },
+      "FACT-RC17-F-COMUNICA-NOME": {
+        "instituicao": "TERM-RC17-C-INST",
+        "alteracao": "TERM-RC17-C-ALTERACAO",
+        "autoridade": "TERM-RC17-C-BCB"
+      },
+      "FACT-RC17-F-EFETIVA-NOME": {
+        "instituicao": "TERM-RC17-C-INST",
+        "alteracao": "TERM-RC17-C-ALTERACAO"
+      }
+    },
+    "eventTypes": {
+      "EVENT-RC17-EFETIVACAO-NOME": {
+        "instituicao": "TERM-RC17-C-INST",
+        "alteracao": "TERM-RC17-C-ALTERACAO"
+      },
+      "EVENT-RC17-COMUNICACAO-NOME": {
+        "instituicao": "TERM-RC17-C-INST",
+        "alteracao": "TERM-RC17-C-ALTERACAO",
+        "autoridade": "TERM-RC17-C-BCB"
+      }
+    },
+    "eventFacts": [
+      {
+        "id": "EVENT-RC17-EFETIVACAO-NOME",
+        "factRef": "FACT-RC17-F-EFETIVA-NOME",
+        "sourceFragmentRef": "art-10-inc-II"
+      },
+      {
+        "id": "EVENT-RC17-COMUNICACAO-NOME",
+        "factRef": "FACT-RC17-F-COMUNICA-NOME",
+        "sourceFragmentRef": "art-10-inc-II"
+      }
+    ],
+    "temporalTests": [
+      {
+        "id": "SYNTHETIC-90D",
+        "policy": "synthetic-calendar-days-v1",
+        "maxDays": 90,
+        "sourceFragmentRef": "art-10-inc-II",
+        "documentary": {
+          "relation": "deadline",
+          "amount": "P90D",
+          "event": "Efetivação da alteração do nome empresarial; comunicação ao BCB.",
+          "date": null,
+          "evidenceFragment": "art-10-inc-II",
+          "note": "Prazo de 90 dias a partir da efetivação; data do evento não consta no ato, distinta da vigência."
+        },
+        "startEventRef": "EVENT-RC17-EFETIVACAO-NOME",
+        "endEventRef": "EVENT-RC17-COMUNICACAO-NOME"
+      }
+    ],
+    "claim": "synthetic-factual-observation-only",
+    "strictGate": "blocked",
+    "operationalEvidence": "not-collected"
+  },
+  "example": "snapshots/br-bcb-cmn-rc-2025-017--art-010-inc-ii--cenario--snapshot-sintetico-rc17-art-10-inc-ii-base-dia-90-calend--d4bdabb6b1e4.json",
+  "cases": [
+    {
+      "id": "DIA_90_CALENDARIO_SINTETICO",
+      "input": {
+        "schemaVersion": "sbvr-observation/v1",
+        "formalization": {
+          "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-010-inc-ii--regra--evento-de-efetivacao-e-comunicacao-prazo-sintetico-de-90--76c7bce433cb",
+          "digest": "sha256:5ecc0692baca423420d40f2104f750559e516704e9405057e8aea2b0ac825285"
+        },
+        "datasetKind": "synthetic",
+        "snapshot": {
+          "domains": {
+            "TERM-RC17-C-INST": {
+              "members": [
+                "INST-A"
+              ],
+              "complete": true
+            },
+            "TERM-RC17-C-ALTERACAO": {
+              "members": [
+                "ALT-A"
+              ],
+              "complete": true
+            },
+            "TERM-RC17-C-BCB": {
+              "members": [
+                "BCB-A"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "FACT-RC17-F-ALTERACAO-UNICA",
+              "bindings": {
+                "instituicao": "INST-A",
+                "alteracao": "ALT-A"
+              },
+              "value": "T"
+            },
+            {
+              "fact": "FACT-RC17-F-EFETIVA-NOME",
+              "bindings": {
+                "instituicao": "INST-A",
+                "alteracao": "ALT-A"
+              },
+              "value": "T"
+            },
+            {
+              "fact": "FACT-RC17-F-COMUNICA-NOME",
+              "bindings": {
+                "instituicao": "INST-A",
+                "alteracao": "ALT-A",
+                "autoridade": "BCB-A"
+              },
+              "value": "T"
+            }
+          ],
+          "events": [
+            {
+              "event": "EVENT-RC17-EFETIVACAO-NOME",
+              "bindings": {
+                "instituicao": "INST-A",
+                "alteracao": "ALT-A"
+              },
+              "date": "2026-01-01"
+            },
+            {
+              "event": "EVENT-RC17-COMUNICACAO-NOME",
+              "bindings": {
+                "instituicao": "INST-A",
+                "alteracao": "ALT-A",
+                "autoridade": "BCB-A"
+              },
+              "date": "2026-04-01"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "observations": [
+          {
+            "branchId": "B-COMUNICACAO",
+            "bindings": {
+              "i": "INST-A",
+              "a": "ALT-A"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          }
+        ],
+        "incompleteBranches": []
+      },
+      "observed": {
+        "observations": [
+          {
+            "branchId": "B-COMUNICACAO",
+            "bindings": {
+              "i": "INST-A",
+              "a": "ALT-A"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          }
+        ],
+        "incompleteBranches": []
+      }
+    },
+    {
+      "id": "DIA_91_CALENDARIO_SINTETICO",
+      "input": {
+        "schemaVersion": "sbvr-observation/v1",
+        "formalization": {
+          "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-010-inc-ii--regra--evento-de-efetivacao-e-comunicacao-prazo-sintetico-de-90--76c7bce433cb",
+          "digest": "sha256:5ecc0692baca423420d40f2104f750559e516704e9405057e8aea2b0ac825285"
+        },
+        "datasetKind": "synthetic",
+        "snapshot": {
+          "domains": {
+            "TERM-RC17-C-INST": {
+              "members": [
+                "INST-A"
+              ],
+              "complete": true
+            },
+            "TERM-RC17-C-ALTERACAO": {
+              "members": [
+                "ALT-A"
+              ],
+              "complete": true
+            },
+            "TERM-RC17-C-BCB": {
+              "members": [
+                "BCB-A"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "FACT-RC17-F-ALTERACAO-UNICA",
+              "bindings": {
+                "instituicao": "INST-A",
+                "alteracao": "ALT-A"
+              },
+              "value": "T"
+            },
+            {
+              "fact": "FACT-RC17-F-EFETIVA-NOME",
+              "bindings": {
+                "instituicao": "INST-A",
+                "alteracao": "ALT-A"
+              },
+              "value": "T"
+            },
+            {
+              "fact": "FACT-RC17-F-COMUNICA-NOME",
+              "bindings": {
+                "instituicao": "INST-A",
+                "alteracao": "ALT-A",
+                "autoridade": "BCB-A"
+              },
+              "value": "T"
+            }
+          ],
+          "events": [
+            {
+              "event": "EVENT-RC17-EFETIVACAO-NOME",
+              "bindings": {
+                "instituicao": "INST-A",
+                "alteracao": "ALT-A"
+              },
+              "date": "2026-01-01"
+            },
+            {
+              "event": "EVENT-RC17-COMUNICACAO-NOME",
+              "bindings": {
+                "instituicao": "INST-A",
+                "alteracao": "ALT-A",
+                "autoridade": "BCB-A"
+              },
+              "date": "2026-04-02"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "observations": [
+          {
+            "branchId": "B-COMUNICACAO",
+            "bindings": {
+              "i": "INST-A",
+              "a": "ALT-A"
+            },
+            "scope": "applicable",
+            "assertion": "F"
+          }
+        ],
+        "incompleteBranches": []
+      },
+      "observed": {
+        "observations": [
+          {
+            "branchId": "B-COMUNICACAO",
+            "bindings": {
+              "i": "INST-A",
+              "a": "ALT-A"
+            },
+            "scope": "applicable",
+            "assertion": "F"
+          }
+        ],
+        "incompleteBranches": []
+      }
+    },
+    {
+      "id": "ORDEM_REVERSA",
+      "input": {
+        "schemaVersion": "sbvr-observation/v1",
+        "formalization": {
+          "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-010-inc-ii--regra--evento-de-efetivacao-e-comunicacao-prazo-sintetico-de-90--76c7bce433cb",
+          "digest": "sha256:5ecc0692baca423420d40f2104f750559e516704e9405057e8aea2b0ac825285"
+        },
+        "datasetKind": "synthetic",
+        "snapshot": {
+          "domains": {
+            "TERM-RC17-C-INST": {
+              "members": [
+                "INST-A"
+              ],
+              "complete": true
+            },
+            "TERM-RC17-C-ALTERACAO": {
+              "members": [
+                "ALT-A"
+              ],
+              "complete": true
+            },
+            "TERM-RC17-C-BCB": {
+              "members": [
+                "BCB-A"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "FACT-RC17-F-ALTERACAO-UNICA",
+              "bindings": {
+                "instituicao": "INST-A",
+                "alteracao": "ALT-A"
+              },
+              "value": "T"
+            },
+            {
+              "fact": "FACT-RC17-F-EFETIVA-NOME",
+              "bindings": {
+                "instituicao": "INST-A",
+                "alteracao": "ALT-A"
+              },
+              "value": "T"
+            },
+            {
+              "fact": "FACT-RC17-F-COMUNICA-NOME",
+              "bindings": {
+                "instituicao": "INST-A",
+                "alteracao": "ALT-A",
+                "autoridade": "BCB-A"
+              },
+              "value": "T"
+            }
+          ],
+          "events": [
+            {
+              "event": "EVENT-RC17-EFETIVACAO-NOME",
+              "bindings": {
+                "instituicao": "INST-A",
+                "alteracao": "ALT-A"
+              },
+              "date": "2026-01-01"
+            },
+            {
+              "event": "EVENT-RC17-COMUNICACAO-NOME",
+              "bindings": {
+                "instituicao": "INST-A",
+                "alteracao": "ALT-A",
+                "autoridade": "BCB-A"
+              },
+              "date": "2025-12-31"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "observations": [
+          {
+            "branchId": "B-COMUNICACAO",
+            "bindings": {
+              "i": "INST-A",
+              "a": "ALT-A"
+            },
+            "scope": "applicable",
+            "assertion": "U"
+          }
+        ],
+        "incompleteBranches": []
+      },
+      "observed": {
+        "observations": [
+          {
+            "branchId": "B-COMUNICACAO",
+            "bindings": {
+              "i": "INST-A",
+              "a": "ALT-A"
+            },
+            "scope": "applicable",
+            "assertion": "U"
+          }
+        ],
+        "incompleteBranches": []
+      }
+    },
+    {
+      "id": "SEM_DATA_DE_COMUNICACAO",
+      "input": {
+        "schemaVersion": "sbvr-observation/v1",
+        "formalization": {
+          "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-010-inc-ii--regra--evento-de-efetivacao-e-comunicacao-prazo-sintetico-de-90--76c7bce433cb",
+          "digest": "sha256:5ecc0692baca423420d40f2104f750559e516704e9405057e8aea2b0ac825285"
+        },
+        "datasetKind": "synthetic",
+        "snapshot": {
+          "domains": {
+            "TERM-RC17-C-INST": {
+              "members": [
+                "INST-A"
+              ],
+              "complete": true
+            },
+            "TERM-RC17-C-ALTERACAO": {
+              "members": [
+                "ALT-A"
+              ],
+              "complete": true
+            },
+            "TERM-RC17-C-BCB": {
+              "members": [
+                "BCB-A"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "FACT-RC17-F-ALTERACAO-UNICA",
+              "bindings": {
+                "instituicao": "INST-A",
+                "alteracao": "ALT-A"
+              },
+              "value": "T"
+            },
+            {
+              "fact": "FACT-RC17-F-EFETIVA-NOME",
+              "bindings": {
+                "instituicao": "INST-A",
+                "alteracao": "ALT-A"
+              },
+              "value": "T"
+            },
+            {
+              "fact": "FACT-RC17-F-COMUNICA-NOME",
+              "bindings": {
+                "instituicao": "INST-A",
+                "alteracao": "ALT-A",
+                "autoridade": "BCB-A"
+              },
+              "value": "T"
+            }
+          ],
+          "events": [
+            {
+              "event": "EVENT-RC17-EFETIVACAO-NOME",
+              "bindings": {
+                "instituicao": "INST-A",
+                "alteracao": "ALT-A"
+              },
+              "date": "2026-01-01"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "observations": [
+          {
+            "branchId": "B-COMUNICACAO",
+            "bindings": {
+              "i": "INST-A",
+              "a": "ALT-A"
+            },
+            "scope": "applicable",
+            "assertion": "U"
+          }
+        ],
+        "incompleteBranches": []
+      },
+      "observed": {
+        "observations": [
+          {
+            "branchId": "B-COMUNICACAO",
+            "bindings": {
+              "i": "INST-A",
+              "a": "ALT-A"
+            },
+            "scope": "applicable",
+            "assertion": "U"
+          }
+        ],
+        "incompleteBranches": []
+      }
+    },
+    {
+      "id": "EXCLUSIVIDADE_NAO_COMPROVADA",
+      "input": {
+        "schemaVersion": "sbvr-observation/v1",
+        "formalization": {
+          "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-010-inc-ii--regra--evento-de-efetivacao-e-comunicacao-prazo-sintetico-de-90--76c7bce433cb",
+          "digest": "sha256:5ecc0692baca423420d40f2104f750559e516704e9405057e8aea2b0ac825285"
+        },
+        "datasetKind": "synthetic",
+        "snapshot": {
+          "domains": {
+            "TERM-RC17-C-INST": {
+              "members": [
+                "INST-A"
+              ],
+              "complete": true
+            },
+            "TERM-RC17-C-ALTERACAO": {
+              "members": [
+                "ALT-A"
+              ],
+              "complete": true
+            },
+            "TERM-RC17-C-BCB": {
+              "members": [
+                "BCB-A"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "FACT-RC17-F-ALTERACAO-UNICA",
+              "bindings": {
+                "instituicao": "INST-A",
+                "alteracao": "ALT-A"
+              },
+              "value": "U"
+            },
+            {
+              "fact": "FACT-RC17-F-EFETIVA-NOME",
+              "bindings": {
+                "instituicao": "INST-A",
+                "alteracao": "ALT-A"
+              },
+              "value": "T"
+            },
+            {
+              "fact": "FACT-RC17-F-COMUNICA-NOME",
+              "bindings": {
+                "instituicao": "INST-A",
+                "alteracao": "ALT-A",
+                "autoridade": "BCB-A"
+              },
+              "value": "T"
+            }
+          ],
+          "events": [
+            {
+              "event": "EVENT-RC17-EFETIVACAO-NOME",
+              "bindings": {
+                "instituicao": "INST-A",
+                "alteracao": "ALT-A"
+              },
+              "date": "2026-01-01"
+            },
+            {
+              "event": "EVENT-RC17-COMUNICACAO-NOME",
+              "bindings": {
+                "instituicao": "INST-A",
+                "alteracao": "ALT-A",
+                "autoridade": "BCB-A"
+              },
+              "date": "2026-04-01"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "observations": [
+          {
+            "branchId": "B-COMUNICACAO",
+            "bindings": {
+              "i": "INST-A",
+              "a": "ALT-A"
+            },
+            "scope": "unknown",
+            "assertion": "U"
+          }
+        ],
+        "incompleteBranches": []
+      },
+      "observed": {
+        "observations": [
+          {
+            "branchId": "B-COMUNICACAO",
+            "bindings": {
+              "i": "INST-A",
+              "a": "ALT-A"
+            },
+            "scope": "unknown",
+            "assertion": "U"
+          }
+        ],
+        "incompleteBranches": []
+      }
+    }
+  ]
+}

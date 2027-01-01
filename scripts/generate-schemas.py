@@ -61,17 +61,22 @@ specs['ReviewRecord']=obj({
 
 # REG-19 / NATIVE-01: a draft-only candidate, not a replacement BusinessRule.
 local_ref={'$ref':'#/$defs/localExpression'}
+observed_event=obj({'eventRef':ident,'bindings':{'type':'object','additionalProperties':s}})
 local_expr={'oneOf':[
  obj({'op':const('fact'),'factRef':ident,'bindings':{'type':'object','additionalProperties':s}}),
  obj({'op':{'enum':['all','any']},'operands':arr(local_ref,2)}),
  obj({'op':const('not'),'operand':local_ref}),
  obj({'op':const('implies'),'antecedent':local_ref,'consequent':local_ref}),
- obj({'op':{'enum':['forall','exists']},'variable':{'type':'string','pattern':'^[A-Za-z][A-Za-z0-9_]*$'},'conceptRef':ident,'body':local_ref})
+ obj({'op':{'enum':['forall','exists']},'variable':{'type':'string','pattern':'^[A-Za-z][A-Za-z0-9_]*$'},'conceptRef':ident,'body':local_ref}),
+ obj({'op':const('elapsedDays'),'constraintRef':s,'start':observed_event,'end':observed_event})
 ]}
 local_bind=obj({'variable':{'type':'string','pattern':'^[A-Za-z][A-Za-z0-9_]*$'},'conceptRef':ident})
 branch_anchor=obj({'ref':ident,'digest':review_digest,'sourceRevision':commit,'sourceLocator':s,'sourceTextSha256':sha,'parentFragmentRef':s,'relation':const('direct-structural-child'),'catalogRevision':commit,'catalogSha256':sha})
 local_branch=obj({'id':{'type':'string','pattern':'^[A-Za-z][A-Za-z0-9_-]*$'},'sourceFragmentRef':s,'sourceAnchor':branch_anchor,'modality':{'enum':['necessity','obligation','prohibition','permission']},'bind':arr(local_bind,1),'when':local_ref,'unless':local_ref,'assertion':local_ref},['id','sourceFragmentRef','modality','bind','assertion'])
 formalization_source=obj({'candidateId':s,'sourceRevision':commit,'sourceLocator':s,'sourceTextSha256':sha,'canonicalCandidate':s})
+exclusive_group=obj({'facts':dict(arr(ident,2),uniqueItems=True),'sourceFragmentRef':s,'rationale':s})
+event_declaration=obj({'id':ident,'factRef':ident,'sourceFragmentRef':s})
+synthetic_temporal=obj({'id':s,'policy':const('synthetic-calendar-days-v1'),'maxDays':{'type':'integer','minimum':0,'maximum':36500},'sourceFragmentRef':s,'documentary':temporal,'startEventRef':ident,'endEventRef':ident})
 specs['RuleFormalization']=obj({
  'profile':const('sbvr-typed/v3'),
  'target':obj({'ref':ident,'digest':review_digest}),
@@ -79,8 +84,9 @@ specs['RuleFormalization']=obj({
  'review':obj({'status':const('pending')}),
  'claim':const('candidate-factual-observation-only'),
  'strictGate':const('blocked'),
- 'limitations':dict(arr(s,1),uniqueItems=True),'questionRefs':dict(arr(ident),uniqueItems=True)
-})
+ 'limitations':dict(arr(s,1),uniqueItems=True),'questionRefs':dict(arr(ident),uniqueItems=True),
+ 'exclusiveGroups':arr(exclusive_group,1),'eventTypes':arr(event_declaration,1),'temporalTests':arr(synthetic_temporal,1)
+},['profile','target','sourceIdentity','branches','review','claim','strictGate','limitations','questionRefs'])
 
 meta=obj({'id':ident,'title':s,'status':{'enum':['draft','active','deprecated']}})
 def artifact(kind,spec):return obj({'apiVersion':const('prd.devcomputaria/v1alpha1'),'kind':const(kind),'metadata':obj({'id':ident,'title':s,'status':const('draft')}) if kind=='RuleFormalization' else meta,'spec':spec,'links':arr(link)},['apiVersion','kind','metadata','spec'])

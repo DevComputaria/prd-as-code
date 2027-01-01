@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- REG-22 / NATIVE-04: exclusividade explícita de fatos com assinatura
+  igual e eventos sintéticos vinculados a FactType e registro temporal
+  documental P90D. Dois RFORM RC16 art.5§2 e RC17 art.10 II,
+  10 casos REG16 reexecutados (13 observações/1 rejeição esperada),
+  43 casos nativos cumulativos; 990 digests anteriores, ReviewRecord
+  e 981 decisões preservados. Nenhum cálculo jurídico de prazo,
+  Evidence ou promoção. NATIVE-05 requer revisão humana/evidência real.
+
 - REG-21 / NATIVE-03: adaptador real do RuleFormalization compilado ao
   avaliador factual open-world; CLI observe --describe/--snapshot,
   tipos e fatos a partir do produto, snapshot sintético vinculado ao
