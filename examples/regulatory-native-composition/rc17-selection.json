@@ -1,0 +1,14 @@
+{
+  "candidateId": "RC17-art-10-caput-base",
+  "branchSources": {
+    "B-EFETIVA": {
+      "candidateId": "RC17-art-10-inc-I-base",
+      "fragmentId": "art-10-inc-I"
+    },
+    "B-COMUNICA": {
+      "candidateId": "RC17-art-10-inc-II-base",
+      "fragmentId": "art-10-inc-II"
+    }
+  },
+  "rationale": "No catálogo normativo LexFlow fixado em cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6, ambos os incisos constam em children do art-10-caput e declaram parent e ancestorScopeRefs apontando ao caput; os candidatos correspondentes declaram sourceFragment e sourceContextRefs coerentes, modality obligation e revisão pending. A guarda F-ALTERACAO-UNICA e asserção F-EFETIVA-NOME de B-EFETIVA coincidem com o inciso I. A asserção F-COMUNICA-NOME de B-COMUNICA coincide com a do inciso II, mas o recorte REG17 usa apenas F-ALTERACAO-UNICA como guarda; o filho nativo exige também F-EFETIVA-NOME, consistente com o marco após efetivação no texto. Não tratar o recorte REG17 como equivalente ao filho: uma projeção fiel deve preservar esse segundo fato de guarda, mantendo ausência de evidência como desconhecida, sem alterar o piloto histórico. Ambos os filhos têm limitações e questões pendentes (A13; também A08 para o inciso II). O parágrafo único é outro filho direto com modalidade permission e não integra estes dois ramos. Prazos de um ano desde a vigência e de 90 dias após efetivação permanecem distintos, sem AST temporal, cálculo de datas ou alegação de conformidade."
+}

@@ -69,7 +69,8 @@ local_expr={'oneOf':[
  obj({'op':{'enum':['forall','exists']},'variable':{'type':'string','pattern':'^[A-Za-z][A-Za-z0-9_]*$'},'conceptRef':ident,'body':local_ref})
 ]}
 local_bind=obj({'variable':{'type':'string','pattern':'^[A-Za-z][A-Za-z0-9_]*$'},'conceptRef':ident})
-local_branch=obj({'id':{'type':'string','pattern':'^[A-Za-z][A-Za-z0-9_-]*$'},'sourceFragmentRef':s,'modality':{'enum':['necessity','obligation','prohibition','permission']},'bind':arr(local_bind,1),'when':local_ref,'unless':local_ref,'assertion':local_ref},['id','sourceFragmentRef','modality','bind','assertion'])
+branch_anchor=obj({'ref':ident,'digest':review_digest,'sourceRevision':commit,'sourceLocator':s,'sourceTextSha256':sha,'parentFragmentRef':s,'relation':const('direct-structural-child'),'catalogRevision':commit,'catalogSha256':sha})
+local_branch=obj({'id':{'type':'string','pattern':'^[A-Za-z][A-Za-z0-9_-]*$'},'sourceFragmentRef':s,'sourceAnchor':branch_anchor,'modality':{'enum':['necessity','obligation','prohibition','permission']},'bind':arr(local_bind,1),'when':local_ref,'unless':local_ref,'assertion':local_ref},['id','sourceFragmentRef','modality','bind','assertion'])
 formalization_source=obj({'candidateId':s,'sourceRevision':commit,'sourceLocator':s,'sourceTextSha256':sha,'canonicalCandidate':s})
 specs['RuleFormalization']=obj({
  'profile':const('sbvr-typed/v3'),

@@ -2804,6 +2804,58 @@
                     "type": "string",
                     "minLength": 1
                   },
+                  "sourceAnchor": {
+                    "type": "object",
+                    "properties": {
+                      "ref": {
+                        "type": "string",
+                        "pattern": "^[A-Z][A-Z0-9]*-[A-Za-z0-9][A-Za-z0-9-]*$"
+                      },
+                      "digest": {
+                        "type": "string",
+                        "pattern": "^sha256:[a-f0-9]{64}$"
+                      },
+                      "sourceRevision": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{40}$"
+                      },
+                      "sourceLocator": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "sourceTextSha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      },
+                      "parentFragmentRef": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "relation": {
+                        "const": "direct-structural-child"
+                      },
+                      "catalogRevision": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{40}$"
+                      },
+                      "catalogSha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      }
+                    },
+                    "required": [
+                      "ref",
+                      "digest",
+                      "sourceRevision",
+                      "sourceLocator",
+                      "sourceTextSha256",
+                      "parentFragmentRef",
+                      "relation",
+                      "catalogRevision",
+                      "catalogSha256"
+                    ],
+                    "additionalProperties": false
+                  },
                   "modality": {
                     "enum": [
                       "necessity",

@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- REG-20 / NATIVE-02: composição candidata com âncoras explícitas de
+  BusinessRule filho por ID/digest e catálogo/fragmento fixados, AST
+  lexical preservada e diagnósticos proposicionais locais limitados.
+  Dois YAMLs: seis ramos RC16 art.6 e dois RC17 art.10. Restabelecida
+  a guarda de efetivação do inciso II da RC17 conforme filho original,
+  sem editar o piloto experimental. 988 artefatos anteriores (incluindo
+  quatro RFORM e dois ReviewRecord) e 981 casos preservados; strict
+  bloqueado. NATIVE-03–05 pendentes.
+
 - REG-19 / NATIVE-01: kind nativo RuleFormalization draft (RFORM,
   sbvr-typed/v3), schema e verificação estática de alvo/digest, origem,
   modalidade/fragmento, escopo lexical e referências. Quatro fixtures

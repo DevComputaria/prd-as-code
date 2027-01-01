@@ -1,0 +1,107 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: RuleFormalization
+metadata:
+  id: RFORM-br-bcb-cmn-rc-2025-017--art-010-caput--regra--ramos-separados-da-alteracao-exclusiva-de-nome--5bc19fcca617
+  title: Ramos separados da alteração exclusiva de nome
+  status: draft
+spec:
+  profile: sbvr-typed/v3
+  target:
+    ref: BR-RC17-art-10-caput-base
+    digest: sha256:5dc1f2c41f0f6b94ff32b353e40e4a795be00256ff3a900aa13d0d81ab1eb2ae
+  sourceIdentity:
+    candidateId: RC17-art-10-caput-base
+    sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52767#art-10-caput
+    sourceTextSha256: 94340ce8bc6eb77271a52334370baf23f442969104b92f1f70fa30dfadce431a
+    canonicalCandidate: br-bcb-cmn-rc-2025-017--art-010-caput--candidato--adequar-nome-empresarial--4a5b15c102d5
+  branches:
+    - id: B-EFETIVA
+      sourceFragmentRef: art-10-inc-I
+      sourceAnchor:
+        ref: BR-RC17-art-10-inc-I-base
+        digest: sha256:0271d7d85fe01f96a1d4c1840bc2830f34e6c381a770c49905bedaa47eca30af
+        sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+        sourceLocator: 2025/normativos_52767#art-10-inc-I
+        sourceTextSha256: 699a1f4ab333f214c1e1b5892af15308ebe7bc1ccc5ff5be595374e1c1e03efd
+        parentFragmentRef: art-10-caput
+        relation: direct-structural-child
+        catalogRevision: cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6
+        catalogSha256: 035594798bc0d3a636b8ab7de2596c31e93993e65a44cf895d243aae9eec3e36
+      modality: obligation
+      bind:
+        - variable: i
+          conceptRef: TERM-RC17-C-INST
+        - variable: a
+          conceptRef: TERM-RC17-C-ALTERACAO
+      when:
+        op: fact
+        factRef: FACT-RC17-F-ALTERACAO-UNICA
+        bindings:
+          instituicao: i
+          alteracao: a
+      assertion:
+        op: fact
+        factRef: FACT-RC17-F-EFETIVA-NOME
+        bindings:
+          instituicao: i
+          alteracao: a
+    - id: B-COMUNICA
+      sourceFragmentRef: art-10-inc-II
+      sourceAnchor:
+        ref: BR-RC17-art-10-inc-II-base
+        digest: sha256:4f351d73b1540eb4256ccef44734f3ec5fd551e50cb68e07e5253ee8329d669b
+        sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+        sourceLocator: 2025/normativos_52767#art-10-inc-II
+        sourceTextSha256: 4333c042a4e003bde3cca607e78be4b396d2f92bd00c421b3f9d07a8d97157f3
+        parentFragmentRef: art-10-caput
+        relation: direct-structural-child
+        catalogRevision: cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6
+        catalogSha256: 035594798bc0d3a636b8ab7de2596c31e93993e65a44cf895d243aae9eec3e36
+      modality: obligation
+      bind:
+        - variable: i
+          conceptRef: TERM-RC17-C-INST
+        - variable: a
+          conceptRef: TERM-RC17-C-ALTERACAO
+      when:
+        op: all
+        operands:
+          - op: fact
+            factRef: FACT-RC17-F-ALTERACAO-UNICA
+            bindings:
+              instituicao: i
+              alteracao: a
+          - op: fact
+            factRef: FACT-RC17-F-EFETIVA-NOME
+            bindings:
+              instituicao: i
+              alteracao: a
+      assertion:
+        op: exists
+        variable: b
+        conceptRef: TERM-RC17-C-BCB
+        body:
+          op: fact
+          factRef: FACT-RC17-F-COMUNICA-NOME
+          bindings:
+            instituicao: i
+            alteracao: a
+            autoridade: b
+  review:
+    status: pending
+  claim: candidate-factual-observation-only
+  strictGate: blocked
+  limitations:
+    - Contexto da alteração exclusiva, com dois deveres e prazos de marcos distintos nos incisos. Não calcula os prazos.
+    - Ramos representam separação estrutural dos incisos, sem computar prazos anuais/90 dias, definir incidência ou fazer inferência de adimplemento.
+    - Não supõe data de efetivação nem termo final; comunicação do inciso II tem marco posterior distinto.
+    - "Ambiguidades pendentes: RC17-A-13."
+    - "Referências condicionantes conservadas no catálogo: art-10-inc-II."
+    - Marco de 90 dias é a efetivação, não a vigência; não considera comunicação inicial do art. 9 §5 como prova desta.
+    - "Ambiguidades pendentes: RC17-A-08, RC17-A-13."
+    - "NATIVE-02: structural child projection and bounded propositional abstraction only; no factual or deontic execution, no legal approval."
+    - "Other direct source fragments are not automatically added as branches: art-10-par-unico. Review and modality remain separate."
+  questionRefs:
+    - Q-RC17-A08
+    - Q-RC17-A13
