@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "regulatory-native-01-report/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "catalogSha256": {
+      "16": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "17": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d"
+    },
+    "reg15LockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "parentPin": {
+    "merge": "5097cc9546918321bacff8d93b74a0f4f630f37e",
+    "roadmapLocks": {
+      "16": "4198ab18b13ffaf34148234c2075e0239716f7ee20561f1b2a6ef625c2b1d83e",
+      "17": "dd94d9db06627dac0c2bb891cbc526ddf28b7d5911c661c116c5343db5f758ee"
+    },
+    "experimentalLocks": {
+      "16": "70ba5bcad842a3de4b73a687464e0998351411292e3e6d58d131a6cfa81318f4",
+      "17": "88331f38a667d3a6cc385f11ab8192cbb672a83d777d90c56126c3b500840fa7"
+    }
+  },
+  "resolution": 17,
+  "stage": "NATIVE-01",
+  "nativeEvaluation": "not-implemented",
+  "reviewStatus": "pending",
+  "operationalEvidence": "not-collected",
+  "added": 2,
+  "legacyArtifacts": 272,
+  "reviewRecords": 2,
+  "modelCases": 215,
+  "strictGate": "blocked",
+  "formalizations": [
+    {
+      "id": "RFORM-br-bcb-cmn-rc-2025-017--art-008-caput--regra--guardas-documentais-e-excecoes-independentes-do-art-8o--eba5dfad6417",
+      "file": "formalizations/br-bcb-cmn-rc-2025-017--art-008-caput--regra--guardas-documentais-e-excecoes-independentes-do-art-8o--eba5dfad6417.yaml",
+      "target": {
+        "ref": "BR-RC17-art-8-caput-base",
+        "digest": "sha256:03dad040205bd5cdbb693fe2183bf285da4f4504a27efb32b2d4ce6d8a47dea0"
+      },
+      "experimental": {
+        "file": "models/br-bcb-cmn-rc-2025-017--art-008-caput--regra--guardas-documentais-e-excecoes-independentes-do-art-8o--d94f46c7a25e.yaml",
+        "digest": "c7a485e5e5aa4b59de7c8ba48532d24a67c07f715df5a42ad95169e1ab50c7b1",
+        "cases": 5
+      },
+      "rationale": "Recorte de incidência documental já modelado no REG17, com guarda de enquadramento humano e exceções comprovadas. Preserva Q-RC17-A11, a modalidade de proibição e o vínculo ao caput; não infere a composição dos incisos nem autorização ou conformidade a partir da asserção factual."
+    },
+    {
+      "id": "RFORM-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--regra--elaborar-e-apresentar-o-mesmo-plano--ec7b5457039d",
+      "file": "formalizations/br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--regra--elaborar-e-apresentar-o-mesmo-plano--ec7b5457039d.yaml",
+      "target": {
+        "ref": "BR-RC17-art-9-par-2-inc-II-base",
+        "digest": "sha256:4b891d46c848fd57aa15c44b493f434d2c3ea4ac8f3b292bf0b3506c47953fe4"
+      },
+      "experimental": {
+        "file": "models/br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--regra--elaborar-e-apresentar-o-mesmo-plano--b17daa1488d1.yaml",
+        "digest": "4cddc31ed73c4f3c84904327d89343da6b21d68b6ee8e62606101d694ae31978",
+        "cases": 5
+      },
+      "rationale": "Recorte não temporal do REG17 que exige uma mesma testemunha local de plano elaborado e apresentado; a âncora é o inciso II do § 2º, não as exceções do § 4º. Preserva Q-RC17-A13 e a obrigação original sem calcular o prazo de 120 dias, decidir aplicabilidade ou alegar conformidade."
+    }
+  ]
+}

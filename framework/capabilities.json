@@ -144,6 +144,22 @@
         "producer signature/authentication or operational evidence",
         "live fetching from unpinned external systems"
       ]
+    },
+    "sbvr-typed/v3": {
+      "implemented": [
+        "draft-only RuleFormalization candidate artifact and target digest",
+        "source identity and exact predicate/question/limitation preservation",
+        "local binding shape, references and role types",
+        "strict unsupported diagnostic and Evidence promotion block"
+      ],
+      "unsupported": [
+        "native factual evaluation",
+        "deontic inference",
+        "cross-fragment and mixed-modal composition",
+        "temporal computation",
+        "legal approval",
+        "complete OMG SBVR conformance"
+      ]
     }
   },
   "future": [

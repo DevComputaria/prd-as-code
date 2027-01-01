@@ -1,0 +1,62 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: RuleFormalization
+metadata:
+  id: RFORM-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--regra--elaborar-e-apresentar-o-mesmo-plano--ec7b5457039d
+  title: Elaborar e apresentar o mesmo plano
+  status: draft
+spec:
+  profile: sbvr-typed/v3
+  target:
+    ref: BR-RC17-art-9-par-2-inc-II-base
+    digest: sha256:4b891d46c848fd57aa15c44b493f434d2c3ea4ac8f3b292bf0b3506c47953fe4
+  sourceIdentity:
+    candidateId: RC17-art-9-par-2-inc-II-base
+    sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52767#art-9-par-2-inc-II
+    sourceTextSha256: 9e3cf468c85d29e3cd89417ea71d11deae9040c473ceb5c41ad108fe09866a16
+    canonicalCandidate: br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--candidato--elaborar-e-apresentar-plano-ao-bcb--dbbbfb0cea9b
+  branches:
+    - id: B-ELABORA-APRESENTA
+      sourceFragmentRef: art-9-par-2-inc-II
+      modality: obligation
+      bind:
+        - variable: i
+          conceptRef: TERM-RC17-C-INST
+      when:
+        op: fact
+        factRef: FACT-RC17-F-DESACORDO
+        bindings:
+          instituicao: i
+      assertion:
+        op: exists
+        variable: p
+        conceptRef: TERM-RC17-C-PLANO
+        body:
+          op: exists
+          variable: b
+          conceptRef: TERM-RC17-C-BCB
+          body:
+            op: all
+            operands:
+              - op: fact
+                factRef: FACT-RC17-F-ELABORA-PLANO
+                bindings:
+                  instituicao: i
+                  plano: p
+              - op: fact
+                factRef: FACT-RC17-F-APRESENTA-PLANO
+                bindings:
+                  instituicao: i
+                  plano: p
+                  autoridade: b
+  review:
+    status: pending
+  claim: candidate-factual-observation-only
+  strictGate: blocked
+  limitations:
+    - Recorte de elaboração e apresentação do plano do §1; aplicabilidade e exceções do §4 não resolvidas. Prazo de 120 dias consta separado, sem cálculo de data final.
+    - "Ambiguidades pendentes: RC17-A-13."
+    - Não calcula prazo de 120 dias, não resolve contagem A-13, não dispensa exceções §4. Eventual plano existente não demonstra conformidade.
+    - "NATIVE-01: only candidate representation and static validation; no native factual evaluation or compliance."
+  questionRefs:
+    - Q-RC17-A13

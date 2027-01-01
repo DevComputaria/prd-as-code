@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "regulatory-native-01-lock/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "catalogSha256": {
+      "16": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "17": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d"
+    },
+    "reg15LockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "parentPin": {
+    "merge": "5097cc9546918321bacff8d93b74a0f4f630f37e",
+    "roadmapLocks": {
+      "16": "4198ab18b13ffaf34148234c2075e0239716f7ee20561f1b2a6ef625c2b1d83e",
+      "17": "dd94d9db06627dac0c2bb891cbc526ddf28b7d5911c661c116c5343db5f758ee"
+    },
+    "experimentalLocks": {
+      "16": "70ba5bcad842a3de4b73a687464e0998351411292e3e6d58d131a6cfa81318f4",
+      "17": "88331f38a667d3a6cc385f11ab8192cbb672a83d777d90c56126c3b500840fa7"
+    }
+  },
+  "resolution": 16,
+  "selectionSha256": "ab91e950b1ab79cea40b3019f2f216ee1272564f39668e917f35145ee2062022",
+  "reportSha256": "db12b2647144e10988e92db466273a2c7b8606091631a61a954e6cffb36e6de5",
+  "artifacts": {
+    "formalizations/br-bcb-cmn-rc-2025-016--art-006-inc-iii--regra--art-6o-iii-ambito-de-depositos-de-poupanca--4c9effea6736.yaml": "5a39dc0e78403eeab80e9b4be21803cf52eab95e50eea220fa822e1bee246c60",
+    "formalizations/br-bcb-cmn-rc-2025-016--art-006-inc-iv--regra--art-6o-iv-ambito-de-contas-de-pagamento-pre-pagas--f93156aeae7f.yaml": "1788a5657855ef528c4656f8f8cb1aaf98447f868a3be18df75c9cfb9a0ba991"
+  }
+}

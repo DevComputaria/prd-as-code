@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "regulatory-native-01-lock/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "catalogSha256": {
+      "16": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "17": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d"
+    },
+    "reg15LockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "parentPin": {
+    "merge": "5097cc9546918321bacff8d93b74a0f4f630f37e",
+    "roadmapLocks": {
+      "16": "4198ab18b13ffaf34148234c2075e0239716f7ee20561f1b2a6ef625c2b1d83e",
+      "17": "dd94d9db06627dac0c2bb891cbc526ddf28b7d5911c661c116c5343db5f758ee"
+    },
+    "experimentalLocks": {
+      "16": "70ba5bcad842a3de4b73a687464e0998351411292e3e6d58d131a6cfa81318f4",
+      "17": "88331f38a667d3a6cc385f11ab8192cbb672a83d777d90c56126c3b500840fa7"
+    }
+  },
+  "resolution": 17,
+  "selectionSha256": "01ac118e6efa4cd97d54379e5f2f7adf279da296b7cbb931837ca237290acac1",
+  "reportSha256": "8fc79beeb77341a5222a5b580317a0fd1fc30e2576d2a7d21b7b58b45628e10f",
+  "artifacts": {
+    "formalizations/br-bcb-cmn-rc-2025-017--art-008-caput--regra--guardas-documentais-e-excecoes-independentes-do-art-8o--eba5dfad6417.yaml": "f0ea7b0749403963b13b24373ae62bf8c289ccd18028dbb58259d2d52d683022",
+    "formalizations/br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--regra--elaborar-e-apresentar-o-mesmo-plano--ec7b5457039d.yaml": "250e0d1623dcf39df9fc8460999b48d2cfac2a9efabbc41603250906a6de068f"
+  }
+}
