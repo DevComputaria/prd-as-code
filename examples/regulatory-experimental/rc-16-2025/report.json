@@ -1,0 +1,369 @@
+{
+  "schemaVersion": "regulatory-experimental-report/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "catalogSha256": {
+      "16": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "17": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d"
+    },
+    "reg15LockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "resolution": 16,
+  "models": 3,
+  "syntheticCases": 15,
+  "historicalModelCases": 766,
+  "reviewStatus": "pending",
+  "strictGate": "blocked",
+  "operationalEvidence": "not-collected",
+  "results": [
+    {
+      "candidateId": "RC16-art-4-par-1-base",
+      "target": {
+        "ref": "BR-RC16-art-4-par-1-base",
+        "digest": "sha256:b0d44706ad6980e8ba2be8cebdc6f5f5df5f3727abf6b7d08a03d984c3be7c36"
+      },
+      "results": [
+        {
+          "id": "local-escopes-complete",
+          "observations": [
+            {
+              "branchId": "inc-I",
+              "bindings": {
+                "p": "p1",
+                "s": "s1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "inc-II",
+              "bindings": {
+                "p": "p1",
+                "s": "s1",
+                "t": "t1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "no-tomadora-enumerated",
+          "observations": [
+            {
+              "branchId": "inc-I",
+              "bindings": {
+                "p": "p1",
+                "s": "s1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "unknown-guard-incomplete-tomadora-domain",
+          "observations": [
+            {
+              "branchId": "inc-I",
+              "bindings": {
+                "p": "p1",
+                "s": "s1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "inc-II",
+              "bindings": {
+                "p": "p1",
+                "s": "s1",
+                "t": "t1"
+              },
+              "scope": "unknown",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [
+            "inc-II"
+          ],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "explicit-no-service-and-channel-false",
+          "observations": [
+            {
+              "branchId": "inc-I",
+              "bindings": {
+                "p": "p1",
+                "s": "s1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            },
+            {
+              "branchId": "inc-II",
+              "bindings": {
+                "p": "p1",
+                "s": "s1",
+                "t": "t1"
+              },
+              "scope": "applicable",
+              "assertion": "F"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "segment-guard-unknown",
+          "observations": [
+            {
+              "branchId": "inc-I",
+              "bindings": {
+                "p": "p1",
+                "s": "s1"
+              },
+              "scope": "applicable",
+              "assertion": "U"
+            },
+            {
+              "branchId": "inc-II",
+              "bindings": {
+                "p": "p1",
+                "s": "s1",
+                "t": "t1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        }
+      ]
+    },
+    {
+      "candidateId": "RC16-art-5-par-2-base",
+      "target": {
+        "ref": "BR-RC16-art-5-par-2-base",
+        "digest": "sha256:9b8951347672d3528bc4841f848789ecc5dc3db107896071d34e8546a252d829"
+      },
+      "results": [
+        {
+          "id": "board-exists",
+          "observations": [
+            {
+              "branchId": "conselho",
+              "bindings": {
+                "x": "i1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "diretoria",
+              "bindings": {
+                "x": "i1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "board-absent-directors",
+          "observations": [
+            {
+              "branchId": "conselho",
+              "bindings": {
+                "x": "i1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            },
+            {
+              "branchId": "diretoria",
+              "bindings": {
+                "x": "i1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "director-wrong-actor",
+          "observations": [
+            {
+              "branchId": "conselho",
+              "bindings": {
+                "x": "i1"
+              },
+              "scope": "applicable",
+              "assertion": "F"
+            },
+            {
+              "branchId": "diretoria",
+              "bindings": {
+                "x": "i1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "absence-not-proven",
+          "observations": [
+            {
+              "branchId": "conselho",
+              "bindings": {
+                "x": "i1"
+              },
+              "scope": "unknown",
+              "assertion": "U"
+            },
+            {
+              "branchId": "diretoria",
+              "bindings": {
+                "x": "i1"
+              },
+              "scope": "unknown",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [
+            "conselho",
+            "diretoria"
+          ],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "contradictory-guards-not-resolved",
+          "rejected": "mutually exclusive facts both observed true",
+          "strictGate": "blocked"
+        }
+      ]
+    },
+    {
+      "candidateId": "RC16-art-6-inc-II-base",
+      "target": {
+        "ref": "BR-RC16-art-6-inc-II-base",
+        "digest": "sha256:1d68ae4e5b422a62172fa3af135fae046cdbd0bd760ab993c7f15902290844fc"
+      },
+      "results": [
+        {
+          "id": "exception-documented",
+          "observations": [
+            {
+              "branchId": "inc-II",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "exception-documented",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "exception-non-cumulative-formalization",
+          "observations": [
+            {
+              "branchId": "inc-II",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "exception-incomplete",
+          "observations": [
+            {
+              "branchId": "inc-II",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "unknown",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "missing-vigencia-guard",
+          "observations": [
+            {
+              "branchId": "inc-II",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "unknown",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "wrong-prestadora-explicitly-outside",
+          "observations": [
+            {
+              "branchId": "inc-II",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        }
+      ]
+    }
+  ]
+}

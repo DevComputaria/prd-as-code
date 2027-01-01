@@ -1,0 +1,336 @@
+apiVersion: sbvr-experimental/v1
+kind: ExperimentalRuleModel
+metadata:
+  name: br-bcb-cmn-rc-2025-016--art-006-inc-ii--regra--art-6o-ii-excecao-cumulativa-restrita-ao-inciso--93c9c15f4ed1
+  status: draft
+spec:
+  sourcePin:
+    repository: DevComputaria/LexFlow
+    revision: cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6
+    catalogSha256:
+      "16": 471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7
+      "17": 16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d
+    reg15LockSha256: 01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353
+  sourceCandidate: RC16-art-6-inc-II-base
+  canonicalCandidate: br-bcb-cmn-rc-2025-016--art-006-inc-ii--candidato--formalizar-contrato-tomadora-com-contrato-vigente-de-dep--25c5f3f3aeec
+  target:
+    ref: BR-RC16-art-6-inc-II-base
+    digest: sha256:1d68ae4e5b422a62172fa3af135fae046cdbd0bd760ab993c7f15902290844fc
+  sourceLocator: 2025/normativos_52766#art-6-inc-II
+  sourceTextSha256: f282f33a2760a4448c749344d8ebf51a0d997effb3ea1d977097729a2cfb68f2
+  modality: prohibition
+  reviewStatus: pending
+  strictGate: blocked
+  originalLimitations:
+    - Art. 6º, parágrafo único, é exceção cumulativa e restrita aos incisos II a V; não autoriza automaticamente a contratação. Vigência, escopo e conglomerado exigem comprovação. O texto explicita a categoria do contrato vigente com outra prestadora; a composição do escopo da nova proposta não recebe condição adicional sem revisão.
+  questionRefs: []
+  model:
+    candidateId: RC16-art-6-inc-II-base
+    title: Art. 6º II — exceção cumulativa restrita ao inciso
+    limitations:
+      - Art. 6º, parágrafo único, é exceção cumulativa e restrita aos incisos II a V; não autoriza automaticamente a contratação. Vigência, escopo e conglomerado exigem comprovação. O texto explicita a categoria do contrato vigente com outra prestadora; a composição do escopo da nova proposta não recebe condição adicional sem revisão.
+      - "Assertiva preserva fato de formalizar: T/F/U é ocorrência documentada, nunca autorização ou inversão da modalidade proibitiva. Não estende a exceção a outros incisos."
+    types:
+      - C-PROPOSTA
+      - C-PRESTADORA
+      - C-TOMADORA
+    predicates:
+      F-FORMALIZA-PROPOSTA:
+        prestadora: C-PRESTADORA
+        proposta: C-PROPOSTA
+      F-MESMO-CONGLOMERADO:
+        prestadora: C-PRESTADORA
+        tomadora: C-TOMADORA
+      F-PARTES-PROPOSTA:
+        proposta: C-PROPOSTA
+        prestadora: C-PRESTADORA
+        tomadora: C-TOMADORA
+      F-TOMADORA-ART1:
+        tomadora: C-TOMADORA
+      F-VIGENTE-OUTRA-VISTA:
+        tomadora: C-TOMADORA
+        prestadora: C-PRESTADORA
+    eventTypes: {}
+    branches:
+      - id: inc-II
+        bind:
+          - variable: c
+            concept: C-PROPOSTA
+          - variable: p
+            concept: C-PRESTADORA
+          - variable: t
+            concept: C-TOMADORA
+        when:
+          op: all
+          operands:
+            - op: fact
+              fact: F-PARTES-PROPOSTA
+              bindings:
+                proposta: c
+                prestadora: p
+                tomadora: t
+            - op: fact
+              fact: F-VIGENTE-OUTRA-VISTA
+              bindings:
+                tomadora: t
+                prestadora: p
+        assertion:
+          op: fact
+          fact: F-FORMALIZA-PROPOSTA
+          bindings:
+            prestadora: p
+            proposta: c
+        unless:
+          op: all
+          operands:
+            - op: fact
+              fact: F-TOMADORA-ART1
+              bindings:
+                tomadora: t
+            - op: fact
+              fact: F-MESMO-CONGLOMERADO
+              bindings:
+                prestadora: p
+                tomadora: t
+  cases:
+    - id: exception-documented
+      domains:
+        C-PROPOSTA:
+          members:
+            - c1
+          complete: true
+        C-PRESTADORA:
+          members:
+            - p1
+          complete: true
+        C-TOMADORA:
+          members:
+            - t1
+          complete: true
+      facts:
+        - fact: F-PARTES-PROPOSTA
+          bindings:
+            proposta: c1
+            prestadora: p1
+            tomadora: t1
+          value: T
+        - fact: F-VIGENTE-OUTRA-VISTA
+          bindings:
+            tomadora: t1
+            prestadora: p1
+          value: T
+        - fact: F-TOMADORA-ART1
+          bindings:
+            tomadora: t1
+          value: T
+        - fact: F-MESMO-CONGLOMERADO
+          bindings:
+            prestadora: p1
+            tomadora: t1
+          value: T
+        - fact: F-FORMALIZA-PROPOSTA
+          bindings:
+            prestadora: p1
+            proposta: c1
+          value: T
+      events: []
+      expected:
+        - branchId: inc-II
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: exception-documented
+          assertion: U
+      expectedIncompleteBranches: []
+    - id: exception-non-cumulative-formalization
+      domains:
+        C-PROPOSTA:
+          members:
+            - c1
+          complete: true
+        C-PRESTADORA:
+          members:
+            - p1
+          complete: true
+        C-TOMADORA:
+          members:
+            - t1
+          complete: true
+      facts:
+        - fact: F-PARTES-PROPOSTA
+          bindings:
+            proposta: c1
+            prestadora: p1
+            tomadora: t1
+          value: T
+        - fact: F-VIGENTE-OUTRA-VISTA
+          bindings:
+            tomadora: t1
+            prestadora: p1
+          value: T
+        - fact: F-TOMADORA-ART1
+          bindings:
+            tomadora: t1
+          value: T
+        - fact: F-MESMO-CONGLOMERADO
+          bindings:
+            prestadora: p1
+            tomadora: t1
+          value: F
+        - fact: F-FORMALIZA-PROPOSTA
+          bindings:
+            prestadora: p1
+            proposta: c1
+          value: T
+      events: []
+      expected:
+        - branchId: inc-II
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: applicable
+          assertion: T
+      expectedIncompleteBranches: []
+    - id: exception-incomplete
+      domains:
+        C-PROPOSTA:
+          members:
+            - c1
+          complete: true
+        C-PRESTADORA:
+          members:
+            - p1
+          complete: true
+        C-TOMADORA:
+          members:
+            - t1
+          complete: true
+      facts:
+        - fact: F-PARTES-PROPOSTA
+          bindings:
+            proposta: c1
+            prestadora: p1
+            tomadora: t1
+          value: T
+        - fact: F-VIGENTE-OUTRA-VISTA
+          bindings:
+            tomadora: t1
+            prestadora: p1
+          value: T
+        - fact: F-TOMADORA-ART1
+          bindings:
+            tomadora: t1
+          value: T
+        - fact: F-FORMALIZA-PROPOSTA
+          bindings:
+            prestadora: p1
+            proposta: c1
+          value: T
+      events: []
+      expected:
+        - branchId: inc-II
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: unknown
+          assertion: U
+      expectedIncompleteBranches: []
+    - id: missing-vigencia-guard
+      domains:
+        C-PROPOSTA:
+          members:
+            - c1
+          complete: true
+        C-PRESTADORA:
+          members:
+            - p1
+          complete: true
+        C-TOMADORA:
+          members:
+            - t1
+          complete: true
+      facts:
+        - fact: F-PARTES-PROPOSTA
+          bindings:
+            proposta: c1
+            prestadora: p1
+            tomadora: t1
+          value: T
+        - fact: F-TOMADORA-ART1
+          bindings:
+            tomadora: t1
+          value: T
+        - fact: F-MESMO-CONGLOMERADO
+          bindings:
+            prestadora: p1
+            tomadora: t1
+          value: T
+        - fact: F-FORMALIZA-PROPOSTA
+          bindings:
+            prestadora: p1
+            proposta: c1
+          value: T
+      events: []
+      expected:
+        - branchId: inc-II
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: unknown
+          assertion: U
+      expectedIncompleteBranches: []
+    - id: wrong-prestadora-explicitly-outside
+      domains:
+        C-PROPOSTA:
+          members:
+            - c1
+          complete: true
+        C-PRESTADORA:
+          members:
+            - p1
+          complete: true
+        C-TOMADORA:
+          members:
+            - t1
+          complete: true
+      facts:
+        - fact: F-PARTES-PROPOSTA
+          bindings:
+            proposta: c1
+            prestadora: p1
+            tomadora: t1
+          value: F
+        - fact: F-VIGENTE-OUTRA-VISTA
+          bindings:
+            tomadora: t1
+            prestadora: p1
+          value: T
+        - fact: F-TOMADORA-ART1
+          bindings:
+            tomadora: t1
+          value: T
+        - fact: F-MESMO-CONGLOMERADO
+          bindings:
+            prestadora: p1
+            tomadora: t1
+          value: T
+        - fact: F-FORMALIZA-PROPOSTA
+          bindings:
+            prestadora: p1
+            proposta: c1
+          value: F
+      events: []
+      expected:
+        - branchId: inc-II
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: outside-slice
+          assertion: U
+      expectedIncompleteBranches: []
+  claim: synthetic-factual-observation-only

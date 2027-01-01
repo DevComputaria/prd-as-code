@@ -1,0 +1,358 @@
+apiVersion: sbvr-experimental/v1
+kind: ExperimentalRuleModel
+metadata:
+  name: br-bcb-cmn-rc-2025-017--art-010-inc-ii--regra--evento-de-efetivacao-e-comunicacao-prazo-sintetico-de-90--3cf6c25c4d12
+  status: draft
+spec:
+  sourcePin:
+    repository: DevComputaria/LexFlow
+    revision: cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6
+    catalogSha256:
+      "16": 471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7
+      "17": 16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d
+    reg15LockSha256: 01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353
+  sourceCandidate: RC17-art-10-inc-II-base
+  canonicalCandidate: br-bcb-cmn-rc-2025-017--art-010-inc-ii--candidato--comunicar-ao-bcb-alteracao-do-nome-empresarial--2e71477ab22d
+  target:
+    ref: BR-RC17-art-10-inc-II-base
+    digest: sha256:4f351d73b1540eb4256ccef44734f3ec5fd551e50cb68e07e5253ee8329d669b
+  sourceLocator: 2025/normativos_52767#art-10-inc-II
+  sourceTextSha256: 4333c042a4e003bde3cca607e78be4b396d2f92bd00c421b3f9d07a8d97157f3
+  modality: obligation
+  reviewStatus: pending
+  strictGate: blocked
+  originalLimitations:
+    - Marco de 90 dias é a efetivação, não a vigência; não considera comunicação inicial do art. 9 §5 como prova desta.
+    - "Ambiguidades pendentes: RC17-A-08, RC17-A-13."
+  questionRefs:
+    - Q-RC17-A08
+    - Q-RC17-A13
+  model:
+    candidateId: RC17-art-10-inc-II-base
+    title: "Evento de efetivação e comunicação: prazo sintético de 90 dias"
+    limitations:
+      - Marco de 90 dias é a efetivação, não a vigência; não considera comunicação inicial do art. 9 §5 como prova desta.
+      - "Ambiguidades pendentes: RC17-A-08, RC17-A-13."
+      - "Política artificial de dias corridos synthetic-calendar-days-v1: diferença aritmética de datas ISO válidas, sem cálculo de prazo legal, feriados, marcos de regulamentação ou interpretação A-08/A-13. Data faltante ou intervalo negativo retorna U."
+      - A conjunção da comunicação factual e da diferença de datas é teste experimental de observações; não afirma adimplemento normativo nem substitui a revisão dos eventos e da incidência.
+    types:
+      - C-INST
+      - C-ALTERACAO
+      - C-BCB
+    predicates:
+      F-ALTERACAO-UNICA:
+        instituicao: C-INST
+        alteracao: C-ALTERACAO
+      F-EFETIVA-NOME:
+        instituicao: C-INST
+        alteracao: C-ALTERACAO
+      F-COMUNICA-NOME:
+        instituicao: C-INST
+        alteracao: C-ALTERACAO
+        autoridade: C-BCB
+    eventTypes:
+      EFETIVACAO-NOME:
+        instituicao: C-INST
+        alteracao: C-ALTERACAO
+      COMUNICACAO-NOME:
+        instituicao: C-INST
+        alteracao: C-ALTERACAO
+        autoridade: C-BCB
+    branches:
+      - id: B-COMUNICACAO
+        bind:
+          - variable: i
+            concept: C-INST
+          - variable: a
+            concept: C-ALTERACAO
+        when:
+          op: all
+          operands:
+            - op: fact
+              fact: F-ALTERACAO-UNICA
+              bindings:
+                instituicao: i
+                alteracao: a
+            - op: fact
+              fact: F-EFETIVA-NOME
+              bindings:
+                instituicao: i
+                alteracao: a
+        assertion:
+          op: exists
+          variable: b
+          concept: C-BCB
+          body:
+            op: all
+            operands:
+              - op: fact
+                fact: F-COMUNICA-NOME
+                bindings:
+                  instituicao: i
+                  alteracao: a
+                  autoridade: b
+              - op: elapsedDays
+                start:
+                  event: EFETIVACAO-NOME
+                  bindings:
+                    instituicao: i
+                    alteracao: a
+                end:
+                  event: COMUNICACAO-NOME
+                  bindings:
+                    instituicao: i
+                    alteracao: a
+                    autoridade: b
+                maxDays: 90
+                policy: synthetic-calendar-days-v1
+  cases:
+    - id: DIA_90_CALENDARIO_SINTETICO
+      domains:
+        C-INST:
+          members:
+            - INST-A
+          complete: true
+        C-ALTERACAO:
+          members:
+            - ALT-A
+          complete: true
+        C-BCB:
+          members:
+            - BCB-A
+          complete: true
+      facts:
+        - fact: F-ALTERACAO-UNICA
+          bindings:
+            instituicao: INST-A
+            alteracao: ALT-A
+          value: T
+        - fact: F-EFETIVA-NOME
+          bindings:
+            instituicao: INST-A
+            alteracao: ALT-A
+          value: T
+        - fact: F-COMUNICA-NOME
+          bindings:
+            instituicao: INST-A
+            alteracao: ALT-A
+            autoridade: BCB-A
+          value: T
+      events:
+        - event: EFETIVACAO-NOME
+          bindings:
+            instituicao: INST-A
+            alteracao: ALT-A
+          date: 2026-01-01
+        - event: COMUNICACAO-NOME
+          bindings:
+            instituicao: INST-A
+            alteracao: ALT-A
+            autoridade: BCB-A
+          date: 2026-04-01
+      expected:
+        - branchId: B-COMUNICACAO
+          bindings:
+            i: INST-A
+            a: ALT-A
+          scope: applicable
+          assertion: T
+      expectedIncompleteBranches: []
+    - id: DIA_91_CALENDARIO_SINTETICO
+      domains:
+        C-INST:
+          members:
+            - INST-A
+          complete: true
+        C-ALTERACAO:
+          members:
+            - ALT-A
+          complete: true
+        C-BCB:
+          members:
+            - BCB-A
+          complete: true
+      facts:
+        - fact: F-ALTERACAO-UNICA
+          bindings:
+            instituicao: INST-A
+            alteracao: ALT-A
+          value: T
+        - fact: F-EFETIVA-NOME
+          bindings:
+            instituicao: INST-A
+            alteracao: ALT-A
+          value: T
+        - fact: F-COMUNICA-NOME
+          bindings:
+            instituicao: INST-A
+            alteracao: ALT-A
+            autoridade: BCB-A
+          value: T
+      events:
+        - event: EFETIVACAO-NOME
+          bindings:
+            instituicao: INST-A
+            alteracao: ALT-A
+          date: 2026-01-01
+        - event: COMUNICACAO-NOME
+          bindings:
+            instituicao: INST-A
+            alteracao: ALT-A
+            autoridade: BCB-A
+          date: 2026-04-02
+      expected:
+        - branchId: B-COMUNICACAO
+          bindings:
+            i: INST-A
+            a: ALT-A
+          scope: applicable
+          assertion: F
+      expectedIncompleteBranches: []
+    - id: ORDEM_REVERSA
+      domains:
+        C-INST:
+          members:
+            - INST-A
+          complete: true
+        C-ALTERACAO:
+          members:
+            - ALT-A
+          complete: true
+        C-BCB:
+          members:
+            - BCB-A
+          complete: true
+      facts:
+        - fact: F-ALTERACAO-UNICA
+          bindings:
+            instituicao: INST-A
+            alteracao: ALT-A
+          value: T
+        - fact: F-EFETIVA-NOME
+          bindings:
+            instituicao: INST-A
+            alteracao: ALT-A
+          value: T
+        - fact: F-COMUNICA-NOME
+          bindings:
+            instituicao: INST-A
+            alteracao: ALT-A
+            autoridade: BCB-A
+          value: T
+      events:
+        - event: EFETIVACAO-NOME
+          bindings:
+            instituicao: INST-A
+            alteracao: ALT-A
+          date: 2026-01-01
+        - event: COMUNICACAO-NOME
+          bindings:
+            instituicao: INST-A
+            alteracao: ALT-A
+            autoridade: BCB-A
+          date: 2025-12-31
+      expected:
+        - branchId: B-COMUNICACAO
+          bindings:
+            i: INST-A
+            a: ALT-A
+          scope: applicable
+          assertion: U
+      expectedIncompleteBranches: []
+    - id: SEM_DATA_DE_COMUNICACAO
+      domains:
+        C-INST:
+          members:
+            - INST-A
+          complete: true
+        C-ALTERACAO:
+          members:
+            - ALT-A
+          complete: true
+        C-BCB:
+          members:
+            - BCB-A
+          complete: true
+      facts:
+        - fact: F-ALTERACAO-UNICA
+          bindings:
+            instituicao: INST-A
+            alteracao: ALT-A
+          value: T
+        - fact: F-EFETIVA-NOME
+          bindings:
+            instituicao: INST-A
+            alteracao: ALT-A
+          value: T
+        - fact: F-COMUNICA-NOME
+          bindings:
+            instituicao: INST-A
+            alteracao: ALT-A
+            autoridade: BCB-A
+          value: T
+      events:
+        - event: EFETIVACAO-NOME
+          bindings:
+            instituicao: INST-A
+            alteracao: ALT-A
+          date: 2026-01-01
+      expected:
+        - branchId: B-COMUNICACAO
+          bindings:
+            i: INST-A
+            a: ALT-A
+          scope: applicable
+          assertion: U
+      expectedIncompleteBranches: []
+    - id: EXCLUSIVIDADE_NAO_COMPROVADA
+      domains:
+        C-INST:
+          members:
+            - INST-A
+          complete: true
+        C-ALTERACAO:
+          members:
+            - ALT-A
+          complete: true
+        C-BCB:
+          members:
+            - BCB-A
+          complete: true
+      facts:
+        - fact: F-ALTERACAO-UNICA
+          bindings:
+            instituicao: INST-A
+            alteracao: ALT-A
+          value: U
+        - fact: F-EFETIVA-NOME
+          bindings:
+            instituicao: INST-A
+            alteracao: ALT-A
+          value: T
+        - fact: F-COMUNICA-NOME
+          bindings:
+            instituicao: INST-A
+            alteracao: ALT-A
+            autoridade: BCB-A
+          value: T
+      events:
+        - event: EFETIVACAO-NOME
+          bindings:
+            instituicao: INST-A
+            alteracao: ALT-A
+          date: 2026-01-01
+        - event: COMUNICACAO-NOME
+          bindings:
+            instituicao: INST-A
+            alteracao: ALT-A
+            autoridade: BCB-A
+          date: 2026-04-01
+      expected:
+        - branchId: B-COMUNICACAO
+          bindings:
+            i: INST-A
+            a: ALT-A
+          scope: unknown
+          assertion: U
+      expectedIncompleteBranches: []
+  claim: synthetic-factual-observation-only

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "regulatory-experimental-lock/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "catalogSha256": {
+      "16": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "17": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d"
+    },
+    "reg15LockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "resolution": 16,
+  "pilotsSha256": "4c055738d3e9a941ab5f88ae55aed94f29cff76a53ebe0e3a06c7efd078bcf68",
+  "reportSha256": "7528ad47b6cadf907c37e74805a17195478bcb9abc041073f56fe7491f5634c8",
+  "artifacts": {
+    "models/br-bcb-cmn-rc-2025-016--art-004-par-001--regra--art-4o-1-escopos-locais-dos-incisos-i-e-ii--844594412076.yaml": "0e03673c4e5650191de743926a4b497ec0d838b89301494bd8a42ec91a2cef06",
+    "models/br-bcb-cmn-rc-2025-016--art-005-par-002--regra--art-5o-2-conselho-e-diretoria-como-fatos-distintos--9c67ba3b276a.yaml": "db74975cde9297cd0527caaa84ad78569059397acc7842d5f845b3cd912bb11f",
+    "models/br-bcb-cmn-rc-2025-016--art-006-inc-ii--regra--art-6o-ii-excecao-cumulativa-restrita-ao-inciso--93c9c15f4ed1.yaml": "dc4bc4c675d87d4fbc80e0ffa4ec7948ab71093b6c385cd6ebe7cdfbbbfec018"
+  }
+}

@@ -1,0 +1,231 @@
+apiVersion: sbvr-experimental/v1
+kind: ExperimentalRuleModel
+metadata:
+  name: br-bcb-cmn-rc-2025-016--art-005-par-002--regra--art-5o-2-conselho-e-diretoria-como-fatos-distintos--9c67ba3b276a
+  status: draft
+spec:
+  sourcePin:
+    repository: DevComputaria/LexFlow
+    revision: cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6
+    catalogSha256:
+      "16": 471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7
+      "17": 16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d
+    reg15LockSha256: 01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353
+  sourceCandidate: RC16-art-5-par-2-base
+  canonicalCandidate: br-bcb-cmn-rc-2025-016--art-005-par-002--candidato--aprovar-politicas-estrategias-e-estruturas--c46d0dfc3e14
+  target:
+    ref: BR-RC16-art-5-par-2-base
+    digest: sha256:9b8951347672d3528bc4841f848789ecc5dc3db107896071d34e8546a252d829
+  sourceLocator: 2025/normativos_52766#art-5-par-2
+  sourceTextSha256: ac3c4454e2724632460593ad5e5292779a75dd84371d6dd06b8139c96e09297e
+  modality: obligation
+  reviewStatus: pending
+  strictGate: blocked
+  originalLimitations:
+    - Existência ou inexistência comprovada do conselho são predicados distintos; ausência de evidência não escolhe a diretoria. Não há garantia de cobertura ou exclusividade no modelo de fatos nem de aprovação material.
+    - As duas implicações de escolha condicional não demonstram a ocorrência da aprovação.
+  questionRefs: []
+  model:
+    candidateId: RC16-art-5-par-2-base
+    title: Art. 5º §2 — conselho e diretoria como fatos distintos
+    limitations:
+      - Existência ou inexistência comprovada do conselho são predicados distintos; ausência de evidência não escolhe a diretoria. Não há garantia de cobertura ou exclusividade no modelo de fatos nem de aprovação material.
+      - As duas implicações de escolha condicional não demonstram a ocorrência da aprovação.
+      - Ausência de fato sobre conselho não satisfaz condição de inexistência; aprovação sintética não é aprovação real.
+    types:
+      - C-INSTITUICAO
+    predicates:
+      F-REG12-CONSELHO-APROVA:
+        instituicao: C-INSTITUICAO
+      F-REG12-CONSELHO-EXISTE:
+        instituicao: C-INSTITUICAO
+      F-REG12-CONSELHO-INEXISTENTE:
+        instituicao: C-INSTITUICAO
+      F-REG12-DIRETORIA-APROVA:
+        instituicao: C-INSTITUICAO
+    eventTypes: {}
+    branches:
+      - id: conselho
+        bind:
+          - variable: x
+            concept: C-INSTITUICAO
+        when:
+          op: fact
+          fact: F-REG12-CONSELHO-EXISTE
+          bindings:
+            instituicao: x
+        assertion:
+          op: fact
+          fact: F-REG12-CONSELHO-APROVA
+          bindings:
+            instituicao: x
+      - id: diretoria
+        bind:
+          - variable: x
+            concept: C-INSTITUICAO
+        when:
+          op: fact
+          fact: F-REG12-CONSELHO-INEXISTENTE
+          bindings:
+            instituicao: x
+        assertion:
+          op: fact
+          fact: F-REG12-DIRETORIA-APROVA
+          bindings:
+            instituicao: x
+    exclusiveFacts:
+      - - F-REG12-CONSELHO-EXISTE
+        - F-REG12-CONSELHO-INEXISTENTE
+  cases:
+    - id: board-exists
+      domains:
+        C-INSTITUICAO:
+          members:
+            - i1
+          complete: true
+      facts:
+        - fact: F-REG12-CONSELHO-EXISTE
+          bindings:
+            instituicao: i1
+          value: T
+        - fact: F-REG12-CONSELHO-INEXISTENTE
+          bindings:
+            instituicao: i1
+          value: F
+        - fact: F-REG12-CONSELHO-APROVA
+          bindings:
+            instituicao: i1
+          value: T
+      events: []
+      expected:
+        - branchId: conselho
+          bindings:
+            x: i1
+          scope: applicable
+          assertion: T
+        - branchId: diretoria
+          bindings:
+            x: i1
+          scope: outside-slice
+          assertion: U
+      expectedIncompleteBranches: []
+    - id: board-absent-directors
+      domains:
+        C-INSTITUICAO:
+          members:
+            - i1
+          complete: true
+      facts:
+        - fact: F-REG12-CONSELHO-EXISTE
+          bindings:
+            instituicao: i1
+          value: F
+        - fact: F-REG12-CONSELHO-INEXISTENTE
+          bindings:
+            instituicao: i1
+          value: T
+        - fact: F-REG12-DIRETORIA-APROVA
+          bindings:
+            instituicao: i1
+          value: T
+      events: []
+      expected:
+        - branchId: conselho
+          bindings:
+            x: i1
+          scope: outside-slice
+          assertion: U
+        - branchId: diretoria
+          bindings:
+            x: i1
+          scope: applicable
+          assertion: T
+      expectedIncompleteBranches: []
+    - id: director-wrong-actor
+      domains:
+        C-INSTITUICAO:
+          members:
+            - i1
+          complete: true
+      facts:
+        - fact: F-REG12-CONSELHO-EXISTE
+          bindings:
+            instituicao: i1
+          value: T
+        - fact: F-REG12-CONSELHO-INEXISTENTE
+          bindings:
+            instituicao: i1
+          value: F
+        - fact: F-REG12-DIRETORIA-APROVA
+          bindings:
+            instituicao: i1
+          value: T
+        - fact: F-REG12-CONSELHO-APROVA
+          bindings:
+            instituicao: i1
+          value: F
+      events: []
+      expected:
+        - branchId: conselho
+          bindings:
+            x: i1
+          scope: applicable
+          assertion: F
+        - branchId: diretoria
+          bindings:
+            x: i1
+          scope: outside-slice
+          assertion: U
+      expectedIncompleteBranches: []
+    - id: absence-not-proven
+      domains:
+        C-INSTITUICAO:
+          members:
+            - i1
+          complete: false
+      facts:
+        - fact: F-REG12-DIRETORIA-APROVA
+          bindings:
+            instituicao: i1
+          value: T
+      events: []
+      expected:
+        - branchId: conselho
+          bindings:
+            x: i1
+          scope: unknown
+          assertion: U
+        - branchId: diretoria
+          bindings:
+            x: i1
+          scope: unknown
+          assertion: U
+      expectedIncompleteBranches:
+        - conselho
+        - diretoria
+    - id: contradictory-guards-not-resolved
+      domains:
+        C-INSTITUICAO:
+          members:
+            - i1
+          complete: true
+      facts:
+        - fact: F-REG12-CONSELHO-EXISTE
+          bindings:
+            instituicao: i1
+          value: T
+        - fact: F-REG12-CONSELHO-INEXISTENTE
+          bindings:
+            instituicao: i1
+          value: T
+        - fact: F-REG12-CONSELHO-APROVA
+          bindings:
+            instituicao: i1
+          value: U
+        - fact: F-REG12-DIRETORIA-APROVA
+          bindings:
+            instituicao: i1
+          value: T
+      events: []
+      expectedError: mutually exclusive facts both observed true
+  claim: synthetic-factual-observation-only

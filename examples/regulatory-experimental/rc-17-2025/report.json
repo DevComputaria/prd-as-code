@@ -1,0 +1,317 @@
+{
+  "schemaVersion": "regulatory-experimental-report/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "catalogSha256": {
+      "16": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "17": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d"
+    },
+    "reg15LockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "resolution": 17,
+  "models": 3,
+  "syntheticCases": 15,
+  "historicalModelCases": 215,
+  "reviewStatus": "pending",
+  "strictGate": "blocked",
+  "operationalEvidence": "not-collected",
+  "results": [
+    {
+      "candidateId": "RC17-art-3-caput-base",
+      "target": {
+        "ref": "BR-RC17-art-3-caput-base",
+        "digest": "sha256:c9e672ad819b2c3c2095a8f895ea0864dbe1a2294e49ceaa45502291bd5e374e"
+      },
+      "results": [
+        {
+          "id": "AUSENCIA_COMPROVADA_CONDUTA_T",
+          "observations": [
+            {
+              "branchId": "B-RECORTE",
+              "bindings": {
+                "i": "INST-A",
+                "t": "TERMO-A",
+                "o": "OBJETO-A"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "AUSENCIA_COMPROVADA_CONDUTA_F",
+          "observations": [
+            {
+              "branchId": "B-RECORTE",
+              "bindings": {
+                "i": "INST-A",
+                "t": "TERMO-A",
+                "o": "OBJETO-A"
+              },
+              "scope": "applicable",
+              "assertion": "F"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "SEM_PROVA_AUSENCIA",
+          "observations": [
+            {
+              "branchId": "B-RECORTE",
+              "bindings": {
+                "i": "INST-A",
+                "t": "TERMO-A",
+                "o": "OBJETO-A"
+              },
+              "scope": "unknown",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "AUSENCIA_COMPROVADA_FACTO_F",
+          "observations": [
+            {
+              "branchId": "B-RECORTE",
+              "bindings": {
+                "i": "INST-A",
+                "t": "TERMO-A",
+                "o": "OBJETO-A"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "DOMINIO_INCOMPLETO_SEM_ASSOCIACAO_CONDUTA",
+          "observations": [
+            {
+              "branchId": "B-RECORTE",
+              "bindings": {
+                "i": "INST-A",
+                "t": "TERMO-A",
+                "o": "OBJETO-A"
+              },
+              "scope": "applicable",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [
+            "B-RECORTE"
+          ],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        }
+      ]
+    },
+    {
+      "candidateId": "RC17-art-5-caput-base",
+      "target": {
+        "ref": "BR-RC17-art-5-caput-base",
+        "digest": "sha256:42350b9c2ffc6b1e2c6fb57fe15ce2fa989d76d6866d12ec90a9d5f27895e421"
+      },
+      "results": [
+        {
+          "id": "AUSENCIA_COMPROVADA_CONDUTA_T",
+          "observations": [
+            {
+              "branchId": "B-RECORTE",
+              "bindings": {
+                "i": "INST-A",
+                "t": "TERMO-A",
+                "o": "OBJETO-A"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "AUSENCIA_COMPROVADA_CONDUTA_F",
+          "observations": [
+            {
+              "branchId": "B-RECORTE",
+              "bindings": {
+                "i": "INST-A",
+                "t": "TERMO-A",
+                "o": "OBJETO-A"
+              },
+              "scope": "applicable",
+              "assertion": "F"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "SEM_PROVA_AUSENCIA",
+          "observations": [
+            {
+              "branchId": "B-RECORTE",
+              "bindings": {
+                "i": "INST-A",
+                "t": "TERMO-A",
+                "o": "OBJETO-A"
+              },
+              "scope": "unknown",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "AUSENCIA_COMPROVADA_FACTO_F",
+          "observations": [
+            {
+              "branchId": "B-RECORTE",
+              "bindings": {
+                "i": "INST-A",
+                "t": "TERMO-A",
+                "o": "OBJETO-A"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "DOMINIO_INCOMPLETO_SEM_ASSOCIACAO_CONDUTA",
+          "observations": [
+            {
+              "branchId": "B-RECORTE",
+              "bindings": {
+                "i": "INST-A",
+                "t": "TERMO-A",
+                "o": "OBJETO-A"
+              },
+              "scope": "applicable",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [
+            "B-RECORTE"
+          ],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        }
+      ]
+    },
+    {
+      "candidateId": "RC17-art-10-inc-II-base",
+      "target": {
+        "ref": "BR-RC17-art-10-inc-II-base",
+        "digest": "sha256:4f351d73b1540eb4256ccef44734f3ec5fd551e50cb68e07e5253ee8329d669b"
+      },
+      "results": [
+        {
+          "id": "DIA_90_CALENDARIO_SINTETICO",
+          "observations": [
+            {
+              "branchId": "B-COMUNICACAO",
+              "bindings": {
+                "i": "INST-A",
+                "a": "ALT-A"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "DIA_91_CALENDARIO_SINTETICO",
+          "observations": [
+            {
+              "branchId": "B-COMUNICACAO",
+              "bindings": {
+                "i": "INST-A",
+                "a": "ALT-A"
+              },
+              "scope": "applicable",
+              "assertion": "F"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "ORDEM_REVERSA",
+          "observations": [
+            {
+              "branchId": "B-COMUNICACAO",
+              "bindings": {
+                "i": "INST-A",
+                "a": "ALT-A"
+              },
+              "scope": "applicable",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "SEM_DATA_DE_COMUNICACAO",
+          "observations": [
+            {
+              "branchId": "B-COMUNICACAO",
+              "bindings": {
+                "i": "INST-A",
+                "a": "ALT-A"
+              },
+              "scope": "applicable",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "EXCLUSIVIDADE_NAO_COMPROVADA",
+          "observations": [
+            {
+              "branchId": "B-COMUNICACAO",
+              "bindings": {
+                "i": "INST-A",
+                "a": "ALT-A"
+              },
+              "scope": "unknown",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        }
+      ]
+    }
+  ]
+}
