@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-008-inc-viii--decisao--clausula-viii-medidas-por-determinacao-do-bcb--f5c7868c4cb1
+  title: Cláusula VIII — Medidas por determinação do BCB
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: medida_bcb
+      type: string
+      values:
+        - previsao_medida_por_determinacao_bcb
+        - clausula_exclui_medida_bcb
+        - previsao_inconclusiva
+    - name: localizacao
+      type: string
+      values:
+        - trecho_localizado
+        - trecho_de_outro_inciso
+        - trecho_ausente
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-viii--linha-decisao--clausula-viii-medidas-por-determinacao-do-bcb-previsao-m--c731f1ecf9c0
+      when:
+        medida_bcb: previsao_medida_por_determinacao_bcb
+        localizacao: trecho_localizado
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-viii--linha-decisao--clausula-viii-medidas-por-determinacao-do-bcb-previsao-m--285b78d12f7d
+      when:
+        medida_bcb: previsao_medida_por_determinacao_bcb
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-viii--linha-decisao--clausula-viii-medidas-por-determinacao-do-bcb-previsao-m--331b3c8bb0d5
+      when:
+        medida_bcb: previsao_medida_por_determinacao_bcb
+        localizacao: trecho_ausente
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-viii--linha-decisao--clausula-viii-medidas-por-determinacao-do-bcb-clausula-e--fead1988a037
+      when:
+        medida_bcb: clausula_exclui_medida_bcb
+        localizacao: trecho_localizado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-viii--linha-decisao--clausula-viii-medidas-por-determinacao-do-bcb-clausula-e--8c39732fd9af
+      when:
+        medida_bcb: clausula_exclui_medida_bcb
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-viii--linha-decisao--clausula-viii-medidas-por-determinacao-do-bcb-clausula-e--82923f4c3170
+      when:
+        medida_bcb: clausula_exclui_medida_bcb
+        localizacao: trecho_ausente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-viii--linha-decisao--clausula-viii-medidas-por-determinacao-do-bcb-previsao-i--dc97a88f1fec
+      when:
+        medida_bcb: previsao_inconclusiva
+        localizacao: trecho_localizado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-viii--linha-decisao--clausula-viii-medidas-por-determinacao-do-bcb-previsao-i--eb88f6e654c6
+      when:
+        medida_bcb: previsao_inconclusiva
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-viii--linha-decisao--clausula-viii-medidas-por-determinacao-do-bcb-previsao-i--f3edde14574e
+      when:
+        medida_bcb: previsao_inconclusiva
+        localizacao: trecho_ausente
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-viii--caso-teste--previsao-medida-por-determinacao-bcb-trecho-localizado--b5b68113fc0c
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-viii--cenario--previsao-medida-por-determinacao-bcb-trecho-localizado--cb7710742c50
+      input:
+        medida_bcb: previsao_medida_por_determinacao_bcb
+        localizacao: trecho_localizado
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-viii--caso-teste--previsao-medida-por-determinacao-bcb-trecho-de-outro-inc--0d3b8e40ec47
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-viii--cenario--previsao-medida-por-determinacao-bcb-trecho-de-outro-inc--571c6f3605bb
+      input:
+        medida_bcb: previsao_medida_por_determinacao_bcb
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-viii--caso-teste--previsao-medida-por-determinacao-bcb-trecho-ausente--172bf2da8936
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-viii--cenario--previsao-medida-por-determinacao-bcb-trecho-ausente--24208723d3c4
+      input:
+        medida_bcb: previsao_medida_por_determinacao_bcb
+        localizacao: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-viii--caso-teste--clausula-exclui-medida-bcb-trecho-localizado--1c29b0c991ff
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-viii--cenario--clausula-exclui-medida-bcb-trecho-localizado--8cdfce996b73
+      input:
+        medida_bcb: clausula_exclui_medida_bcb
+        localizacao: trecho_localizado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-viii--caso-teste--clausula-exclui-medida-bcb-trecho-de-outro-inciso--ec3a44cc6d6b
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-viii--cenario--clausula-exclui-medida-bcb-trecho-de-outro-inciso--e7d3ce901950
+      input:
+        medida_bcb: clausula_exclui_medida_bcb
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-viii--caso-teste--clausula-exclui-medida-bcb-trecho-ausente--d2d20a32f0f1
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-viii--cenario--clausula-exclui-medida-bcb-trecho-ausente--710f44fe44ed
+      input:
+        medida_bcb: clausula_exclui_medida_bcb
+        localizacao: trecho_ausente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-viii--caso-teste--previsao-inconclusiva-trecho-localizado--52bb2dbf3efd
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-viii--cenario--previsao-inconclusiva-trecho-localizado--13bb415db4cf
+      input:
+        medida_bcb: previsao_inconclusiva
+        localizacao: trecho_localizado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-viii--caso-teste--previsao-inconclusiva-trecho-de-outro-inciso--1f4e6c9d3e79
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-viii--cenario--previsao-inconclusiva-trecho-de-outro-inciso--ff9fd28747c2
+      input:
+        medida_bcb: previsao_inconclusiva
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-viii--caso-teste--previsao-inconclusiva-trecho-ausente--bffbfbcbaa48
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-viii--cenario--previsao-inconclusiva-trecho-ausente--8d6a1549bf66
+      input:
+        medida_bcb: previsao_inconclusiva
+        localizacao: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R40-VIII
+  - relation: governed-by
+    target: BR-RC16-R40
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-VIII-base

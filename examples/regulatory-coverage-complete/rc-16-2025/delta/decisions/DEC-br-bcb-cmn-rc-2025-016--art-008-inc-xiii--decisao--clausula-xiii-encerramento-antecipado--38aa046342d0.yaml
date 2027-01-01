@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-008-inc-xiii--decisao--clausula-xiii-encerramento-antecipado--38aa046342d0
+  title: Cláusula XIII — Encerramento antecipado
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: encerramento
+      type: string
+      values:
+        - causas_e_consequencias_localizadas
+        - causa_ou_consequencia_confirmadamente_omitida
+        - causas_ou_consequencias_incertas
+    - name: localizacao
+      type: string
+      values:
+        - trecho_localizado
+        - trecho_de_outro_inciso
+        - trecho_ausente
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xiii--linha-decisao--clausula-xiii-encerramento-antecipado-causas-e-consequen--3ba0426f1105
+      when:
+        encerramento: causas_e_consequencias_localizadas
+        localizacao: trecho_localizado
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xiii--linha-decisao--clausula-xiii-encerramento-antecipado-causas-e-consequen--73f088ce6ebf
+      when:
+        encerramento: causas_e_consequencias_localizadas
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xiii--linha-decisao--clausula-xiii-encerramento-antecipado-causas-e-consequen--96f438289043
+      when:
+        encerramento: causas_e_consequencias_localizadas
+        localizacao: trecho_ausente
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xiii--linha-decisao--clausula-xiii-encerramento-antecipado-causa-ou-consequen--3ecfb2e8ab21
+      when:
+        encerramento: causa_ou_consequencia_confirmadamente_omitida
+        localizacao: trecho_localizado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xiii--linha-decisao--clausula-xiii-encerramento-antecipado-causa-ou-consequen--3b005ff6436d
+      when:
+        encerramento: causa_ou_consequencia_confirmadamente_omitida
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xiii--linha-decisao--clausula-xiii-encerramento-antecipado-causa-ou-consequen--b00026a915dd
+      when:
+        encerramento: causa_ou_consequencia_confirmadamente_omitida
+        localizacao: trecho_ausente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xiii--linha-decisao--clausula-xiii-encerramento-antecipado-causas-ou-conseque--1184dd2f9378
+      when:
+        encerramento: causas_ou_consequencias_incertas
+        localizacao: trecho_localizado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xiii--linha-decisao--clausula-xiii-encerramento-antecipado-causas-ou-conseque--f0a72e378b61
+      when:
+        encerramento: causas_ou_consequencias_incertas
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xiii--linha-decisao--clausula-xiii-encerramento-antecipado-causas-ou-conseque--c8f286c838e5
+      when:
+        encerramento: causas_ou_consequencias_incertas
+        localizacao: trecho_ausente
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xiii--caso-teste--causas-e-consequencias-localizadas-trecho-localizado--ad6ebf304b9a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xiii--cenario--causas-e-consequencias-localizadas-trecho-localizado--b94f564383bf
+      input:
+        encerramento: causas_e_consequencias_localizadas
+        localizacao: trecho_localizado
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xiii--caso-teste--causas-e-consequencias-localizadas-trecho-de-outro-incis--2b7df93bcdf3
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xiii--cenario--causas-e-consequencias-localizadas-trecho-de-outro-incis--684af8df86f7
+      input:
+        encerramento: causas_e_consequencias_localizadas
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xiii--caso-teste--causas-e-consequencias-localizadas-trecho-ausente--d86735423075
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xiii--cenario--causas-e-consequencias-localizadas-trecho-ausente--1fbf11e17727
+      input:
+        encerramento: causas_e_consequencias_localizadas
+        localizacao: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xiii--caso-teste--causa-ou-consequencia-confirmadamente-omitida-trecho-loc--0931ead9c501
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xiii--cenario--causa-ou-consequencia-confirmadamente-omitida-trecho-loc--8317af03635a
+      input:
+        encerramento: causa_ou_consequencia_confirmadamente_omitida
+        localizacao: trecho_localizado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xiii--caso-teste--causa-ou-consequencia-confirmadamente-omitida-trecho-de--291c31bf22f9
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xiii--cenario--causa-ou-consequencia-confirmadamente-omitida-trecho-de--e20ae37e82f6
+      input:
+        encerramento: causa_ou_consequencia_confirmadamente_omitida
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xiii--caso-teste--causa-ou-consequencia-confirmadamente-omitida-trecho-aus--7af3aa3613b7
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xiii--cenario--causa-ou-consequencia-confirmadamente-omitida-trecho-aus--582ebaa865dd
+      input:
+        encerramento: causa_ou_consequencia_confirmadamente_omitida
+        localizacao: trecho_ausente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xiii--caso-teste--causas-ou-consequencias-incertas-trecho-localizado--1f27b593f8a7
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xiii--cenario--causas-ou-consequencias-incertas-trecho-localizado--b7bcebc0195d
+      input:
+        encerramento: causas_ou_consequencias_incertas
+        localizacao: trecho_localizado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xiii--caso-teste--causas-ou-consequencias-incertas-trecho-de-outro-inciso--a6b8a29718a8
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xiii--cenario--causas-ou-consequencias-incertas-trecho-de-outro-inciso--3fd1c9a263ed
+      input:
+        encerramento: causas_ou_consequencias_incertas
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xiii--caso-teste--causas-ou-consequencias-incertas-trecho-ausente--4408c74613ab
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xiii--cenario--causas-ou-consequencias-incertas-trecho-ausente--55b45de0482d
+      input:
+        encerramento: causas_ou_consequencias_incertas
+        localizacao: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R40-XIII
+  - relation: governed-by
+    target: BR-RC16-R40
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-XIII-base

@@ -1,0 +1,135 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-009-caput--decisao--a-prestadora-deve-garantir-a-seguranca-dos-servicos-baas--531b223df40e
+  title: A prestadora deve garantir a segurança dos serviços BaaS abrangidos.
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: criterio
+      type: string
+      values:
+        - criterio_seguranca_registrado
+        - criterio_de_outra_dimensao
+        - criterio_nao_revisado
+    - name: evidencia
+      type: string
+      values:
+        - evidencia_controle_seguranca_revisada
+        - lacuna_seguranca_confirmada
+        - controle_nao_avaliado
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-seguranca-dos-servicos-baas--00288dc2b4f8
+      when:
+        criterio: criterio_seguranca_registrado
+        evidencia: evidencia_controle_seguranca_revisada
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-seguranca-dos-servicos-baas--ace2072c3e8a
+      when:
+        criterio: criterio_seguranca_registrado
+        evidencia: lacuna_seguranca_confirmada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-seguranca-dos-servicos-baas--f45d7f8081e9
+      when:
+        criterio: criterio_seguranca_registrado
+        evidencia: controle_nao_avaliado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-seguranca-dos-servicos-baas--8e5cc5b10b68
+      when:
+        criterio: criterio_de_outra_dimensao
+        evidencia: evidencia_controle_seguranca_revisada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-seguranca-dos-servicos-baas--4aa0e648c203
+      when:
+        criterio: criterio_de_outra_dimensao
+        evidencia: lacuna_seguranca_confirmada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-seguranca-dos-servicos-baas--89f7531c6d2b
+      when:
+        criterio: criterio_de_outra_dimensao
+        evidencia: controle_nao_avaliado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-seguranca-dos-servicos-baas--3553888a32be
+      when:
+        criterio: criterio_nao_revisado
+        evidencia: evidencia_controle_seguranca_revisada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-seguranca-dos-servicos-baas--4e12c8343078
+      when:
+        criterio: criterio_nao_revisado
+        evidencia: lacuna_seguranca_confirmada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-009-caput--linha-decisao--a-prestadora-deve-garantir-a-seguranca-dos-servicos-baas--abaa2251a1af
+      when:
+        criterio: criterio_nao_revisado
+        evidencia: controle_nao_avaliado
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-seguranca-registrado-evidencia-controle-seguran--c9df2c1d2b50
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-seguranca-registrado-evidencia-controle-seguran--880a4e910b53
+      input:
+        criterio: criterio_seguranca_registrado
+        evidencia: evidencia_controle_seguranca_revisada
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-seguranca-registrado-lacuna-seguranca-confirmad--87cf626fd3ad
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-seguranca-registrado-lacuna-seguranca-confirmad--6ef7d07b17ba
+      input:
+        criterio: criterio_seguranca_registrado
+        evidencia: lacuna_seguranca_confirmada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-seguranca-registrado-controle-nao-avaliado--c00e3820e56d
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-seguranca-registrado-controle-nao-avaliado--76577d6ab16f
+      input:
+        criterio: criterio_seguranca_registrado
+        evidencia: controle_nao_avaliado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-de-outra-dimensao-evidencia-controle-seguranca--89efa79ad898
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-de-outra-dimensao-evidencia-controle-seguranca--648037a735c8
+      input:
+        criterio: criterio_de_outra_dimensao
+        evidencia: evidencia_controle_seguranca_revisada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-de-outra-dimensao-lacuna-seguranca-confirmada--1ac8db75ff22
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-de-outra-dimensao-lacuna-seguranca-confirmada--a546df4b2296
+      input:
+        criterio: criterio_de_outra_dimensao
+        evidencia: lacuna_seguranca_confirmada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-de-outra-dimensao-controle-nao-avaliado--9c4a92170a9c
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-de-outra-dimensao-controle-nao-avaliado--e9bb32f170bd
+      input:
+        criterio: criterio_de_outra_dimensao
+        evidencia: controle_nao_avaliado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-nao-revisado-evidencia-controle-seguranca-revis--61e3e67ab5d7
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-nao-revisado-evidencia-controle-seguranca-revis--7ad17cf3c5d9
+      input:
+        criterio: criterio_nao_revisado
+        evidencia: evidencia_controle_seguranca_revisada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-nao-revisado-lacuna-seguranca-confirmada--c06f4052b8a5
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-nao-revisado-lacuna-seguranca-confirmada--052f3b97c76c
+      input:
+        criterio: criterio_nao_revisado
+        evidencia: lacuna_seguranca_confirmada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-009-caput--caso-teste--criterio-nao-revisado-controle-nao-avaliado--2c02fb212221
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-009-caput--cenario--criterio-nao-revisado-controle-nao-avaliado--a994cada0d6f
+      input:
+        criterio: criterio_nao_revisado
+        evidencia: controle_nao_avaliado
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-art-9-caput-security-QUALITY
+  - relation: governed-by
+    target: BR-RC16-art-9-caput-security

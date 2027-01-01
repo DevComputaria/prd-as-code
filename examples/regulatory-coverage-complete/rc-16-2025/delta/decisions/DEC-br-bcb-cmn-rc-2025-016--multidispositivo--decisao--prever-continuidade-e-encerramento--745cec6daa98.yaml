@@ -1,0 +1,141 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--multidispositivo--decisao--prever-continuidade-e-encerramento--745cec6daa98
+  title: Prever continuidade e encerramento
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: alternativa
+      type: string
+      values:
+        - continuidade_impacto_comunicacao_documentados
+        - continuidade_presumida_contraria_registro
+        - alternativa_nao_documentada
+    - name: opcao_cliente
+      type: string
+      values:
+        - opcao_registrada_quando_aplicavel
+        - decisao_cliente_presumida
+        - aplicabilidade_ou_opcao_incerta
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--prever-continuidade-e-encerramento-continuidade-impacto--2707cc8170be
+      when:
+        alternativa: continuidade_impacto_comunicacao_documentados
+        opcao_cliente: opcao_registrada_quando_aplicavel
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--prever-continuidade-e-encerramento-continuidade-impacto--26238aa7739a
+      when:
+        alternativa: continuidade_impacto_comunicacao_documentados
+        opcao_cliente: decisao_cliente_presumida
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--prever-continuidade-e-encerramento-continuidade-impacto--2b562b36f096
+      when:
+        alternativa: continuidade_impacto_comunicacao_documentados
+        opcao_cliente: aplicabilidade_ou_opcao_incerta
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--prever-continuidade-e-encerramento-continuidade-presumid--4db979173563
+      when:
+        alternativa: continuidade_presumida_contraria_registro
+        opcao_cliente: opcao_registrada_quando_aplicavel
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--prever-continuidade-e-encerramento-continuidade-presumid--29fda864a821
+      when:
+        alternativa: continuidade_presumida_contraria_registro
+        opcao_cliente: decisao_cliente_presumida
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--prever-continuidade-e-encerramento-continuidade-presumid--5c1d26331afc
+      when:
+        alternativa: continuidade_presumida_contraria_registro
+        opcao_cliente: aplicabilidade_ou_opcao_incerta
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--prever-continuidade-e-encerramento-alternativa-nao-docum--b1bc7557c14a
+      when:
+        alternativa: alternativa_nao_documentada
+        opcao_cliente: opcao_registrada_quando_aplicavel
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--prever-continuidade-e-encerramento-alternativa-nao-docum--760894b430cc
+      when:
+        alternativa: alternativa_nao_documentada
+        opcao_cliente: decisao_cliente_presumida
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--prever-continuidade-e-encerramento-alternativa-nao-docum--60282cb5ce87
+      when:
+        alternativa: alternativa_nao_documentada
+        opcao_cliente: aplicabilidade_ou_opcao_incerta
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--continuidade-impacto-comunicacao-documentados-opcao-regi--125d4fc1734a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--continuidade-impacto-comunicacao-documentados-opcao-regi--f318b54d3834
+      input:
+        alternativa: continuidade_impacto_comunicacao_documentados
+        opcao_cliente: opcao_registrada_quando_aplicavel
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--continuidade-impacto-comunicacao-documentados-decisao-cl--95986ffbd051
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--continuidade-impacto-comunicacao-documentados-decisao-cl--4149abd7f57a
+      input:
+        alternativa: continuidade_impacto_comunicacao_documentados
+        opcao_cliente: decisao_cliente_presumida
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--continuidade-impacto-comunicacao-documentados-aplicabili--0fc39e744869
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--continuidade-impacto-comunicacao-documentados-aplicabili--4729a249f3cf
+      input:
+        alternativa: continuidade_impacto_comunicacao_documentados
+        opcao_cliente: aplicabilidade_ou_opcao_incerta
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--continuidade-presumida-contraria-registro-opcao-registra--3e9e7966a8e5
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--continuidade-presumida-contraria-registro-opcao-registra--f8f83adfef62
+      input:
+        alternativa: continuidade_presumida_contraria_registro
+        opcao_cliente: opcao_registrada_quando_aplicavel
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--continuidade-presumida-contraria-registro-decisao-client--685d9554e98d
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--continuidade-presumida-contraria-registro-decisao-client--c462a705534d
+      input:
+        alternativa: continuidade_presumida_contraria_registro
+        opcao_cliente: decisao_cliente_presumida
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--continuidade-presumida-contraria-registro-aplicabilidade--ee194adca714
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--continuidade-presumida-contraria-registro-aplicabilidade--7afd8acc0116
+      input:
+        alternativa: continuidade_presumida_contraria_registro
+        opcao_cliente: aplicabilidade_ou_opcao_incerta
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--alternativa-nao-documentada-opcao-registrada-quando-apli--dd7ea66c6615
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--alternativa-nao-documentada-opcao-registrada-quando-apli--f1f715ecee11
+      input:
+        alternativa: alternativa_nao_documentada
+        opcao_cliente: opcao_registrada_quando_aplicavel
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--alternativa-nao-documentada-decisao-cliente-presumida--08713df57696
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--alternativa-nao-documentada-decisao-cliente-presumida--915cfb785a56
+      input:
+        alternativa: alternativa_nao_documentada
+        opcao_cliente: decisao_cliente_presumida
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--alternativa-nao-documentada-aplicabilidade-ou-opcao-ince--b52d1ffc321a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--alternativa-nao-documentada-aplicabilidade-ou-opcao-ince--35819046d36c
+      input:
+        alternativa: alternativa_nao_documentada
+        opcao_cliente: aplicabilidade_ou_opcao_incerta
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R48
+  - relation: governed-by
+    target: BR-RC16-R48
+  - relation: governed-by
+    target: BR-RC16-art-8-par-6-inc-II-al-a-base
+  - relation: governed-by
+    target: BR-RC16-art-8-par-6-inc-II-al-b-base
+  - relation: governed-by
+    target: BR-RC16-art-8-par-6-inc-II-al-c-base

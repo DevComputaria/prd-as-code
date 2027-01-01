@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-006-inc-vi--decisao--revisar-nomenclatura-da-tomadora--a9caa424caa4
+  title: Revisar nomenclatura da tomadora
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: nomenclatura
+      type: string
+      values:
+        - sem_indicio_documentado
+        - indicio_revisor_identificado
+        - similaridade_indeterminada
+    - name: fundamento
+      type: string
+      values:
+        - avaliacao_documentada
+        - excecao_alegada_sem_regra_confirmadamente
+        - evidencia_insuficiente
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-vi--linha-decisao--revisar-nomenclatura-da-tomadora-sem-indicio-documentado--c0ed3c47f2f3
+      when:
+        nomenclatura: sem_indicio_documentado
+        fundamento: avaliacao_documentada
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-vi--linha-decisao--revisar-nomenclatura-da-tomadora-sem-indicio-documentado--d8ea3da997ce
+      when:
+        nomenclatura: sem_indicio_documentado
+        fundamento: excecao_alegada_sem_regra_confirmadamente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-vi--linha-decisao--revisar-nomenclatura-da-tomadora-sem-indicio-documentado--ceecdd550652
+      when:
+        nomenclatura: sem_indicio_documentado
+        fundamento: evidencia_insuficiente
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-vi--linha-decisao--revisar-nomenclatura-da-tomadora-indicio-revisor-identif--d253390ddc6c
+      when:
+        nomenclatura: indicio_revisor_identificado
+        fundamento: avaliacao_documentada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-vi--linha-decisao--revisar-nomenclatura-da-tomadora-indicio-revisor-identif--7a5bbecabc0b
+      when:
+        nomenclatura: indicio_revisor_identificado
+        fundamento: excecao_alegada_sem_regra_confirmadamente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-vi--linha-decisao--revisar-nomenclatura-da-tomadora-indicio-revisor-identif--4d9be8b076e0
+      when:
+        nomenclatura: indicio_revisor_identificado
+        fundamento: evidencia_insuficiente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-vi--linha-decisao--revisar-nomenclatura-da-tomadora-similaridade-indetermin--539472682fe6
+      when:
+        nomenclatura: similaridade_indeterminada
+        fundamento: avaliacao_documentada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-vi--linha-decisao--revisar-nomenclatura-da-tomadora-similaridade-indetermin--b5133e48bd98
+      when:
+        nomenclatura: similaridade_indeterminada
+        fundamento: excecao_alegada_sem_regra_confirmadamente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-vi--linha-decisao--revisar-nomenclatura-da-tomadora-similaridade-indetermin--96422393018f
+      when:
+        nomenclatura: similaridade_indeterminada
+        fundamento: evidencia_insuficiente
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-vi--caso-teste--sem-indicio-documentado-avaliacao-documentada--a4159f716000
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-vi--cenario--sem-indicio-documentado-avaliacao-documentada--192b2d7e46fa
+      input:
+        nomenclatura: sem_indicio_documentado
+        fundamento: avaliacao_documentada
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-vi--caso-teste--sem-indicio-documentado-excecao-alegada-sem-regra-confir--5ce1420c3883
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-vi--cenario--sem-indicio-documentado-excecao-alegada-sem-regra-confir--3e715629906b
+      input:
+        nomenclatura: sem_indicio_documentado
+        fundamento: excecao_alegada_sem_regra_confirmadamente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-vi--caso-teste--sem-indicio-documentado-evidencia-insuficiente--c52cc688c477
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-vi--cenario--sem-indicio-documentado-evidencia-insuficiente--545c67fff72b
+      input:
+        nomenclatura: sem_indicio_documentado
+        fundamento: evidencia_insuficiente
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-vi--caso-teste--indicio-revisor-identificado-avaliacao-documentada--118b9b6a4255
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-vi--cenario--indicio-revisor-identificado-avaliacao-documentada--4f1ef16e2698
+      input:
+        nomenclatura: indicio_revisor_identificado
+        fundamento: avaliacao_documentada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-vi--caso-teste--indicio-revisor-identificado-excecao-alegada-sem-regra-c--4a04453b06a5
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-vi--cenario--indicio-revisor-identificado-excecao-alegada-sem-regra-c--5b2eddb337a0
+      input:
+        nomenclatura: indicio_revisor_identificado
+        fundamento: excecao_alegada_sem_regra_confirmadamente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-vi--caso-teste--indicio-revisor-identificado-evidencia-insuficiente--3a7e91072383
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-vi--cenario--indicio-revisor-identificado-evidencia-insuficiente--e81ba2bfbfa1
+      input:
+        nomenclatura: indicio_revisor_identificado
+        fundamento: evidencia_insuficiente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-vi--caso-teste--similaridade-indeterminada-avaliacao-documentada--5ebc7b1d023c
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-vi--cenario--similaridade-indeterminada-avaliacao-documentada--d8fb5c143a9c
+      input:
+        nomenclatura: similaridade_indeterminada
+        fundamento: avaliacao_documentada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-vi--caso-teste--similaridade-indeterminada-excecao-alegada-sem-regra-con--d260cbd26af9
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-vi--cenario--similaridade-indeterminada-excecao-alegada-sem-regra-con--169f87eda77a
+      input:
+        nomenclatura: similaridade_indeterminada
+        fundamento: excecao_alegada_sem_regra_confirmadamente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-vi--caso-teste--similaridade-indeterminada-evidencia-insuficiente--0e14f637c1fd
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-vi--cenario--similaridade-indeterminada-evidencia-insuficiente--1499f30e090e
+      input:
+        nomenclatura: similaridade_indeterminada
+        fundamento: evidencia_insuficiente
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R30
+  - relation: governed-by
+    target: BR-RC16-R30
+  - relation: governed-by
+    target: BR-RC16-art-6-inc-VI-base

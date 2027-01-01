@@ -1,0 +1,147 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--multidispositivo--decisao--acompanhar-controles-da-resolucao--4df70d0a6438
+  title: Acompanhar controles da resolução
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: mecanismo
+      type: string
+      values:
+        - responsavel_controle_evidencia_estado
+        - teste_marcado_executado_sem_resultado_confirmado
+        - evidencia_nao_disponivel
+    - name: deficiencia
+      type: string
+      values:
+        - sem_deficiencia_ou_acao_historico_registrados
+        - deficiencia_confirmada_sem_acao
+        - tratamento_nao_verificado
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--acompanhar-controles-da-resolucao-responsavel-controle-e--0205dcd37472
+      when:
+        mecanismo: responsavel_controle_evidencia_estado
+        deficiencia: sem_deficiencia_ou_acao_historico_registrados
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--acompanhar-controles-da-resolucao-responsavel-controle-e--45664524db00
+      when:
+        mecanismo: responsavel_controle_evidencia_estado
+        deficiencia: deficiencia_confirmada_sem_acao
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--acompanhar-controles-da-resolucao-responsavel-controle-e--06955ba689bc
+      when:
+        mecanismo: responsavel_controle_evidencia_estado
+        deficiencia: tratamento_nao_verificado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--acompanhar-controles-da-resolucao-teste-marcado-executad--2bc4f3a9ea5a
+      when:
+        mecanismo: teste_marcado_executado_sem_resultado_confirmado
+        deficiencia: sem_deficiencia_ou_acao_historico_registrados
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--acompanhar-controles-da-resolucao-teste-marcado-executad--b07b4a10811f
+      when:
+        mecanismo: teste_marcado_executado_sem_resultado_confirmado
+        deficiencia: deficiencia_confirmada_sem_acao
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--acompanhar-controles-da-resolucao-teste-marcado-executad--49f0d1d59b26
+      when:
+        mecanismo: teste_marcado_executado_sem_resultado_confirmado
+        deficiencia: tratamento_nao_verificado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--acompanhar-controles-da-resolucao-evidencia-nao-disponiv--0aabe5c9d8e0
+      when:
+        mecanismo: evidencia_nao_disponivel
+        deficiencia: sem_deficiencia_ou_acao_historico_registrados
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--acompanhar-controles-da-resolucao-evidencia-nao-disponiv--831745cd3969
+      when:
+        mecanismo: evidencia_nao_disponivel
+        deficiencia: deficiencia_confirmada_sem_acao
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--acompanhar-controles-da-resolucao-evidencia-nao-disponiv--e46533786802
+      when:
+        mecanismo: evidencia_nao_disponivel
+        deficiencia: tratamento_nao_verificado
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--responsavel-controle-evidencia-estado-sem-deficiencia-ou--eb25931e1b2d
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--responsavel-controle-evidencia-estado-sem-deficiencia-ou--9460bc62fc23
+      input:
+        mecanismo: responsavel_controle_evidencia_estado
+        deficiencia: sem_deficiencia_ou_acao_historico_registrados
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--responsavel-controle-evidencia-estado-deficiencia-confir--f87713bf6cf3
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--responsavel-controle-evidencia-estado-deficiencia-confir--7406960474cd
+      input:
+        mecanismo: responsavel_controle_evidencia_estado
+        deficiencia: deficiencia_confirmada_sem_acao
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--responsavel-controle-evidencia-estado-tratamento-nao-ver--ee1fbcf9066a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--responsavel-controle-evidencia-estado-tratamento-nao-ver--28a97140d9ac
+      input:
+        mecanismo: responsavel_controle_evidencia_estado
+        deficiencia: tratamento_nao_verificado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--teste-marcado-executado-sem-resultado-confirmado-sem-def--f81f6cd27f9f
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--teste-marcado-executado-sem-resultado-confirmado-sem-def--9fd444eaa66b
+      input:
+        mecanismo: teste_marcado_executado_sem_resultado_confirmado
+        deficiencia: sem_deficiencia_ou_acao_historico_registrados
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--teste-marcado-executado-sem-resultado-confirmado-deficie--79c894f320c0
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--teste-marcado-executado-sem-resultado-confirmado-deficie--c7eda8f27cd2
+      input:
+        mecanismo: teste_marcado_executado_sem_resultado_confirmado
+        deficiencia: deficiencia_confirmada_sem_acao
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--teste-marcado-executado-sem-resultado-confirmado-tratame--338130f04d6e
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--teste-marcado-executado-sem-resultado-confirmado-tratame--d650d1ce65e8
+      input:
+        mecanismo: teste_marcado_executado_sem_resultado_confirmado
+        deficiencia: tratamento_nao_verificado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--evidencia-nao-disponivel-sem-deficiencia-ou-acao-histori--c0388cd0ed4c
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--evidencia-nao-disponivel-sem-deficiencia-ou-acao-histori--c97d71ba9af2
+      input:
+        mecanismo: evidencia_nao_disponivel
+        deficiencia: sem_deficiencia_ou_acao_historico_registrados
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--evidencia-nao-disponivel-deficiencia-confirmada-sem-acao--5974af52f691
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--evidencia-nao-disponivel-deficiencia-confirmada-sem-acao--5f8fd652396c
+      input:
+        mecanismo: evidencia_nao_disponivel
+        deficiencia: deficiencia_confirmada_sem_acao
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--evidencia-nao-disponivel-tratamento-nao-verificado--7d225cc7dbfb
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--evidencia-nao-disponivel-tratamento-nao-verificado--77f74b6328fb
+      input:
+        mecanismo: evidencia_nao_disponivel
+        deficiencia: tratamento_nao_verificado
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R67
+  - relation: governed-by
+    target: BR-RC16-R67
+  - relation: governed-by
+    target: BR-RC16-art-17-caput-base
+  - relation: governed-by
+    target: BR-RC16-art-17-inc-I-base
+  - relation: governed-by
+    target: BR-RC16-art-17-inc-II-base
+  - relation: governed-by
+    target: BR-RC16-art-17-inc-III-base
+  - relation: governed-by
+    target: BR-RC16-art-17-inc-III-detect
+  - relation: governed-by
+    target: BR-RC16-art-17-inc-III-correct

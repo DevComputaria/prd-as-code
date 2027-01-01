@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-008-inc-xii--decisao--clausula-xii-declaracao-de-ciencia-de-penalidades--cbcf2f645ee3
+  title: Cláusula XII — Declaração de ciência de penalidades
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: declaracao
+      type: string
+      values:
+        - ciencia_penalidades_duas_leis
+        - declaracao_restringe_uma_lei
+        - declaracao_inconclusiva
+    - name: localizacao
+      type: string
+      values:
+        - trecho_localizado
+        - trecho_de_outro_inciso
+        - trecho_ausente
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xii--linha-decisao--clausula-xii-declaracao-de-ciencia-de-penalidades-cienci--8ba117edcdad
+      when:
+        declaracao: ciencia_penalidades_duas_leis
+        localizacao: trecho_localizado
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xii--linha-decisao--clausula-xii-declaracao-de-ciencia-de-penalidades-cienci--f5c6711f5d25
+      when:
+        declaracao: ciencia_penalidades_duas_leis
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xii--linha-decisao--clausula-xii-declaracao-de-ciencia-de-penalidades-cienci--20041e37c5a6
+      when:
+        declaracao: ciencia_penalidades_duas_leis
+        localizacao: trecho_ausente
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xii--linha-decisao--clausula-xii-declaracao-de-ciencia-de-penalidades-declar--f01768f5464e
+      when:
+        declaracao: declaracao_restringe_uma_lei
+        localizacao: trecho_localizado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xii--linha-decisao--clausula-xii-declaracao-de-ciencia-de-penalidades-declar--be9b6cee50d9
+      when:
+        declaracao: declaracao_restringe_uma_lei
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xii--linha-decisao--clausula-xii-declaracao-de-ciencia-de-penalidades-declar--32e0f4b462e3
+      when:
+        declaracao: declaracao_restringe_uma_lei
+        localizacao: trecho_ausente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xii--linha-decisao--clausula-xii-declaracao-de-ciencia-de-penalidades-declar--fc81c6c106a4
+      when:
+        declaracao: declaracao_inconclusiva
+        localizacao: trecho_localizado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xii--linha-decisao--clausula-xii-declaracao-de-ciencia-de-penalidades-declar--fe2941e76e1c
+      when:
+        declaracao: declaracao_inconclusiva
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xii--linha-decisao--clausula-xii-declaracao-de-ciencia-de-penalidades-declar--df4f93d03f9d
+      when:
+        declaracao: declaracao_inconclusiva
+        localizacao: trecho_ausente
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xii--caso-teste--ciencia-penalidades-duas-leis-trecho-localizado--21acec61c281
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xii--cenario--ciencia-penalidades-duas-leis-trecho-localizado--71f6d6fc9be9
+      input:
+        declaracao: ciencia_penalidades_duas_leis
+        localizacao: trecho_localizado
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xii--caso-teste--ciencia-penalidades-duas-leis-trecho-de-outro-inciso--2c0bb99ab2f7
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xii--cenario--ciencia-penalidades-duas-leis-trecho-de-outro-inciso--ff7466f0fa39
+      input:
+        declaracao: ciencia_penalidades_duas_leis
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xii--caso-teste--ciencia-penalidades-duas-leis-trecho-ausente--83c62215493c
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xii--cenario--ciencia-penalidades-duas-leis-trecho-ausente--6279226fd344
+      input:
+        declaracao: ciencia_penalidades_duas_leis
+        localizacao: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xii--caso-teste--declaracao-restringe-uma-lei-trecho-localizado--5b1d7a7db697
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xii--cenario--declaracao-restringe-uma-lei-trecho-localizado--d7eb5e3a9dd4
+      input:
+        declaracao: declaracao_restringe_uma_lei
+        localizacao: trecho_localizado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xii--caso-teste--declaracao-restringe-uma-lei-trecho-de-outro-inciso--a5ca83d80552
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xii--cenario--declaracao-restringe-uma-lei-trecho-de-outro-inciso--0c15a610fabd
+      input:
+        declaracao: declaracao_restringe_uma_lei
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xii--caso-teste--declaracao-restringe-uma-lei-trecho-ausente--57f45059e1c7
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xii--cenario--declaracao-restringe-uma-lei-trecho-ausente--14931b84db5f
+      input:
+        declaracao: declaracao_restringe_uma_lei
+        localizacao: trecho_ausente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xii--caso-teste--declaracao-inconclusiva-trecho-localizado--786c7ab17e36
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xii--cenario--declaracao-inconclusiva-trecho-localizado--fc1c76a1cfcd
+      input:
+        declaracao: declaracao_inconclusiva
+        localizacao: trecho_localizado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xii--caso-teste--declaracao-inconclusiva-trecho-de-outro-inciso--8a89b5fa3af7
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xii--cenario--declaracao-inconclusiva-trecho-de-outro-inciso--bfab3caa92d4
+      input:
+        declaracao: declaracao_inconclusiva
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xii--caso-teste--declaracao-inconclusiva-trecho-ausente--d28e0351fcb6
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xii--cenario--declaracao-inconclusiva-trecho-ausente--4e7b3d3122b6
+      input:
+        declaracao: declaracao_inconclusiva
+        localizacao: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R40-XII
+  - relation: governed-by
+    target: BR-RC16-R40
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-XII-base

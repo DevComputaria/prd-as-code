@@ -1,0 +1,143 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--multidispositivo--decisao--verificar-autorizacao-e-conformidade-da-prestadora--add629a11cbc
+  title: Verificar autorização e conformidade da prestadora
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: autorizacao
+      type: string
+      values:
+        - documento_vigente_servico
+        - documento_vencido
+        - documento_ausente
+    - name: enquadramento
+      type: string
+      values:
+        - servico_consta_escopo
+        - servico_fora_escopo_confirmado
+        - escopo_nao_aferido
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--verificar-autorizacao-e-conformidade-da-prestadora-docum--91438f70b1f9
+      when:
+        autorizacao: documento_vigente_servico
+        enquadramento: servico_consta_escopo
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--verificar-autorizacao-e-conformidade-da-prestadora-docum--7e55dae47464
+      when:
+        autorizacao: documento_vigente_servico
+        enquadramento: servico_fora_escopo_confirmado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--verificar-autorizacao-e-conformidade-da-prestadora-docum--7f7e02d158c4
+      when:
+        autorizacao: documento_vigente_servico
+        enquadramento: escopo_nao_aferido
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--verificar-autorizacao-e-conformidade-da-prestadora-docum--267df632ccbd
+      when:
+        autorizacao: documento_vencido
+        enquadramento: servico_consta_escopo
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--verificar-autorizacao-e-conformidade-da-prestadora-docum--01cc42f24a4f
+      when:
+        autorizacao: documento_vencido
+        enquadramento: servico_fora_escopo_confirmado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--verificar-autorizacao-e-conformidade-da-prestadora-docum--f1cb2bf10153
+      when:
+        autorizacao: documento_vencido
+        enquadramento: escopo_nao_aferido
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--verificar-autorizacao-e-conformidade-da-prestadora-docum--7a3946502863
+      when:
+        autorizacao: documento_ausente
+        enquadramento: servico_consta_escopo
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--verificar-autorizacao-e-conformidade-da-prestadora-docum--49334ed5bbc0
+      when:
+        autorizacao: documento_ausente
+        enquadramento: servico_fora_escopo_confirmado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--verificar-autorizacao-e-conformidade-da-prestadora-docum--91019da963d3
+      when:
+        autorizacao: documento_ausente
+        enquadramento: escopo_nao_aferido
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--documento-vigente-servico-servico-consta-escopo--5f220d697708
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--documento-vigente-servico-servico-consta-escopo--5434db29aff8
+      input:
+        autorizacao: documento_vigente_servico
+        enquadramento: servico_consta_escopo
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--documento-vigente-servico-servico-fora-escopo-confirmado--c9763048fed9
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--documento-vigente-servico-servico-fora-escopo-confirmado--ae3389378bcb
+      input:
+        autorizacao: documento_vigente_servico
+        enquadramento: servico_fora_escopo_confirmado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--documento-vigente-servico-escopo-nao-aferido--c22f705d29f5
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--documento-vigente-servico-escopo-nao-aferido--e4555fca8e08
+      input:
+        autorizacao: documento_vigente_servico
+        enquadramento: escopo_nao_aferido
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--documento-vencido-servico-consta-escopo--31d396317286
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--documento-vencido-servico-consta-escopo--7645dc7dd53e
+      input:
+        autorizacao: documento_vencido
+        enquadramento: servico_consta_escopo
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--documento-vencido-servico-fora-escopo-confirmado--22307e0ff525
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--documento-vencido-servico-fora-escopo-confirmado--52bfcc24cdd9
+      input:
+        autorizacao: documento_vencido
+        enquadramento: servico_fora_escopo_confirmado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--documento-vencido-escopo-nao-aferido--c8f793be6374
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--documento-vencido-escopo-nao-aferido--638b366f9fed
+      input:
+        autorizacao: documento_vencido
+        enquadramento: escopo_nao_aferido
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--documento-ausente-servico-consta-escopo--5744617b8112
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--documento-ausente-servico-consta-escopo--892df37fbe3c
+      input:
+        autorizacao: documento_ausente
+        enquadramento: servico_consta_escopo
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--documento-ausente-servico-fora-escopo-confirmado--513b394bbaae
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--documento-ausente-servico-fora-escopo-confirmado--c5a0ecf93d51
+      input:
+        autorizacao: documento_ausente
+        enquadramento: servico_fora_escopo_confirmado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--documento-ausente-escopo-nao-aferido--3e5706a9389a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--documento-ausente-escopo-nao-aferido--008834bfbf8f
+      input:
+        autorizacao: documento_ausente
+        enquadramento: escopo_nao_aferido
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R14
+  - relation: governed-by
+    target: BR-RC16-R14
+  - relation: governed-by
+    target: BR-RC16-art-4-par-1-inc-I-base
+  - relation: governed-by
+    target: BR-RC16-art-4-par-1-inc-I-al-a-base
+  - relation: governed-by
+    target: BR-RC16-art-4-par-1-inc-I-al-b-base
+  - relation: governed-by
+    target: BR-RC16-art-4-par-1-inc-I-al-c-base

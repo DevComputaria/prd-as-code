@@ -1,0 +1,141 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-018-par-001--decisao--formalizar-controle-de-qualidade-e-consequencias--2fe22a1055d6
+  title: Formalizar controle de qualidade e consequências
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: medida
+      type: string
+      values:
+        - clausula_condicao_alcada_registradas
+        - suspensao_ou_encerramento_sem_autorizacao_registrados
+        - medida_nao_documentada
+    - name: irregularidade
+      type: string
+      values:
+        - evidencia_e_tratamento_registrados
+        - irregularidade_confirmada_sem_tratamento
+        - gravidade_ou_evidencia_incerta
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-018-par-001--linha-decisao--formalizar-controle-de-qualidade-e-consequencias-clausul--113d76d35adc
+      when:
+        medida: clausula_condicao_alcada_registradas
+        irregularidade: evidencia_e_tratamento_registrados
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-018-par-001--linha-decisao--formalizar-controle-de-qualidade-e-consequencias-clausul--ffb22906060c
+      when:
+        medida: clausula_condicao_alcada_registradas
+        irregularidade: irregularidade_confirmada_sem_tratamento
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-018-par-001--linha-decisao--formalizar-controle-de-qualidade-e-consequencias-clausul--3ba944c8b5cd
+      when:
+        medida: clausula_condicao_alcada_registradas
+        irregularidade: gravidade_ou_evidencia_incerta
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-018-par-001--linha-decisao--formalizar-controle-de-qualidade-e-consequencias-suspens--5e59dea0db35
+      when:
+        medida: suspensao_ou_encerramento_sem_autorizacao_registrados
+        irregularidade: evidencia_e_tratamento_registrados
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-018-par-001--linha-decisao--formalizar-controle-de-qualidade-e-consequencias-suspens--a2c06186bb61
+      when:
+        medida: suspensao_ou_encerramento_sem_autorizacao_registrados
+        irregularidade: irregularidade_confirmada_sem_tratamento
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-018-par-001--linha-decisao--formalizar-controle-de-qualidade-e-consequencias-suspens--96afae43f267
+      when:
+        medida: suspensao_ou_encerramento_sem_autorizacao_registrados
+        irregularidade: gravidade_ou_evidencia_incerta
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-018-par-001--linha-decisao--formalizar-controle-de-qualidade-e-consequencias-medida--cff499efb9ab
+      when:
+        medida: medida_nao_documentada
+        irregularidade: evidencia_e_tratamento_registrados
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-018-par-001--linha-decisao--formalizar-controle-de-qualidade-e-consequencias-medida--738eb3617672
+      when:
+        medida: medida_nao_documentada
+        irregularidade: irregularidade_confirmada_sem_tratamento
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-018-par-001--linha-decisao--formalizar-controle-de-qualidade-e-consequencias-medida--805e2ff9501c
+      when:
+        medida: medida_nao_documentada
+        irregularidade: gravidade_ou_evidencia_incerta
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-018-par-001--caso-teste--clausula-condicao-alcada-registradas-evidencia-e-tratame--5aec2ec73a88
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-018-par-001--cenario--clausula-condicao-alcada-registradas-evidencia-e-tratame--44e5f42628df
+      input:
+        medida: clausula_condicao_alcada_registradas
+        irregularidade: evidencia_e_tratamento_registrados
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-018-par-001--caso-teste--clausula-condicao-alcada-registradas-irregularidade-conf--16c03d9c2291
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-018-par-001--cenario--clausula-condicao-alcada-registradas-irregularidade-conf--ed1e695081dc
+      input:
+        medida: clausula_condicao_alcada_registradas
+        irregularidade: irregularidade_confirmada_sem_tratamento
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-018-par-001--caso-teste--clausula-condicao-alcada-registradas-gravidade-ou-eviden--0338ff25a930
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-018-par-001--cenario--clausula-condicao-alcada-registradas-gravidade-ou-eviden--d6bfbea25b7e
+      input:
+        medida: clausula_condicao_alcada_registradas
+        irregularidade: gravidade_ou_evidencia_incerta
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-018-par-001--caso-teste--suspensao-ou-encerramento-sem-autorizacao-registrados-ev--aa0fdb786136
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-018-par-001--cenario--suspensao-ou-encerramento-sem-autorizacao-registrados-ev--50a2835061c7
+      input:
+        medida: suspensao_ou_encerramento_sem_autorizacao_registrados
+        irregularidade: evidencia_e_tratamento_registrados
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-018-par-001--caso-teste--suspensao-ou-encerramento-sem-autorizacao-registrados-ir--18d080d21c74
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-018-par-001--cenario--suspensao-ou-encerramento-sem-autorizacao-registrados-ir--41ff9686753c
+      input:
+        medida: suspensao_ou_encerramento_sem_autorizacao_registrados
+        irregularidade: irregularidade_confirmada_sem_tratamento
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-018-par-001--caso-teste--suspensao-ou-encerramento-sem-autorizacao-registrados-gr--fdd9eb0665f7
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-018-par-001--cenario--suspensao-ou-encerramento-sem-autorizacao-registrados-gr--2a48d8285716
+      input:
+        medida: suspensao_ou_encerramento_sem_autorizacao_registrados
+        irregularidade: gravidade_ou_evidencia_incerta
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-018-par-001--caso-teste--medida-nao-documentada-evidencia-e-tratamento-registrado--868bbcabedfb
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-018-par-001--cenario--medida-nao-documentada-evidencia-e-tratamento-registrado--2e1c40d20749
+      input:
+        medida: medida_nao_documentada
+        irregularidade: evidencia_e_tratamento_registrados
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-018-par-001--caso-teste--medida-nao-documentada-irregularidade-confirmada-sem-tra--c3b513844d9b
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-018-par-001--cenario--medida-nao-documentada-irregularidade-confirmada-sem-tra--b3d8b0f0f20d
+      input:
+        medida: medida_nao_documentada
+        irregularidade: irregularidade_confirmada_sem_tratamento
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-018-par-001--caso-teste--medida-nao-documentada-gravidade-ou-evidencia-incerta--1ffeff54ae94
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-018-par-001--cenario--medida-nao-documentada-gravidade-ou-evidencia-incerta--2c3252385088
+      input:
+        medida: medida_nao_documentada
+        irregularidade: gravidade_ou_evidencia_incerta
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R70
+  - relation: governed-by
+    target: BR-RC16-R70
+  - relation: governed-by
+    target: BR-RC16-art-18-par-1-base
+  - relation: governed-by
+    target: BR-RC16-art-18-par-1-formalize
+  - relation: governed-by
+    target: BR-RC16-art-18-par-1-measures

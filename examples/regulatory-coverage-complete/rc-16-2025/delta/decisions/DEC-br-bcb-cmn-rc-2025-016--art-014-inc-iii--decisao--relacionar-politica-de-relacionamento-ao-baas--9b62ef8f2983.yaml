@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-014-inc-iii--decisao--relacionar-politica-de-relacionamento-ao-baas--9b62ef8f2983
+  title: Relacionar política de relacionamento ao BaaS
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: politica
+      type: string
+      values:
+        - versao_e_criterio_aplicavel
+        - versao_incorreta_confirmada
+        - politica_ausente
+    - name: jornada
+      type: string
+      values:
+        - fluxo_referenciado_ao_criterio
+        - divergencia_documentada
+        - vinculo_nao_avaliado
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-iii--linha-decisao--relacionar-politica-de-relacionamento-ao-baas-versao-e-c--720db84cd03a
+      when:
+        politica: versao_e_criterio_aplicavel
+        jornada: fluxo_referenciado_ao_criterio
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-iii--linha-decisao--relacionar-politica-de-relacionamento-ao-baas-versao-e-c--003d0a0958eb
+      when:
+        politica: versao_e_criterio_aplicavel
+        jornada: divergencia_documentada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-iii--linha-decisao--relacionar-politica-de-relacionamento-ao-baas-versao-e-c--39abc0faf015
+      when:
+        politica: versao_e_criterio_aplicavel
+        jornada: vinculo_nao_avaliado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-iii--linha-decisao--relacionar-politica-de-relacionamento-ao-baas-versao-inc--ac18d563b6b1
+      when:
+        politica: versao_incorreta_confirmada
+        jornada: fluxo_referenciado_ao_criterio
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-iii--linha-decisao--relacionar-politica-de-relacionamento-ao-baas-versao-inc--3a241c512ae9
+      when:
+        politica: versao_incorreta_confirmada
+        jornada: divergencia_documentada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-iii--linha-decisao--relacionar-politica-de-relacionamento-ao-baas-versao-inc--f76058e48cec
+      when:
+        politica: versao_incorreta_confirmada
+        jornada: vinculo_nao_avaliado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-iii--linha-decisao--relacionar-politica-de-relacionamento-ao-baas-politica-a--f38d28b44a55
+      when:
+        politica: politica_ausente
+        jornada: fluxo_referenciado_ao_criterio
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-iii--linha-decisao--relacionar-politica-de-relacionamento-ao-baas-politica-a--2394797a5635
+      when:
+        politica: politica_ausente
+        jornada: divergencia_documentada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-iii--linha-decisao--relacionar-politica-de-relacionamento-ao-baas-politica-a--493ce714260b
+      when:
+        politica: politica_ausente
+        jornada: vinculo_nao_avaliado
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-iii--caso-teste--versao-e-criterio-aplicavel-fluxo-referenciado-ao-criter--069fc509f5ad
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-iii--cenario--versao-e-criterio-aplicavel-fluxo-referenciado-ao-criter--517f0fa21446
+      input:
+        politica: versao_e_criterio_aplicavel
+        jornada: fluxo_referenciado_ao_criterio
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-iii--caso-teste--versao-e-criterio-aplicavel-divergencia-documentada--514b2e11f70a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-iii--cenario--versao-e-criterio-aplicavel-divergencia-documentada--f48495a4b9e3
+      input:
+        politica: versao_e_criterio_aplicavel
+        jornada: divergencia_documentada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-iii--caso-teste--versao-e-criterio-aplicavel-vinculo-nao-avaliado--716042de97e2
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-iii--cenario--versao-e-criterio-aplicavel-vinculo-nao-avaliado--6c196226d315
+      input:
+        politica: versao_e_criterio_aplicavel
+        jornada: vinculo_nao_avaliado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-iii--caso-teste--versao-incorreta-confirmada-fluxo-referenciado-ao-criter--4b3981cf264b
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-iii--cenario--versao-incorreta-confirmada-fluxo-referenciado-ao-criter--d72f125cbe58
+      input:
+        politica: versao_incorreta_confirmada
+        jornada: fluxo_referenciado_ao_criterio
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-iii--caso-teste--versao-incorreta-confirmada-divergencia-documentada--283e7c604900
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-iii--cenario--versao-incorreta-confirmada-divergencia-documentada--06f020bdce09
+      input:
+        politica: versao_incorreta_confirmada
+        jornada: divergencia_documentada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-iii--caso-teste--versao-incorreta-confirmada-vinculo-nao-avaliado--cd03e1ca42a9
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-iii--cenario--versao-incorreta-confirmada-vinculo-nao-avaliado--2973f7a34e66
+      input:
+        politica: versao_incorreta_confirmada
+        jornada: vinculo_nao_avaliado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-iii--caso-teste--politica-ausente-fluxo-referenciado-ao-criterio--010a81a8896a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-iii--cenario--politica-ausente-fluxo-referenciado-ao-criterio--6b665585f749
+      input:
+        politica: politica_ausente
+        jornada: fluxo_referenciado_ao_criterio
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-iii--caso-teste--politica-ausente-divergencia-documentada--5a0cfc466902
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-iii--cenario--politica-ausente-divergencia-documentada--ac6221d06cf7
+      input:
+        politica: politica_ausente
+        jornada: divergencia_documentada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-iii--caso-teste--politica-ausente-vinculo-nao-avaliado--5ac319c24f8b
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-iii--cenario--politica-ausente-vinculo-nao-avaliado--143a3a6a68ce
+      input:
+        politica: politica_ausente
+        jornada: vinculo_nao_avaliado
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R61
+  - relation: governed-by
+    target: BR-RC16-R61
+  - relation: governed-by
+    target: BR-RC16-art-14-inc-III-base

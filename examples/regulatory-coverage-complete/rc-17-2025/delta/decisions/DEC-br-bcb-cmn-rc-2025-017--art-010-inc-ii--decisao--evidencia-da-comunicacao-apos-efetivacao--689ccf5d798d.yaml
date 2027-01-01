@@ -1,0 +1,89 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--art-010-inc-ii--decisao--evidencia-da-comunicacao-apos-efetivacao--689ccf5d798d
+  title: Evidência da comunicação após efetivação
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: eventosEfetivacao
+      type: string
+      values:
+        - EFETIVACAO_COMUNICACAO_PROPRIA_E_INCIDENCIA_REFERENCIADAS
+        - SO_COMUNICACAO_INICIAL_DOCUMENTADA
+        - EFETIVACAO_OU_INCIDENCIA_INDETERMINADA
+    - name: intervaloPosterior
+      type: string
+      values:
+        - DIAS_ATE_90_DESDE_EFETIVACAO_DOCUMENTADOS
+        - DIAS_ACIMA_90_DESDE_EFETIVACAO_DOCUMENTADOS
+        - MARCO_OU_CONTAGEM_INDETERMINADOS
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-010-inc-ii--linha-decisao--evidencia-da-comunicacao-apos-efetivacao-efetivacao-comu--67dd50d73aee
+      when:
+        eventosEfetivacao: EFETIVACAO_COMUNICACAO_PROPRIA_E_INCIDENCIA_REFERENCIADAS
+        intervaloPosterior: DIAS_ATE_90_DESDE_EFETIVACAO_DOCUMENTADOS
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-010-inc-ii--linha-decisao--evidencia-da-comunicacao-apos-efetivacao-efetivacao-comu--4c5e334ac3e1
+      when:
+        eventosEfetivacao: EFETIVACAO_COMUNICACAO_PROPRIA_E_INCIDENCIA_REFERENCIADAS
+        intervaloPosterior: DIAS_ACIMA_90_DESDE_EFETIVACAO_DOCUMENTADOS
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-010-inc-ii--linha-decisao--evidencia-da-comunicacao-apos-efetivacao-efetivacao-comu--f16de6b11877
+      when:
+        eventosEfetivacao: EFETIVACAO_COMUNICACAO_PROPRIA_E_INCIDENCIA_REFERENCIADAS
+        intervaloPosterior: MARCO_OU_CONTAGEM_INDETERMINADOS
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-010-inc-ii--linha-decisao--evidencia-da-comunicacao-apos-efetivacao-so-comunicacao--637a237f77a0
+      when:
+        eventosEfetivacao: SO_COMUNICACAO_INICIAL_DOCUMENTADA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-010-inc-ii--linha-decisao--evidencia-da-comunicacao-apos-efetivacao-efetivacao-ou-i--1d09e3c8dda1
+      when:
+        eventosEfetivacao: EFETIVACAO_OU_INCIDENCIA_INDETERMINADA
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-010-inc-ii--caso-teste--comunicacao-propria-no-intervalo-ate-90--4a923f72e058
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-010-inc-ii--cenario--comunicacao-propria-no-intervalo-ate-90--c89e627e3951
+      input:
+        eventosEfetivacao: EFETIVACAO_COMUNICACAO_PROPRIA_E_INCIDENCIA_REFERENCIADAS
+        intervaloPosterior: DIAS_ATE_90_DESDE_EFETIVACAO_DOCUMENTADOS
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-010-inc-ii--caso-teste--intervalo-desde-efetivacao-acima-de-90--a82d8a276419
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-010-inc-ii--cenario--intervalo-desde-efetivacao-acima-de-90--44983983005e
+      input:
+        eventosEfetivacao: EFETIVACAO_COMUNICACAO_PROPRIA_E_INCIDENCIA_REFERENCIADAS
+        intervaloPosterior: DIAS_ACIMA_90_DESDE_EFETIVACAO_DOCUMENTADOS
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-010-inc-ii--caso-teste--marco-ou-contagem-indeterminados--c3dac72f5068
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-010-inc-ii--cenario--marco-ou-contagem-indeterminados--95a1538c2520
+      input:
+        eventosEfetivacao: EFETIVACAO_COMUNICACAO_PROPRIA_E_INCIDENCIA_REFERENCIADAS
+        intervaloPosterior: MARCO_OU_CONTAGEM_INDETERMINADOS
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-010-inc-ii--caso-teste--so-comunicacao-inicial-documentada--8d83e19877ce
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-010-inc-ii--cenario--so-comunicacao-inicial-documentada--2d68d602d69a
+      input:
+        eventosEfetivacao: SO_COMUNICACAO_INICIAL_DOCUMENTADA
+        intervaloPosterior: DIAS_ATE_90_DESDE_EFETIVACAO_DOCUMENTADOS
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-010-inc-ii--caso-teste--efetivacao-ou-incidencia-indefinida--e4737c193651
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-010-inc-ii--cenario--efetivacao-ou-incidencia-indefinida--6a3810060bb7
+      input:
+        eventosEfetivacao: EFETIVACAO_OU_INCIDENCIA_INDETERMINADA
+        intervaloPosterior: DIAS_ACIMA_90_DESDE_EFETIVACAO_DOCUMENTADOS
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-art-10-inc-II-base-CONSTRAINT
+  - relation: governed-by
+    target: BR-RC17-art-10-inc-II-base

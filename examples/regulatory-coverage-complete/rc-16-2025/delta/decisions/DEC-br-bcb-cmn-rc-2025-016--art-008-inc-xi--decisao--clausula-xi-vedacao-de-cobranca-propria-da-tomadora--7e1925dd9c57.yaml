@@ -1,0 +1,139 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-008-inc-xi--decisao--clausula-xi-vedacao-de-cobranca-propria-da-tomadora--7e1925dd9c57
+  title: Cláusula XI — Vedação de cobrança própria da tomadora
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: cobranca
+      type: string
+      values:
+        - vedacao_tarifa_comissao_remuneracao_propria
+        - cobranca_propria_autorizada_na_clausula
+        - escopo_cobranca_incerto
+    - name: localizacao
+      type: string
+      values:
+        - trecho_localizado
+        - trecho_de_outro_inciso
+        - trecho_ausente
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xi--linha-decisao--clausula-xi-vedacao-de-cobranca-propria-da-tomadora-veda--99c95cf09762
+      when:
+        cobranca: vedacao_tarifa_comissao_remuneracao_propria
+        localizacao: trecho_localizado
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xi--linha-decisao--clausula-xi-vedacao-de-cobranca-propria-da-tomadora-veda--40c6d19e8088
+      when:
+        cobranca: vedacao_tarifa_comissao_remuneracao_propria
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xi--linha-decisao--clausula-xi-vedacao-de-cobranca-propria-da-tomadora-veda--48ec16bba35c
+      when:
+        cobranca: vedacao_tarifa_comissao_remuneracao_propria
+        localizacao: trecho_ausente
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xi--linha-decisao--clausula-xi-vedacao-de-cobranca-propria-da-tomadora-cobr--1d97309ae315
+      when:
+        cobranca: cobranca_propria_autorizada_na_clausula
+        localizacao: trecho_localizado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xi--linha-decisao--clausula-xi-vedacao-de-cobranca-propria-da-tomadora-cobr--115367e50e38
+      when:
+        cobranca: cobranca_propria_autorizada_na_clausula
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xi--linha-decisao--clausula-xi-vedacao-de-cobranca-propria-da-tomadora-cobr--f3fd3169d5fd
+      when:
+        cobranca: cobranca_propria_autorizada_na_clausula
+        localizacao: trecho_ausente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xi--linha-decisao--clausula-xi-vedacao-de-cobranca-propria-da-tomadora-esco--11bc0675be93
+      when:
+        cobranca: escopo_cobranca_incerto
+        localizacao: trecho_localizado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xi--linha-decisao--clausula-xi-vedacao-de-cobranca-propria-da-tomadora-esco--6b7b9a6a419c
+      when:
+        cobranca: escopo_cobranca_incerto
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-xi--linha-decisao--clausula-xi-vedacao-de-cobranca-propria-da-tomadora-esco--2be3d562cb80
+      when:
+        cobranca: escopo_cobranca_incerto
+        localizacao: trecho_ausente
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xi--caso-teste--vedacao-tarifa-comissao-remuneracao-propria-trecho-local--3392af9ff703
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xi--cenario--vedacao-tarifa-comissao-remuneracao-propria-trecho-local--a122257104f4
+      input:
+        cobranca: vedacao_tarifa_comissao_remuneracao_propria
+        localizacao: trecho_localizado
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xi--caso-teste--vedacao-tarifa-comissao-remuneracao-propria-trecho-de-ou--0d31509889ac
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xi--cenario--vedacao-tarifa-comissao-remuneracao-propria-trecho-de-ou--31b6d5f760cb
+      input:
+        cobranca: vedacao_tarifa_comissao_remuneracao_propria
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xi--caso-teste--vedacao-tarifa-comissao-remuneracao-propria-trecho-ausen--019f8c41bd10
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xi--cenario--vedacao-tarifa-comissao-remuneracao-propria-trecho-ausen--62a29028982c
+      input:
+        cobranca: vedacao_tarifa_comissao_remuneracao_propria
+        localizacao: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xi--caso-teste--cobranca-propria-autorizada-na-clausula-trecho-localizad--aa5bcea1f860
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xi--cenario--cobranca-propria-autorizada-na-clausula-trecho-localizad--56fefcef31c5
+      input:
+        cobranca: cobranca_propria_autorizada_na_clausula
+        localizacao: trecho_localizado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xi--caso-teste--cobranca-propria-autorizada-na-clausula-trecho-de-outro--7035c600452f
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xi--cenario--cobranca-propria-autorizada-na-clausula-trecho-de-outro--17d81566d5ce
+      input:
+        cobranca: cobranca_propria_autorizada_na_clausula
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xi--caso-teste--cobranca-propria-autorizada-na-clausula-trecho-ausente--721747baf7df
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xi--cenario--cobranca-propria-autorizada-na-clausula-trecho-ausente--75c99008ae1d
+      input:
+        cobranca: cobranca_propria_autorizada_na_clausula
+        localizacao: trecho_ausente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xi--caso-teste--escopo-cobranca-incerto-trecho-localizado--afa542311eaf
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xi--cenario--escopo-cobranca-incerto-trecho-localizado--f96cbb1bf250
+      input:
+        cobranca: escopo_cobranca_incerto
+        localizacao: trecho_localizado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xi--caso-teste--escopo-cobranca-incerto-trecho-de-outro-inciso--fddf690b4394
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xi--cenario--escopo-cobranca-incerto-trecho-de-outro-inciso--cd1441f4665a
+      input:
+        cobranca: escopo_cobranca_incerto
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-xi--caso-teste--escopo-cobranca-incerto-trecho-ausente--4894154cb681
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-xi--cenario--escopo-cobranca-incerto-trecho-ausente--f2fd3bb450c3
+      input:
+        cobranca: escopo_cobranca_incerto
+        localizacao: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R40-XI
+  - relation: governed-by
+    target: BR-RC16-R40
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-XI-base
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-XI-embedded

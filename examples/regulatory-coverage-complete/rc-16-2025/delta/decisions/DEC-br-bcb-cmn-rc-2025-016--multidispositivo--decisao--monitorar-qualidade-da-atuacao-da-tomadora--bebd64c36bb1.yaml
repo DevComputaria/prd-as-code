@@ -1,0 +1,141 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--multidispositivo--decisao--monitorar-qualidade-da-atuacao-da-tomadora--bebd64c36bb1
+  title: Monitorar qualidade da atuação da tomadora
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: indicador
+      type: string
+      values:
+        - definicao_servico_periodo_criterio
+        - indicador_associado_servico_errado
+        - criterio_nao_revisado
+    - name: observacao
+      type: string
+      values:
+        - observacao_e_reclamacoes_quando_pertinentes
+        - dado_ausente_marcado_sucesso
+        - observacao_nao_disponivel
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--monitorar-qualidade-da-atuacao-da-tomadora-definicao-ser--f3c05a7f7098
+      when:
+        indicador: definicao_servico_periodo_criterio
+        observacao: observacao_e_reclamacoes_quando_pertinentes
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--monitorar-qualidade-da-atuacao-da-tomadora-definicao-ser--fae95ad4b8c7
+      when:
+        indicador: definicao_servico_periodo_criterio
+        observacao: dado_ausente_marcado_sucesso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--monitorar-qualidade-da-atuacao-da-tomadora-definicao-ser--762c9eeb9286
+      when:
+        indicador: definicao_servico_periodo_criterio
+        observacao: observacao_nao_disponivel
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--monitorar-qualidade-da-atuacao-da-tomadora-indicador-ass--27b7b464533e
+      when:
+        indicador: indicador_associado_servico_errado
+        observacao: observacao_e_reclamacoes_quando_pertinentes
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--monitorar-qualidade-da-atuacao-da-tomadora-indicador-ass--26a7c12db34e
+      when:
+        indicador: indicador_associado_servico_errado
+        observacao: dado_ausente_marcado_sucesso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--monitorar-qualidade-da-atuacao-da-tomadora-indicador-ass--20371657660c
+      when:
+        indicador: indicador_associado_servico_errado
+        observacao: observacao_nao_disponivel
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--monitorar-qualidade-da-atuacao-da-tomadora-criterio-nao--18b2c2af0bd5
+      when:
+        indicador: criterio_nao_revisado
+        observacao: observacao_e_reclamacoes_quando_pertinentes
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--monitorar-qualidade-da-atuacao-da-tomadora-criterio-nao--d9379fcc6d36
+      when:
+        indicador: criterio_nao_revisado
+        observacao: dado_ausente_marcado_sucesso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--monitorar-qualidade-da-atuacao-da-tomadora-criterio-nao--260a12db6785
+      when:
+        indicador: criterio_nao_revisado
+        observacao: observacao_nao_disponivel
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--definicao-servico-periodo-criterio-observacao-e-reclamac--d5eca1f528cd
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--definicao-servico-periodo-criterio-observacao-e-reclamac--999bc43440a3
+      input:
+        indicador: definicao_servico_periodo_criterio
+        observacao: observacao_e_reclamacoes_quando_pertinentes
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--definicao-servico-periodo-criterio-dado-ausente-marcado--adf725a337f2
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--definicao-servico-periodo-criterio-dado-ausente-marcado--9cd7c8fed64f
+      input:
+        indicador: definicao_servico_periodo_criterio
+        observacao: dado_ausente_marcado_sucesso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--definicao-servico-periodo-criterio-observacao-nao-dispon--fdc3e384c193
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--definicao-servico-periodo-criterio-observacao-nao-dispon--a87c261912f0
+      input:
+        indicador: definicao_servico_periodo_criterio
+        observacao: observacao_nao_disponivel
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--indicador-associado-servico-errado-observacao-e-reclamac--09fa4ef0310f
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--indicador-associado-servico-errado-observacao-e-reclamac--d76ea3a7179d
+      input:
+        indicador: indicador_associado_servico_errado
+        observacao: observacao_e_reclamacoes_quando_pertinentes
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--indicador-associado-servico-errado-dado-ausente-marcado--9d0d1996638e
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--indicador-associado-servico-errado-dado-ausente-marcado--758d635cd83a
+      input:
+        indicador: indicador_associado_servico_errado
+        observacao: dado_ausente_marcado_sucesso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--indicador-associado-servico-errado-observacao-nao-dispon--b1e48a34f20c
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--indicador-associado-servico-errado-observacao-nao-dispon--4dbee3b9a5de
+      input:
+        indicador: indicador_associado_servico_errado
+        observacao: observacao_nao_disponivel
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--criterio-nao-revisado-observacao-e-reclamacoes-quando-pe--c6686d960145
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--criterio-nao-revisado-observacao-e-reclamacoes-quando-pe--74b51b87beb5
+      input:
+        indicador: criterio_nao_revisado
+        observacao: observacao_e_reclamacoes_quando_pertinentes
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--criterio-nao-revisado-dado-ausente-marcado-sucesso--beec42dbe404
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--criterio-nao-revisado-dado-ausente-marcado-sucesso--7ccdb27619ff
+      input:
+        indicador: criterio_nao_revisado
+        observacao: dado_ausente_marcado_sucesso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--criterio-nao-revisado-observacao-nao-disponivel--215d3c39eb9e
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--criterio-nao-revisado-observacao-nao-disponivel--fa1ba5dffd49
+      input:
+        indicador: criterio_nao_revisado
+        observacao: observacao_nao_disponivel
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R69
+  - relation: governed-by
+    target: BR-RC16-R69
+  - relation: governed-by
+    target: BR-RC16-art-18-caput-base
+  - relation: governed-by
+    target: BR-RC16-art-18-inc-I-base
+  - relation: governed-by
+    target: BR-RC16-art-18-inc-II-base

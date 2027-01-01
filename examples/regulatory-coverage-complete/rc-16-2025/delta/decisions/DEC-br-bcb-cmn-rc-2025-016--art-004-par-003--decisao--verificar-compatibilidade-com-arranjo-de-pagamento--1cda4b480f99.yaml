@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-004-par-003--decisao--verificar-compatibilidade-com-arranjo-de-pagamento--1cda4b480f99
+  title: Verificar compatibilidade com arranjo de pagamento
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: normas
+      type: string
+      values:
+        - versoes_arranjo_e_servico
+        - versao_incompativel_confirmada
+        - versoes_incompletas
+    - name: revisao_transacao
+      type: string
+      values:
+        - evidencia_compatibilidade_registrada
+        - incompatibilidade_registrada
+        - criterio_nao_resolvido
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-par-003--linha-decisao--verificar-compatibilidade-com-arranjo-de-pagamento-verso--af0f3193b8d5
+      when:
+        normas: versoes_arranjo_e_servico
+        revisao_transacao: evidencia_compatibilidade_registrada
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-par-003--linha-decisao--verificar-compatibilidade-com-arranjo-de-pagamento-verso--d6dd9fac27b3
+      when:
+        normas: versoes_arranjo_e_servico
+        revisao_transacao: incompatibilidade_registrada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-par-003--linha-decisao--verificar-compatibilidade-com-arranjo-de-pagamento-verso--89725cb43244
+      when:
+        normas: versoes_arranjo_e_servico
+        revisao_transacao: criterio_nao_resolvido
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-par-003--linha-decisao--verificar-compatibilidade-com-arranjo-de-pagamento-versa--68f8207e8beb
+      when:
+        normas: versao_incompativel_confirmada
+        revisao_transacao: evidencia_compatibilidade_registrada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-par-003--linha-decisao--verificar-compatibilidade-com-arranjo-de-pagamento-versa--e2db0bcd4ee7
+      when:
+        normas: versao_incompativel_confirmada
+        revisao_transacao: incompatibilidade_registrada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-par-003--linha-decisao--verificar-compatibilidade-com-arranjo-de-pagamento-versa--bc37f111dc8c
+      when:
+        normas: versao_incompativel_confirmada
+        revisao_transacao: criterio_nao_resolvido
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-par-003--linha-decisao--verificar-compatibilidade-com-arranjo-de-pagamento-verso--197ec8fbd153
+      when:
+        normas: versoes_incompletas
+        revisao_transacao: evidencia_compatibilidade_registrada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-par-003--linha-decisao--verificar-compatibilidade-com-arranjo-de-pagamento-verso--8db4a37fe354
+      when:
+        normas: versoes_incompletas
+        revisao_transacao: incompatibilidade_registrada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-par-003--linha-decisao--verificar-compatibilidade-com-arranjo-de-pagamento-verso--9c857b13378d
+      when:
+        normas: versoes_incompletas
+        revisao_transacao: criterio_nao_resolvido
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-par-003--caso-teste--versoes-arranjo-e-servico-evidencia-compatibilidade-regi--c836e0dc6f92
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-par-003--cenario--versoes-arranjo-e-servico-evidencia-compatibilidade-regi--f6b0f377b42a
+      input:
+        normas: versoes_arranjo_e_servico
+        revisao_transacao: evidencia_compatibilidade_registrada
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-par-003--caso-teste--versoes-arranjo-e-servico-incompatibilidade-registrada--5ff47f917b87
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-par-003--cenario--versoes-arranjo-e-servico-incompatibilidade-registrada--db3e76b6d59d
+      input:
+        normas: versoes_arranjo_e_servico
+        revisao_transacao: incompatibilidade_registrada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-par-003--caso-teste--versoes-arranjo-e-servico-criterio-nao-resolvido--d6a4094c04ab
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-par-003--cenario--versoes-arranjo-e-servico-criterio-nao-resolvido--3cd26581344a
+      input:
+        normas: versoes_arranjo_e_servico
+        revisao_transacao: criterio_nao_resolvido
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-par-003--caso-teste--versao-incompativel-confirmada-evidencia-compatibilidade--e7575030382a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-par-003--cenario--versao-incompativel-confirmada-evidencia-compatibilidade--0fb071edb59e
+      input:
+        normas: versao_incompativel_confirmada
+        revisao_transacao: evidencia_compatibilidade_registrada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-par-003--caso-teste--versao-incompativel-confirmada-incompatibilidade-registr--4eb04ba562a4
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-par-003--cenario--versao-incompativel-confirmada-incompatibilidade-registr--28d8edc4e58f
+      input:
+        normas: versao_incompativel_confirmada
+        revisao_transacao: incompatibilidade_registrada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-par-003--caso-teste--versao-incompativel-confirmada-criterio-nao-resolvido--1e77fc75a80a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-par-003--cenario--versao-incompativel-confirmada-criterio-nao-resolvido--b597c2a263c0
+      input:
+        normas: versao_incompativel_confirmada
+        revisao_transacao: criterio_nao_resolvido
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-par-003--caso-teste--versoes-incompletas-evidencia-compatibilidade-registrada--5daa1d8b86de
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-par-003--cenario--versoes-incompletas-evidencia-compatibilidade-registrada--11c3bd0bc175
+      input:
+        normas: versoes_incompletas
+        revisao_transacao: evidencia_compatibilidade_registrada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-par-003--caso-teste--versoes-incompletas-incompatibilidade-registrada--abacf6b29fd3
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-par-003--cenario--versoes-incompletas-incompatibilidade-registrada--ea9099220ce5
+      input:
+        normas: versoes_incompletas
+        revisao_transacao: incompatibilidade_registrada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-par-003--caso-teste--versoes-incompletas-criterio-nao-resolvido--3c383466a0c4
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-par-003--cenario--versoes-incompletas-criterio-nao-resolvido--fa5be712ba6d
+      input:
+        normas: versoes_incompletas
+        revisao_transacao: criterio_nao_resolvido
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R17
+  - relation: governed-by
+    target: BR-RC16-R17
+  - relation: governed-by
+    target: BR-RC16-art-4-par-3-base

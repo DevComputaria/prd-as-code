@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-008-par-001--decisao--controlar-objeto-de-atendimento-contratual--c8710bf78e68
+  title: Controlar objeto de atendimento contratual
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: atendimento
+      type: string
+      values:
+        - objeto_sem_atendimento_em_nome_documentado
+        - atendimento_correspondente_identificado
+        - atuacao_em_nome_incerta
+    - name: objeto
+      type: string
+      values:
+        - trecho_localizado
+        - trecho_contradiz_classificacao
+        - trecho_ausente
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-par-001--linha-decisao--controlar-objeto-de-atendimento-contratual-objeto-sem-at--648482ea3d2a
+      when:
+        atendimento: objeto_sem_atendimento_em_nome_documentado
+        objeto: trecho_localizado
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-par-001--linha-decisao--controlar-objeto-de-atendimento-contratual-objeto-sem-at--d836a4049ac1
+      when:
+        atendimento: objeto_sem_atendimento_em_nome_documentado
+        objeto: trecho_contradiz_classificacao
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-par-001--linha-decisao--controlar-objeto-de-atendimento-contratual-objeto-sem-at--d4d4554e5a0c
+      when:
+        atendimento: objeto_sem_atendimento_em_nome_documentado
+        objeto: trecho_ausente
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-par-001--linha-decisao--controlar-objeto-de-atendimento-contratual-atendimento-c--860a8a716a8a
+      when:
+        atendimento: atendimento_correspondente_identificado
+        objeto: trecho_localizado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-par-001--linha-decisao--controlar-objeto-de-atendimento-contratual-atendimento-c--79dfa4218869
+      when:
+        atendimento: atendimento_correspondente_identificado
+        objeto: trecho_contradiz_classificacao
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-par-001--linha-decisao--controlar-objeto-de-atendimento-contratual-atendimento-c--77d875e41b18
+      when:
+        atendimento: atendimento_correspondente_identificado
+        objeto: trecho_ausente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-par-001--linha-decisao--controlar-objeto-de-atendimento-contratual-atuacao-em-no--70ecdd9e9f5b
+      when:
+        atendimento: atuacao_em_nome_incerta
+        objeto: trecho_localizado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-par-001--linha-decisao--controlar-objeto-de-atendimento-contratual-atuacao-em-no--61f44fb71268
+      when:
+        atendimento: atuacao_em_nome_incerta
+        objeto: trecho_contradiz_classificacao
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-par-001--linha-decisao--controlar-objeto-de-atendimento-contratual-atuacao-em-no--6ff712527bf1
+      when:
+        atendimento: atuacao_em_nome_incerta
+        objeto: trecho_ausente
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-par-001--caso-teste--objeto-sem-atendimento-em-nome-documentado-trecho-locali--1914830333e1
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-par-001--cenario--objeto-sem-atendimento-em-nome-documentado-trecho-locali--cb570de1466f
+      input:
+        atendimento: objeto_sem_atendimento_em_nome_documentado
+        objeto: trecho_localizado
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-par-001--caso-teste--objeto-sem-atendimento-em-nome-documentado-trecho-contra--188e78f8efd3
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-par-001--cenario--objeto-sem-atendimento-em-nome-documentado-trecho-contra--ec7de17acdae
+      input:
+        atendimento: objeto_sem_atendimento_em_nome_documentado
+        objeto: trecho_contradiz_classificacao
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-par-001--caso-teste--objeto-sem-atendimento-em-nome-documentado-trecho-ausent--7e7b6c51703e
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-par-001--cenario--objeto-sem-atendimento-em-nome-documentado-trecho-ausent--e0f4ff4f67b0
+      input:
+        atendimento: objeto_sem_atendimento_em_nome_documentado
+        objeto: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-par-001--caso-teste--atendimento-correspondente-identificado-trecho-localizad--42257a512905
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-par-001--cenario--atendimento-correspondente-identificado-trecho-localizad--eb34634b54c2
+      input:
+        atendimento: atendimento_correspondente_identificado
+        objeto: trecho_localizado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-par-001--caso-teste--atendimento-correspondente-identificado-trecho-contradiz--afad6f7e5d36
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-par-001--cenario--atendimento-correspondente-identificado-trecho-contradiz--368064856a61
+      input:
+        atendimento: atendimento_correspondente_identificado
+        objeto: trecho_contradiz_classificacao
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-par-001--caso-teste--atendimento-correspondente-identificado-trecho-ausente--851de3127b54
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-par-001--cenario--atendimento-correspondente-identificado-trecho-ausente--526e39cd6be0
+      input:
+        atendimento: atendimento_correspondente_identificado
+        objeto: trecho_ausente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-par-001--caso-teste--atuacao-em-nome-incerta-trecho-localizado--9cd83018381d
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-par-001--cenario--atuacao-em-nome-incerta-trecho-localizado--c896adc4ae13
+      input:
+        atendimento: atuacao_em_nome_incerta
+        objeto: trecho_localizado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-par-001--caso-teste--atuacao-em-nome-incerta-trecho-contradiz-classificacao--57ff7a476b75
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-par-001--cenario--atuacao-em-nome-incerta-trecho-contradiz-classificacao--3e700417c6a8
+      input:
+        atendimento: atuacao_em_nome_incerta
+        objeto: trecho_contradiz_classificacao
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-par-001--caso-teste--atuacao-em-nome-incerta-trecho-ausente--9a0bf8e479e9
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-par-001--cenario--atuacao-em-nome-incerta-trecho-ausente--1aee7c1ab347
+      input:
+        atendimento: atuacao_em_nome_incerta
+        objeto: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R41
+  - relation: governed-by
+    target: BR-RC16-R41
+  - relation: governed-by
+    target: BR-RC16-art-8-par-1-base

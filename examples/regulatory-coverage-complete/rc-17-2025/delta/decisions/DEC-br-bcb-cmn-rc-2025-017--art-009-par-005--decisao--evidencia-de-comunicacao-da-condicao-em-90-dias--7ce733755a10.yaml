@@ -1,0 +1,89 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--art-009-par-005--decisao--evidencia-de-comunicacao-da-condicao-em-90-dias--7ce733755a10
+  title: Evidência de comunicação da condição em 90 dias
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: eventosEnquadramento
+      type: string
+      values:
+        - ENQUADRAMENTO_FORMA_COMPROVANTE_E_VIGENCIA_IDENTIFICADOS
+        - SO_COMUNICACAO_POSTERIOR_DOCUMENTADA
+        - FORMA_OU_ENQUADRAMENTO_INDETERMINADOS
+    - name: intervaloInicial
+      type: string
+      values:
+        - DIAS_ATE_90_DESDE_VIGENCIA_DOCUMENTADOS
+        - DIAS_ACIMA_90_DESDE_VIGENCIA_DOCUMENTADOS
+        - MARCO_OU_CONTAGEM_INDETERMINADOS
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-par-005--linha-decisao--evidencia-de-comunicacao-da-condicao-em-90-dias-enquadra--88fe6924be03
+      when:
+        eventosEnquadramento: ENQUADRAMENTO_FORMA_COMPROVANTE_E_VIGENCIA_IDENTIFICADOS
+        intervaloInicial: DIAS_ATE_90_DESDE_VIGENCIA_DOCUMENTADOS
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-par-005--linha-decisao--evidencia-de-comunicacao-da-condicao-em-90-dias-enquadra--3d22ddd22d63
+      when:
+        eventosEnquadramento: ENQUADRAMENTO_FORMA_COMPROVANTE_E_VIGENCIA_IDENTIFICADOS
+        intervaloInicial: DIAS_ACIMA_90_DESDE_VIGENCIA_DOCUMENTADOS
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-par-005--linha-decisao--evidencia-de-comunicacao-da-condicao-em-90-dias-enquadra--ac7ad130d0d2
+      when:
+        eventosEnquadramento: ENQUADRAMENTO_FORMA_COMPROVANTE_E_VIGENCIA_IDENTIFICADOS
+        intervaloInicial: MARCO_OU_CONTAGEM_INDETERMINADOS
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-par-005--linha-decisao--evidencia-de-comunicacao-da-condicao-em-90-dias-so-comun--5879cddcd331
+      when:
+        eventosEnquadramento: SO_COMUNICACAO_POSTERIOR_DOCUMENTADA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-par-005--linha-decisao--evidencia-de-comunicacao-da-condicao-em-90-dias-forma-ou--5cd2db7053e6
+      when:
+        eventosEnquadramento: FORMA_OU_ENQUADRAMENTO_INDETERMINADOS
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-par-005--caso-teste--comunicacao-inicial-e-intervalo-ate-90-documentados--8f477d8f673c
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-par-005--cenario--comunicacao-inicial-e-intervalo-ate-90-documentados--953b8d7102fe
+      input:
+        eventosEnquadramento: ENQUADRAMENTO_FORMA_COMPROVANTE_E_VIGENCIA_IDENTIFICADOS
+        intervaloInicial: DIAS_ATE_90_DESDE_VIGENCIA_DOCUMENTADOS
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-par-005--caso-teste--intervalo-inicial-acima-de-90-documentado--1b9f2701ab24
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-par-005--cenario--intervalo-inicial-acima-de-90-documentado--dcf1a6ba71d5
+      input:
+        eventosEnquadramento: ENQUADRAMENTO_FORMA_COMPROVANTE_E_VIGENCIA_IDENTIFICADOS
+        intervaloInicial: DIAS_ACIMA_90_DESDE_VIGENCIA_DOCUMENTADOS
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-par-005--caso-teste--marco-nao-confirmado--308d405d028f
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-par-005--cenario--marco-nao-confirmado--b55d1a12db30
+      input:
+        eventosEnquadramento: ENQUADRAMENTO_FORMA_COMPROVANTE_E_VIGENCIA_IDENTIFICADOS
+        intervaloInicial: MARCO_OU_CONTAGEM_INDETERMINADOS
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-par-005--caso-teste--so-comunicacao-posterior-documentada--3c8b414a031d
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-par-005--cenario--so-comunicacao-posterior-documentada--f9bb9b07aaf7
+      input:
+        eventosEnquadramento: SO_COMUNICACAO_POSTERIOR_DOCUMENTADA
+        intervaloInicial: DIAS_ATE_90_DESDE_VIGENCIA_DOCUMENTADOS
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-par-005--caso-teste--forma-ou-enquadramento-indefinidos--0ed0fc0bb969
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-par-005--cenario--forma-ou-enquadramento-indefinidos--583d58b6993f
+      input:
+        eventosEnquadramento: FORMA_OU_ENQUADRAMENTO_INDETERMINADOS
+        intervaloInicial: DIAS_ACIMA_90_DESDE_VIGENCIA_DOCUMENTADOS
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-art-9-par-5-base-CONSTRAINT
+  - relation: governed-by
+    target: BR-RC17-art-9-par-5-base

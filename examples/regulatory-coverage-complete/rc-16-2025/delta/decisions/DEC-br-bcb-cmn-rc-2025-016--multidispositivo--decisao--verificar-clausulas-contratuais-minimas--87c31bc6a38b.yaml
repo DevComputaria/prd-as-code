@@ -1,0 +1,187 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--multidispositivo--decisao--verificar-clausulas-contratuais-minimas--87c31bc6a38b
+  title: Verificar cláusulas contratuais mínimas
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: matriz
+      type: string
+      values:
+        - quinze_inciso_resultados_distintos
+        - inciso_confirmadamente_omitido
+        - matriz_nao_disponivel
+    - name: referencias
+      type: string
+      values:
+        - localizacao_por_inciso
+        - referencia_reutilizada_incorretamente
+        - localizacoes_incompletas
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--verificar-clausulas-contratuais-minimas-quinze-inciso-re--9eb68717b0ef
+      when:
+        matriz: quinze_inciso_resultados_distintos
+        referencias: localizacao_por_inciso
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--verificar-clausulas-contratuais-minimas-quinze-inciso-re--747c13e1e707
+      when:
+        matriz: quinze_inciso_resultados_distintos
+        referencias: referencia_reutilizada_incorretamente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--verificar-clausulas-contratuais-minimas-quinze-inciso-re--9a9f9387408b
+      when:
+        matriz: quinze_inciso_resultados_distintos
+        referencias: localizacoes_incompletas
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--verificar-clausulas-contratuais-minimas-inciso-confirmad--211f5bacd845
+      when:
+        matriz: inciso_confirmadamente_omitido
+        referencias: localizacao_por_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--verificar-clausulas-contratuais-minimas-inciso-confirmad--a2798a3b4bbf
+      when:
+        matriz: inciso_confirmadamente_omitido
+        referencias: referencia_reutilizada_incorretamente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--verificar-clausulas-contratuais-minimas-inciso-confirmad--0ca31458166a
+      when:
+        matriz: inciso_confirmadamente_omitido
+        referencias: localizacoes_incompletas
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--verificar-clausulas-contratuais-minimas-matriz-nao-dispo--4d4071ddec53
+      when:
+        matriz: matriz_nao_disponivel
+        referencias: localizacao_por_inciso
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--verificar-clausulas-contratuais-minimas-matriz-nao-dispo--b76ac13873db
+      when:
+        matriz: matriz_nao_disponivel
+        referencias: referencia_reutilizada_incorretamente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--verificar-clausulas-contratuais-minimas-matriz-nao-dispo--7db76916c489
+      when:
+        matriz: matriz_nao_disponivel
+        referencias: localizacoes_incompletas
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--quinze-inciso-resultados-distintos-localizacao-por-incis--36047dbd50ad
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--quinze-inciso-resultados-distintos-localizacao-por-incis--681c062bd745
+      input:
+        matriz: quinze_inciso_resultados_distintos
+        referencias: localizacao_por_inciso
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--quinze-inciso-resultados-distintos-referencia-reutilizad--c4d7c28ed199
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--quinze-inciso-resultados-distintos-referencia-reutilizad--fe5d839c5f1f
+      input:
+        matriz: quinze_inciso_resultados_distintos
+        referencias: referencia_reutilizada_incorretamente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--quinze-inciso-resultados-distintos-localizacoes-incomple--68c9ed68e2d9
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--quinze-inciso-resultados-distintos-localizacoes-incomple--4c2a77d4df0e
+      input:
+        matriz: quinze_inciso_resultados_distintos
+        referencias: localizacoes_incompletas
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--inciso-confirmadamente-omitido-localizacao-por-inciso--70cc0ee0dd92
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--inciso-confirmadamente-omitido-localizacao-por-inciso--ea74f08a371e
+      input:
+        matriz: inciso_confirmadamente_omitido
+        referencias: localizacao_por_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--inciso-confirmadamente-omitido-referencia-reutilizada-in--9dfb9999b45c
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--inciso-confirmadamente-omitido-referencia-reutilizada-in--53700770fad9
+      input:
+        matriz: inciso_confirmadamente_omitido
+        referencias: referencia_reutilizada_incorretamente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--inciso-confirmadamente-omitido-localizacoes-incompletas--f83c2ed3dbd3
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--inciso-confirmadamente-omitido-localizacoes-incompletas--1459632a849b
+      input:
+        matriz: inciso_confirmadamente_omitido
+        referencias: localizacoes_incompletas
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--matriz-nao-disponivel-localizacao-por-inciso--47638064ceec
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--matriz-nao-disponivel-localizacao-por-inciso--7889c0c39f96
+      input:
+        matriz: matriz_nao_disponivel
+        referencias: localizacao_por_inciso
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--matriz-nao-disponivel-referencia-reutilizada-incorretame--75ba1703cf7b
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--matriz-nao-disponivel-referencia-reutilizada-incorretame--903d02ad5199
+      input:
+        matriz: matriz_nao_disponivel
+        referencias: referencia_reutilizada_incorretamente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--matriz-nao-disponivel-localizacoes-incompletas--d81d618e3c95
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--matriz-nao-disponivel-localizacoes-incompletas--ec1ece7ce2f9
+      input:
+        matriz: matriz_nao_disponivel
+        referencias: localizacoes_incompletas
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R40
+  - relation: governed-by
+    target: BR-RC16-R40
+  - relation: governed-by
+    target: BR-RC16-art-8-caput-base
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-I-base
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-II-base
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-III-base
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-IV-base
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-V-base
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-V-al-a-base
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-V-al-b-base
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-V-al-c-base
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-VI-base
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-VI-embedded
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-VII-base
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-VIII-base
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-IX-base
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-IX-embedded
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-X-base
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-XI-base
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-XI-embedded
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-XII-base
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-XIII-base
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-XIV-base
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-XIV-payment
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-XIV-receipt
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-XIV-deposit
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-XV-base
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-XV-embedded

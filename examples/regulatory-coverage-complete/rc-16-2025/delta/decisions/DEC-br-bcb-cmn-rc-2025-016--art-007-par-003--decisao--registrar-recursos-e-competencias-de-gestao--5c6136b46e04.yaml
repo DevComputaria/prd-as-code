@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-007-par-003--decisao--registrar-recursos-e-competencias-de-gestao--5c6136b46e04
+  title: Registrar recursos e competências de gestão
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: recurso
+      type: string
+      values:
+        - recurso_e_responsavel_registrados
+        - recurso_vinculado_contrato_errado
+        - recurso_desconhecido
+    - name: competencia
+      type: string
+      values:
+        - competencia_com_evidencia
+        - lacuna_competencia_documentada
+        - competencia_nao_avaliada
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-003--linha-decisao--registrar-recursos-e-competencias-de-gestao-recurso-e-re--fe44a1cc01d4
+      when:
+        recurso: recurso_e_responsavel_registrados
+        competencia: competencia_com_evidencia
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-003--linha-decisao--registrar-recursos-e-competencias-de-gestao-recurso-e-re--945ac9fc5d82
+      when:
+        recurso: recurso_e_responsavel_registrados
+        competencia: lacuna_competencia_documentada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-003--linha-decisao--registrar-recursos-e-competencias-de-gestao-recurso-e-re--9c617e8bdc11
+      when:
+        recurso: recurso_e_responsavel_registrados
+        competencia: competencia_nao_avaliada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-003--linha-decisao--registrar-recursos-e-competencias-de-gestao-recurso-vinc--264d4683d695
+      when:
+        recurso: recurso_vinculado_contrato_errado
+        competencia: competencia_com_evidencia
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-003--linha-decisao--registrar-recursos-e-competencias-de-gestao-recurso-vinc--380dab4030e2
+      when:
+        recurso: recurso_vinculado_contrato_errado
+        competencia: lacuna_competencia_documentada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-003--linha-decisao--registrar-recursos-e-competencias-de-gestao-recurso-vinc--7e68949503ef
+      when:
+        recurso: recurso_vinculado_contrato_errado
+        competencia: competencia_nao_avaliada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-003--linha-decisao--registrar-recursos-e-competencias-de-gestao-recurso-desc--59aa6320a5de
+      when:
+        recurso: recurso_desconhecido
+        competencia: competencia_com_evidencia
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-003--linha-decisao--registrar-recursos-e-competencias-de-gestao-recurso-desc--84b63c63fa9b
+      when:
+        recurso: recurso_desconhecido
+        competencia: lacuna_competencia_documentada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-003--linha-decisao--registrar-recursos-e-competencias-de-gestao-recurso-desc--406dcc7e2ed2
+      when:
+        recurso: recurso_desconhecido
+        competencia: competencia_nao_avaliada
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-003--caso-teste--recurso-e-responsavel-registrados-competencia-com-eviden--43b02deec0c5
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-003--cenario--recurso-e-responsavel-registrados-competencia-com-eviden--1191578a1067
+      input:
+        recurso: recurso_e_responsavel_registrados
+        competencia: competencia_com_evidencia
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-003--caso-teste--recurso-e-responsavel-registrados-lacuna-competencia-doc--f2e85863b05a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-003--cenario--recurso-e-responsavel-registrados-lacuna-competencia-doc--cbcae24d1740
+      input:
+        recurso: recurso_e_responsavel_registrados
+        competencia: lacuna_competencia_documentada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-003--caso-teste--recurso-e-responsavel-registrados-competencia-nao-avalia--18a6f6c1490e
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-003--cenario--recurso-e-responsavel-registrados-competencia-nao-avalia--8337f213477a
+      input:
+        recurso: recurso_e_responsavel_registrados
+        competencia: competencia_nao_avaliada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-003--caso-teste--recurso-vinculado-contrato-errado-competencia-com-eviden--11b68f9725b8
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-003--cenario--recurso-vinculado-contrato-errado-competencia-com-eviden--01b403a789f2
+      input:
+        recurso: recurso_vinculado_contrato_errado
+        competencia: competencia_com_evidencia
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-003--caso-teste--recurso-vinculado-contrato-errado-lacuna-competencia-doc--31e85a6316cb
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-003--cenario--recurso-vinculado-contrato-errado-lacuna-competencia-doc--8abf0628aa17
+      input:
+        recurso: recurso_vinculado_contrato_errado
+        competencia: lacuna_competencia_documentada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-003--caso-teste--recurso-vinculado-contrato-errado-competencia-nao-avalia--1050da396419
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-003--cenario--recurso-vinculado-contrato-errado-competencia-nao-avalia--6dc2013d7976
+      input:
+        recurso: recurso_vinculado_contrato_errado
+        competencia: competencia_nao_avaliada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-003--caso-teste--recurso-desconhecido-competencia-com-evidencia--678ceb072103
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-003--cenario--recurso-desconhecido-competencia-com-evidencia--24ea24c1ce3d
+      input:
+        recurso: recurso_desconhecido
+        competencia: competencia_com_evidencia
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-003--caso-teste--recurso-desconhecido-lacuna-competencia-documentada--7b92fce6286f
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-003--cenario--recurso-desconhecido-lacuna-competencia-documentada--aa48ace00d84
+      input:
+        recurso: recurso_desconhecido
+        competencia: lacuna_competencia_documentada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-003--caso-teste--recurso-desconhecido-competencia-nao-avaliada--d71b8ed682ea
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-003--cenario--recurso-desconhecido-competencia-nao-avaliada--8beecfb7e554
+      input:
+        recurso: recurso_desconhecido
+        competencia: competencia_nao_avaliada
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R37
+  - relation: governed-by
+    target: BR-RC16-R37
+  - relation: governed-by
+    target: BR-RC16-art-7-par-3-base

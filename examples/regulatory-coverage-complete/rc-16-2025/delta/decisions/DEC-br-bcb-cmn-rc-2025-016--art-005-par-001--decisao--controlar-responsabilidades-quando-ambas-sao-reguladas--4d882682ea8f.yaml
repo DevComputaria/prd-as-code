@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-005-par-001--decisao--controlar-responsabilidades-quando-ambas-sao-reguladas--4d882682ea8f
+  title: Controlar responsabilidades quando ambas são reguladas
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: autorizacao_partes
+      type: string
+      values:
+        - ambas_autorizadas_documentadas
+        - autorizacao_atribuida_parte_errada
+        - autorizacao_inconclusiva
+    - name: avaliacoes
+      type: string
+      values:
+        - dois_registros_independentes
+        - mesmo_registro_reutilizado
+        - registro_nao_disponivel
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-005-par-001--linha-decisao--controlar-responsabilidades-quando-ambas-sao-reguladas-a--0334042a50b0
+      when:
+        autorizacao_partes: ambas_autorizadas_documentadas
+        avaliacoes: dois_registros_independentes
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-005-par-001--linha-decisao--controlar-responsabilidades-quando-ambas-sao-reguladas-a--ddd94b698894
+      when:
+        autorizacao_partes: ambas_autorizadas_documentadas
+        avaliacoes: mesmo_registro_reutilizado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-005-par-001--linha-decisao--controlar-responsabilidades-quando-ambas-sao-reguladas-a--68e350deb688
+      when:
+        autorizacao_partes: ambas_autorizadas_documentadas
+        avaliacoes: registro_nao_disponivel
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-005-par-001--linha-decisao--controlar-responsabilidades-quando-ambas-sao-reguladas-a--cd614ac4a58d
+      when:
+        autorizacao_partes: autorizacao_atribuida_parte_errada
+        avaliacoes: dois_registros_independentes
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-005-par-001--linha-decisao--controlar-responsabilidades-quando-ambas-sao-reguladas-a--617cc7007963
+      when:
+        autorizacao_partes: autorizacao_atribuida_parte_errada
+        avaliacoes: mesmo_registro_reutilizado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-005-par-001--linha-decisao--controlar-responsabilidades-quando-ambas-sao-reguladas-a--eae1f633a177
+      when:
+        autorizacao_partes: autorizacao_atribuida_parte_errada
+        avaliacoes: registro_nao_disponivel
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-005-par-001--linha-decisao--controlar-responsabilidades-quando-ambas-sao-reguladas-a--7dfd19637890
+      when:
+        autorizacao_partes: autorizacao_inconclusiva
+        avaliacoes: dois_registros_independentes
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-005-par-001--linha-decisao--controlar-responsabilidades-quando-ambas-sao-reguladas-a--a5184576bb8a
+      when:
+        autorizacao_partes: autorizacao_inconclusiva
+        avaliacoes: mesmo_registro_reutilizado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-005-par-001--linha-decisao--controlar-responsabilidades-quando-ambas-sao-reguladas-a--0f2b8fbc935c
+      when:
+        autorizacao_partes: autorizacao_inconclusiva
+        avaliacoes: registro_nao_disponivel
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-005-par-001--caso-teste--ambas-autorizadas-documentadas-dois-registros-independen--e45976916efc
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-005-par-001--cenario--ambas-autorizadas-documentadas-dois-registros-independen--d32606c8e280
+      input:
+        autorizacao_partes: ambas_autorizadas_documentadas
+        avaliacoes: dois_registros_independentes
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-005-par-001--caso-teste--ambas-autorizadas-documentadas-mesmo-registro-reutilizad--7cb5cf549062
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-005-par-001--cenario--ambas-autorizadas-documentadas-mesmo-registro-reutilizad--303ef7173bd3
+      input:
+        autorizacao_partes: ambas_autorizadas_documentadas
+        avaliacoes: mesmo_registro_reutilizado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-005-par-001--caso-teste--ambas-autorizadas-documentadas-registro-nao-disponivel--256cdcc665ec
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-005-par-001--cenario--ambas-autorizadas-documentadas-registro-nao-disponivel--0a58bf632f7b
+      input:
+        autorizacao_partes: ambas_autorizadas_documentadas
+        avaliacoes: registro_nao_disponivel
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-005-par-001--caso-teste--autorizacao-atribuida-parte-errada-dois-registros-indepe--2421f8489378
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-005-par-001--cenario--autorizacao-atribuida-parte-errada-dois-registros-indepe--4b786907e4f6
+      input:
+        autorizacao_partes: autorizacao_atribuida_parte_errada
+        avaliacoes: dois_registros_independentes
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-005-par-001--caso-teste--autorizacao-atribuida-parte-errada-mesmo-registro-reutil--024c5142f943
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-005-par-001--cenario--autorizacao-atribuida-parte-errada-mesmo-registro-reutil--cea6a0ec6992
+      input:
+        autorizacao_partes: autorizacao_atribuida_parte_errada
+        avaliacoes: mesmo_registro_reutilizado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-005-par-001--caso-teste--autorizacao-atribuida-parte-errada-registro-nao-disponiv--76c0e5179168
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-005-par-001--cenario--autorizacao-atribuida-parte-errada-registro-nao-disponiv--1956c90e91f8
+      input:
+        autorizacao_partes: autorizacao_atribuida_parte_errada
+        avaliacoes: registro_nao_disponivel
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-005-par-001--caso-teste--autorizacao-inconclusiva-dois-registros-independentes--49e9f6a5b6ee
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-005-par-001--cenario--autorizacao-inconclusiva-dois-registros-independentes--49509c9cf27f
+      input:
+        autorizacao_partes: autorizacao_inconclusiva
+        avaliacoes: dois_registros_independentes
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-005-par-001--caso-teste--autorizacao-inconclusiva-mesmo-registro-reutilizado--100c1ab2e7b4
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-005-par-001--cenario--autorizacao-inconclusiva-mesmo-registro-reutilizado--1aa2f3ae0447
+      input:
+        autorizacao_partes: autorizacao_inconclusiva
+        avaliacoes: mesmo_registro_reutilizado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-005-par-001--caso-teste--autorizacao-inconclusiva-registro-nao-disponivel--11a26d2db519
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-005-par-001--cenario--autorizacao-inconclusiva-registro-nao-disponivel--53618514494b
+      input:
+        autorizacao_partes: autorizacao_inconclusiva
+        avaliacoes: registro_nao_disponivel
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R23
+  - relation: governed-by
+    target: BR-RC16-R23
+  - relation: governed-by
+    target: BR-RC16-art-5-par-1-base

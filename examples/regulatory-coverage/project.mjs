@@ -71,7 +71,7 @@ export function requirementContract(a,record,byId,fragments){
   }
   return {id:record.id,category:record.category,acceptanceCount:a.spec.acceptance.length,sourceFragments:record.sourceFragments,governedBy:[...governed].sort(),status:'verified-specification-contract'};
 }
-function structural(n,model,lock){
+export function structural(n,model,lock){
   const byId=new Map(model.artifacts.map(a=>[a.artifact.metadata.id,a])),fragments=new Map(lock.fragments.map(f=>[f.id,f]));
   const rows=[];
   for(const r of lock.requirements){
@@ -84,16 +84,16 @@ function structural(n,model,lock){
   }
   assert.equal(rows.length,expected[n].requirements);return rows;
 }
-function projectCases(n,contract,base,lock,source){
-  const e=expected[n],idx=contract.indexes.get(n),g=contract.g,byId=new Map(base.artifacts.map(a=>[a.artifact.metadata.id,a]));
+export function projectCases(n,contract,base,lock,source,{counts=expected[n],namespace='prd-reg13'}={}){
+  const e=counts,idx=contract.indexes.get(n),g=contract.g,byId=new Map(base.artifacts.map(a=>[a.artifact.metadata.id,a]));
   const historical=new Set(base.scenarios.flatMap(s=>s.tags.filter(t=>t.startsWith('@requirement_')).map(t=>t.slice(13))));
   assert.equal(historical.size,e.historical);
   const byReq=new Map(lock.requirements.map(r=>[r.id,r]));
   assert.equal(source.length,e.newRequirements);assert.equal(new Set(source.map(r=>r.requirementId)).size,source.length);
   const changes=[],identities=new Map(),coverage=[];
   function native(kind,prefix,purpose,refs,key){
-    const name=canonical(idx.act,refs,kind,purpose,'prd-reg13',key,g),id=prefix+'-'+name;
-    assert.ok(!identities.has(id),'Duplicate new semantic ID');identities.set(id,{identityKey:key,namespace:'prd-reg13',canonicalName:name,purpose,fragmentRefs:refs,kind});return id;
+    const name=canonical(idx.act,refs,kind,purpose,namespace,key,g),id=prefix+'-'+name;
+    assert.ok(!identities.has(id),'Duplicate new semantic ID');identities.set(id,{identityKey:key,namespace,canonicalName:name,purpose,fragmentRefs:refs,kind});return id;
   }
   for(const r of source){
     const req=byReq.get(r.requirementId);assert.ok(req&&!historical.has(req.id),'Duplicate or unknown test requirement');

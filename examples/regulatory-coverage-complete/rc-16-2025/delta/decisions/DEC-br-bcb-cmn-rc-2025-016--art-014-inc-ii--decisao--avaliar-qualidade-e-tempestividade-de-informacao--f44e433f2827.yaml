@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-014-inc-ii--decisao--avaliar-qualidade-e-tempestividade-de-informacao--f44e433f2827
+  title: Avaliar qualidade e tempestividade de informação
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: fluxo
+      type: string
+      values:
+        - fonte_destino_entrega_registrados
+        - destino_incorreto_observado
+        - entrega_nao_documentada
+    - name: avaliacao
+      type: string
+      values:
+        - criterio_revisado_sem_falha_registrada
+        - atraso_ou_falha_registrada
+        - criterio_ou_medicao_ausente
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-ii--linha-decisao--avaliar-qualidade-e-tempestividade-de-informacao-fonte-d--081610bd2fd3
+      when:
+        fluxo: fonte_destino_entrega_registrados
+        avaliacao: criterio_revisado_sem_falha_registrada
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-ii--linha-decisao--avaliar-qualidade-e-tempestividade-de-informacao-fonte-d--befd911f2ccf
+      when:
+        fluxo: fonte_destino_entrega_registrados
+        avaliacao: atraso_ou_falha_registrada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-ii--linha-decisao--avaliar-qualidade-e-tempestividade-de-informacao-fonte-d--2b4c4061d337
+      when:
+        fluxo: fonte_destino_entrega_registrados
+        avaliacao: criterio_ou_medicao_ausente
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-ii--linha-decisao--avaliar-qualidade-e-tempestividade-de-informacao-destino--6676983badb7
+      when:
+        fluxo: destino_incorreto_observado
+        avaliacao: criterio_revisado_sem_falha_registrada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-ii--linha-decisao--avaliar-qualidade-e-tempestividade-de-informacao-destino--2f808a75fc8e
+      when:
+        fluxo: destino_incorreto_observado
+        avaliacao: atraso_ou_falha_registrada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-ii--linha-decisao--avaliar-qualidade-e-tempestividade-de-informacao-destino--302336a7acbc
+      when:
+        fluxo: destino_incorreto_observado
+        avaliacao: criterio_ou_medicao_ausente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-ii--linha-decisao--avaliar-qualidade-e-tempestividade-de-informacao-entrega--1c4140794775
+      when:
+        fluxo: entrega_nao_documentada
+        avaliacao: criterio_revisado_sem_falha_registrada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-ii--linha-decisao--avaliar-qualidade-e-tempestividade-de-informacao-entrega--effe3e6a1c00
+      when:
+        fluxo: entrega_nao_documentada
+        avaliacao: atraso_ou_falha_registrada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-ii--linha-decisao--avaliar-qualidade-e-tempestividade-de-informacao-entrega--020555823ea9
+      when:
+        fluxo: entrega_nao_documentada
+        avaliacao: criterio_ou_medicao_ausente
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-ii--caso-teste--fonte-destino-entrega-registrados-criterio-revisado-sem--71a54495ccb9
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-ii--cenario--fonte-destino-entrega-registrados-criterio-revisado-sem--c721a12aa584
+      input:
+        fluxo: fonte_destino_entrega_registrados
+        avaliacao: criterio_revisado_sem_falha_registrada
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-ii--caso-teste--fonte-destino-entrega-registrados-atraso-ou-falha-regist--6b72b7dbfccd
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-ii--cenario--fonte-destino-entrega-registrados-atraso-ou-falha-regist--99b3b2f74412
+      input:
+        fluxo: fonte_destino_entrega_registrados
+        avaliacao: atraso_ou_falha_registrada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-ii--caso-teste--fonte-destino-entrega-registrados-criterio-ou-medicao-au--9e4f1e43be60
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-ii--cenario--fonte-destino-entrega-registrados-criterio-ou-medicao-au--9de7a569bcf8
+      input:
+        fluxo: fonte_destino_entrega_registrados
+        avaliacao: criterio_ou_medicao_ausente
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-ii--caso-teste--destino-incorreto-observado-criterio-revisado-sem-falha--aa66e2b301fb
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-ii--cenario--destino-incorreto-observado-criterio-revisado-sem-falha--03a7268be121
+      input:
+        fluxo: destino_incorreto_observado
+        avaliacao: criterio_revisado_sem_falha_registrada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-ii--caso-teste--destino-incorreto-observado-atraso-ou-falha-registrada--182b10231d6b
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-ii--cenario--destino-incorreto-observado-atraso-ou-falha-registrada--e32cef266115
+      input:
+        fluxo: destino_incorreto_observado
+        avaliacao: atraso_ou_falha_registrada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-ii--caso-teste--destino-incorreto-observado-criterio-ou-medicao-ausente--3fdc66b62e45
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-ii--cenario--destino-incorreto-observado-criterio-ou-medicao-ausente--ea8438f5bee1
+      input:
+        fluxo: destino_incorreto_observado
+        avaliacao: criterio_ou_medicao_ausente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-ii--caso-teste--entrega-nao-documentada-criterio-revisado-sem-falha-regi--a66f49e58b97
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-ii--cenario--entrega-nao-documentada-criterio-revisado-sem-falha-regi--c9252ef9d09d
+      input:
+        fluxo: entrega_nao_documentada
+        avaliacao: criterio_revisado_sem_falha_registrada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-ii--caso-teste--entrega-nao-documentada-atraso-ou-falha-registrada--1ce39211e588
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-ii--cenario--entrega-nao-documentada-atraso-ou-falha-registrada--ff3dcd56ce5f
+      input:
+        fluxo: entrega_nao_documentada
+        avaliacao: atraso_ou_falha_registrada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-ii--caso-teste--entrega-nao-documentada-criterio-ou-medicao-ausente--883466b435be
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-ii--cenario--entrega-nao-documentada-criterio-ou-medicao-ausente--547d569a460d
+      input:
+        fluxo: entrega_nao_documentada
+        avaliacao: criterio_ou_medicao_ausente
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R60
+  - relation: governed-by
+    target: BR-RC16-R60
+  - relation: governed-by
+    target: BR-RC16-art-14-inc-II-base

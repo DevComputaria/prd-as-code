@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-018-par-002--decisao--vincular-indicadores-aos-criterios-de-contratacao--e5d649200fa6
+  title: Vincular indicadores aos critérios de contratação
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: criterio
+      type: string
+      values:
+        - indicador_ou_medida_vinculado_criterio_vigente
+        - vinculo_criterio_obsoleto
+        - vinculo_nao_documentado
+    - name: contrato
+      type: string
+      values:
+        - sem_mudanca_ou_revisao_vinculo_registrada
+        - mudanca_confirmada_sem_revisao
+        - mudanca_nao_verificada
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-018-par-002--linha-decisao--vincular-indicadores-aos-criterios-de-contratacao-indica--33441ffe9d45
+      when:
+        criterio: indicador_ou_medida_vinculado_criterio_vigente
+        contrato: sem_mudanca_ou_revisao_vinculo_registrada
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-018-par-002--linha-decisao--vincular-indicadores-aos-criterios-de-contratacao-indica--102426694eeb
+      when:
+        criterio: indicador_ou_medida_vinculado_criterio_vigente
+        contrato: mudanca_confirmada_sem_revisao
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-018-par-002--linha-decisao--vincular-indicadores-aos-criterios-de-contratacao-indica--a28a8ca2909b
+      when:
+        criterio: indicador_ou_medida_vinculado_criterio_vigente
+        contrato: mudanca_nao_verificada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-018-par-002--linha-decisao--vincular-indicadores-aos-criterios-de-contratacao-vincul--3944c643984d
+      when:
+        criterio: vinculo_criterio_obsoleto
+        contrato: sem_mudanca_ou_revisao_vinculo_registrada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-018-par-002--linha-decisao--vincular-indicadores-aos-criterios-de-contratacao-vincul--d64aecb57450
+      when:
+        criterio: vinculo_criterio_obsoleto
+        contrato: mudanca_confirmada_sem_revisao
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-018-par-002--linha-decisao--vincular-indicadores-aos-criterios-de-contratacao-vincul--0e76a0950131
+      when:
+        criterio: vinculo_criterio_obsoleto
+        contrato: mudanca_nao_verificada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-018-par-002--linha-decisao--vincular-indicadores-aos-criterios-de-contratacao-vincul--36049b031de3
+      when:
+        criterio: vinculo_nao_documentado
+        contrato: sem_mudanca_ou_revisao_vinculo_registrada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-018-par-002--linha-decisao--vincular-indicadores-aos-criterios-de-contratacao-vincul--bb06c756c231
+      when:
+        criterio: vinculo_nao_documentado
+        contrato: mudanca_confirmada_sem_revisao
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-018-par-002--linha-decisao--vincular-indicadores-aos-criterios-de-contratacao-vincul--d55c01e30bf4
+      when:
+        criterio: vinculo_nao_documentado
+        contrato: mudanca_nao_verificada
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-018-par-002--caso-teste--indicador-ou-medida-vinculado-criterio-vigente-sem-mudan--69e00ad48fd8
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-018-par-002--cenario--indicador-ou-medida-vinculado-criterio-vigente-sem-mudan--472c64e06c6f
+      input:
+        criterio: indicador_ou_medida_vinculado_criterio_vigente
+        contrato: sem_mudanca_ou_revisao_vinculo_registrada
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-018-par-002--caso-teste--indicador-ou-medida-vinculado-criterio-vigente-mudanca-c--3ba595ffceaf
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-018-par-002--cenario--indicador-ou-medida-vinculado-criterio-vigente-mudanca-c--f20c8c7d6066
+      input:
+        criterio: indicador_ou_medida_vinculado_criterio_vigente
+        contrato: mudanca_confirmada_sem_revisao
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-018-par-002--caso-teste--indicador-ou-medida-vinculado-criterio-vigente-mudanca-n--a17d8e74fa88
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-018-par-002--cenario--indicador-ou-medida-vinculado-criterio-vigente-mudanca-n--d628e0c0c9b0
+      input:
+        criterio: indicador_ou_medida_vinculado_criterio_vigente
+        contrato: mudanca_nao_verificada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-018-par-002--caso-teste--vinculo-criterio-obsoleto-sem-mudanca-ou-revisao-vinculo--66d9cfe935b0
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-018-par-002--cenario--vinculo-criterio-obsoleto-sem-mudanca-ou-revisao-vinculo--9a120d21584e
+      input:
+        criterio: vinculo_criterio_obsoleto
+        contrato: sem_mudanca_ou_revisao_vinculo_registrada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-018-par-002--caso-teste--vinculo-criterio-obsoleto-mudanca-confirmada-sem-revisao--3ee42b6e55b4
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-018-par-002--cenario--vinculo-criterio-obsoleto-mudanca-confirmada-sem-revisao--18e7babdec20
+      input:
+        criterio: vinculo_criterio_obsoleto
+        contrato: mudanca_confirmada_sem_revisao
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-018-par-002--caso-teste--vinculo-criterio-obsoleto-mudanca-nao-verificada--f94bc29d2be8
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-018-par-002--cenario--vinculo-criterio-obsoleto-mudanca-nao-verificada--8b8512d1eadd
+      input:
+        criterio: vinculo_criterio_obsoleto
+        contrato: mudanca_nao_verificada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-018-par-002--caso-teste--vinculo-nao-documentado-sem-mudanca-ou-revisao-vinculo-r--14ed112516a8
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-018-par-002--cenario--vinculo-nao-documentado-sem-mudanca-ou-revisao-vinculo-r--ea46063b2c8c
+      input:
+        criterio: vinculo_nao_documentado
+        contrato: sem_mudanca_ou_revisao_vinculo_registrada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-018-par-002--caso-teste--vinculo-nao-documentado-mudanca-confirmada-sem-revisao--d3c645d0bae7
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-018-par-002--cenario--vinculo-nao-documentado-mudanca-confirmada-sem-revisao--946437d8282e
+      input:
+        criterio: vinculo_nao_documentado
+        contrato: mudanca_confirmada_sem_revisao
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-018-par-002--caso-teste--vinculo-nao-documentado-mudanca-nao-verificada--ca63c3dc9afe
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-018-par-002--cenario--vinculo-nao-documentado-mudanca-nao-verificada--e4fc70ac8eb4
+      input:
+        criterio: vinculo_nao_documentado
+        contrato: mudanca_nao_verificada
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R71
+  - relation: governed-by
+    target: BR-RC16-R71
+  - relation: governed-by
+    target: BR-RC16-art-18-par-2-base

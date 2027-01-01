@@ -1,0 +1,135 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-004-inc-iv--decisao--classificar-operacoes-de-credito--ee197ce26cb8
+  title: Classificar operações de crédito
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: fases_registradas
+      type: string
+      values:
+        - somente_fases_pactuadas
+        - fase_nao_pactuada_registrada
+        - fases_desconhecidas
+    - name: contrato
+      type: string
+      values:
+        - trecho_fases_localizado
+        - trecho_contradiz_registro
+        - trecho_nao_localizado
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-iv--linha-decisao--classificar-operacoes-de-credito-somente-fases-pactuadas--6e39ffa10715
+      when:
+        fases_registradas: somente_fases_pactuadas
+        contrato: trecho_fases_localizado
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-iv--linha-decisao--classificar-operacoes-de-credito-somente-fases-pactuadas--01ef2f0c0355
+      when:
+        fases_registradas: somente_fases_pactuadas
+        contrato: trecho_contradiz_registro
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-iv--linha-decisao--classificar-operacoes-de-credito-somente-fases-pactuadas--a37b59a7b2d3
+      when:
+        fases_registradas: somente_fases_pactuadas
+        contrato: trecho_nao_localizado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-iv--linha-decisao--classificar-operacoes-de-credito-fase-nao-pactuada-regis--243cce2d00cf
+      when:
+        fases_registradas: fase_nao_pactuada_registrada
+        contrato: trecho_fases_localizado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-iv--linha-decisao--classificar-operacoes-de-credito-fase-nao-pactuada-regis--afff874c07f9
+      when:
+        fases_registradas: fase_nao_pactuada_registrada
+        contrato: trecho_contradiz_registro
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-iv--linha-decisao--classificar-operacoes-de-credito-fase-nao-pactuada-regis--9370be50113d
+      when:
+        fases_registradas: fase_nao_pactuada_registrada
+        contrato: trecho_nao_localizado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-iv--linha-decisao--classificar-operacoes-de-credito-fases-desconhecidas-tre--180f2ea0ccc8
+      when:
+        fases_registradas: fases_desconhecidas
+        contrato: trecho_fases_localizado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-iv--linha-decisao--classificar-operacoes-de-credito-fases-desconhecidas-tre--c6f6f45d296c
+      when:
+        fases_registradas: fases_desconhecidas
+        contrato: trecho_contradiz_registro
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-iv--linha-decisao--classificar-operacoes-de-credito-fases-desconhecidas-tre--593d4fa1b974
+      when:
+        fases_registradas: fases_desconhecidas
+        contrato: trecho_nao_localizado
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-iv--caso-teste--somente-fases-pactuadas-trecho-fases-localizado--b97532ffdf18
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-iv--cenario--somente-fases-pactuadas-trecho-fases-localizado--0bd69ebc7479
+      input:
+        fases_registradas: somente_fases_pactuadas
+        contrato: trecho_fases_localizado
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-iv--caso-teste--somente-fases-pactuadas-trecho-contradiz-registro--98de6b489e1e
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-iv--cenario--somente-fases-pactuadas-trecho-contradiz-registro--58d094def20e
+      input:
+        fases_registradas: somente_fases_pactuadas
+        contrato: trecho_contradiz_registro
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-iv--caso-teste--somente-fases-pactuadas-trecho-nao-localizado--ab740126df5c
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-iv--cenario--somente-fases-pactuadas-trecho-nao-localizado--0816267e594b
+      input:
+        fases_registradas: somente_fases_pactuadas
+        contrato: trecho_nao_localizado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-iv--caso-teste--fase-nao-pactuada-registrada-trecho-fases-localizado--e6bd2b8c2b50
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-iv--cenario--fase-nao-pactuada-registrada-trecho-fases-localizado--89a526138b6d
+      input:
+        fases_registradas: fase_nao_pactuada_registrada
+        contrato: trecho_fases_localizado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-iv--caso-teste--fase-nao-pactuada-registrada-trecho-contradiz-registro--165180c69a89
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-iv--cenario--fase-nao-pactuada-registrada-trecho-contradiz-registro--a2177ae279d0
+      input:
+        fases_registradas: fase_nao_pactuada_registrada
+        contrato: trecho_contradiz_registro
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-iv--caso-teste--fase-nao-pactuada-registrada-trecho-nao-localizado--c8be7cfabd0b
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-iv--cenario--fase-nao-pactuada-registrada-trecho-nao-localizado--a6bae1b5a3f5
+      input:
+        fases_registradas: fase_nao_pactuada_registrada
+        contrato: trecho_nao_localizado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-iv--caso-teste--fases-desconhecidas-trecho-fases-localizado--498507e9b973
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-iv--cenario--fases-desconhecidas-trecho-fases-localizado--182c7025f219
+      input:
+        fases_registradas: fases_desconhecidas
+        contrato: trecho_fases_localizado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-iv--caso-teste--fases-desconhecidas-trecho-contradiz-registro--9e3d0c53d5e2
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-iv--cenario--fases-desconhecidas-trecho-contradiz-registro--900c38c3ddf3
+      input:
+        fases_registradas: fases_desconhecidas
+        contrato: trecho_contradiz_registro
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-iv--caso-teste--fases-desconhecidas-trecho-nao-localizado--8d7b916db5cd
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-iv--cenario--fases-desconhecidas-trecho-nao-localizado--07405ff5a037
+      input:
+        fases_registradas: fases_desconhecidas
+        contrato: trecho_nao_localizado
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R12
+  - relation: governed-by
+    target: BR-RC16-R12

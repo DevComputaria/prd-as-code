@@ -1,0 +1,91 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--art-009-par-005--decisao--rastreabilidade-da-comunicacao-inicial-ao-bcb--cbaded5a8afe
+  title: Rastreabilidade da comunicação inicial ao BCB
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: condicaoEClassificacao
+      type: string
+      values:
+        - ADERENCIA_OU_NOME_EXCLUSIVO_COM_EVIDENCIA
+        - CONDICAO_DIFERENTE_DOCUMENTADA
+        - CONDICAO_INDETERMINADA
+    - name: registroComunicacao
+      type: string
+      values:
+        - COMPROVANTE_DATA_MARCO_E_FORMA_IDENTIFICADOS
+        - SO_COMUNICACAO_POSTERIOR_USADA_COMO_INICIAL
+        - COMPROVANTE_FORMA_OU_SOBREPOSICAO_INDETERMINADOS
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-par-005--linha-decisao--rastreabilidade-da-comunicacao-inicial-ao-bcb-aderencia--e0fc62cbb4e5
+      when:
+        condicaoEClassificacao: ADERENCIA_OU_NOME_EXCLUSIVO_COM_EVIDENCIA
+        registroComunicacao: COMPROVANTE_DATA_MARCO_E_FORMA_IDENTIFICADOS
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-par-005--linha-decisao--rastreabilidade-da-comunicacao-inicial-ao-bcb-aderencia--12b37b8c80f7
+      when:
+        condicaoEClassificacao: ADERENCIA_OU_NOME_EXCLUSIVO_COM_EVIDENCIA
+        registroComunicacao: SO_COMUNICACAO_POSTERIOR_USADA_COMO_INICIAL
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-par-005--linha-decisao--rastreabilidade-da-comunicacao-inicial-ao-bcb-aderencia--b579048d119d
+      when:
+        condicaoEClassificacao: ADERENCIA_OU_NOME_EXCLUSIVO_COM_EVIDENCIA
+        registroComunicacao: COMPROVANTE_FORMA_OU_SOBREPOSICAO_INDETERMINADOS
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-par-005--linha-decisao--rastreabilidade-da-comunicacao-inicial-ao-bcb-condicao-d--04f3ec52baff
+      when:
+        condicaoEClassificacao: CONDICAO_DIFERENTE_DOCUMENTADA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-par-005--linha-decisao--rastreabilidade-da-comunicacao-inicial-ao-bcb-condicao-i--d927f2057613
+      when:
+        condicaoEClassificacao: CONDICAO_INDETERMINADA
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-par-005--caso-teste--comunicacao-propria-possui-referencias--29a6341e9415
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-par-005--cenario--comunicacao-propria-possui-referencias--bd48da84d267
+      input:
+        condicaoEClassificacao: ADERENCIA_OU_NOME_EXCLUSIVO_COM_EVIDENCIA
+        registroComunicacao: COMPROVANTE_DATA_MARCO_E_FORMA_IDENTIFICADOS
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-par-005--caso-teste--comunicacao-posterior-nao-substitui-inicial--0b8511c2a663
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-par-005--cenario--comunicacao-posterior-nao-substitui-inicial--c0094277c81d
+      input:
+        condicaoEClassificacao: ADERENCIA_OU_NOME_EXCLUSIVO_COM_EVIDENCIA
+        registroComunicacao: SO_COMUNICACAO_POSTERIOR_USADA_COMO_INICIAL
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-par-005--caso-teste--forma-ou-sobreposicao-incerta--5a9a0a0c6ed3
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-par-005--cenario--forma-ou-sobreposicao-incerta--1d8c9637526f
+      input:
+        condicaoEClassificacao: ADERENCIA_OU_NOME_EXCLUSIVO_COM_EVIDENCIA
+        registroComunicacao: COMPROVANTE_FORMA_OU_SOBREPOSICAO_INDETERMINADOS
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-par-005--caso-teste--condicao-fora-da-hipotese-requer-outra-revisao--35fd9b37ceac
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-par-005--cenario--condicao-fora-da-hipotese-requer-outra-revisao--0efc9f7fd753
+      input:
+        condicaoEClassificacao: CONDICAO_DIFERENTE_DOCUMENTADA
+        registroComunicacao: COMPROVANTE_DATA_MARCO_E_FORMA_IDENTIFICADOS
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-par-005--caso-teste--condicao-nao-determinada--67597b69109c
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-par-005--cenario--condicao-nao-determinada--98c061dc7713
+      input:
+        condicaoEClassificacao: CONDICAO_INDETERMINADA
+        registroComunicacao: SO_COMUNICACAO_POSTERIOR_USADA_COMO_INICIAL
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R29
+  - relation: governed-by
+    target: BR-RC17-R29
+  - relation: governed-by
+    target: BR-RC17-art-9-par-5-base

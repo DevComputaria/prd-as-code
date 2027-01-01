@@ -1,0 +1,143 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--multidispositivo--decisao--clausula-v-acesso-da-prestadora-a-informacoes--35beca6722ef
+  title: Cláusula V — Acesso da prestadora a informações
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: acessos
+      type: string
+      values:
+        - alinea_a_b_c_avaliadas_separadamente
+        - alinea_confirmadamente_omitida
+        - condicao_certificacao_relatorio_incerta
+    - name: localizacao
+      type: string
+      values:
+        - trecho_localizado
+        - trecho_de_outro_inciso
+        - trecho_ausente
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--clausula-v-acesso-da-prestadora-a-informacoes-alinea-a-b--f952b865465d
+      when:
+        acessos: alinea_a_b_c_avaliadas_separadamente
+        localizacao: trecho_localizado
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--clausula-v-acesso-da-prestadora-a-informacoes-alinea-a-b--29706221079b
+      when:
+        acessos: alinea_a_b_c_avaliadas_separadamente
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--clausula-v-acesso-da-prestadora-a-informacoes-alinea-a-b--6b6cc71c1c36
+      when:
+        acessos: alinea_a_b_c_avaliadas_separadamente
+        localizacao: trecho_ausente
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--clausula-v-acesso-da-prestadora-a-informacoes-alinea-con--7f793e2f146f
+      when:
+        acessos: alinea_confirmadamente_omitida
+        localizacao: trecho_localizado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--clausula-v-acesso-da-prestadora-a-informacoes-alinea-con--80b674be5b8a
+      when:
+        acessos: alinea_confirmadamente_omitida
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--clausula-v-acesso-da-prestadora-a-informacoes-alinea-con--6144d2c27dd5
+      when:
+        acessos: alinea_confirmadamente_omitida
+        localizacao: trecho_ausente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--clausula-v-acesso-da-prestadora-a-informacoes-condicao-c--fbb28f314ea5
+      when:
+        acessos: condicao_certificacao_relatorio_incerta
+        localizacao: trecho_localizado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--clausula-v-acesso-da-prestadora-a-informacoes-condicao-c--eaab00258622
+      when:
+        acessos: condicao_certificacao_relatorio_incerta
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--clausula-v-acesso-da-prestadora-a-informacoes-condicao-c--177a90202f17
+      when:
+        acessos: condicao_certificacao_relatorio_incerta
+        localizacao: trecho_ausente
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--alinea-a-b-c-avaliadas-separadamente-trecho-localizado--554a4301cc95
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--alinea-a-b-c-avaliadas-separadamente-trecho-localizado--60e329cf582d
+      input:
+        acessos: alinea_a_b_c_avaliadas_separadamente
+        localizacao: trecho_localizado
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--alinea-a-b-c-avaliadas-separadamente-trecho-de-outro-inc--09d0f8b577c4
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--alinea-a-b-c-avaliadas-separadamente-trecho-de-outro-inc--a8052c24c0a7
+      input:
+        acessos: alinea_a_b_c_avaliadas_separadamente
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--alinea-a-b-c-avaliadas-separadamente-trecho-ausente--cbe27d34762f
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--alinea-a-b-c-avaliadas-separadamente-trecho-ausente--35ba95596dae
+      input:
+        acessos: alinea_a_b_c_avaliadas_separadamente
+        localizacao: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--alinea-confirmadamente-omitida-trecho-localizado--38c026c527fd
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--alinea-confirmadamente-omitida-trecho-localizado--31c2baa62223
+      input:
+        acessos: alinea_confirmadamente_omitida
+        localizacao: trecho_localizado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--alinea-confirmadamente-omitida-trecho-de-outro-inciso--ef7adc2fb56d
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--alinea-confirmadamente-omitida-trecho-de-outro-inciso--d3728c8ba048
+      input:
+        acessos: alinea_confirmadamente_omitida
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--alinea-confirmadamente-omitida-trecho-ausente--4130ae6e94ac
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--alinea-confirmadamente-omitida-trecho-ausente--ab34324fc5e0
+      input:
+        acessos: alinea_confirmadamente_omitida
+        localizacao: trecho_ausente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--condicao-certificacao-relatorio-incerta-trecho-localizad--e7c1308c434b
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--condicao-certificacao-relatorio-incerta-trecho-localizad--4f419044032a
+      input:
+        acessos: condicao_certificacao_relatorio_incerta
+        localizacao: trecho_localizado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--condicao-certificacao-relatorio-incerta-trecho-de-outro--e4f0edc7ba8b
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--condicao-certificacao-relatorio-incerta-trecho-de-outro--4c9df3349809
+      input:
+        acessos: condicao_certificacao_relatorio_incerta
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--condicao-certificacao-relatorio-incerta-trecho-ausente--fea88a9f1886
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--condicao-certificacao-relatorio-incerta-trecho-ausente--5aaa6933a346
+      input:
+        acessos: condicao_certificacao_relatorio_incerta
+        localizacao: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R40-V
+  - relation: governed-by
+    target: BR-RC16-R40
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-V-base
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-V-al-a-base
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-V-al-b-base
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-V-al-c-base

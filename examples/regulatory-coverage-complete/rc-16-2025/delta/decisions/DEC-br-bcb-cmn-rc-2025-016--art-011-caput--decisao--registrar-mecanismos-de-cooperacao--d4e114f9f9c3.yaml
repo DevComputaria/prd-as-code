@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-011-caput--decisao--registrar-mecanismos-de-cooperacao--d4e114f9f9c3
+  title: Registrar mecanismos de cooperação
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: mecanismo
+      type: string
+      values:
+        - politica_e_controle_vinculados
+        - controle_incorreto_confirmado
+        - mecanismo_nao_documentado
+    - name: cooperacao
+      type: string
+      values:
+        - exercicio_registrado
+        - falha_cooperacao_registrada
+        - exercicio_nao_verificado
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-011-caput--linha-decisao--registrar-mecanismos-de-cooperacao-politica-e-controle-v--8c7a7da27873
+      when:
+        mecanismo: politica_e_controle_vinculados
+        cooperacao: exercicio_registrado
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-011-caput--linha-decisao--registrar-mecanismos-de-cooperacao-politica-e-controle-v--43ea5dfafe67
+      when:
+        mecanismo: politica_e_controle_vinculados
+        cooperacao: falha_cooperacao_registrada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-011-caput--linha-decisao--registrar-mecanismos-de-cooperacao-politica-e-controle-v--1cb9493a99c4
+      when:
+        mecanismo: politica_e_controle_vinculados
+        cooperacao: exercicio_nao_verificado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-011-caput--linha-decisao--registrar-mecanismos-de-cooperacao-controle-incorreto-co--f55c86d81e46
+      when:
+        mecanismo: controle_incorreto_confirmado
+        cooperacao: exercicio_registrado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-011-caput--linha-decisao--registrar-mecanismos-de-cooperacao-controle-incorreto-co--ed88e310abbd
+      when:
+        mecanismo: controle_incorreto_confirmado
+        cooperacao: falha_cooperacao_registrada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-011-caput--linha-decisao--registrar-mecanismos-de-cooperacao-controle-incorreto-co--5de0fad773e5
+      when:
+        mecanismo: controle_incorreto_confirmado
+        cooperacao: exercicio_nao_verificado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-011-caput--linha-decisao--registrar-mecanismos-de-cooperacao-mecanismo-nao-documen--c8324ff8d25e
+      when:
+        mecanismo: mecanismo_nao_documentado
+        cooperacao: exercicio_registrado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-011-caput--linha-decisao--registrar-mecanismos-de-cooperacao-mecanismo-nao-documen--80946948563d
+      when:
+        mecanismo: mecanismo_nao_documentado
+        cooperacao: falha_cooperacao_registrada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-011-caput--linha-decisao--registrar-mecanismos-de-cooperacao-mecanismo-nao-documen--2c8f0df7de95
+      when:
+        mecanismo: mecanismo_nao_documentado
+        cooperacao: exercicio_nao_verificado
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-011-caput--caso-teste--politica-e-controle-vinculados-exercicio-registrado--c180fe60e390
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-011-caput--cenario--politica-e-controle-vinculados-exercicio-registrado--8adaa0cb988b
+      input:
+        mecanismo: politica_e_controle_vinculados
+        cooperacao: exercicio_registrado
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-011-caput--caso-teste--politica-e-controle-vinculados-falha-cooperacao-registra--9a3cd5523751
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-011-caput--cenario--politica-e-controle-vinculados-falha-cooperacao-registra--3437278fd4c4
+      input:
+        mecanismo: politica_e_controle_vinculados
+        cooperacao: falha_cooperacao_registrada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-011-caput--caso-teste--politica-e-controle-vinculados-exercicio-nao-verificado--c7537e07c088
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-011-caput--cenario--politica-e-controle-vinculados-exercicio-nao-verificado--df912308cde9
+      input:
+        mecanismo: politica_e_controle_vinculados
+        cooperacao: exercicio_nao_verificado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-011-caput--caso-teste--controle-incorreto-confirmado-exercicio-registrado--ac4a5036a760
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-011-caput--cenario--controle-incorreto-confirmado-exercicio-registrado--e8366c1f0dc3
+      input:
+        mecanismo: controle_incorreto_confirmado
+        cooperacao: exercicio_registrado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-011-caput--caso-teste--controle-incorreto-confirmado-falha-cooperacao-registrad--cbd8b34f6908
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-011-caput--cenario--controle-incorreto-confirmado-falha-cooperacao-registrad--faaf86186cef
+      input:
+        mecanismo: controle_incorreto_confirmado
+        cooperacao: falha_cooperacao_registrada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-011-caput--caso-teste--controle-incorreto-confirmado-exercicio-nao-verificado--0023eec9f1d4
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-011-caput--cenario--controle-incorreto-confirmado-exercicio-nao-verificado--97fe3649b6c7
+      input:
+        mecanismo: controle_incorreto_confirmado
+        cooperacao: exercicio_nao_verificado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-011-caput--caso-teste--mecanismo-nao-documentado-exercicio-registrado--0a0fbeec8662
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-011-caput--cenario--mecanismo-nao-documentado-exercicio-registrado--0c4c0f94c050
+      input:
+        mecanismo: mecanismo_nao_documentado
+        cooperacao: exercicio_registrado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-011-caput--caso-teste--mecanismo-nao-documentado-falha-cooperacao-registrada--9f60cc97d123
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-011-caput--cenario--mecanismo-nao-documentado-falha-cooperacao-registrada--71e51778411b
+      input:
+        mecanismo: mecanismo_nao_documentado
+        cooperacao: falha_cooperacao_registrada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-011-caput--caso-teste--mecanismo-nao-documentado-exercicio-nao-verificado--47533fd2a2cb
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-011-caput--cenario--mecanismo-nao-documentado-exercicio-nao-verificado--5a189876522f
+      input:
+        mecanismo: mecanismo_nao_documentado
+        cooperacao: exercicio_nao_verificado
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R55
+  - relation: governed-by
+    target: BR-RC16-R55
+  - relation: governed-by
+    target: BR-RC16-art-11-caput-base

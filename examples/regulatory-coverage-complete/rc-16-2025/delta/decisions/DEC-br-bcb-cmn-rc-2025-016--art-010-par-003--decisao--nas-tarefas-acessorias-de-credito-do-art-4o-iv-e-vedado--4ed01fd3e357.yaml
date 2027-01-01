@@ -1,0 +1,135 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-010-par-003--decisao--nas-tarefas-acessorias-de-credito-do-art-4o-iv-e-vedado--4ed01fd3e357
+  title: Nas tarefas acessórias de crédito do art. 4º, IV, é vedado fornecer informações obtidas do SCR à tomadora.
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: tarefa
+      type: string
+      values:
+        - tarefa_acessoria_credito_documentada
+        - tarefa_classificada_credito_incorretamente
+        - escopo_incerto
+    - name: dados_scr
+      type: string
+      values:
+        - ausencia_fornecimento_evidenciada
+        - fornecimento_dados_scr_confirmado
+        - fornecimento_nao_verificado
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-003--linha-decisao--nas-tarefas-acessorias-de-credito-do-art-4o-iv-e-vedado--5e8948e3a8b2
+      when:
+        tarefa: tarefa_acessoria_credito_documentada
+        dados_scr: ausencia_fornecimento_evidenciada
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-003--linha-decisao--nas-tarefas-acessorias-de-credito-do-art-4o-iv-e-vedado--63628d6c8985
+      when:
+        tarefa: tarefa_acessoria_credito_documentada
+        dados_scr: fornecimento_dados_scr_confirmado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-003--linha-decisao--nas-tarefas-acessorias-de-credito-do-art-4o-iv-e-vedado--fa388021d438
+      when:
+        tarefa: tarefa_acessoria_credito_documentada
+        dados_scr: fornecimento_nao_verificado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-003--linha-decisao--nas-tarefas-acessorias-de-credito-do-art-4o-iv-e-vedado--4c2dd121e891
+      when:
+        tarefa: tarefa_classificada_credito_incorretamente
+        dados_scr: ausencia_fornecimento_evidenciada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-003--linha-decisao--nas-tarefas-acessorias-de-credito-do-art-4o-iv-e-vedado--8b4b10184baa
+      when:
+        tarefa: tarefa_classificada_credito_incorretamente
+        dados_scr: fornecimento_dados_scr_confirmado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-003--linha-decisao--nas-tarefas-acessorias-de-credito-do-art-4o-iv-e-vedado--f2033e65899c
+      when:
+        tarefa: tarefa_classificada_credito_incorretamente
+        dados_scr: fornecimento_nao_verificado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-003--linha-decisao--nas-tarefas-acessorias-de-credito-do-art-4o-iv-e-vedado--4280fbc2ac28
+      when:
+        tarefa: escopo_incerto
+        dados_scr: ausencia_fornecimento_evidenciada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-003--linha-decisao--nas-tarefas-acessorias-de-credito-do-art-4o-iv-e-vedado--f7fe5be59a62
+      when:
+        tarefa: escopo_incerto
+        dados_scr: fornecimento_dados_scr_confirmado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-003--linha-decisao--nas-tarefas-acessorias-de-credito-do-art-4o-iv-e-vedado--889fb164cf31
+      when:
+        tarefa: escopo_incerto
+        dados_scr: fornecimento_nao_verificado
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-003--caso-teste--tarefa-acessoria-credito-documentada-ausencia-fornecimen--86c3a044a85e
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-003--cenario--tarefa-acessoria-credito-documentada-ausencia-fornecimen--4a336d85120c
+      input:
+        tarefa: tarefa_acessoria_credito_documentada
+        dados_scr: ausencia_fornecimento_evidenciada
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-003--caso-teste--tarefa-acessoria-credito-documentada-fornecimento-dados--819357c768b1
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-003--cenario--tarefa-acessoria-credito-documentada-fornecimento-dados--ffe88144d989
+      input:
+        tarefa: tarefa_acessoria_credito_documentada
+        dados_scr: fornecimento_dados_scr_confirmado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-003--caso-teste--tarefa-acessoria-credito-documentada-fornecimento-nao-ve--a89bd40b10c3
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-003--cenario--tarefa-acessoria-credito-documentada-fornecimento-nao-ve--7bf29daf4ec4
+      input:
+        tarefa: tarefa_acessoria_credito_documentada
+        dados_scr: fornecimento_nao_verificado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-003--caso-teste--tarefa-classificada-credito-incorretamente-ausencia-forn--4b893283dcbb
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-003--cenario--tarefa-classificada-credito-incorretamente-ausencia-forn--19533ffbe277
+      input:
+        tarefa: tarefa_classificada_credito_incorretamente
+        dados_scr: ausencia_fornecimento_evidenciada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-003--caso-teste--tarefa-classificada-credito-incorretamente-fornecimento--efd626b8a9bf
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-003--cenario--tarefa-classificada-credito-incorretamente-fornecimento--a57059951f37
+      input:
+        tarefa: tarefa_classificada_credito_incorretamente
+        dados_scr: fornecimento_dados_scr_confirmado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-003--caso-teste--tarefa-classificada-credito-incorretamente-fornecimento--3399eac0950d
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-003--cenario--tarefa-classificada-credito-incorretamente-fornecimento--1af3df86aa1a
+      input:
+        tarefa: tarefa_classificada_credito_incorretamente
+        dados_scr: fornecimento_nao_verificado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-003--caso-teste--escopo-incerto-ausencia-fornecimento-evidenciada--0ce91a01b14b
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-003--cenario--escopo-incerto-ausencia-fornecimento-evidenciada--66625fd132ab
+      input:
+        tarefa: escopo_incerto
+        dados_scr: ausencia_fornecimento_evidenciada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-003--caso-teste--escopo-incerto-fornecimento-dados-scr-confirmado--cee6fb24dbad
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-003--cenario--escopo-incerto-fornecimento-dados-scr-confirmado--295431645d5e
+      input:
+        tarefa: escopo_incerto
+        dados_scr: fornecimento_dados_scr_confirmado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-003--caso-teste--escopo-incerto-fornecimento-nao-verificado--63cf30fa783d
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-003--cenario--escopo-incerto-fornecimento-nao-verificado--f7f780cac93a
+      input:
+        tarefa: escopo_incerto
+        dados_scr: fornecimento_nao_verificado
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-art-10-par-3-scr-data-CONSTRAINT
+  - relation: governed-by
+    target: BR-RC16-art-10-par-3-scr-data

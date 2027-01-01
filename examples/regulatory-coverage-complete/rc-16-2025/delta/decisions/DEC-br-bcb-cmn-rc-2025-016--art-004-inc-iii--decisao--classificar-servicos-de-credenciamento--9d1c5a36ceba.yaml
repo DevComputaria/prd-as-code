@@ -1,0 +1,135 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-004-inc-iii--decisao--classificar-servicos-de-credenciamento--9d1c5a36ceba
+  title: Classificar serviços de credenciamento
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: atividade
+      type: string
+      values:
+        - credenciamento_aceitacao
+        - atividade_distinta
+        - atividade_incerta
+    - name: arranjo
+      type: string
+      values:
+        - arranjo_identificado
+        - arranjo_identificado_incorreto
+        - arranjo_nao_identificado
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-iii--linha-decisao--classificar-servicos-de-credenciamento-credenciamento-ac--bf71be1d724d
+      when:
+        atividade: credenciamento_aceitacao
+        arranjo: arranjo_identificado
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-iii--linha-decisao--classificar-servicos-de-credenciamento-credenciamento-ac--87bb6b6800a2
+      when:
+        atividade: credenciamento_aceitacao
+        arranjo: arranjo_identificado_incorreto
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-iii--linha-decisao--classificar-servicos-de-credenciamento-credenciamento-ac--2310987128f9
+      when:
+        atividade: credenciamento_aceitacao
+        arranjo: arranjo_nao_identificado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-iii--linha-decisao--classificar-servicos-de-credenciamento-atividade-distint--8fea5e9f6750
+      when:
+        atividade: atividade_distinta
+        arranjo: arranjo_identificado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-iii--linha-decisao--classificar-servicos-de-credenciamento-atividade-distint--de47603fca94
+      when:
+        atividade: atividade_distinta
+        arranjo: arranjo_identificado_incorreto
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-iii--linha-decisao--classificar-servicos-de-credenciamento-atividade-distint--6988722adbbc
+      when:
+        atividade: atividade_distinta
+        arranjo: arranjo_nao_identificado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-iii--linha-decisao--classificar-servicos-de-credenciamento-atividade-incerta--8cfd4c1ec706
+      when:
+        atividade: atividade_incerta
+        arranjo: arranjo_identificado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-iii--linha-decisao--classificar-servicos-de-credenciamento-atividade-incerta--38cc5c1d1f30
+      when:
+        atividade: atividade_incerta
+        arranjo: arranjo_identificado_incorreto
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-iii--linha-decisao--classificar-servicos-de-credenciamento-atividade-incerta--a089b232d975
+      when:
+        atividade: atividade_incerta
+        arranjo: arranjo_nao_identificado
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-iii--caso-teste--credenciamento-aceitacao-arranjo-identificado--229ee28c5952
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-iii--cenario--credenciamento-aceitacao-arranjo-identificado--886f48f22def
+      input:
+        atividade: credenciamento_aceitacao
+        arranjo: arranjo_identificado
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-iii--caso-teste--credenciamento-aceitacao-arranjo-identificado-incorreto--294ee7b0565c
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-iii--cenario--credenciamento-aceitacao-arranjo-identificado-incorreto--d0aaa80351bf
+      input:
+        atividade: credenciamento_aceitacao
+        arranjo: arranjo_identificado_incorreto
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-iii--caso-teste--credenciamento-aceitacao-arranjo-nao-identificado--04abf68b7131
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-iii--cenario--credenciamento-aceitacao-arranjo-nao-identificado--7820e075ab30
+      input:
+        atividade: credenciamento_aceitacao
+        arranjo: arranjo_nao_identificado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-iii--caso-teste--atividade-distinta-arranjo-identificado--1a0b63975cc7
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-iii--cenario--atividade-distinta-arranjo-identificado--49d1af0c6cbf
+      input:
+        atividade: atividade_distinta
+        arranjo: arranjo_identificado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-iii--caso-teste--atividade-distinta-arranjo-identificado-incorreto--6d15b3db41cf
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-iii--cenario--atividade-distinta-arranjo-identificado-incorreto--a77c535ced36
+      input:
+        atividade: atividade_distinta
+        arranjo: arranjo_identificado_incorreto
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-iii--caso-teste--atividade-distinta-arranjo-nao-identificado--53f827435357
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-iii--cenario--atividade-distinta-arranjo-nao-identificado--3e3b0d55598c
+      input:
+        atividade: atividade_distinta
+        arranjo: arranjo_nao_identificado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-iii--caso-teste--atividade-incerta-arranjo-identificado--fa165f1d4bdf
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-iii--cenario--atividade-incerta-arranjo-identificado--cd0af8464c0e
+      input:
+        atividade: atividade_incerta
+        arranjo: arranjo_identificado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-iii--caso-teste--atividade-incerta-arranjo-identificado-incorreto--cb5b8bea7d0d
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-iii--cenario--atividade-incerta-arranjo-identificado-incorreto--51bcd70b099f
+      input:
+        atividade: atividade_incerta
+        arranjo: arranjo_identificado_incorreto
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-iii--caso-teste--atividade-incerta-arranjo-nao-identificado--faf5283acb91
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-iii--cenario--atividade-incerta-arranjo-nao-identificado--762f55111861
+      input:
+        atividade: atividade_incerta
+        arranjo: arranjo_nao_identificado
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R11
+  - relation: governed-by
+    target: BR-RC16-R11

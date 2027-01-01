@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-008-inc-ii--decisao--clausula-ii-papeis-e-responsabilidades--b4b597f10e32
+  title: Cláusula II — Papéis e responsabilidades
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: responsabilidades
+      type: string
+      values:
+        - papeis_e_deveres_informacao_compartilhamento
+        - responsabilidade_atribuida_parte_errada
+        - deveres_inconclusivos
+    - name: localizacao
+      type: string
+      values:
+        - trecho_localizado
+        - trecho_de_outro_inciso
+        - trecho_ausente
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-ii--linha-decisao--clausula-ii-papeis-e-responsabilidades-papeis-e-deveres--9822431b24bd
+      when:
+        responsabilidades: papeis_e_deveres_informacao_compartilhamento
+        localizacao: trecho_localizado
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-ii--linha-decisao--clausula-ii-papeis-e-responsabilidades-papeis-e-deveres--08b8ba841242
+      when:
+        responsabilidades: papeis_e_deveres_informacao_compartilhamento
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-ii--linha-decisao--clausula-ii-papeis-e-responsabilidades-papeis-e-deveres--e9395867872b
+      when:
+        responsabilidades: papeis_e_deveres_informacao_compartilhamento
+        localizacao: trecho_ausente
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-ii--linha-decisao--clausula-ii-papeis-e-responsabilidades-responsabilidade--d0792573795c
+      when:
+        responsabilidades: responsabilidade_atribuida_parte_errada
+        localizacao: trecho_localizado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-ii--linha-decisao--clausula-ii-papeis-e-responsabilidades-responsabilidade--4842ce94c4d9
+      when:
+        responsabilidades: responsabilidade_atribuida_parte_errada
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-ii--linha-decisao--clausula-ii-papeis-e-responsabilidades-responsabilidade--be0d977794fc
+      when:
+        responsabilidades: responsabilidade_atribuida_parte_errada
+        localizacao: trecho_ausente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-ii--linha-decisao--clausula-ii-papeis-e-responsabilidades-deveres-inconclus--268fa3736406
+      when:
+        responsabilidades: deveres_inconclusivos
+        localizacao: trecho_localizado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-ii--linha-decisao--clausula-ii-papeis-e-responsabilidades-deveres-inconclus--d6c237c8d28a
+      when:
+        responsabilidades: deveres_inconclusivos
+        localizacao: trecho_de_outro_inciso
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-inc-ii--linha-decisao--clausula-ii-papeis-e-responsabilidades-deveres-inconclus--5afac6b9a197
+      when:
+        responsabilidades: deveres_inconclusivos
+        localizacao: trecho_ausente
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-ii--caso-teste--papeis-e-deveres-informacao-compartilhamento-trecho-loca--230ef17e970c
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-ii--cenario--papeis-e-deveres-informacao-compartilhamento-trecho-loca--499f92d035ac
+      input:
+        responsabilidades: papeis_e_deveres_informacao_compartilhamento
+        localizacao: trecho_localizado
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-ii--caso-teste--papeis-e-deveres-informacao-compartilhamento-trecho-de-o--363d487f4254
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-ii--cenario--papeis-e-deveres-informacao-compartilhamento-trecho-de-o--17fe58daa68b
+      input:
+        responsabilidades: papeis_e_deveres_informacao_compartilhamento
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-ii--caso-teste--papeis-e-deveres-informacao-compartilhamento-trecho-ause--1b0ab412dc3c
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-ii--cenario--papeis-e-deveres-informacao-compartilhamento-trecho-ause--1e844ad35ae2
+      input:
+        responsabilidades: papeis_e_deveres_informacao_compartilhamento
+        localizacao: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-ii--caso-teste--responsabilidade-atribuida-parte-errada-trecho-localizad--68dc62c71ca5
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-ii--cenario--responsabilidade-atribuida-parte-errada-trecho-localizad--f69e3b0cad6b
+      input:
+        responsabilidades: responsabilidade_atribuida_parte_errada
+        localizacao: trecho_localizado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-ii--caso-teste--responsabilidade-atribuida-parte-errada-trecho-de-outro--74eec0946910
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-ii--cenario--responsabilidade-atribuida-parte-errada-trecho-de-outro--b8f2868aa761
+      input:
+        responsabilidades: responsabilidade_atribuida_parte_errada
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-ii--caso-teste--responsabilidade-atribuida-parte-errada-trecho-ausente--4e716cb91421
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-ii--cenario--responsabilidade-atribuida-parte-errada-trecho-ausente--ce3432e47c5f
+      input:
+        responsabilidades: responsabilidade_atribuida_parte_errada
+        localizacao: trecho_ausente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-ii--caso-teste--deveres-inconclusivos-trecho-localizado--39e4fd37e091
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-ii--cenario--deveres-inconclusivos-trecho-localizado--58b31f49d61e
+      input:
+        responsabilidades: deveres_inconclusivos
+        localizacao: trecho_localizado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-ii--caso-teste--deveres-inconclusivos-trecho-de-outro-inciso--4291516715ca
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-ii--cenario--deveres-inconclusivos-trecho-de-outro-inciso--d11d3a661407
+      input:
+        responsabilidades: deveres_inconclusivos
+        localizacao: trecho_de_outro_inciso
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-inc-ii--caso-teste--deveres-inconclusivos-trecho-ausente--8e42afe1c18e
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-inc-ii--cenario--deveres-inconclusivos-trecho-ausente--758a89dfa216
+      input:
+        responsabilidades: deveres_inconclusivos
+        localizacao: trecho_ausente
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R40-II
+  - relation: governed-by
+    target: BR-RC16-R40
+  - relation: governed-by
+    target: BR-RC16-art-8-inc-II-base

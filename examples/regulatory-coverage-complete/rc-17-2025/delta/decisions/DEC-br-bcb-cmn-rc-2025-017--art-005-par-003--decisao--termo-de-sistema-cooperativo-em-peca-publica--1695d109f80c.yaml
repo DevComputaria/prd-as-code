@@ -1,0 +1,91 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--art-005-par-003--decisao--termo-de-sistema-cooperativo-em-peca-publica--1695d109f80c
+  title: Termo de sistema cooperativo em peça pública
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: pecaEFiliacao
+      type: string
+      values:
+        - PECA_PUBLICA_SISTEMA_FILIACAO_REFERENCIADOS
+        - SO_NOMENCLATURA_IDENTIFICADA
+        - FILIACAO_OU_PECA_AUSENTE
+    - name: correspondenciaTermo
+      type: string
+      values:
+        - TERMO_CORRESPONDE_SISTEMA_DOCUMENTADO
+        - TERMO_APONTA_SISTEMA_DIFERENTE_DOCUMENTADO
+        - CORRESPONDENCIA_INCERTA
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-005-par-003--linha-decisao--termo-de-sistema-cooperativo-em-peca-publica-peca-public--f1c589d1f7cd
+      when:
+        pecaEFiliacao: PECA_PUBLICA_SISTEMA_FILIACAO_REFERENCIADOS
+        correspondenciaTermo: TERMO_CORRESPONDE_SISTEMA_DOCUMENTADO
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-005-par-003--linha-decisao--termo-de-sistema-cooperativo-em-peca-publica-peca-public--1adf8f193685
+      when:
+        pecaEFiliacao: PECA_PUBLICA_SISTEMA_FILIACAO_REFERENCIADOS
+        correspondenciaTermo: TERMO_APONTA_SISTEMA_DIFERENTE_DOCUMENTADO
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-005-par-003--linha-decisao--termo-de-sistema-cooperativo-em-peca-publica-peca-public--6c5cafebf841
+      when:
+        pecaEFiliacao: PECA_PUBLICA_SISTEMA_FILIACAO_REFERENCIADOS
+        correspondenciaTermo: CORRESPONDENCIA_INCERTA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-005-par-003--linha-decisao--termo-de-sistema-cooperativo-em-peca-publica-so-nomencla--1e157ede581a
+      when:
+        pecaEFiliacao: SO_NOMENCLATURA_IDENTIFICADA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-005-par-003--linha-decisao--termo-de-sistema-cooperativo-em-peca-publica-filiacao-ou--2957c6d8fa33
+      when:
+        pecaEFiliacao: FILIACAO_OU_PECA_AUSENTE
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-005-par-003--caso-teste--peca-publica-e-termo-correspondente--ff4f4a8d2648
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-005-par-003--cenario--peca-publica-e-termo-correspondente--16dd4c8ffc80
+      input:
+        pecaEFiliacao: PECA_PUBLICA_SISTEMA_FILIACAO_REFERENCIADOS
+        correspondenciaTermo: TERMO_CORRESPONDE_SISTEMA_DOCUMENTADO
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-005-par-003--caso-teste--termo-aponta-sistema-diferente--9f2edeab6afd
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-005-par-003--cenario--termo-aponta-sistema-diferente--acfd847e1aea
+      input:
+        pecaEFiliacao: PECA_PUBLICA_SISTEMA_FILIACAO_REFERENCIADOS
+        correspondenciaTermo: TERMO_APONTA_SISTEMA_DIFERENTE_DOCUMENTADO
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-005-par-003--caso-teste--termo-inconclusivo--cf1a6ace2f4b
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-005-par-003--cenario--termo-inconclusivo--bc80409a6b98
+      input:
+        pecaEFiliacao: PECA_PUBLICA_SISTEMA_FILIACAO_REFERENCIADOS
+        correspondenciaTermo: CORRESPONDENCIA_INCERTA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-005-par-003--caso-teste--apenas-nomenclatura-nao-e-apresentacao-publica--a2cdecdbf898
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-005-par-003--cenario--apenas-nomenclatura-nao-e-apresentacao-publica--63e1bdcac1de
+      input:
+        pecaEFiliacao: SO_NOMENCLATURA_IDENTIFICADA
+        correspondenciaTermo: TERMO_CORRESPONDE_SISTEMA_DOCUMENTADO
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-005-par-003--caso-teste--peca-ou-filiacao-ausente--4cf1ec4aafa6
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-005-par-003--cenario--peca-ou-filiacao-ausente--2d628a82ec08
+      input:
+        pecaEFiliacao: FILIACAO_OU_PECA_AUSENTE
+        correspondenciaTermo: TERMO_APONTA_SISTEMA_DIFERENTE_DOCUMENTADO
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R11
+  - relation: governed-by
+    target: BR-RC17-R11
+  - relation: governed-by
+    target: BR-RC17-art-5-par-3-base

@@ -1,0 +1,135 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-004-inc-ii--decisao--classificar-pagamentos-por-contas--60fbaa3be258
+  title: Classificar pagamentos por contas
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: modalidade
+      type: string
+      values:
+        - modalidade_inciso_I
+        - modalidade_fora_inciso_I
+        - modalidade_desconhecida
+    - name: vinculo
+      type: string
+      values:
+        - conta_associada
+        - conta_associada_incorreta
+        - vinculo_ausente
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-ii--linha-decisao--classificar-pagamentos-por-contas-modalidade-inciso-i-co--260640085a72
+      when:
+        modalidade: modalidade_inciso_I
+        vinculo: conta_associada
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-ii--linha-decisao--classificar-pagamentos-por-contas-modalidade-inciso-i-co--3a833ef152b8
+      when:
+        modalidade: modalidade_inciso_I
+        vinculo: conta_associada_incorreta
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-ii--linha-decisao--classificar-pagamentos-por-contas-modalidade-inciso-i-vi--f09123e18853
+      when:
+        modalidade: modalidade_inciso_I
+        vinculo: vinculo_ausente
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-ii--linha-decisao--classificar-pagamentos-por-contas-modalidade-fora-inciso--15f1a11c3ead
+      when:
+        modalidade: modalidade_fora_inciso_I
+        vinculo: conta_associada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-ii--linha-decisao--classificar-pagamentos-por-contas-modalidade-fora-inciso--025a332d28c2
+      when:
+        modalidade: modalidade_fora_inciso_I
+        vinculo: conta_associada_incorreta
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-ii--linha-decisao--classificar-pagamentos-por-contas-modalidade-fora-inciso--76a5eaf6734f
+      when:
+        modalidade: modalidade_fora_inciso_I
+        vinculo: vinculo_ausente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-ii--linha-decisao--classificar-pagamentos-por-contas-modalidade-desconhecid--684b390a53d4
+      when:
+        modalidade: modalidade_desconhecida
+        vinculo: conta_associada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-ii--linha-decisao--classificar-pagamentos-por-contas-modalidade-desconhecid--8c78113d2a2c
+      when:
+        modalidade: modalidade_desconhecida
+        vinculo: conta_associada_incorreta
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-inc-ii--linha-decisao--classificar-pagamentos-por-contas-modalidade-desconhecid--b27d0e835992
+      when:
+        modalidade: modalidade_desconhecida
+        vinculo: vinculo_ausente
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-ii--caso-teste--modalidade-inciso-i-conta-associada--ef4df47da69d
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-ii--cenario--modalidade-inciso-i-conta-associada--896775e466db
+      input:
+        modalidade: modalidade_inciso_I
+        vinculo: conta_associada
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-ii--caso-teste--modalidade-inciso-i-conta-associada-incorreta--b55daad05763
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-ii--cenario--modalidade-inciso-i-conta-associada-incorreta--0af1920c4f63
+      input:
+        modalidade: modalidade_inciso_I
+        vinculo: conta_associada_incorreta
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-ii--caso-teste--modalidade-inciso-i-vinculo-ausente--daa8c7684d1e
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-ii--cenario--modalidade-inciso-i-vinculo-ausente--cbef333c3018
+      input:
+        modalidade: modalidade_inciso_I
+        vinculo: vinculo_ausente
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-ii--caso-teste--modalidade-fora-inciso-i-conta-associada--ab1e8e550e62
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-ii--cenario--modalidade-fora-inciso-i-conta-associada--f1b3cdab9e05
+      input:
+        modalidade: modalidade_fora_inciso_I
+        vinculo: conta_associada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-ii--caso-teste--modalidade-fora-inciso-i-conta-associada-incorreta--0eca7a268804
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-ii--cenario--modalidade-fora-inciso-i-conta-associada-incorreta--52fd1f72d8c2
+      input:
+        modalidade: modalidade_fora_inciso_I
+        vinculo: conta_associada_incorreta
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-ii--caso-teste--modalidade-fora-inciso-i-vinculo-ausente--13a07237c0c9
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-ii--cenario--modalidade-fora-inciso-i-vinculo-ausente--0fe723849fe4
+      input:
+        modalidade: modalidade_fora_inciso_I
+        vinculo: vinculo_ausente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-ii--caso-teste--modalidade-desconhecida-conta-associada--f36e5edc0bbc
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-ii--cenario--modalidade-desconhecida-conta-associada--a62ad0e8f81c
+      input:
+        modalidade: modalidade_desconhecida
+        vinculo: conta_associada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-ii--caso-teste--modalidade-desconhecida-conta-associada-incorreta--bdc8bb6557eb
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-ii--cenario--modalidade-desconhecida-conta-associada-incorreta--2833b035447f
+      input:
+        modalidade: modalidade_desconhecida
+        vinculo: conta_associada_incorreta
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-inc-ii--caso-teste--modalidade-desconhecida-vinculo-ausente--70becf1f81ec
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-inc-ii--cenario--modalidade-desconhecida-vinculo-ausente--d3efee21a72b
+      input:
+        modalidade: modalidade_desconhecida
+        vinculo: vinculo_ausente
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R10
+  - relation: governed-by
+    target: BR-RC16-R10

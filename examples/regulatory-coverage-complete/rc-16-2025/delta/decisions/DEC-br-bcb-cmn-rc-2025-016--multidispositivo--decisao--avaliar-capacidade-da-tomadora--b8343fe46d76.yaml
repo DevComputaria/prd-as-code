@@ -1,0 +1,161 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--multidispositivo--decisao--avaliar-capacidade-da-tomadora--b8343fe46d76
+  title: Avaliar capacidade da tomadora
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: dossie
+      type: string
+      values:
+        - avaliacoes_conformidade_e_transferencia_localizadas
+        - avaliacao_conformidade_ou_transferencia_confirmadamente_ausente
+        - dossie_incompleto
+    - name: capacidade
+      type: string
+      values:
+        - avaliacoes_protecao_dados_e_capacidade_localizadas
+        - avaliacao_protecao_ou_capacidade_confirmadamente_ausente
+        - capacidade_nao_verificada
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--avaliar-capacidade-da-tomadora-avaliacoes-conformidade-e--59c664a2f401
+      when:
+        dossie: avaliacoes_conformidade_e_transferencia_localizadas
+        capacidade: avaliacoes_protecao_dados_e_capacidade_localizadas
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--avaliar-capacidade-da-tomadora-avaliacoes-conformidade-e--815df8ac603d
+      when:
+        dossie: avaliacoes_conformidade_e_transferencia_localizadas
+        capacidade: avaliacao_protecao_ou_capacidade_confirmadamente_ausente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--avaliar-capacidade-da-tomadora-avaliacoes-conformidade-e--f46992ae7fe4
+      when:
+        dossie: avaliacoes_conformidade_e_transferencia_localizadas
+        capacidade: capacidade_nao_verificada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--avaliar-capacidade-da-tomadora-avaliacao-conformidade-ou--8dac8cc5f515
+      when:
+        dossie: avaliacao_conformidade_ou_transferencia_confirmadamente_ausente
+        capacidade: avaliacoes_protecao_dados_e_capacidade_localizadas
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--avaliar-capacidade-da-tomadora-avaliacao-conformidade-ou--25eeeede2a64
+      when:
+        dossie: avaliacao_conformidade_ou_transferencia_confirmadamente_ausente
+        capacidade: avaliacao_protecao_ou_capacidade_confirmadamente_ausente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--avaliar-capacidade-da-tomadora-avaliacao-conformidade-ou--5fd7020b1ae5
+      when:
+        dossie: avaliacao_conformidade_ou_transferencia_confirmadamente_ausente
+        capacidade: capacidade_nao_verificada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--avaliar-capacidade-da-tomadora-dossie-incompleto-avaliac--a6422bf41a02
+      when:
+        dossie: dossie_incompleto
+        capacidade: avaliacoes_protecao_dados_e_capacidade_localizadas
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--avaliar-capacidade-da-tomadora-dossie-incompleto-avaliac--1290f73d7cd7
+      when:
+        dossie: dossie_incompleto
+        capacidade: avaliacao_protecao_ou_capacidade_confirmadamente_ausente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--avaliar-capacidade-da-tomadora-dossie-incompleto-capacid--94ab9b7dba78
+      when:
+        dossie: dossie_incompleto
+        capacidade: capacidade_nao_verificada
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--avaliacoes-conformidade-e-transferencia-localizadas-aval--27896ef77c96
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--avaliacoes-conformidade-e-transferencia-localizadas-aval--099ea9a5fe72
+      input:
+        dossie: avaliacoes_conformidade_e_transferencia_localizadas
+        capacidade: avaliacoes_protecao_dados_e_capacidade_localizadas
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--avaliacoes-conformidade-e-transferencia-localizadas-aval--cb8143ef0379
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--avaliacoes-conformidade-e-transferencia-localizadas-aval--4a4d66dd4a50
+      input:
+        dossie: avaliacoes_conformidade_e_transferencia_localizadas
+        capacidade: avaliacao_protecao_ou_capacidade_confirmadamente_ausente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--avaliacoes-conformidade-e-transferencia-localizadas-capa--b6fd4af0526a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--avaliacoes-conformidade-e-transferencia-localizadas-capa--6a4ba3fe2d41
+      input:
+        dossie: avaliacoes_conformidade_e_transferencia_localizadas
+        capacidade: capacidade_nao_verificada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--avaliacao-conformidade-ou-transferencia-confirmadamente--d563aeef53be
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--avaliacao-conformidade-ou-transferencia-confirmadamente--1bdcc61629ba
+      input:
+        dossie: avaliacao_conformidade_ou_transferencia_confirmadamente_ausente
+        capacidade: avaliacoes_protecao_dados_e_capacidade_localizadas
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--avaliacao-conformidade-ou-transferencia-confirmadamente--701e62a91d80
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--avaliacao-conformidade-ou-transferencia-confirmadamente--bcbd64619bb2
+      input:
+        dossie: avaliacao_conformidade_ou_transferencia_confirmadamente_ausente
+        capacidade: avaliacao_protecao_ou_capacidade_confirmadamente_ausente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--avaliacao-conformidade-ou-transferencia-confirmadamente--6883bb6eade6
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--avaliacao-conformidade-ou-transferencia-confirmadamente--a278414989ec
+      input:
+        dossie: avaliacao_conformidade_ou_transferencia_confirmadamente_ausente
+        capacidade: capacidade_nao_verificada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--dossie-incompleto-avaliacoes-protecao-dados-e-capacidade--456fac0d9932
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--dossie-incompleto-avaliacoes-protecao-dados-e-capacidade--3f6cdfd826bf
+      input:
+        dossie: dossie_incompleto
+        capacidade: avaliacoes_protecao_dados_e_capacidade_localizadas
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--dossie-incompleto-avaliacao-protecao-ou-capacidade-confi--0fbb5ab0efdc
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--dossie-incompleto-avaliacao-protecao-ou-capacidade-confi--b90e6a74ca4a
+      input:
+        dossie: dossie_incompleto
+        capacidade: avaliacao_protecao_ou_capacidade_confirmadamente_ausente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--dossie-incompleto-capacidade-nao-verificada--fc80b409ae3a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--dossie-incompleto-capacidade-nao-verificada--14d62ea36fd8
+      input:
+        dossie: dossie_incompleto
+        capacidade: capacidade_nao_verificada
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R34
+  - relation: governed-by
+    target: BR-RC16-R34
+  - relation: governed-by
+    target: BR-RC16-art-7-inc-II-base
+  - relation: governed-by
+    target: BR-RC16-art-7-inc-II-al-a-base
+  - relation: governed-by
+    target: BR-RC16-art-7-inc-II-al-b-base
+  - relation: governed-by
+    target: BR-RC16-art-7-inc-II-al-c-base
+  - relation: governed-by
+    target: BR-RC16-art-7-inc-II-al-c-confidentiality
+  - relation: governed-by
+    target: BR-RC16-art-7-inc-II-al-c-integrity
+  - relation: governed-by
+    target: BR-RC16-art-7-inc-II-al-c-availability
+  - relation: governed-by
+    target: BR-RC16-art-7-inc-II-al-c-recovery
+  - relation: governed-by
+    target: BR-RC16-art-7-inc-II-al-d-base
+  - relation: governed-by
+    target: BR-RC16-art-7-inc-II-al-e-base
+  - relation: governed-by
+    target: BR-RC16-art-7-inc-II-al-f-base
+  - relation: governed-by
+    target: BR-RC16-art-7-inc-II-al-g-base
+  - relation: governed-by
+    target: BR-RC16-art-7-inc-II-al-h-base

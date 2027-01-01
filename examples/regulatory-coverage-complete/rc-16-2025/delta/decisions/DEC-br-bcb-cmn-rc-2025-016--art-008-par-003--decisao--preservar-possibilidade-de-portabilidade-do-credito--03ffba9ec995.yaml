@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-008-par-003--decisao--preservar-possibilidade-de-portabilidade-do-credito--03ffba9ec995
+  title: Preservar possibilidade de portabilidade do crédito
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: pedido
+      type: string
+      values:
+        - protocolo_andamento_resultado
+        - pedido_associado_credito_errado
+        - historico_incompleto
+    - name: obstaculo
+      type: string
+      values:
+        - sem_obstaculo_baas_registrado
+        - obstaculo_baas_registrado
+        - causa_obstaculo_incerta
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-par-003--linha-decisao--preservar-possibilidade-de-portabilidade-do-credito-prot--e1fe5c758f4b
+      when:
+        pedido: protocolo_andamento_resultado
+        obstaculo: sem_obstaculo_baas_registrado
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-par-003--linha-decisao--preservar-possibilidade-de-portabilidade-do-credito-prot--2f47b7b68dc4
+      when:
+        pedido: protocolo_andamento_resultado
+        obstaculo: obstaculo_baas_registrado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-par-003--linha-decisao--preservar-possibilidade-de-portabilidade-do-credito-prot--38df6ade3724
+      when:
+        pedido: protocolo_andamento_resultado
+        obstaculo: causa_obstaculo_incerta
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-par-003--linha-decisao--preservar-possibilidade-de-portabilidade-do-credito-pedi--a7a116395810
+      when:
+        pedido: pedido_associado_credito_errado
+        obstaculo: sem_obstaculo_baas_registrado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-par-003--linha-decisao--preservar-possibilidade-de-portabilidade-do-credito-pedi--63506a5d5e9a
+      when:
+        pedido: pedido_associado_credito_errado
+        obstaculo: obstaculo_baas_registrado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-par-003--linha-decisao--preservar-possibilidade-de-portabilidade-do-credito-pedi--c9e9a47184e2
+      when:
+        pedido: pedido_associado_credito_errado
+        obstaculo: causa_obstaculo_incerta
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-par-003--linha-decisao--preservar-possibilidade-de-portabilidade-do-credito-hist--66cd6d2862c1
+      when:
+        pedido: historico_incompleto
+        obstaculo: sem_obstaculo_baas_registrado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-par-003--linha-decisao--preservar-possibilidade-de-portabilidade-do-credito-hist--9dab5bfec1d2
+      when:
+        pedido: historico_incompleto
+        obstaculo: obstaculo_baas_registrado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-008-par-003--linha-decisao--preservar-possibilidade-de-portabilidade-do-credito-hist--8e69a18891ae
+      when:
+        pedido: historico_incompleto
+        obstaculo: causa_obstaculo_incerta
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-par-003--caso-teste--protocolo-andamento-resultado-sem-obstaculo-baas-registr--f8e467a9877b
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-par-003--cenario--protocolo-andamento-resultado-sem-obstaculo-baas-registr--9f219d56a1d8
+      input:
+        pedido: protocolo_andamento_resultado
+        obstaculo: sem_obstaculo_baas_registrado
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-par-003--caso-teste--protocolo-andamento-resultado-obstaculo-baas-registrado--9180f77946b9
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-par-003--cenario--protocolo-andamento-resultado-obstaculo-baas-registrado--ab53d228109f
+      input:
+        pedido: protocolo_andamento_resultado
+        obstaculo: obstaculo_baas_registrado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-par-003--caso-teste--protocolo-andamento-resultado-causa-obstaculo-incerta--e92efef651af
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-par-003--cenario--protocolo-andamento-resultado-causa-obstaculo-incerta--9b2842bfdbdc
+      input:
+        pedido: protocolo_andamento_resultado
+        obstaculo: causa_obstaculo_incerta
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-par-003--caso-teste--pedido-associado-credito-errado-sem-obstaculo-baas-regis--85b5395f2f64
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-par-003--cenario--pedido-associado-credito-errado-sem-obstaculo-baas-regis--e9256738941e
+      input:
+        pedido: pedido_associado_credito_errado
+        obstaculo: sem_obstaculo_baas_registrado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-par-003--caso-teste--pedido-associado-credito-errado-obstaculo-baas-registrad--3130ac4a30f9
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-par-003--cenario--pedido-associado-credito-errado-obstaculo-baas-registrad--6e338c0a413b
+      input:
+        pedido: pedido_associado_credito_errado
+        obstaculo: obstaculo_baas_registrado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-par-003--caso-teste--pedido-associado-credito-errado-causa-obstaculo-incerta--53afbc13ab11
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-par-003--cenario--pedido-associado-credito-errado-causa-obstaculo-incerta--0635b7ec5899
+      input:
+        pedido: pedido_associado_credito_errado
+        obstaculo: causa_obstaculo_incerta
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-par-003--caso-teste--historico-incompleto-sem-obstaculo-baas-registrado--8ec19095f3b6
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-par-003--cenario--historico-incompleto-sem-obstaculo-baas-registrado--d7dc7bd63bbe
+      input:
+        pedido: historico_incompleto
+        obstaculo: sem_obstaculo_baas_registrado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-par-003--caso-teste--historico-incompleto-obstaculo-baas-registrado--a46531c40b63
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-par-003--cenario--historico-incompleto-obstaculo-baas-registrado--481499f22d95
+      input:
+        pedido: historico_incompleto
+        obstaculo: obstaculo_baas_registrado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-008-par-003--caso-teste--historico-incompleto-causa-obstaculo-incerta--f39444c53dec
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-008-par-003--cenario--historico-incompleto-causa-obstaculo-incerta--e41d8deac26e
+      input:
+        pedido: historico_incompleto
+        obstaculo: causa_obstaculo_incerta
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R44
+  - relation: governed-by
+    target: BR-RC16-R44
+  - relation: governed-by
+    target: BR-RC16-art-8-par-3-base

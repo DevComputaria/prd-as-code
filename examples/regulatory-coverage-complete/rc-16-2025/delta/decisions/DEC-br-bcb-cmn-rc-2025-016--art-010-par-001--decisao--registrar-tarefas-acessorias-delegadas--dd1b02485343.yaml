@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-010-par-001--decisao--registrar-tarefas-acessorias-delegadas--dd1b02485343
+  title: Registrar tarefas acessórias delegadas
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: tarefa
+      type: string
+      values:
+        - escopo_e_procedimento_identificados
+        - escopo_delegado_incompativel_confirmado
+        - escopo_incerto_ou_sem_delegacao
+    - name: responsavel
+      type: string
+      values:
+        - prestadora_permanece_responsavel
+        - responsabilidade_transferida
+        - responsavel_nao_identificado
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-001--linha-decisao--registrar-tarefas-acessorias-delegadas-escopo-e-procedim--04d695f71479
+      when:
+        tarefa: escopo_e_procedimento_identificados
+        responsavel: prestadora_permanece_responsavel
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-001--linha-decisao--registrar-tarefas-acessorias-delegadas-escopo-e-procedim--f20629e4d275
+      when:
+        tarefa: escopo_e_procedimento_identificados
+        responsavel: responsabilidade_transferida
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-001--linha-decisao--registrar-tarefas-acessorias-delegadas-escopo-e-procedim--7ea50201987c
+      when:
+        tarefa: escopo_e_procedimento_identificados
+        responsavel: responsavel_nao_identificado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-001--linha-decisao--registrar-tarefas-acessorias-delegadas-escopo-delegado-i--741346019fa6
+      when:
+        tarefa: escopo_delegado_incompativel_confirmado
+        responsavel: prestadora_permanece_responsavel
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-001--linha-decisao--registrar-tarefas-acessorias-delegadas-escopo-delegado-i--90fffe58c58a
+      when:
+        tarefa: escopo_delegado_incompativel_confirmado
+        responsavel: responsabilidade_transferida
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-001--linha-decisao--registrar-tarefas-acessorias-delegadas-escopo-delegado-i--d06e5a4d1473
+      when:
+        tarefa: escopo_delegado_incompativel_confirmado
+        responsavel: responsavel_nao_identificado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-001--linha-decisao--registrar-tarefas-acessorias-delegadas-escopo-incerto-ou--ed0e168db998
+      when:
+        tarefa: escopo_incerto_ou_sem_delegacao
+        responsavel: prestadora_permanece_responsavel
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-001--linha-decisao--registrar-tarefas-acessorias-delegadas-escopo-incerto-ou--3bd933f1a67d
+      when:
+        tarefa: escopo_incerto_ou_sem_delegacao
+        responsavel: responsabilidade_transferida
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-010-par-001--linha-decisao--registrar-tarefas-acessorias-delegadas-escopo-incerto-ou--6501e6f3789e
+      when:
+        tarefa: escopo_incerto_ou_sem_delegacao
+        responsavel: responsavel_nao_identificado
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-001--caso-teste--escopo-e-procedimento-identificados-prestadora-permanece--cf48c3d10a5b
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-001--cenario--escopo-e-procedimento-identificados-prestadora-permanece--4d1dee8f45dc
+      input:
+        tarefa: escopo_e_procedimento_identificados
+        responsavel: prestadora_permanece_responsavel
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-001--caso-teste--escopo-e-procedimento-identificados-responsabilidade-tra--96a7cdf5f504
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-001--cenario--escopo-e-procedimento-identificados-responsabilidade-tra--897c57369c9f
+      input:
+        tarefa: escopo_e_procedimento_identificados
+        responsavel: responsabilidade_transferida
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-001--caso-teste--escopo-e-procedimento-identificados-responsavel-nao-iden--bdb9d8f1932d
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-001--cenario--escopo-e-procedimento-identificados-responsavel-nao-iden--fb5125d4370e
+      input:
+        tarefa: escopo_e_procedimento_identificados
+        responsavel: responsavel_nao_identificado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-001--caso-teste--escopo-delegado-incompativel-confirmado-prestadora-perma--b44527037208
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-001--cenario--escopo-delegado-incompativel-confirmado-prestadora-perma--c962547f3ce3
+      input:
+        tarefa: escopo_delegado_incompativel_confirmado
+        responsavel: prestadora_permanece_responsavel
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-001--caso-teste--escopo-delegado-incompativel-confirmado-responsabilidade--f61fb57662a6
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-001--cenario--escopo-delegado-incompativel-confirmado-responsabilidade--82732c2f1c27
+      input:
+        tarefa: escopo_delegado_incompativel_confirmado
+        responsavel: responsabilidade_transferida
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-001--caso-teste--escopo-delegado-incompativel-confirmado-responsavel-nao--382164e75fb2
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-001--cenario--escopo-delegado-incompativel-confirmado-responsavel-nao--9b112ffce14f
+      input:
+        tarefa: escopo_delegado_incompativel_confirmado
+        responsavel: responsavel_nao_identificado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-001--caso-teste--escopo-incerto-ou-sem-delegacao-prestadora-permanece-res--32c64c8790e9
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-001--cenario--escopo-incerto-ou-sem-delegacao-prestadora-permanece-res--afbc003bbeb6
+      input:
+        tarefa: escopo_incerto_ou_sem_delegacao
+        responsavel: prestadora_permanece_responsavel
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-001--caso-teste--escopo-incerto-ou-sem-delegacao-responsabilidade-transfe--50c368d8ce31
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-001--cenario--escopo-incerto-ou-sem-delegacao-responsabilidade-transfe--79465416cfd5
+      input:
+        tarefa: escopo_incerto_ou_sem_delegacao
+        responsavel: responsabilidade_transferida
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-010-par-001--caso-teste--escopo-incerto-ou-sem-delegacao-responsavel-nao-identifi--0e2f942b97ad
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-010-par-001--cenario--escopo-incerto-ou-sem-delegacao-responsavel-nao-identifi--781ae01ff8c6
+      input:
+        tarefa: escopo_incerto_ou_sem_delegacao
+        responsavel: responsavel_nao_identificado
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R52
+  - relation: governed-by
+    target: BR-RC16-R52
+  - relation: governed-by
+    target: BR-RC16-art-10-par-1-base

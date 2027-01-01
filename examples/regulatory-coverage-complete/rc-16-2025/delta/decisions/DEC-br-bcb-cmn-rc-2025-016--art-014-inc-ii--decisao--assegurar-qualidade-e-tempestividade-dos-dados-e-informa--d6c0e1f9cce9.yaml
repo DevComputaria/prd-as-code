@@ -1,0 +1,135 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-014-inc-ii--decisao--assegurar-qualidade-e-tempestividade-dos-dados-e-informa--d6c0e1f9cce9
+  title: Assegurar qualidade e tempestividade dos dados e informações repassados pela tomadora à prestadora e aos clientes no âmbito dos serviços do art. 4º.
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: qualidade
+      type: string
+      values:
+        - evidencia_qualidade_revisada
+        - falha_qualidade_documentada
+        - qualidade_nao_avaliada
+    - name: tempestividade
+      type: string
+      values:
+        - evidencia_tempestividade_revisada
+        - atraso_documentado
+        - criterio_ou_medicao_ausente
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-ii--linha-decisao--assegurar-qualidade-e-tempestividade-dos-dados-e-informa--0820c711afca
+      when:
+        qualidade: evidencia_qualidade_revisada
+        tempestividade: evidencia_tempestividade_revisada
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-ii--linha-decisao--assegurar-qualidade-e-tempestividade-dos-dados-e-informa--50595d50acab
+      when:
+        qualidade: evidencia_qualidade_revisada
+        tempestividade: atraso_documentado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-ii--linha-decisao--assegurar-qualidade-e-tempestividade-dos-dados-e-informa--dfc9eca1dbb2
+      when:
+        qualidade: evidencia_qualidade_revisada
+        tempestividade: criterio_ou_medicao_ausente
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-ii--linha-decisao--assegurar-qualidade-e-tempestividade-dos-dados-e-informa--e3f1a5b24790
+      when:
+        qualidade: falha_qualidade_documentada
+        tempestividade: evidencia_tempestividade_revisada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-ii--linha-decisao--assegurar-qualidade-e-tempestividade-dos-dados-e-informa--445767692012
+      when:
+        qualidade: falha_qualidade_documentada
+        tempestividade: atraso_documentado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-ii--linha-decisao--assegurar-qualidade-e-tempestividade-dos-dados-e-informa--5d26851d56ac
+      when:
+        qualidade: falha_qualidade_documentada
+        tempestividade: criterio_ou_medicao_ausente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-ii--linha-decisao--assegurar-qualidade-e-tempestividade-dos-dados-e-informa--3398a3aded65
+      when:
+        qualidade: qualidade_nao_avaliada
+        tempestividade: evidencia_tempestividade_revisada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-ii--linha-decisao--assegurar-qualidade-e-tempestividade-dos-dados-e-informa--2f1ffc9c8b8c
+      when:
+        qualidade: qualidade_nao_avaliada
+        tempestividade: atraso_documentado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-014-inc-ii--linha-decisao--assegurar-qualidade-e-tempestividade-dos-dados-e-informa--70ec265ac53b
+      when:
+        qualidade: qualidade_nao_avaliada
+        tempestividade: criterio_ou_medicao_ausente
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-ii--caso-teste--evidencia-qualidade-revisada-evidencia-tempestividade-re--8f960b0237d4
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-ii--cenario--evidencia-qualidade-revisada-evidencia-tempestividade-re--569c8c3a798c
+      input:
+        qualidade: evidencia_qualidade_revisada
+        tempestividade: evidencia_tempestividade_revisada
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-ii--caso-teste--evidencia-qualidade-revisada-atraso-documentado--455dfd286772
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-ii--cenario--evidencia-qualidade-revisada-atraso-documentado--b34c9fe23ca9
+      input:
+        qualidade: evidencia_qualidade_revisada
+        tempestividade: atraso_documentado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-ii--caso-teste--evidencia-qualidade-revisada-criterio-ou-medicao-ausente--caeb48f338a6
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-ii--cenario--evidencia-qualidade-revisada-criterio-ou-medicao-ausente--bcab5ec6e507
+      input:
+        qualidade: evidencia_qualidade_revisada
+        tempestividade: criterio_ou_medicao_ausente
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-ii--caso-teste--falha-qualidade-documentada-evidencia-tempestividade-rev--683d767b51dd
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-ii--cenario--falha-qualidade-documentada-evidencia-tempestividade-rev--453ef11b27fe
+      input:
+        qualidade: falha_qualidade_documentada
+        tempestividade: evidencia_tempestividade_revisada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-ii--caso-teste--falha-qualidade-documentada-atraso-documentado--0292f2bc3586
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-ii--cenario--falha-qualidade-documentada-atraso-documentado--8f794963f159
+      input:
+        qualidade: falha_qualidade_documentada
+        tempestividade: atraso_documentado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-ii--caso-teste--falha-qualidade-documentada-criterio-ou-medicao-ausente--c6b226510b06
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-ii--cenario--falha-qualidade-documentada-criterio-ou-medicao-ausente--8c97a80d16aa
+      input:
+        qualidade: falha_qualidade_documentada
+        tempestividade: criterio_ou_medicao_ausente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-ii--caso-teste--qualidade-nao-avaliada-evidencia-tempestividade-revisada--629e9ced6ef2
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-ii--cenario--qualidade-nao-avaliada-evidencia-tempestividade-revisada--f64729737643
+      input:
+        qualidade: qualidade_nao_avaliada
+        tempestividade: evidencia_tempestividade_revisada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-ii--caso-teste--qualidade-nao-avaliada-atraso-documentado--052ec7cde521
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-ii--cenario--qualidade-nao-avaliada-atraso-documentado--0e6c3a3fcf20
+      input:
+        qualidade: qualidade_nao_avaliada
+        tempestividade: atraso_documentado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-014-inc-ii--caso-teste--qualidade-nao-avaliada-criterio-ou-medicao-ausente--e4fd73caa0c5
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-014-inc-ii--cenario--qualidade-nao-avaliada-criterio-ou-medicao-ausente--20ec92789fbb
+      input:
+        qualidade: qualidade_nao_avaliada
+        tempestividade: criterio_ou_medicao_ausente
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-art-14-inc-II-base-QUALITY
+  - relation: governed-by
+    target: BR-RC16-art-14-inc-II-base

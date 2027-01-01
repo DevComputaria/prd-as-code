@@ -1,0 +1,91 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--art-003-par-002--decisao--identificacao-do-sistema-cooperativo-na-nomenclatura--a1eb10bebaaf
+  title: Identificação do sistema cooperativo na nomenclatura
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: registroFiliacao
+      type: string
+      values:
+        - INSTITUICAO_SISTEMA_E_FILIACAO_REFERENCIADOS
+        - FILIACAO_AUSENTE
+        - SISTEMA_INDETERMINADO
+    - name: termoNomenclatura
+      type: string
+      values:
+        - TERMO_IDENTIFICA_SISTEMA_DOCUMENTADO
+        - TERMO_IDENTIFICA_OUTRO_SISTEMA_DOCUMENTADO
+        - PERTINENCIA_NAO_AVALIADA
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-003-par-002--linha-decisao--identificacao-do-sistema-cooperativo-na-nomenclatura-ins--1b4014855885
+      when:
+        registroFiliacao: INSTITUICAO_SISTEMA_E_FILIACAO_REFERENCIADOS
+        termoNomenclatura: TERMO_IDENTIFICA_SISTEMA_DOCUMENTADO
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-003-par-002--linha-decisao--identificacao-do-sistema-cooperativo-na-nomenclatura-ins--e87ec56f63db
+      when:
+        registroFiliacao: INSTITUICAO_SISTEMA_E_FILIACAO_REFERENCIADOS
+        termoNomenclatura: TERMO_IDENTIFICA_OUTRO_SISTEMA_DOCUMENTADO
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-003-par-002--linha-decisao--identificacao-do-sistema-cooperativo-na-nomenclatura-ins--8e511bfddba5
+      when:
+        registroFiliacao: INSTITUICAO_SISTEMA_E_FILIACAO_REFERENCIADOS
+        termoNomenclatura: PERTINENCIA_NAO_AVALIADA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-003-par-002--linha-decisao--identificacao-do-sistema-cooperativo-na-nomenclatura-fil--ca3b765bfe9e
+      when:
+        registroFiliacao: FILIACAO_AUSENTE
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-003-par-002--linha-decisao--identificacao-do-sistema-cooperativo-na-nomenclatura-sis--21b709f679fa
+      when:
+        registroFiliacao: SISTEMA_INDETERMINADO
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-003-par-002--caso-teste--termo-aponta-sistema-cuja-filiacao-consta--21daef6fa28b
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-003-par-002--cenario--termo-aponta-sistema-cuja-filiacao-consta--4ae3b742515c
+      input:
+        registroFiliacao: INSTITUICAO_SISTEMA_E_FILIACAO_REFERENCIADOS
+        termoNomenclatura: TERMO_IDENTIFICA_SISTEMA_DOCUMENTADO
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-003-par-002--caso-teste--termo-aponta-sistema-distinto--b83afe016843
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-003-par-002--cenario--termo-aponta-sistema-distinto--36c81dfee77e
+      input:
+        registroFiliacao: INSTITUICAO_SISTEMA_E_FILIACAO_REFERENCIADOS
+        termoNomenclatura: TERMO_IDENTIFICA_OUTRO_SISTEMA_DOCUMENTADO
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-003-par-002--caso-teste--termo-sem-avaliacao--39ef8aa289ad
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-003-par-002--cenario--termo-sem-avaliacao--c942818ed360
+      input:
+        registroFiliacao: INSTITUICAO_SISTEMA_E_FILIACAO_REFERENCIADOS
+        termoNomenclatura: PERTINENCIA_NAO_AVALIADA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-003-par-002--caso-teste--filiacao-ausente-embora-termo-alegado--19e1b3a4a753
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-003-par-002--cenario--filiacao-ausente-embora-termo-alegado--cfa4a0580199
+      input:
+        registroFiliacao: FILIACAO_AUSENTE
+        termoNomenclatura: TERMO_IDENTIFICA_SISTEMA_DOCUMENTADO
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-003-par-002--caso-teste--sistema-indeterminado-apesar-de-termo-divergente--53b52d8e0d01
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-003-par-002--cenario--sistema-indeterminado-apesar-de-termo-divergente--5861c47bad72
+      input:
+        registroFiliacao: SISTEMA_INDETERMINADO
+        termoNomenclatura: TERMO_IDENTIFICA_OUTRO_SISTEMA_DOCUMENTADO
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R06
+  - relation: governed-by
+    target: BR-RC17-R06
+  - relation: governed-by
+    target: BR-RC17-art-3-par-2-base

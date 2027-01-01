@@ -1,0 +1,137 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-005-caput--decisao--registrar-criterios-de-gestao-de-riscos-baas--8dd3eabeb6a5
+  title: Registrar critérios de gestão de riscos BaaS
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: documento
+      type: string
+      values:
+        - versao_e_vigencia_registradas
+        - versao_diverge_vigencia
+        - dados_documentais_ausentes
+    - name: criterio
+      type: string
+      values:
+        - regra_baas_localizada
+        - regra_baas_confirmadamente_ausente
+        - conteudo_nao_revisado
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-005-caput--linha-decisao--registrar-criterios-de-gestao-de-riscos-baas-versao-e-vi--5f668c11eadb
+      when:
+        documento: versao_e_vigencia_registradas
+        criterio: regra_baas_localizada
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-005-caput--linha-decisao--registrar-criterios-de-gestao-de-riscos-baas-versao-e-vi--dda4a7dabfca
+      when:
+        documento: versao_e_vigencia_registradas
+        criterio: regra_baas_confirmadamente_ausente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-005-caput--linha-decisao--registrar-criterios-de-gestao-de-riscos-baas-versao-e-vi--6b770e1d4924
+      when:
+        documento: versao_e_vigencia_registradas
+        criterio: conteudo_nao_revisado
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-005-caput--linha-decisao--registrar-criterios-de-gestao-de-riscos-baas-versao-dive--7d59665829eb
+      when:
+        documento: versao_diverge_vigencia
+        criterio: regra_baas_localizada
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-005-caput--linha-decisao--registrar-criterios-de-gestao-de-riscos-baas-versao-dive--3381e44944c7
+      when:
+        documento: versao_diverge_vigencia
+        criterio: regra_baas_confirmadamente_ausente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-005-caput--linha-decisao--registrar-criterios-de-gestao-de-riscos-baas-versao-dive--c46415e109a5
+      when:
+        documento: versao_diverge_vigencia
+        criterio: conteudo_nao_revisado
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-005-caput--linha-decisao--registrar-criterios-de-gestao-de-riscos-baas-dados-docum--4b9f441b3758
+      when:
+        documento: dados_documentais_ausentes
+        criterio: regra_baas_localizada
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-005-caput--linha-decisao--registrar-criterios-de-gestao-de-riscos-baas-dados-docum--c90ff78c8be1
+      when:
+        documento: dados_documentais_ausentes
+        criterio: regra_baas_confirmadamente_ausente
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-005-caput--linha-decisao--registrar-criterios-de-gestao-de-riscos-baas-dados-docum--8ed293637b9e
+      when:
+        documento: dados_documentais_ausentes
+        criterio: conteudo_nao_revisado
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-005-caput--caso-teste--versao-e-vigencia-registradas-regra-baas-localizada--b5b9909ee9c8
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-005-caput--cenario--versao-e-vigencia-registradas-regra-baas-localizada--750e6cf6849e
+      input:
+        documento: versao_e_vigencia_registradas
+        criterio: regra_baas_localizada
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-005-caput--caso-teste--versao-e-vigencia-registradas-regra-baas-confirmadamente--2876c388bd91
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-005-caput--cenario--versao-e-vigencia-registradas-regra-baas-confirmadamente--7e183eeae80f
+      input:
+        documento: versao_e_vigencia_registradas
+        criterio: regra_baas_confirmadamente_ausente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-005-caput--caso-teste--versao-e-vigencia-registradas-conteudo-nao-revisado--92f72abbd5a3
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-005-caput--cenario--versao-e-vigencia-registradas-conteudo-nao-revisado--06a486405bd1
+      input:
+        documento: versao_e_vigencia_registradas
+        criterio: conteudo_nao_revisado
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-005-caput--caso-teste--versao-diverge-vigencia-regra-baas-localizada--0e26fcc9ae90
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-005-caput--cenario--versao-diverge-vigencia-regra-baas-localizada--f3ac9f29334d
+      input:
+        documento: versao_diverge_vigencia
+        criterio: regra_baas_localizada
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-005-caput--caso-teste--versao-diverge-vigencia-regra-baas-confirmadamente-ausen--8872fffe9e4a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-005-caput--cenario--versao-diverge-vigencia-regra-baas-confirmadamente-ausen--80ed4209df31
+      input:
+        documento: versao_diverge_vigencia
+        criterio: regra_baas_confirmadamente_ausente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-005-caput--caso-teste--versao-diverge-vigencia-conteudo-nao-revisado--1cb1eaacf7f2
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-005-caput--cenario--versao-diverge-vigencia-conteudo-nao-revisado--9a99861ece27
+      input:
+        documento: versao_diverge_vigencia
+        criterio: conteudo_nao_revisado
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-005-caput--caso-teste--dados-documentais-ausentes-regra-baas-localizada--55a5efc0c36c
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-005-caput--cenario--dados-documentais-ausentes-regra-baas-localizada--af1af884b688
+      input:
+        documento: dados_documentais_ausentes
+        criterio: regra_baas_localizada
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-005-caput--caso-teste--dados-documentais-ausentes-regra-baas-confirmadamente-au--ba3e26bbceff
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-005-caput--cenario--dados-documentais-ausentes-regra-baas-confirmadamente-au--3c100123eaa0
+      input:
+        documento: dados_documentais_ausentes
+        criterio: regra_baas_confirmadamente_ausente
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-005-caput--caso-teste--dados-documentais-ausentes-conteudo-nao-revisado--7126fcdf3cae
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-005-caput--cenario--dados-documentais-ausentes-conteudo-nao-revisado--fd94775159cd
+      input:
+        documento: dados_documentais_ausentes
+        criterio: conteudo_nao_revisado
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R22
+  - relation: governed-by
+    target: BR-RC16-R22
+  - relation: governed-by
+    target: BR-RC16-art-5-caput-base

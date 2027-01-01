@@ -1,0 +1,1805 @@
+{
+  "schemaVersion": "regulatory-coverage-complete/v1",
+  "resolution": 17,
+  "scope": "Direct finite decision-model triage and specification integrity only; not service or compliance execution",
+  "sourcePin": {
+    "repository": "DevComputaria/prd-as-code",
+    "revision": "1d71dc1a7ae5a04661807dfb52bf4b75abcc9883",
+    "baseLockSha256": {
+      "16": "3351ad371d3aafcdafae249806936a88728299bf0c445d49feb05506bbeb881c",
+      "17": "aab9666cb596948b059d49d6305abc2a3319e1464ed5116966f3966a138c21cb"
+    }
+  },
+  "requirements": 44,
+  "priorDirectRequirements": 20,
+  "newDirectRequirements": 24,
+  "directRequirements": 44,
+  "withoutDirectScenario": 0,
+  "priorModelCases": 95,
+  "newCases": 120,
+  "modelCases": 215,
+  "structuralChecks": 44,
+  "structuralMutations": 44,
+  "decisionMutations": 96,
+  "reviewRecords": 2,
+  "strict": "blocked",
+  "operationalEvidence": "not-collected",
+  "nameCount": 917,
+  "requirementsDetail": [
+    {
+      "id": "REQ-RC17-R02",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-2-caput"
+      ],
+      "governedBy": [
+        "BR-RC17-R02",
+        "BR-RC17-art-2-caput-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Triagem de versão, referência de autorização e avaliação humana justificada; não determina clareza nem aprova nomenclatura.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R03",
+      "category": "functional",
+      "acceptanceCount": 4,
+      "sourceFragments": [
+        "art-3-caput"
+      ],
+      "governedBy": [
+        "BR-RC17-R03",
+        "BR-RC17-art-3-caput-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": null,
+      "acceptanceRefsNotLinkedToModelSlice": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Historical decision slice; criterion-level coverage not asserted.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R04",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-3-par-1-inc-I"
+      ],
+      "governedBy": [
+        "BR-RC17-R04"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "A filiação documentada e avaliação de clareza vinculada aos dispositivos são evidências distintas; não compõe condições de permissão do §1.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R05",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-3-par-1-inc-II"
+      ],
+      "governedBy": [
+        "BR-RC17-R05"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Composição e significado são evidências distintas. Indício de tipo não integrante gera revisão; não decide permissão do §1.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R06",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-3-par-2"
+      ],
+      "governedBy": [
+        "BR-RC17-R06",
+        "BR-RC17-art-3-par-2-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Distingue filiação comprovada e pertinência do termo; não confirma a permissão jurídica nem a identidade de um sistema por semelhança.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R07",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-4-caput"
+      ],
+      "governedBy": [
+        "BR-RC17-R07",
+        "BR-RC17-art-4-caput-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Referência da peça e autorização precisam estar disponíveis para interpretar a revisão de reconhecimento do tipo. Não mede clareza automaticamente.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R08",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-5-caput"
+      ],
+      "governedBy": [
+        "BR-RC17-R08",
+        "BR-RC17-art-5-caput-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Recorte de termo com contexto e autorização identificados; indício documentado demanda triagem, com exame separado das exceções do art.5. Não decide a vedação nem a aplicação de exceção.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R09",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-5-par-1"
+      ],
+      "governedBy": [
+        "BR-RC17-R09",
+        "BR-RC17-art-5-par-1-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Identidades da apresentante e referida, autorização específica e filiação comum devem ter evidência. Não confirma autorização de uso.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R10",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-5-par-2"
+      ],
+      "governedBy": [
+        "BR-RC17-R10",
+        "BR-RC17-art-5-par-2-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "A hipótese §2 exige distinguir apresentação do próprio conglomerado de instituição integrante. Vínculo termo, instituição, autorização e composição permanece documental.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R11",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-5-par-3"
+      ],
+      "governedBy": [
+        "BR-RC17-R11",
+        "BR-RC17-art-5-par-3-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Peça/canal público é distinta de nome empresarial; filiação e correspondência do termo precisam ser verificadas.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R12",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-6-caput"
+      ],
+      "governedBy": [
+        "BR-RC17-R12",
+        "BR-RC17-art-6-caput-base",
+        "BR-RC17-art-6-caput-email",
+        "BR-RC17-art-6-caput-link"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": null,
+      "acceptanceRefsNotLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Historical decision slice; criterion-level coverage not asserted.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R13",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-7-inc-I"
+      ],
+      "governedBy": [
+        "BR-RC17-R13",
+        "BR-RC17-art-7-inc-I-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Compara uma atividade autorizada contra peça versionada; a revisão de clareza é separada e cobertura de canais não decorre do resultado.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R14",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-7-inc-II"
+      ],
+      "governedBy": [
+        "BR-RC17-R14",
+        "BR-RC17-art-7-inc-II-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Usa referência de categoria e autorização do serviço; informação divergente/omitida é distinta de categoria desconhecida. Avaliação humana ainda necessária.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R15",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-7-inc-III"
+      ],
+      "governedBy": [
+        "BR-RC17-R15",
+        "BR-RC17-art-7-inc-III-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Só avalia presença da informação com filiação demonstrada; não aplicabilidade documentada e desconhecida são encaminhadas separadamente para revisão do escopo, não aceitação tácita.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R16",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-7-par-unico"
+      ],
+      "governedBy": [
+        "BR-RC17-R16"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Verifica registro de terceiro e resultados separados por inciso; acesso ausente ou revisão incompleta é lacuna, não dispensa.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R17",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-8-inc-I"
+      ],
+      "governedBy": [
+        "BR-RC17-R17"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Recorte de evidência do inciso I apenas; pressuposto factual do vínculo e entidade é independente do termo. A-11 não resolvida; alerta não decide vedação nem dispensa exceção.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R18",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-8-inc-II"
+      ],
+      "governedBy": [
+        "BR-RC17-R18"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Recorte factual do inciso II, sem compor com inciso I ou decidir exceções. Identificação da condição da entidade depende de análise humana do conteúdo.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R19",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-8-par-1"
+      ],
+      "governedBy": [
+        "BR-RC17-R19",
+        "BR-RC17-art-8-par-1-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Data e revisão da incidência precedem avaliação do evento de adequação. Usa observação documental do prazo, não calcula data final nem julga exceções.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R20",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-8-par-2-inc-I"
+      ],
+      "governedBy": [
+        "BR-RC17-R20"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Verifica identificação do contrato, entidade, fundamento e evidência da justificativa humana; não julga enquadramento PNMPO/economia solidária nem dispensa outras normas.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R21",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-8-par-2-inc-II"
+      ],
+      "governedBy": [
+        "BR-RC17-R21"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Verifica objeto e documentação do vínculo com oferta e justificativa de natureza acessória; não converte rol exemplificativo em classificador nem decide exceção.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R22",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-9-caput"
+      ],
+      "governedBy": [
+        "BR-RC17-R22",
+        "BR-RC17-art-9-caput-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Testa metadados e diferencia estado documentado de lacuna/desacordo. Não certifica aderência, nem prova cobertura integral do universo.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R23",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-9-par-1"
+      ],
+      "governedBy": [
+        "BR-RC17-R23",
+        "BR-RC17-art-9-par-1-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Mantém desacordo registrado e revisão de exceção; evidência de plano ou fundamento específico é observada, não decide se exceção é juridicamente válida. Não apaga outras lacunas.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R24",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-9-par-2-inc-I"
+      ],
+      "governedBy": [
+        "BR-RC17-R24",
+        "BR-RC17-art-9-par-2-inc-I-base",
+        "BR-RC17-art-9-par-2-inc-I-duration",
+        "BR-RC17-art-9-par-2-inc-I-procedures",
+        "BR-RC17-art-9-par-2-inc-I-steps"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Separa existência de procedimentos/etapas/prazo da justificativa de complexidade; não inventa métrica. Falta de campo mínimo conhecida gera revisão divergência.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R25",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-9-par-2-inc-II"
+      ],
+      "governedBy": [
+        "BR-RC17-R25",
+        "BR-RC17-art-9-par-2-inc-II-base",
+        "BR-RC17-art-9-par-2-inc-II-prepare",
+        "BR-RC17-art-9-par-2-inc-II-submit"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": null,
+      "acceptanceRefsNotLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Historical decision slice; criterion-level coverage not asserted.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R26",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-9-par-3"
+      ],
+      "governedBy": [
+        "BR-RC17-R26",
+        "BR-RC17-art-9-par-3-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Alerta prazo do plano acima do limite anual com marco e fundamento da contagem documentados; não confunde com apresentação nem computa datas legais.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R27",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-9-par-4-inc-I"
+      ],
+      "governedBy": [
+        "BR-RC17-R27"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Verifica levantamento de lacunas e vínculo de acompanhamento. Outra lacuna exclui a hipótese exclusiva deste recorte; não dispensa automaticamente o plano.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R28",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-9-par-4-inc-II"
+      ],
+      "governedBy": [
+        "BR-RC17-R28"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Registra contratos afetados e fundamento, preservando prazo/medidas de art.8 §1; distingue apagamento comprovado de outras lacunas. Não julga a exceção.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R29",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-9-par-5"
+      ],
+      "governedBy": [
+        "BR-RC17-R29",
+        "BR-RC17-art-9-par-5-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Distingue condição de aderência/alteração exclusiva e documentação específica; não calcula prazo nem presume equivalência da comunicação posterior.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R30",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-10-inc-I"
+      ],
+      "governedBy": [
+        "BR-RC17-R30",
+        "BR-RC17-art-10-inc-I-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Distingue abertura do processo e efetivação documentada, com marco de vigência já avaliado. Fora de hipótese exclusiva exige revisão própria.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R31",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-10-inc-II"
+      ],
+      "governedBy": [
+        "BR-RC17-R31",
+        "BR-RC17-art-10-inc-II-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Verifica associação de evento efetivo e comprovante específico; distingue marco da efetivação e uso indevido de vigência ou comunicação inicial. Não calcula prazo nem resolve A-08/A-13.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R32",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-10-par-unico"
+      ],
+      "governedBy": [
+        "BR-RC17-R32",
+        "BR-RC17-art-10-par-unico-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Compara versões e motivo documentados para determinar hipótese específica de alteração exclusivamente de nome; divergência não proíbe outras alterações por fundamento diverso.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R33",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-11-caput"
+      ],
+      "governedBy": [
+        "BR-RC17-R33"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Vínculo documental de protocolo e capítulos I–IV; não determina marco processual nem providência complementar.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R35",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-13-caput"
+      ],
+      "governedBy": [
+        "BR-RC17-R35"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Valida escopo do registro documental de revogação: art.8 da CMN 4.935/2021, não ato integral. Histórico e impacto devem ser preservados.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-R36",
+      "category": "functional",
+      "acceptanceCount": 3,
+      "sourceFragments": [
+        "art-14-caput"
+      ],
+      "governedBy": [
+        "BR-RC17-R36"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1,
+        2,
+        3
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Confere publicação e vigência registradas separadamente com fonte e uso correto de marco para controles dependentes. Não presume que todo prazo parte da vigência.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-art-4-caput-base-QUALITY",
+      "category": "quality",
+      "acceptanceCount": 1,
+      "sourceFragments": [
+        "art-4-caput"
+      ],
+      "governedBy": [
+        "BR-RC17-art-4-caput-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Foco no registro de revisão humana por apresentação abrangida; não mede clareza nem inventa escore. Não aplicabilidade requer revisão própria.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-art-7-caput-base-QUALITY",
+      "category": "quality",
+      "acceptanceCount": 1,
+      "sourceFragments": [
+        "art-7-caput"
+      ],
+      "governedBy": [
+        "BR-RC17-art-7-caput-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Modela revisão dos itens de informação aplicáveis e justificativa de filiação; cobertura de canais e julgamento substantivo da clareza continuam externos.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-art-6-caput-email-CONSTRAINT",
+      "category": "constraint",
+      "acceptanceCount": 1,
+      "sourceFragments": [
+        "art-6-caput"
+      ],
+      "governedBy": [
+        "BR-RC17-art-6-caput-email"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Observa inventário de e-mails em canais e avaliação documental de domínio próprio; não equipara domínio observado a titularidade ou resolve A03/A04. Não altera ReviewRecord.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-art-6-caput-link-CONSTRAINT",
+      "category": "constraint",
+      "acceptanceCount": 1,
+      "sourceFragments": [
+        "art-6-caput"
+      ],
+      "governedBy": [
+        "BR-RC17-art-6-caput-link"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Observa link e contexto identificados e evidência revisada de domínio próprio. Redirecionamento/encurtador sem prova não é automaticamente aceito ou rejeitado. Não altera ReviewRecord.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-art-8-par-1-base-CONSTRAINT",
+      "category": "constraint",
+      "acceptanceCount": 1,
+      "sourceFragments": [
+        "art-8-par-1"
+      ],
+      "governedBy": [
+        "BR-RC17-art-8-par-1-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Distingue marco inicial/vigência, vínculo anterior e revisão das hipóteses aplicáveis de evidência da conclusão temporal; não resolve A11 ou exceções e não calcula prazo legal.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-art-9-par-2-inc-II-base-CONSTRAINT",
+      "category": "constraint",
+      "acceptanceCount": 1,
+      "sourceFragments": [
+        "art-9-par-2-inc-II"
+      ],
+      "governedBy": [
+        "BR-RC17-art-9-par-2-inc-II-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Elaboração e apresentação são atos distintos; evidências e incidência revisada antecedem avaliação de intervalo de 120 dias. Contagem jurídica e exceções são externas.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-art-9-par-3-base-CONSTRAINT",
+      "category": "constraint",
+      "acceptanceCount": 1,
+      "sourceFragments": [
+        "art-9-par-3"
+      ],
+      "governedBy": [
+        "BR-RC17-art-9-par-3-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Distingue duração prevista no plano e prazo de apresentação; apenas comparação documentada com limite anual. Não determina termo inicial.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-art-9-par-5-base-CONSTRAINT",
+      "category": "constraint",
+      "acceptanceCount": 1,
+      "sourceFragments": [
+        "art-9-par-5"
+      ],
+      "governedBy": [
+        "BR-RC17-art-9-par-5-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Registro de enquadramento, forma específica e comunicação inicial com data e vigência; intervalo comparado documentalmente. Não julga forma, não presume quitação por comunicação posterior.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-art-10-inc-I-base-CONSTRAINT",
+      "category": "constraint",
+      "acceptanceCount": 1,
+      "sourceFragments": [
+        "art-10-inc-I"
+      ],
+      "governedBy": [
+        "BR-RC17-art-10-inc-I-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "Hipótese exclusiva, marco inicial e efetivação são dados distintos; comparar intervalo documental anual não calcula vencimento nem declara conformidade.",
+      "operationalEvidence": "not-collected"
+    },
+    {
+      "id": "REQ-RC17-art-10-inc-II-base-CONSTRAINT",
+      "category": "constraint",
+      "acceptanceCount": 1,
+      "sourceFragments": [
+        "art-10-inc-II"
+      ],
+      "governedBy": [
+        "BR-RC17-art-10-inc-II-base"
+      ],
+      "status": "verified-specification-contract",
+      "negativeMutation": "category-drift-rejected",
+      "modelCoverage": "direct-scenario-model",
+      "acceptanceRefsLinkedToModelSlice": [
+        1
+      ],
+      "acceptanceRefsNotLinkedToModelSlice": [],
+      "fullAcceptanceVerified": false,
+      "modelScope": "A comunicação desta obrigação tem marco na efetivação e comprovante próprio, não vigência nem comunicação inicial. Compara intervalo documentado sem cálculo jurídico nem resolver sobreposição.",
+      "operationalEvidence": "not-collected"
+    }
+  ],
+  "newDecisionCoverage": [
+    {
+      "requirementId": "REQ-RC17-R02",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-002-caput--decisao--correspondencia-documental-do-nome-empresarial--628af5078b6a",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "Triagem de versão, referência de autorização e avaliação humana justificada; não determina clareza nem aprova nomenclatura.",
+      "sourceFragments": [
+        "art-2-caput"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--art-002-caput--caso-teste--correspondencia-da-versao-revisada--4a5fd21938f2",
+        "CASE-br-bcb-cmn-rc-2025-017--art-002-caput--caso-teste--divergencia-explicitamente-identificada--a83f9b0c0a13",
+        "CASE-br-bcb-cmn-rc-2025-017--art-002-caput--caso-teste--termo-ambiguo-ou-revisao-sem-responsavel--612a2ba65379",
+        "CASE-br-bcb-cmn-rc-2025-017--art-002-caput--caso-teste--autorizacao-ausente-apesar-de-alegacao-de-correspondenci--436551a81b78",
+        "CASE-br-bcb-cmn-rc-2025-017--art-002-caput--caso-teste--versao-indeterminada-apesar-de-indicacao-de-divergencia--b88d1f119412"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R04",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-003-par-001-inc-i--decisao--registro-de-filiacao-e-clareza-do-tipo-ao-cliente--d073dda27eae",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "A filiação documentada e avaliação de clareza vinculada aos dispositivos são evidências distintas; não compõe condições de permissão do §1.",
+      "sourceFragments": [
+        "art-3-par-1-inc-I"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--art-003-par-001-inc-i--caso-teste--filiacao-e-clareza-documentadas--119faeeb1b52",
+        "CASE-br-bcb-cmn-rc-2025-017--art-003-par-001-inc-i--caso-teste--cliente-nao-reconhece-tipo-segundo-avaliacao--f779bb4677b3",
+        "CASE-br-bcb-cmn-rc-2025-017--art-003-par-001-inc-i--caso-teste--revisao-do-inciso-ii-ou-art2-ausente--475a730e0d51",
+        "CASE-br-bcb-cmn-rc-2025-017--art-003-par-001-inc-i--caso-teste--nome-apresentado-sem-evidencia-de-filiacao--ae7f7ed3adf9",
+        "CASE-br-bcb-cmn-rc-2025-017--art-003-par-001-inc-i--caso-teste--filiacao-indeterminada-e-clareza-desfavoravel--d3c8e6a6678f"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R06",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-003-par-002--decisao--identificacao-do-sistema-cooperativo-na-nomenclatura--a1eb10bebaaf",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "Distingue filiação comprovada e pertinência do termo; não confirma a permissão jurídica nem a identidade de um sistema por semelhança.",
+      "sourceFragments": [
+        "art-3-par-2"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--art-003-par-002--caso-teste--termo-aponta-sistema-cuja-filiacao-consta--21daef6fa28b",
+        "CASE-br-bcb-cmn-rc-2025-017--art-003-par-002--caso-teste--termo-aponta-sistema-distinto--b83afe016843",
+        "CASE-br-bcb-cmn-rc-2025-017--art-003-par-002--caso-teste--termo-sem-avaliacao--39ef8aa289ad",
+        "CASE-br-bcb-cmn-rc-2025-017--art-003-par-002--caso-teste--filiacao-ausente-embora-termo-alegado--19e1b3a4a753",
+        "CASE-br-bcb-cmn-rc-2025-017--art-003-par-002--caso-teste--sistema-indeterminado-apesar-de-termo-divergente--53b52d8e0d01"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R08",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-005-caput--decisao--indicio-de-atividade-sem-autorizacao-na-apresentacao--7fb4872be832",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "Recorte de termo com contexto e autorização identificados; indício documentado demanda triagem, com exame separado das exceções do art.5. Não decide a vedação nem a aplicação de exceção.",
+      "sourceFragments": [
+        "art-5-caput"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--art-005-caput--caso-teste--recorte-documentado-sem-indicio-na-peca--31a158b5a7b8",
+        "CASE-br-bcb-cmn-rc-2025-017--art-005-caput--caso-teste--indicio-explicito-exige-revisao-e-exame-da-excecao--83c0531ad57a",
+        "CASE-br-bcb-cmn-rc-2025-017--art-005-caput--caso-teste--sugestao-ou-excecao-ainda-indefinida--07ffc614bbfd",
+        "CASE-br-bcb-cmn-rc-2025-017--art-005-caput--caso-teste--escopo-do-canal-desconhecido--8b4754d5072a",
+        "CASE-br-bcb-cmn-rc-2025-017--art-005-caput--caso-teste--autorizacao-indeterminada-e-indicio-nao-conclusivo--da2b8037c64b"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R09",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-005-par-001--decisao--apresentacao-de-outra-instituicao-do-conglomerado--7182652d123e",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "Identidades da apresentante e referida, autorização específica e filiação comum devem ter evidência. Não confirma autorização de uso.",
+      "sourceFragments": [
+        "art-5-par-1"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--art-005-par-001--caso-teste--composicao-comum-comprovada--edd775174af8",
+        "CASE-br-bcb-cmn-rc-2025-017--art-005-par-001--caso-teste--instituicao-indicada-fora-da-composicao--5db44af16f0e",
+        "CASE-br-bcb-cmn-rc-2025-017--art-005-par-001--caso-teste--filiacao-sem-comprovacao--2195f532c191",
+        "CASE-br-bcb-cmn-rc-2025-017--art-005-par-001--caso-teste--referida-nao-identificada-apesar-de-alegacao-de-filiacao--15f6963153a0",
+        "CASE-br-bcb-cmn-rc-2025-017--art-005-par-001--caso-teste--autorizacao-ausente-e-composicao-divergente--d131ce2a3bf5"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R10",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-005-par-002--decisao--identidade-do-agente-da-apresentacao--61d267ef9b19",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "A hipótese §2 exige distinguir apresentação do próprio conglomerado de instituição integrante. Vínculo termo, instituição, autorização e composição permanece documental.",
+      "sourceFragments": [
+        "art-5-par-2"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--art-005-par-002--caso-teste--apresentacao-pelo-conglomerado-com-vinculo-comprovado--fd01a22492a1",
+        "CASE-br-bcb-cmn-rc-2025-017--art-005-par-002--caso-teste--referencia-comprovadamente-externa-ao-conglomerado--e0ff4738c4a5",
+        "CASE-br-bcb-cmn-rc-2025-017--art-005-par-002--caso-teste--vinculo-sem-comprovacao--20ae38aee8e9",
+        "CASE-br-bcb-cmn-rc-2025-017--art-005-par-002--caso-teste--agente-e-integrante-e-exige-analise-de-hipotese-distinta--bce6f7244157",
+        "CASE-br-bcb-cmn-rc-2025-017--art-005-par-002--caso-teste--agente-incerto-apesar-de-indicacao-externa--a07217425d43"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R11",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-005-par-003--decisao--termo-de-sistema-cooperativo-em-peca-publica--1695d109f80c",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "Peça/canal público é distinta de nome empresarial; filiação e correspondência do termo precisam ser verificadas.",
+      "sourceFragments": [
+        "art-5-par-3"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--art-005-par-003--caso-teste--peca-publica-e-termo-correspondente--ff4f4a8d2648",
+        "CASE-br-bcb-cmn-rc-2025-017--art-005-par-003--caso-teste--termo-aponta-sistema-diferente--9f2edeab6afd",
+        "CASE-br-bcb-cmn-rc-2025-017--art-005-par-003--caso-teste--termo-inconclusivo--cf1a6ace2f4b",
+        "CASE-br-bcb-cmn-rc-2025-017--art-005-par-003--caso-teste--apenas-nomenclatura-nao-e-apresentacao-publica--a2cdecdbf898",
+        "CASE-br-bcb-cmn-rc-2025-017--art-005-par-003--caso-teste--peca-ou-filiacao-ausente--4cf1ec4aafa6"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R20",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-i--decisao--documentacao-da-hipotese-de-microcredito--c14de9bcb0c4",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "Verifica identificação do contrato, entidade, fundamento e evidência da justificativa humana; não julga enquadramento PNMPO/economia solidária nem dispensa outras normas.",
+      "sourceFragments": [
+        "art-8-par-2-inc-I"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-i--caso-teste--justificativa-e-referencias-disponiveis--4fd53be913fb",
+        "CASE-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-i--caso-teste--evidencia-externa-contradiz-declaracao--705aef5fbc2d",
+        "CASE-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-i--caso-teste--so-autodeclaracao--8fca18b2b95c",
+        "CASE-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-i--caso-teste--fundamento-legal-ausente--19335c986663",
+        "CASE-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-i--caso-teste--entidade-nao-identificada--7a93d2111510"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R21",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-ii--decisao--evidencia-do-vinculo-operacional-do-servico--4843205d7888",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "Verifica objeto e documentação do vínculo com oferta e justificativa de natureza acessória; não converte rol exemplificativo em classificador nem decide exceção.",
+      "sourceFragments": [
+        "art-8-par-2-inc-II"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-ii--caso-teste--fundamentacao-documentada--44e35fd2bc29",
+        "CASE-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-ii--caso-teste--evidencia-contradiz-natureza-declarada--d8630a04ce63",
+        "CASE-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-ii--caso-teste--natureza-duvidosa--a199c3c664a8",
+        "CASE-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-ii--caso-teste--objeto-do-contrato-ausente--26a4aaf3ad1d",
+        "CASE-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-ii--caso-teste--vinculo-operacional-indefinido--39dc7532f1a5"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R22",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-009-caput--decisao--registro-e-conclusao-de-avaliacao-de-dispositivo--6bf7b3347b4c",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "Testa metadados e diferencia estado documentado de lacuna/desacordo. Não certifica aderência, nem prova cobertura integral do universo.",
+      "sourceFragments": [
+        "art-9-caput"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-caput--caso-teste--resultado-com-trilha-de-revisao--fe4132f5a9ab",
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-caput--caso-teste--desacordo-documentado--7caa5975ddaa",
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-caput--caso-teste--lacuna-ou-evidencia-insuficiente--e8b916333739",
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-caput--caso-teste--origem-ausente-mesmo-com-resultado--5056b4817046",
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-caput--caso-teste--responsavel-ausente-apesar-de-desacordo-alegado--026d7be842f7"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R23",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-009-par-001--decisao--vinculo-entre-desacordo-plano-e-excecao--cfb031e17053",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "Mantém desacordo registrado e revisão de exceção; evidência de plano ou fundamento específico é observada, não decide se exceção é juridicamente válida. Não apaga outras lacunas.",
+      "sourceFragments": [
+        "art-9-par-1"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-par-001--caso-teste--plano-ou-fundamento-especifico-referenciado--ed8c8dfa4edf",
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-par-001--caso-teste--desacordo-sem-tratamento-identificado--b0ce40f05818",
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-par-001--caso-teste--excecao-sem-revisao-concluida--585706b9f8a7",
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-par-001--caso-teste--ausencia-de-desacordo-exige-outra-avaliacao--b21ffd4544a1",
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-par-001--caso-teste--dispositivo-afetado-nao-definido--24460ade32f5"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R28",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-009-par-004-inc-ii--decisao--encaminhamento-de-adequacao-contratual-separado--1227e21df2bd",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "Registra contratos afetados e fundamento, preservando prazo/medidas de art.8 §1; distingue apagamento comprovado de outras lacunas. Não julga a exceção.",
+      "sourceFragments": [
+        "art-9-par-4-inc-II"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-par-004-inc-ii--caso-teste--fluxo-contratual-preserva-outras-lacunas--f4fd8337cdda",
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-par-004-inc-ii--caso-teste--outra-lacuna-apagada-indevidamente--c4fbb4c1d45f",
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-par-004-inc-ii--caso-teste--prazo-ou-historico-nao-verificado--1bc726a6c1d8",
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-par-004-inc-ii--caso-teste--contrato-nao-identificado--936396b6226e",
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-par-004-inc-ii--caso-teste--fundamento-ausente-apesar-de-relato-de-lacuna-apagada--64bb031e78d7"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R29",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-009-par-005--decisao--rastreabilidade-da-comunicacao-inicial-ao-bcb--cbaded5a8afe",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "Distingue condição de aderência/alteração exclusiva e documentação específica; não calcula prazo nem presume equivalência da comunicação posterior.",
+      "sourceFragments": [
+        "art-9-par-5"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-par-005--caso-teste--comunicacao-propria-possui-referencias--29a6341e9415",
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-par-005--caso-teste--comunicacao-posterior-nao-substitui-inicial--0b8511c2a663",
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-par-005--caso-teste--forma-ou-sobreposicao-incerta--5a9a0a0c6ed3",
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-par-005--caso-teste--condicao-fora-da-hipotese-requer-outra-revisao--35fd9b37ceac",
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-par-005--caso-teste--condicao-nao-determinada--67597b69109c"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R33",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-011-caput--decisao--cobertura-de-pedido-anteriormente-protocolizado--64e93ddeabb6",
+      "acceptanceRefs": [
+        1,
+        2,
+        3
+      ],
+      "rationale": "Vínculo documental de protocolo e capítulos I–IV; não determina marco processual nem providência complementar.",
+      "sourceFragments": [
+        "art-11-caput"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--art-011-caput--caso-teste--capitulos-e-lacunas-registrados--63f70336c56c",
+        "CASE-br-bcb-cmn-rc-2025-017--art-011-caput--caso-teste--capitulo-omitido-do-registro--48909ff54680",
+        "CASE-br-bcb-cmn-rc-2025-017--art-011-caput--caso-teste--revisao-incompleta--b7b33da62100",
+        "CASE-br-bcb-cmn-rc-2025-017--art-011-caput--caso-teste--protocolo-ausente--b5f48746c3c2",
+        "CASE-br-bcb-cmn-rc-2025-017--art-011-caput--caso-teste--situacao-processual-indefinida--41de327c2abd"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-art-4-caput-base-QUALITY",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-004-caput--decisao--cobertura-de-revisao-humana-de-clareza-do-tipo--16c7bb46f9af",
+      "acceptanceRefs": [
+        1
+      ],
+      "rationale": "Foco no registro de revisão humana por apresentação abrangida; não mede clareza nem inventa escore. Não aplicabilidade requer revisão própria.",
+      "sourceFragments": [
+        "art-4-caput"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--art-004-caput--caso-teste--revisao-humana-da-identificacao-registrada--40aef6181e85",
+        "CASE-br-bcb-cmn-rc-2025-017--art-004-caput--caso-teste--revisao-indica-deficiencia-na-identificacao--bad841f4b4ea",
+        "CASE-br-bcb-cmn-rc-2025-017--art-004-caput--caso-teste--sem-revisao-humana--67feab3834b5",
+        "CASE-br-bcb-cmn-rc-2025-017--art-004-caput--caso-teste--peca-fora-de-escopo-requer-revisao-propria--6c0e82780ee4",
+        "CASE-br-bcb-cmn-rc-2025-017--art-004-caput--caso-teste--escopo-indeterminado--2614dabb9b3e"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-art-7-caput-base-QUALITY",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-007-caput--decisao--cobertura-da-avaliacao-de-clareza-dos-incisos-iiii--30076bed8b0e",
+      "acceptanceRefs": [
+        1
+      ],
+      "rationale": "Modela revisão dos itens de informação aplicáveis e justificativa de filiação; cobertura de canais e julgamento substantivo da clareza continuam externos.",
+      "sourceFragments": [
+        "art-7-caput"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--art-007-caput--caso-teste--revisao-dos-itens-aplicaveis-registrada--15f1d3694c9f",
+        "CASE-br-bcb-cmn-rc-2025-017--art-007-caput--caso-teste--deficiencia-identificada-em-item-aplicavel--912cf34bb87c",
+        "CASE-br-bcb-cmn-rc-2025-017--art-007-caput--caso-teste--item-sem-revisao--f6daea83f32a",
+        "CASE-br-bcb-cmn-rc-2025-017--art-007-caput--caso-teste--filiacao-sem-prova--e1579189ea4d",
+        "CASE-br-bcb-cmn-rc-2025-017--art-007-caput--caso-teste--aplicabilidade-indeterminada--bc0a970a84f1"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-art-6-caput-email-CONSTRAINT",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-006-caput--decisao--cobertura-e-evidencia-de-dominio-em-e-mails-abrangidos--9febdebe55f9",
+      "acceptanceRefs": [
+        1
+      ],
+      "rationale": "Observa inventário de e-mails em canais e avaliação documental de domínio próprio; não equipara domínio observado a titularidade ou resolve A03/A04. Não altera ReviewRecord.",
+      "sourceFragments": [
+        "art-6-caput"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--art-006-caput--caso-teste--e-mail-identificado-com-evidencia-de-dominio-proprio--827d6c0a9ca5",
+        "CASE-br-bcb-cmn-rc-2025-017--art-006-caput--caso-teste--dominio-comprovadamente-nao-proprio--b23640273d0d",
+        "CASE-br-bcb-cmn-rc-2025-017--art-006-caput--caso-teste--titularidade-indeterminada--2d58ec90adba",
+        "CASE-br-bcb-cmn-rc-2025-017--art-006-caput--caso-teste--e-mail-fora-de-escopo-requer-revisao--e619632bf1ff",
+        "CASE-br-bcb-cmn-rc-2025-017--art-006-caput--caso-teste--inventario-incompleto--5ead7ebe187d"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-art-6-caput-link-CONSTRAINT",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-006-caput--decisao--cobertura-e-evidencia-de-dominio-em-hiperlinks-abrangido--9ac01e5a1c59",
+      "acceptanceRefs": [
+        1
+      ],
+      "rationale": "Observa link e contexto identificados e evidência revisada de domínio próprio. Redirecionamento/encurtador sem prova não é automaticamente aceito ou rejeitado. Não altera ReviewRecord.",
+      "sourceFragments": [
+        "art-6-caput"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--art-006-caput--caso-teste--link-identificado-e-dominio-proprio-documentado--3f547e44d4fa",
+        "CASE-br-bcb-cmn-rc-2025-017--art-006-caput--caso-teste--dominio-avaliado-como-nao-proprio-com-prova--9133a68815ad",
+        "CASE-br-bcb-cmn-rc-2025-017--art-006-caput--caso-teste--redirecionamento-ou-titularidade-incertos--6ea6eb73e6d8",
+        "CASE-br-bcb-cmn-rc-2025-017--art-006-caput--caso-teste--link-fora-de-escopo-requer-revisao--94ce5dc4311a",
+        "CASE-br-bcb-cmn-rc-2025-017--art-006-caput--caso-teste--escopo-ou-cadeia-de-destino-indeterminados--1ed523605d7d"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-art-8-par-1-base-CONSTRAINT",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-008-par-001--decisao--evidencia-do-prazo-de-adequacao-de-vinculo-anterior--804f5016d015",
+      "acceptanceRefs": [
+        1
+      ],
+      "rationale": "Distingue marco inicial/vigência, vínculo anterior e revisão das hipóteses aplicáveis de evidência da conclusão temporal; não resolve A11 ou exceções e não calcula prazo legal.",
+      "sourceFragments": [
+        "art-8-par-1"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--art-008-par-001--caso-teste--adequacao-concluida-no-intervalo-documentado--580a5d75bb71",
+        "CASE-br-bcb-cmn-rc-2025-017--art-008-par-001--caso-teste--vencimento-documentado-sem-adequacao--467703cf5250",
+        "CASE-br-bcb-cmn-rc-2025-017--art-008-par-001--caso-teste--conclusao-ou-contagem-nao-confirmada--6a29e2da9858",
+        "CASE-br-bcb-cmn-rc-2025-017--art-008-par-001--caso-teste--hipotese-fora-de-escopo-exige-revisao--cf7e64701266",
+        "CASE-br-bcb-cmn-rc-2025-017--art-008-par-001--caso-teste--marco-ou-incidencia-indeterminados--c2ec2cb09140"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-art-9-par-2-inc-II-base-CONSTRAINT",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--decisao--eventos-de-elaboracao-e-apresentacao-do-plano--96ef56deb160",
+      "acceptanceRefs": [
+        1
+      ],
+      "rationale": "Elaboração e apresentação são atos distintos; evidências e incidência revisada antecedem avaliação de intervalo de 120 dias. Contagem jurídica e exceções são externas.",
+      "sourceFragments": [
+        "art-9-par-2-inc-II"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--caso-teste--dois-eventos-e-intervalo-ate-120-documentados--e83281cbf605",
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--caso-teste--intervalo-de-apresentacao-acima-de-120-documentado--8fda616a552b",
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--caso-teste--contagem-nao-confirmada--5543c5ed77a5",
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--caso-teste--elaboracao-sem-evidencia-de-apresentacao--17fce1acb258",
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--caso-teste--incidencia-ou-marco-indefinido--a086107cf1c7"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-art-9-par-3-base-CONSTRAINT",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-009-par-003--decisao--limite-documentado-de-duracao-do-plano--9ac32276f470",
+      "acceptanceRefs": [
+        1
+      ],
+      "rationale": "Distingue duração prevista no plano e prazo de apresentação; apenas comparação documentada com limite anual. Não determina termo inicial.",
+      "sourceFragments": [
+        "art-9-par-3"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-par-003--caso-teste--duracao-do-plano-ate-um-ano--ef49820bee20",
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-par-003--caso-teste--duracao-acima-de-um-ano--907a4f485831",
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-par-003--caso-teste--contagem-indeterminada--a156d333ec73",
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-par-003--caso-teste--referencia-e-prazo-de-apresentacao-nao-duracao--86fffe1fdbd6",
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-par-003--caso-teste--prazo-previsto-ausente--a3aafaa7e375"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-art-9-par-5-base-CONSTRAINT",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-009-par-005--decisao--evidencia-de-comunicacao-da-condicao-em-90-dias--7ce733755a10",
+      "acceptanceRefs": [
+        1
+      ],
+      "rationale": "Registro de enquadramento, forma específica e comunicação inicial com data e vigência; intervalo comparado documentalmente. Não julga forma, não presume quitação por comunicação posterior.",
+      "sourceFragments": [
+        "art-9-par-5"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-par-005--caso-teste--comunicacao-inicial-e-intervalo-ate-90-documentados--8f477d8f673c",
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-par-005--caso-teste--intervalo-inicial-acima-de-90-documentado--1b9f2701ab24",
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-par-005--caso-teste--marco-nao-confirmado--308d405d028f",
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-par-005--caso-teste--so-comunicacao-posterior-documentada--3c8b414a031d",
+        "CASE-br-bcb-cmn-rc-2025-017--art-009-par-005--caso-teste--forma-ou-enquadramento-indefinidos--0ed0fc0bb969"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-art-10-inc-I-base-CONSTRAINT",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-010-inc-i--decisao--evidencia-da-efetivacao-em-um-ano--792a4987b8fd",
+      "acceptanceRefs": [
+        1
+      ],
+      "rationale": "Hipótese exclusiva, marco inicial e efetivação são dados distintos; comparar intervalo documental anual não calcula vencimento nem declara conformidade.",
+      "sourceFragments": [
+        "art-10-inc-I"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--art-010-inc-i--caso-teste--efetivacao-exclusiva-no-intervalo-documentado--9aa30451b5b8",
+        "CASE-br-bcb-cmn-rc-2025-017--art-010-inc-i--caso-teste--efetivacao-exclusiva-acima-de-um-ano-documentada--dbed2674c395",
+        "CASE-br-bcb-cmn-rc-2025-017--art-010-inc-i--caso-teste--intervalo-indeterminado--8f901547f2e3",
+        "CASE-br-bcb-cmn-rc-2025-017--art-010-inc-i--caso-teste--alteracao-nao-exclusiva-requer-revisao-propria--b4d5d73e7172",
+        "CASE-br-bcb-cmn-rc-2025-017--art-010-inc-i--caso-teste--evento-ou-escopo-nao-comprovado--808aa1206aa1"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-art-10-inc-II-base-CONSTRAINT",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-010-inc-ii--decisao--evidencia-da-comunicacao-apos-efetivacao--689ccf5d798d",
+      "acceptanceRefs": [
+        1
+      ],
+      "rationale": "A comunicação desta obrigação tem marco na efetivação e comprovante próprio, não vigência nem comunicação inicial. Compara intervalo documentado sem cálculo jurídico nem resolver sobreposição.",
+      "sourceFragments": [
+        "art-10-inc-II"
+      ],
+      "cases": 5,
+      "inputCombinations": 9,
+      "caseIds": [
+        "CASE-br-bcb-cmn-rc-2025-017--art-010-inc-ii--caso-teste--comunicacao-propria-no-intervalo-ate-90--4a923f72e058",
+        "CASE-br-bcb-cmn-rc-2025-017--art-010-inc-ii--caso-teste--intervalo-desde-efetivacao-acima-de-90--a82d8a276419",
+        "CASE-br-bcb-cmn-rc-2025-017--art-010-inc-ii--caso-teste--marco-ou-contagem-indeterminados--c3dac72f5068",
+        "CASE-br-bcb-cmn-rc-2025-017--art-010-inc-ii--caso-teste--so-comunicacao-inicial-documentada--8d83e19877ce",
+        "CASE-br-bcb-cmn-rc-2025-017--art-010-inc-ii--caso-teste--efetivacao-ou-incidencia-indefinida--e4737c193651"
+      ]
+    }
+  ],
+  "decisionMutationDetail": [
+    {
+      "requirementId": "REQ-RC17-R02",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-002-caput--decisao--correspondencia-documental-do-nome-empresarial--628af5078b6a",
+      "rejected": [
+        "omitted-input",
+        "invalid-domain",
+        "missing-row",
+        "overlapping-row"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R04",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-003-par-001-inc-i--decisao--registro-de-filiacao-e-clareza-do-tipo-ao-cliente--d073dda27eae",
+      "rejected": [
+        "omitted-input",
+        "invalid-domain",
+        "missing-row",
+        "overlapping-row"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R06",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-003-par-002--decisao--identificacao-do-sistema-cooperativo-na-nomenclatura--a1eb10bebaaf",
+      "rejected": [
+        "omitted-input",
+        "invalid-domain",
+        "missing-row",
+        "overlapping-row"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R08",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-005-caput--decisao--indicio-de-atividade-sem-autorizacao-na-apresentacao--7fb4872be832",
+      "rejected": [
+        "omitted-input",
+        "invalid-domain",
+        "missing-row",
+        "overlapping-row"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R09",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-005-par-001--decisao--apresentacao-de-outra-instituicao-do-conglomerado--7182652d123e",
+      "rejected": [
+        "omitted-input",
+        "invalid-domain",
+        "missing-row",
+        "overlapping-row"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R10",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-005-par-002--decisao--identidade-do-agente-da-apresentacao--61d267ef9b19",
+      "rejected": [
+        "omitted-input",
+        "invalid-domain",
+        "missing-row",
+        "overlapping-row"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R11",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-005-par-003--decisao--termo-de-sistema-cooperativo-em-peca-publica--1695d109f80c",
+      "rejected": [
+        "omitted-input",
+        "invalid-domain",
+        "missing-row",
+        "overlapping-row"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R20",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-i--decisao--documentacao-da-hipotese-de-microcredito--c14de9bcb0c4",
+      "rejected": [
+        "omitted-input",
+        "invalid-domain",
+        "missing-row",
+        "overlapping-row"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R21",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-008-par-002-inc-ii--decisao--evidencia-do-vinculo-operacional-do-servico--4843205d7888",
+      "rejected": [
+        "omitted-input",
+        "invalid-domain",
+        "missing-row",
+        "overlapping-row"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R22",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-009-caput--decisao--registro-e-conclusao-de-avaliacao-de-dispositivo--6bf7b3347b4c",
+      "rejected": [
+        "omitted-input",
+        "invalid-domain",
+        "missing-row",
+        "overlapping-row"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R23",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-009-par-001--decisao--vinculo-entre-desacordo-plano-e-excecao--cfb031e17053",
+      "rejected": [
+        "omitted-input",
+        "invalid-domain",
+        "missing-row",
+        "overlapping-row"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R28",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-009-par-004-inc-ii--decisao--encaminhamento-de-adequacao-contratual-separado--1227e21df2bd",
+      "rejected": [
+        "omitted-input",
+        "invalid-domain",
+        "missing-row",
+        "overlapping-row"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R29",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-009-par-005--decisao--rastreabilidade-da-comunicacao-inicial-ao-bcb--cbaded5a8afe",
+      "rejected": [
+        "omitted-input",
+        "invalid-domain",
+        "missing-row",
+        "overlapping-row"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-R33",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-011-caput--decisao--cobertura-de-pedido-anteriormente-protocolizado--64e93ddeabb6",
+      "rejected": [
+        "omitted-input",
+        "invalid-domain",
+        "missing-row",
+        "overlapping-row"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-art-4-caput-base-QUALITY",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-004-caput--decisao--cobertura-de-revisao-humana-de-clareza-do-tipo--16c7bb46f9af",
+      "rejected": [
+        "omitted-input",
+        "invalid-domain",
+        "missing-row",
+        "overlapping-row"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-art-7-caput-base-QUALITY",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-007-caput--decisao--cobertura-da-avaliacao-de-clareza-dos-incisos-iiii--30076bed8b0e",
+      "rejected": [
+        "omitted-input",
+        "invalid-domain",
+        "missing-row",
+        "overlapping-row"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-art-6-caput-email-CONSTRAINT",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-006-caput--decisao--cobertura-e-evidencia-de-dominio-em-e-mails-abrangidos--9febdebe55f9",
+      "rejected": [
+        "omitted-input",
+        "invalid-domain",
+        "missing-row",
+        "overlapping-row"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-art-6-caput-link-CONSTRAINT",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-006-caput--decisao--cobertura-e-evidencia-de-dominio-em-hiperlinks-abrangido--9ac01e5a1c59",
+      "rejected": [
+        "omitted-input",
+        "invalid-domain",
+        "missing-row",
+        "overlapping-row"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-art-8-par-1-base-CONSTRAINT",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-008-par-001--decisao--evidencia-do-prazo-de-adequacao-de-vinculo-anterior--804f5016d015",
+      "rejected": [
+        "omitted-input",
+        "invalid-domain",
+        "missing-row",
+        "overlapping-row"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-art-9-par-2-inc-II-base-CONSTRAINT",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--decisao--eventos-de-elaboracao-e-apresentacao-do-plano--96ef56deb160",
+      "rejected": [
+        "omitted-input",
+        "invalid-domain",
+        "missing-row",
+        "overlapping-row"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-art-9-par-3-base-CONSTRAINT",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-009-par-003--decisao--limite-documentado-de-duracao-do-plano--9ac32276f470",
+      "rejected": [
+        "omitted-input",
+        "invalid-domain",
+        "missing-row",
+        "overlapping-row"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-art-9-par-5-base-CONSTRAINT",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-009-par-005--decisao--evidencia-de-comunicacao-da-condicao-em-90-dias--7ce733755a10",
+      "rejected": [
+        "omitted-input",
+        "invalid-domain",
+        "missing-row",
+        "overlapping-row"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-art-10-inc-I-base-CONSTRAINT",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-010-inc-i--decisao--evidencia-da-efetivacao-em-um-ano--792a4987b8fd",
+      "rejected": [
+        "omitted-input",
+        "invalid-domain",
+        "missing-row",
+        "overlapping-row"
+      ]
+    },
+    {
+      "requirementId": "REQ-RC17-art-10-inc-II-base-CONSTRAINT",
+      "decisionId": "DEC-br-bcb-cmn-rc-2025-017--art-010-inc-ii--decisao--evidencia-da-comunicacao-apos-efetivacao--689ccf5d798d",
+      "rejected": [
+        "omitted-input",
+        "invalid-domain",
+        "missing-row",
+        "overlapping-row"
+      ]
+    }
+  ],
+  "blocked": []
+}

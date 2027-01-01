@@ -1,0 +1,89 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--decisao--eventos-de-elaboracao-e-apresentacao-do-plano--96ef56deb160
+  title: Eventos de elaboração e apresentação do plano
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: registroEventosPlano
+      type: string
+      values:
+        - ELABORACAO_APRESENTACAO_VIGENCIA_E_INCIDENCIA_REFERENCIADAS
+        - SO_ELABORACAO_DOCUMENTADA
+        - INCIDENCIA_OU_MARCO_INDETERMINADOS
+    - name: intervaloApresentacao
+      type: string
+      values:
+        - DIAS_ATE_120_DOCUMENTADOS
+        - DIAS_ACIMA_DE_120_DOCUMENTADOS
+        - CONTAGEM_OU_DATA_NAO_CONFIRMADAS
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--linha-decisao--eventos-de-elaboracao-e-apresentacao-do-plano-elaboracao--a2ae3ba70ce7
+      when:
+        registroEventosPlano: ELABORACAO_APRESENTACAO_VIGENCIA_E_INCIDENCIA_REFERENCIADAS
+        intervaloApresentacao: DIAS_ATE_120_DOCUMENTADOS
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--linha-decisao--eventos-de-elaboracao-e-apresentacao-do-plano-elaboracao--b745ca471390
+      when:
+        registroEventosPlano: ELABORACAO_APRESENTACAO_VIGENCIA_E_INCIDENCIA_REFERENCIADAS
+        intervaloApresentacao: DIAS_ACIMA_DE_120_DOCUMENTADOS
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--linha-decisao--eventos-de-elaboracao-e-apresentacao-do-plano-elaboracao--87fe80bdd368
+      when:
+        registroEventosPlano: ELABORACAO_APRESENTACAO_VIGENCIA_E_INCIDENCIA_REFERENCIADAS
+        intervaloApresentacao: CONTAGEM_OU_DATA_NAO_CONFIRMADAS
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--linha-decisao--eventos-de-elaboracao-e-apresentacao-do-plano-so-elabora--6fbd7bcee33c
+      when:
+        registroEventosPlano: SO_ELABORACAO_DOCUMENTADA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--linha-decisao--eventos-de-elaboracao-e-apresentacao-do-plano-incidencia--0641fac2a782
+      when:
+        registroEventosPlano: INCIDENCIA_OU_MARCO_INDETERMINADOS
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--caso-teste--dois-eventos-e-intervalo-ate-120-documentados--e83281cbf605
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--cenario--dois-eventos-e-intervalo-ate-120-documentados--3d4b8df1bf38
+      input:
+        registroEventosPlano: ELABORACAO_APRESENTACAO_VIGENCIA_E_INCIDENCIA_REFERENCIADAS
+        intervaloApresentacao: DIAS_ATE_120_DOCUMENTADOS
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--caso-teste--intervalo-de-apresentacao-acima-de-120-documentado--8fda616a552b
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--cenario--intervalo-de-apresentacao-acima-de-120-documentado--fb9dfde9356e
+      input:
+        registroEventosPlano: ELABORACAO_APRESENTACAO_VIGENCIA_E_INCIDENCIA_REFERENCIADAS
+        intervaloApresentacao: DIAS_ACIMA_DE_120_DOCUMENTADOS
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--caso-teste--contagem-nao-confirmada--5543c5ed77a5
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--cenario--contagem-nao-confirmada--6f667657550e
+      input:
+        registroEventosPlano: ELABORACAO_APRESENTACAO_VIGENCIA_E_INCIDENCIA_REFERENCIADAS
+        intervaloApresentacao: CONTAGEM_OU_DATA_NAO_CONFIRMADAS
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--caso-teste--elaboracao-sem-evidencia-de-apresentacao--17fce1acb258
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--cenario--elaboracao-sem-evidencia-de-apresentacao--3bcc2a4233aa
+      input:
+        registroEventosPlano: SO_ELABORACAO_DOCUMENTADA
+        intervaloApresentacao: DIAS_ATE_120_DOCUMENTADOS
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--caso-teste--incidencia-ou-marco-indefinido--a086107cf1c7
+      scenario: SCN-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--cenario--incidencia-ou-marco-indefinido--62f4d4dedda6
+      input:
+        registroEventosPlano: INCIDENCIA_OU_MARCO_INDETERMINADOS
+        intervaloApresentacao: DIAS_ACIMA_DE_120_DOCUMENTADOS
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-art-9-par-2-inc-II-base-CONSTRAINT
+  - relation: governed-by
+    target: BR-RC17-art-9-par-2-inc-II-base
