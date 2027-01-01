@@ -1,0 +1,154 @@
+{
+  "schemaVersion": "regulatory-native-profile-roadmap/v1",
+  "status": "proposed-not-implemented",
+  "futureProfile": "sbvr-typed/v3",
+  "strategy": "additive-versioned-native-formalization",
+  "currentProfile": "sbvr-typed/v2",
+  "strictGate": "blocked",
+  "claimsNotSupported": [
+    "normative-entailment",
+    "legal-approval",
+    "compliance-of-service",
+    "complete-omg-sbvr"
+  ],
+  "stages": [
+    {
+      "id": "NATIVE-01",
+      "title": "Contrato nativo aditivo, resolução de referências e compatibilidade",
+      "change": "Introduzir artefato de formalização candidata em versão própria, associado a BusinessRule existente por ID e digest; representar ramos, fonte, modalidade individual, referências a Term/FactType nativos e limitações. Não substituir v2 nem registrar capability como implementada antes dos testes.",
+      "entryPoints": [
+        "framework/schemas/artifact.schema.json",
+        "framework/schemas/BusinessRule.schema.json",
+        "src/domain/model.ts",
+        "src/compiler/semantics.ts"
+      ],
+      "requires": [],
+      "acceptance": [
+        "Aceitar uma formalização candidata válida de cada RC mantendo 197 BusinessRule tipadas e os dois ReviewRecord originais byte a byte.",
+        "Rejeitar digest alvo obsoleto, identificador duplicado, referência inexistente, modalidade sem correspondência ou tentativa de declarar reviewed/active por candidato.",
+        "A validação strict histórica permanece bloqueada; YAML v2 e 981 casos históricos continuam válidos sem conversão."
+      ]
+    },
+    {
+      "id": "NATIVE-02",
+      "title": "Quantificadores locais e composição com guardas por ramo",
+      "change": "Compartilhar AST tipada e verificação lexical com o motor de referência, referenciar papéis nativos, suportar binders forall/exists locais/aninhados, guardas e exceções independentes. Referências estruturais não executáveis e modalidades mistas exigem ramos ligados a dispositivos distintos, sem agregação deôntica automática.",
+      "entryPoints": [
+        "src/compiler/sbvr-typed.ts",
+        "src/compiler/semantics.ts",
+        "src/domain/sbvr-experimental.ts"
+      ],
+      "requires": [
+        "NATIVE-01"
+      ],
+      "acceptance": [
+        "Casos REG16/17: ramo excepcional não altera ramo não excepcional; testemunha conjunta não pode ser composta por objetos diferentes.",
+        "Rejeitar vínculo livre, domínio de tipo errado, operador desconhecido, fórmula estrutural como regra executável ou exceção sem fonte.",
+        "Declarar inconclusivo conflito não demonstrado; jamais transformar ausência de evidência em permissão."
+      ]
+    },
+    {
+      "id": "NATIVE-03",
+      "title": "Avaliação factual em mundo aberto e inventários explícitos",
+      "change": "Adaptar observação T/F/U do modelo de referência sem inferir aprovação, exigir completude explícita por universo e rejeitar fatos conflitantes, não usar resultado sintético como Evidence.",
+      "entryPoints": [
+        "src/domain/sbvr-experimental.ts",
+        "src/compiler/semantics.ts",
+        "src/interfaces/cli/main.ts"
+      ],
+      "requires": [
+        "NATIVE-02"
+      ],
+      "acceptance": [
+        "Executar os 85 casos sintéticos REG16/17 com resultados iguais e saída factual marcada não-compliance.",
+        "Ausência de fato é U; negação observada é F; domínio incompleto não prova ausência de testemunha, vazio completo é distinguido.",
+        "Rejeitar inventário omitido, fato contraditório e alteração de digest do modelo."
+      ]
+    },
+    {
+      "id": "NATIVE-04",
+      "title": "Temporalidade, vocabulário e dependências externas explícitas",
+      "change": "Adicionar eventos observados, identificação de calendário/política versionada e referências a outros dispositivos ou normas. Diferenciar prazo de calendário sintético, restrição documental e vencimento jurídico aprovado; novos predicados só com significado e fonte verificáveis.",
+      "entryPoints": [
+        "framework/schemas/BusinessRule.schema.json",
+        "src/compiler/sbvr-typed.ts",
+        "src/domain/sbvr-experimental.ts"
+      ],
+      "requires": [
+        "NATIVE-03"
+      ],
+      "acceptance": [
+        "Marcos diferentes não podem ser substituídos; ausência/reversão de data gera U; política sintética 90/91 preserva rótulo de teste.",
+        "Sem revisão de calendário e norma externa, não calcular data jurídica nem declarar duração equivalente em dias.",
+        "Conservam-se referências de exceção, dependências de norma externa e questões abertas."
+      ]
+    },
+    {
+      "id": "NATIVE-05",
+      "title": "Migração seletiva e revisão independente",
+      "change": "Para cada candidato, revisar representação com source locator/hash, vínculo/registro PROV-O e evidência real. Só depois de aprovação competente e testes de aceite material planejar substituição versionada do BusinessRule, preservando snapshot velho e tornando revisões/evidências antigas explicitamente obsoletas quando digest mudar.",
+      "entryPoints": [
+        "src/compiler/review-record.ts",
+        "src/compiler/semantics.ts",
+        "framework/schemas/BusinessRule.schema.json",
+        "examples/regulatory-review"
+      ],
+      "requires": [
+        "NATIVE-04"
+      ],
+      "acceptance": [
+        "Revisão vinculada ao digest antigo não aprova novo digest; falso reviewed sem autoridade/evidência é bloqueado.",
+        "A aprovação de uma interpretação não encerra todas as perguntas; questões independentes e requisitos de aceite não testados permanecem visíveis.",
+        "Nenhuma promoção automática dos 159 parciais, nem alteração de ReviewRecord sem nova submissão rastreável."
+      ]
+    }
+  ],
+  "candidateEnvelope": {
+    "proposedKind": "RuleFormalization",
+    "proposedIdPrefix": "RFORM-",
+    "metadataStatus": "draft",
+    "specProfile": "sbvr-typed/v3",
+    "target": {
+      "refKind": "BusinessRule",
+      "digestAlgorithm": "sha256",
+      "policy": "current-or-explicit-historical-snapshot"
+    },
+    "sourceIdentity": [
+      "sourceRevision",
+      "sourceLocator",
+      "sourceTextSha256",
+      "canonicalCandidate"
+    ],
+    "requiredFields": [
+      "target",
+      "sourceIdentity",
+      "branches",
+      "review",
+      "claim",
+      "limitations",
+      "questionRefs"
+    ],
+    "branchFields": [
+      "id",
+      "sourceFragmentRef",
+      "modality",
+      "bind",
+      "when",
+      "unless",
+      "assertion"
+    ],
+    "reviewStatus": "pending",
+    "claim": "candidate-factual-observation-only",
+    "activation": "never-automatic",
+    "legacyRulePolicy": "no-in-place-mutation-in-native-01-through-04",
+    "reviewDigestPolicy": "new-digest-needs-new-review"
+  },
+  "evaluationSemantics": {
+    "facts": "T/F/U Strong Kleene; missing is U",
+    "branchEnumeration": "explicit typed members only; per-binding observations, with incomplete domain marker; no global quantifier or universal pass inferred from absence",
+    "localQuantification": "forall/exists lexical and typed; complete empty domains have classical vacuity, not compliance; incomplete domains only decide on witnesses or counterexamples",
+    "scope": "guard F outside-slice; guard U unknown; guard T with exception T documented exception, with U unknown, with F applicable within slice; no legal-incidence claim",
+    "normativeModalities": "preserved by source; no factual truth result is permission, legal obligation discharge or deontic entailment",
+    "temporalPolicy": "documentary and synthetic until reviewed policy/calendar and actual events"
+  }
+}

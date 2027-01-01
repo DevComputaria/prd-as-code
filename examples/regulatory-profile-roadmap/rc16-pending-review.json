@@ -1,0 +1,499 @@
+[
+  {
+    "candidateId": "RC16-art-10-caput-base",
+    "disposition": "technical-slice",
+    "rationale": "Responsabilidades KYC, fraude e PLD-FT são três fatos distintos, não controles executados.",
+    "action": "Separar F-RESP-KYC, F-RESP-FRAUDE e F-RESP-PLD-FT por papel da prestadora; resolver normas externas antes de avaliar suficiência.",
+    "acceptanceTest": "KYC T, fraude F, PLD-FT não observado U produzem três resultados, sem inferir execução dos controles."
+  },
+  {
+    "candidateId": "RC16-art-13-caput-base",
+    "disposition": "technical-slice",
+    "rationale": "Designação de diretor por instituição autorizada com papel BaaS é delimitável, mas designações não são intercambiáveis.",
+    "action": "Usar guarda F-INSTITUICAO-PAPEL-BAAS e F-DIRETOR-DESIGNADO por instituição; exigir documento e papel, sem inferir autorização do cadastro.",
+    "acceptanceTest": "Instituição A com designação T e B sem fato U não se confundem; papel explicitamente fora do escopo não avalia designação."
+  },
+  {
+    "candidateId": "RC16-art-14-caput-base",
+    "disposition": "structural-only-slice",
+    "rationale": "O recorte nativo do caput trata apenas identificação em canal; informação e política têm universos próprios.",
+    "action": "Manter F-CANAL-SERVICO/F-PRESTADORA-IDENTIFICADA no inciso I e referenciar fórmulas II e III separadas, sem criar produto cartesiano artificial.",
+    "acceptanceTest": "Canal existente com identificação T mantém resultado mesmo sem entidade informação/política enumerada; relatório explicita cobertura parcial."
+  },
+  {
+    "candidateId": "RC16-art-15-caput-base",
+    "disposition": "external-or-human-blocked",
+    "rationale": "Tarifa permitida depende da regulamentação vigente específica da instituição e serviço, não só do contrato.",
+    "action": "Resolver versão da tabela oficial, serviço e instituição; F-TARIFA-CONTEXTO não basta para validar F-TARIFA-PERMITIDA.",
+    "acceptanceTest": "Contrato contém tarifa sem fonte vigente: U; tarifa e fonte comprovadas ou contraditas só após revisão, nunca por valor arbitrário."
+  },
+  {
+    "candidateId": "RC16-art-16-caput-base",
+    "disposition": "technical-slice",
+    "rationale": "Responsabilidade por demanda é distinta da execução de atendimento delegado.",
+    "action": "Avaliar F-RESP-DEMANDA sob F-DEMANDA-CONTEXTO com prestadora/demanda correlacionadas; manter evento de atendimento fora do fato de responsabilidade.",
+    "acceptanceTest": "Demanda da prestadora A com responsabilidade T; atribuição exclusiva errada F; demanda sem identificação U."
+  },
+  {
+    "candidateId": "RC16-art-17-inc-III-base",
+    "disposition": "technical-slice",
+    "rationale": "Identificar deficiência não demonstra correção; critérios efetivos e prazos continuam RC16-A-15.",
+    "action": "Separar F-DEFICIENCIA-IDENTIFICADA de F-DEFICIENCIA-CORRIGIDA sob vínculos mecanismo/instituição/deficiência, sem prazo inventado.",
+    "acceptanceTest": "Deficiência identificada T e correção F ou U permanecem distintos; correção de outra deficiência não satisfaz a primeira."
+  },
+  {
+    "candidateId": "RC16-art-17-par-unico-base",
+    "disposition": "profile-extension-required",
+    "rationale": "Frequência mínima anual é metadado; ocorrência isolada de teste não comprova recorrência.",
+    "action": "Estender perfil com janelas recorrentes ancoradas em calendário de política revisada e eventos de teste por mecanismo e auditoria interna; não converter anual em 365 dias sem revisão.",
+    "acceptanceTest": "Sequência sintética cobre janelas declaradas, lacuna comprovada retorna F, janela incompleta U; teste de auditoria externa não conta."
+  },
+  {
+    "candidateId": "RC16-art-18-caput-base",
+    "disposition": "technical-slice",
+    "rationale": "É possível observar instituição de mecanismos de qualidade, não a adequação dos indicadores RC16-A-15.",
+    "action": "Vincular F-CONTROLE-QUALIDADE a prestadora/tomadora e mecanismo identificado; exigir evidência independente para métricas e SLA.",
+    "acceptanceTest": "Mecanismo instituído para tomadora A T, inexistência comprovada F, inventário parcial U; nenhum resultado mede qualidade."
+  },
+  {
+    "candidateId": "RC16-art-18-par-1-base",
+    "disposition": "structural-only-slice",
+    "rationale": "O agrupador distingue formalização contratual e previsão de medidas, sem decidir irregularidade ou gravidade.",
+    "action": "Separar F-CONTROLE-QUALIDADE-CONTRATUAL e F-MEDIDAS-IRREGULARIDADE como conteúdo documental; referenciar filho de medidas, RC16-A-15.",
+    "acceptanceTest": "Contrato com formalização T e previsão ausente F sai em dois ramos; cláusula de suspensão não dispara medida."
+  },
+  {
+    "candidateId": "RC16-art-18-par-1-formalize",
+    "disposition": "technical-slice",
+    "rationale": "Formalização em instrumento contratual é um fato documental com localização, independente de medida executada.",
+    "action": "Exigir trecho versão contrato para F-CONTROLE-QUALIDADE-CONTRATUAL; não equiparar política interna a contrato.",
+    "acceptanceTest": "Trecho localizado T; contrato examinado sem formalização F; minuta incompleta U."
+  },
+  {
+    "candidateId": "RC16-art-18-par-1-measures",
+    "disposition": "external-or-human-blocked",
+    "rationale": "Gravidade e inobservância de padrões não têm critérios resolvidos RC16-A-15; não há autorização automática.",
+    "action": "Documentar F-MEDIDAS-IRREGULARIDADE e localizar condição contratual; submeter critérios e alçada ao revisor antes de avaliar evento.",
+    "acceptanceTest": "Previsão localizada sem gravidade decidida mantém recomendação pendente; gravidade ausente U, nunca suspensão automática."
+  },
+  {
+    "candidateId": "RC16-art-21-caput-base",
+    "disposition": "structural-only-slice",
+    "rationale": "Caput cobre classes com marcos diferentes: guarda por aplicação (II) e extinção (I).",
+    "action": "Manter F-REGISTRO-RETIDO-10/F-REGISTRO-APLICACAO no recorte II; relacionar alíneas I sem compartilhar quantificadores; calendários e descarte fora.",
+    "acceptanceTest": "Registro por aplicação continua rastreável mesmo sem contrato extinto enumerado; matriz distingue as classes e não autoriza descarte."
+  },
+  {
+    "candidateId": "RC16-art-21-inc-I-al-a-base",
+    "disposition": "profile-extension-required",
+    "rationale": "Guarda de documentação de procedimentos por cinco anos depende de extinção comprovada e calendário RC16-A-16.",
+    "action": "Adicionar operador de duração mínima anual com marco extinção, documento e contrato correlacionados; revisar calendário e retenção complementar antes de usar.",
+    "acceptanceTest": "Em calendário sintético declarado, guarda menor que cinco anos F, guarda documentada dentro da janela T, sem extinção U; sem apagar."
+  },
+  {
+    "candidateId": "RC16-art-21-inc-I-base",
+    "disposition": "profile-extension-required",
+    "rationale": "A retenção do contrato (alínea b) não deve depender da enumeração de documentos da alínea a.",
+    "action": "Estender duração por anos desde extinção com contrato como objeto; guardar F-INSTITUICAO-CONTRATO e F-CONTRATO-RETIDO-5, revisar calendários.",
+    "acceptanceTest": "Contrato A com marco conhecido é avaliado mesmo sem documento de procedimento; marco ausente U e retenção comprovadamente curta F."
+  },
+  {
+    "candidateId": "RC16-art-23-caput-base",
+    "disposition": "structural-only-slice",
+    "rationale": "Sete aspectos enumerados são faculdades normativas, não ordens às instituições.",
+    "action": "Versionar relação de competência F-REG11-ACAO-ATRIBUICAO e sete ramos I–VII; registrar modalidade permissão e ato complementar separado.",
+    "acceptanceTest": "Consulta de competência recupera sete referências; ausência de ato publicado não dispara obrigação; publicação não é inferida."
+  },
+  {
+    "candidateId": "RC16-art-23-inc-I-base",
+    "disposition": "structural-only-slice",
+    "rationale": "Faculdade do BCB para detalhamento do escopo do art. 4º; não identifica por si ato vigente.",
+    "action": "Preservar F-REG11-REGULA-I com F-REG11-ACAO-ATRIBUICAO e vínculo a art. 4º; se houver ato publicado, capturar versão e escopo em registro externo.",
+    "acceptanceTest": "Consulta retorna referência I e modalidade permissão; sem ato versionado não há obrigação inferida sobre detalhamento do escopo do art. 4º."
+  },
+  {
+    "candidateId": "RC16-art-23-inc-II-base",
+    "disposition": "structural-only-slice",
+    "rationale": "Faculdade do BCB para acréscimo de serviços de competência regulatória; não identifica por si ato vigente.",
+    "action": "Preservar F-REG11-REGULA-II com F-REG11-ACAO-ATRIBUICAO e vínculo a art. 4º, V; se houver ato publicado, capturar versão e escopo em registro externo.",
+    "acceptanceTest": "Consulta retorna referência II e modalidade permissão; sem ato versionado não há obrigação inferida sobre acréscimo de serviços de competência regulatória."
+  },
+  {
+    "candidateId": "RC16-art-23-inc-III-base",
+    "disposition": "structural-only-slice",
+    "rationale": "Faculdade do BCB para certificações e requisitos técnicos de tomadoras exigidos pela prestadora; não identifica por si ato vigente.",
+    "action": "Preservar F-REG11-REGULA-III com F-REG11-ACAO-ATRIBUICAO e vínculo a art. 7º, II, d; se houver ato publicado, capturar versão e escopo em registro externo.",
+    "acceptanceTest": "Consulta retorna referência III e modalidade permissão; sem ato versionado não há obrigação inferida sobre certificações e requisitos técnicos de tomadoras exigidos pela prestadora."
+  },
+  {
+    "candidateId": "RC16-art-23-inc-IV-base",
+    "disposition": "structural-only-slice",
+    "rationale": "Faculdade do BCB para escopo do relatório especializado independente; não identifica por si ato vigente.",
+    "action": "Preservar F-REG11-REGULA-IV com F-REG11-ACAO-ATRIBUICAO e vínculo a art. 7º, II, e; se houver ato publicado, capturar versão e escopo em registro externo.",
+    "acceptanceTest": "Consulta retorna referência IV e modalidade permissão; sem ato versionado não há obrigação inferida sobre escopo do relatório especializado independente."
+  },
+  {
+    "candidateId": "RC16-art-23-inc-V-base",
+    "disposition": "structural-only-slice",
+    "rationale": "Faculdade do BCB para adequação dos mecanismos de acompanhamento; não identifica por si ato vigente.",
+    "action": "Preservar F-REG11-REGULA-V com F-REG11-ACAO-ATRIBUICAO e vínculo a Capítulo VII; se houver ato publicado, capturar versão e escopo em registro externo.",
+    "acceptanceTest": "Consulta retorna referência V e modalidade permissão; sem ato versionado não há obrigação inferida sobre adequação dos mecanismos de acompanhamento."
+  },
+  {
+    "candidateId": "RC16-art-23-inc-VI-base",
+    "disposition": "structural-only-slice",
+    "rationale": "Faculdade do BCB para forma de disponibilizar informações; não identifica por si ato vigente.",
+    "action": "Preservar F-REG11-REGULA-VI com F-REG11-ACAO-ATRIBUICAO e vínculo a art. 20; se houver ato publicado, capturar versão e escopo em registro externo.",
+    "acceptanceTest": "Consulta retorna referência VI e modalidade permissão; sem ato versionado não há obrigação inferida sobre forma de disponibilizar informações."
+  },
+  {
+    "candidateId": "RC16-art-23-inc-VII-base",
+    "disposition": "structural-only-slice",
+    "rationale": "Faculdade do BCB para requisitos técnicos e operação da prestadora; não identifica por si ato vigente.",
+    "action": "Preservar F-REG11-REGULA-VII com F-REG11-ACAO-ATRIBUICAO e vínculo a cumprimento da RC 16; se houver ato publicado, capturar versão e escopo em registro externo.",
+    "acceptanceTest": "Consulta retorna referência VII e modalidade permissão; sem ato versionado não há obrigação inferida sobre requisitos técnicos e operação da prestadora."
+  },
+  {
+    "candidateId": "RC16-art-23-par-unico-base",
+    "disposition": "external-or-human-blocked",
+    "rationale": "As diretrizes de necessidade e eficiência para detalhamento não são limiares mensuráveis pelo perfil atual.",
+    "action": "Preservar F-REG11-DETALHAMENTO-NECESSARIO e F-REG11-DETALHAMENTO-EFICIENCIA condicionados ao inciso I; revisão de fundamento e desenho do ato.",
+    "acceptanceTest": "Ato de outro inciso não aplica este recorte; evidência insuficiente de eficiência é U, sem classificar validade."
+  },
+  {
+    "candidateId": "RC16-art-24-inc-I-base",
+    "disposition": "external-or-human-blocked",
+    "rationale": "Faculdade de veto/restrição é condicionada à constatação e decisão fundamentada; alcance da limitação de atuação e prazo RC16-A-10.",
+    "action": "Exigir evidência oficial específica de F-REG11-INOBSERVANCIA-CONSTATADA e F-REG11-DECISAO-FUNDAMENTADA; distinguir F-REG11-VETA-RESTRINGE de execução e prazo.",
+    "acceptanceTest": "Decisão ausente U; constatação sem decisão não implica veto; ato individual localizado segue revisão, não execução automática."
+  },
+  {
+    "candidateId": "RC16-art-4-caput-base",
+    "disposition": "external-or-human-blocked",
+    "rationale": "Escopo não vazio é estrutural; classificar exclusivamente serviços do art. 4º depende de atos complementares e RC16-A-02.",
+    "action": "Verificar F-ESCOPO-NAO-VAZIO como fato separado e submeter F-ESCOPO-SOMENTE-ART4 à tabela versionada e revisão de novos serviços.",
+    "acceptanceTest": "Escopo vazio confirmado F; serviço não classificado U, sem deduzir que lista está congelada; catálogo versionado documenta recorte apenas."
+  },
+  {
+    "candidateId": "RC16-art-5-caput-base",
+    "disposition": "technical-slice",
+    "rationale": "Políticas, estratégias e estruturas de riscos podem conter critérios BaaS documentados, sem provar efetividade.",
+    "action": "Ancorar F-POLITICAS-RISCO-BAAS por instituição e versão, localizar regra em cada categoria; disciplina externa de riscos fica pendente.",
+    "acceptanceTest": "Registro das três categorias T; ausência confirmada de critério F; versão não lida U."
+  },
+  {
+    "candidateId": "RC16-art-6-inc-I-base",
+    "disposition": "external-or-human-blocked",
+    "rationale": "Finalidade de atuar em nome da prestadora depende da disciplina de correspondentes RC16-A-04.",
+    "action": "Vincular F-PARTES-PROPOSTA, F-FINALIDADE-CORRESPONDENTE e ocorrência F-FORMALIZA-PROPOSTA; exigir parecer de enquadramento sem inferir atuação por marca.",
+    "acceptanceTest": "Finalidade não resolvida U; objeto distinto confirmado fora do recorte; ocorrência de formalização não é permissão."
+  },
+  {
+    "candidateId": "RC16-art-7-caput-base",
+    "disposition": "profile-extension-required",
+    "rationale": "Antes da contratação e durante prestação exigem ordem temporal e vigência dos procedimentos, hoje embutidas em um fato.",
+    "action": "Modelar eventos vinculados ao mesmo contrato (implementação, contratação, intervalo de prestação) e validade de procedimento, sem inventar periodicidade.",
+    "acceptanceTest": "Procedimento antes do contrato e vigente durante janela sintética T, implementação posterior F, timestamp ou vigência incertos U."
+  },
+  {
+    "candidateId": "RC16-art-7-inc-II-al-c-availability",
+    "disposition": "technical-slice",
+    "rationale": "Capacidade de disponibilidade é dimensão de diligência, não garantia operacional; RC16-A-06 mantém suficiência aberta.",
+    "action": "Vincular F-DIL-DISPONIBILIDADE a F-DILIGENCIA-CONTEXTO da tomadora e evidência revisada de avaliação de continuidade/acesso aos dados; sem impor tecnologia ou limiar.",
+    "acceptanceTest": "avaliação de continuidade/acesso aos dados registrada T, lacuna de disponibilidade constatada F, registro de observação inexistente U; não extrapolar para outras dimensões."
+  },
+  {
+    "candidateId": "RC16-art-7-inc-II-al-c-confidentiality",
+    "disposition": "technical-slice",
+    "rationale": "Capacidade de confidencialidade é dimensão de diligência, não garantia operacional; RC16-A-06 mantém suficiência aberta.",
+    "action": "Vincular F-DIL-CONFIDENCIALIDADE a F-DILIGENCIA-CONTEXTO da tomadora e evidência revisada de avaliação de acesso autorizado; sem impor tecnologia ou limiar.",
+    "acceptanceTest": "avaliação de acesso autorizado registrada T, exposição indevida avaliada F, evidência de acesso ausente U; não extrapolar para outras dimensões."
+  },
+  {
+    "candidateId": "RC16-art-7-inc-II-al-c-integrity",
+    "disposition": "technical-slice",
+    "rationale": "Capacidade de integridade é dimensão de diligência, não garantia operacional; RC16-A-06 mantém suficiência aberta.",
+    "action": "Vincular F-DIL-INTEGRIDADE a F-DILIGENCIA-CONTEXTO da tomadora e evidência revisada de avaliação de preservação dos dados; sem impor tecnologia ou limiar.",
+    "acceptanceTest": "avaliação de preservação dos dados registrada T, alteração indevida avaliada F, verificação de integridade ausente U; não extrapolar para outras dimensões."
+  },
+  {
+    "candidateId": "RC16-art-7-inc-II-al-c-recovery",
+    "disposition": "technical-slice",
+    "rationale": "Capacidade de recuperação é dimensão de diligência, não garantia operacional; RC16-A-06 mantém suficiência aberta.",
+    "action": "Vincular F-DIL-RECUPERACAO a F-DILIGENCIA-CONTEXTO da tomadora e evidência revisada de avaliação de capacidade de restauração; sem impor tecnologia ou limiar.",
+    "acceptanceTest": "avaliação de capacidade de restauração registrada T, restauração avaliada insuficiente F, teste ou registro de restauração ausente U; não extrapolar para outras dimensões."
+  },
+  {
+    "candidateId": "RC16-art-7-inc-II-al-c-base",
+    "disposition": "technical-slice",
+    "rationale": "Confidencialidade, integridade, disponibilidade e recuperação são verificações distintas da capacidade.",
+    "action": "Quatro ramos F-DIL-CONFIDENCIALIDADE, INTEGRIDADE, DISPONIBILIDADE, RECUPERACAO sob mesma diligência; critérios RC16-A-06 revisados separadamente.",
+    "acceptanceTest": "Disponibilidade T, integridade F, recuperação U e confidencialidade T ficam distintas, sem aprovar a diligência."
+  },
+  {
+    "candidateId": "RC16-art-7-inc-II-base",
+    "disposition": "technical-slice",
+    "rationale": "Oito dimensões e alíneas condicionais d/e exigem ramificação, não checklist plano nem equivalência de certificação.",
+    "action": "Separar predicados de diligência e guards F-EXIGE-CERTIFICACAO e F-RELATORIO-EXISTENTE, mantendo escopo e evidência RC16-A-06.",
+    "acceptanceTest": "Certificação não exigida não falha, exigência desconhecida U; relatório existente sem acesso F; demais dimensões independentes."
+  },
+  {
+    "candidateId": "RC16-art-7-par-1-base",
+    "disposition": "technical-slice",
+    "rationale": "Documentação e atualização permanente são observáveis por versão; nenhuma frequência fixa foi dada.",
+    "action": "Separar F-DOCUMENTADO de F-ATUALIZADO-PERMANENTE com histórico de alteração e evidência de reavaliação; revisar significado material de permanentemente.",
+    "acceptanceTest": "Procedimento documentado T mas alteração sem atualização comprovada F; versão anterior não conhecida U."
+  },
+  {
+    "candidateId": "RC16-art-8-caput-base",
+    "disposition": "structural-only-slice",
+    "rationale": "Quinze incisos são conteúdos mínimos heterogêneos, não quinze eventos de execução.",
+    "action": "Manter matriz de 15 F-CLAUSULA-* por contrato e referências filhas; tratar condições das cláusulas como conteúdo, sem substituir sua revisão.",
+    "acceptanceTest": "Inciso XI localizado e VI não verificado resultam registros distintos; ausência de incidente não dispensa cláusula IX."
+  },
+  {
+    "candidateId": "RC16-art-8-inc-IX-base",
+    "disposition": "structural-only-slice",
+    "rationale": "Fato de conteúdo contratual sobre informação permanente de limitações; não prova execução nem suficiência da redação.",
+    "action": "Localizar trecho e registrar F-CLAUSULA-INFORMAR-LIMITACOES. Vincular também incidentes do §5º; não testar comunicação real.",
+    "acceptanceTest": "Revisão documental: dever contínuo localizado T, cláusula só prevê aviso inicial F, trecho não examinado U; sem simular evento."
+  },
+  {
+    "candidateId": "RC16-art-8-inc-V-al-b-base",
+    "disposition": "structural-only-slice",
+    "rationale": "Fato de conteúdo contratual sobre acesso a informações de certificações e relatórios; não prova execução nem suficiência da redação.",
+    "action": "Localizar trecho e registrar F-CLAUSULA-ACESSO-CERT-REL. Manter art. 7º II d/e: não presumir exigência de certificação ou existência de relatório.",
+    "acceptanceTest": "Revisão documental: referência a ambos os objetos localizada T, relatórios excluídos no trecho F, exigibilidade/existência não apurada U; sem simular evento."
+  },
+  {
+    "candidateId": "RC16-art-8-inc-V-al-c-base",
+    "disposition": "structural-only-slice",
+    "rationale": "Fato de conteúdo contratual sobre acesso a informações e recursos de gestão; não prova execução nem suficiência da redação.",
+    "action": "Localizar trecho e registrar F-CLAUSULA-ACESSO-MONITORAMENTO. Vincular monitoramento do art. 7º II f; não provar uso ou efetividade.",
+    "acceptanceTest": "Revisão documental: informações e recursos previstos T, cláusula exclui recursos F, redação inconclusiva U; sem simular evento."
+  },
+  {
+    "candidateId": "RC16-art-8-inc-VI-base",
+    "disposition": "structural-only-slice",
+    "rationale": "Fato de conteúdo contratual sobre notificação prévia de terceiro de processamento/armazenamento relevante; não prova execução nem suficiência da redação.",
+    "action": "Localizar trecho e registrar F-CLAUSULA-NOTIFICACAO-TERCEIRO. Relevância definida pela prestadora no §4º, RC16-A-07; não calcular a classificação.",
+    "acceptanceTest": "Revisão documental: aviso prévio e escopo previstos T, somente aviso posterior previsto F, relevância ou trecho incerto U; sem simular evento."
+  },
+  {
+    "candidateId": "RC16-art-8-inc-XI-base",
+    "disposition": "structural-only-slice",
+    "rationale": "Fato de conteúdo contratual sobre vedação de cobrança em nome próprio da tomadora; não prova execução nem suficiência da redação.",
+    "action": "Localizar trecho e registrar F-CLAUSULA-VEDACAO-COBRANCA. Separar remuneração entre partes do inciso III e tarifa da prestadora; não concluir cobrança real.",
+    "acceptanceTest": "Revisão documental: vedação de tarifa/comissão/remuneração própria localizada T, cobrança própria expressamente permitida F, trecho ou escopo incerto U; sem simular evento."
+  },
+  {
+    "candidateId": "RC16-art-8-inc-XIV-base",
+    "disposition": "structural-only-slice",
+    "rationale": "Fato de conteúdo contratual sobre vedação de pagamento, recebimento e depósito em conta própria; não prova execução nem suficiência da redação.",
+    "action": "Localizar trecho e registrar F-CLAUSULA-VEDACAO-VALORES. Decompor três espécies no vocabulário de conteúdo; não inferir transação efetiva.",
+    "acceptanceTest": "Revisão documental: três condutas abrangidas T, uma conduta própria expressamente permitida F, escopo contratual inconclusivo U; sem simular evento."
+  },
+  {
+    "candidateId": "RC16-art-8-inc-XV-base",
+    "disposition": "structural-only-slice",
+    "rationale": "Fato de conteúdo contratual sobre vedação de subcontratar serviços art. 4º; não prova execução nem suficiência da redação.",
+    "action": "Localizar trecho e registrar F-CLAUSULA-VEDACAO-SUBCONTRATACAO. Preservar diferença de terceiros de processamento/armazenamento do VI; não presumir que todo terceiro é vedado.",
+    "acceptanceTest": "Revisão documental: vedação localizada T, subcontratação art. 4º expressamente permitida F, distinção do serviço incerta U; sem simular evento."
+  },
+  {
+    "candidateId": "RC16-art-8-inc-V-base",
+    "disposition": "structural-only-slice",
+    "rationale": "As três alíneas de acesso têm objetos próprios e condicionantes distintas.",
+    "action": "Decompor F-CLAUSULA-ACESSO-CONFORMIDADE, ACESSO-CERT-REL e ACESSO-MONITORAMENTO por cláusula; preservar art. 6º e 7º como referências.",
+    "acceptanceTest": "Conformidade T, acesso a relatório U e monitoramento F aparecem separados; certificação não exigida não prova acesso."
+  },
+  {
+    "candidateId": "RC16-art-8-par-1-base",
+    "disposition": "external-or-human-blocked",
+    "rationale": "Atendimento em nome da prestadora na forma de correspondente é objeto proibido, classificação ainda RC16-A-04.",
+    "action": "Localizar cláusula de objeto F-OBJETO-ATENDIMENTO-CORRESPONDENTE e obter avaliação da disciplina de correspondentes; não proibir todo atendimento delegado.",
+    "acceptanceTest": "Trecho que não permite classificar atuação U; classificação documentada segue revisão; desacoplar atendimento genérico do correspondente."
+  },
+  {
+    "candidateId": "RC16-art-8-par-2-base",
+    "disposition": "structural-only-slice",
+    "rationale": "Os papéis exigem vários deveres documentais e conteúdo condicionado.",
+    "action": "Separar F-CLAUSULA-INFO-NAO-EM-NOME, INFO-NAO-AUTORIZADA, ESCLARECIMENTOS, COMPARTILHAMENTO, OBRIGACOES-TOMADORA; indicar papel e referências filhas.",
+    "acceptanceTest": "Informação não atuação T não resolve não autorizada U e compartilhamento F; não deduzir entrega ao cliente."
+  },
+  {
+    "candidateId": "RC16-art-8-par-2-inc-II-base",
+    "disposition": "structural-only-slice",
+    "rationale": "Delimitável a presença de conteúdo de informação ao cliente de não autorização; condição conforme o caso permanece na leitura sem afirmar evento.",
+    "action": "Localizar F-CLAUSULA-INFO-NAO-AUTORIZADA por contrato e declaração da condição; Não concluir ausência de autorização a partir de falta de cadastro.",
+    "acceptanceTest": "cláusula condicionada identifica tomadora e informação T, texto omite condição ou responsável F, autorização não comprovada U; resultado apenas documental."
+  },
+  {
+    "candidateId": "RC16-art-8-par-2-inc-III-al-a-base",
+    "disposition": "structural-only-slice",
+    "rationale": "Delimitável a presença de conteúdo de esclarecimento sobre serviços inclusive encerramento; condição encerramento e §6º permanece na leitura sem afirmar evento.",
+    "action": "Localizar F-CLAUSULA-INFO-SERVICO por contrato e declaração da condição; Vincular contingências §6º; não simular decisão do cliente.",
+    "acceptanceTest": "cláusula contempla encerramento T, cláusula exclui esclarecimento na cessação F, trecho de encerramento não avaliado U; resultado apenas documental."
+  },
+  {
+    "candidateId": "RC16-art-8-par-2-inc-III-al-b-base",
+    "disposition": "structural-only-slice",
+    "rationale": "Delimitável a presença de conteúdo de esclarecimento sobre portabilidade; condição interesse do cliente permanece na leitura sem afirmar evento.",
+    "action": "Localizar F-CLAUSULA-INFO-PORTABILIDADE por contrato e declaração da condição; Não converter faculdade do cliente em pedido obrigatório nem julgar barreiras RC16-A-08.",
+    "acceptanceTest": "procedimento condicionado ao interesse localizado T, texto restringe esclarecimento independente de interesse F, manifestação/trecho incerto U; resultado apenas documental."
+  },
+  {
+    "candidateId": "RC16-art-8-par-2-inc-III-al-c-base",
+    "disposition": "structural-only-slice",
+    "rationale": "Delimitável a presença de conteúdo de esclarecimento após cessão de crédito; condição cessão de crédito permanece na leitura sem afirmar evento.",
+    "action": "Localizar F-CLAUSULA-INFO-CESSAO por contrato e declaração da condição; Distinguir conteúdo de ocorrência de cessão e efetiva comunicação.",
+    "acceptanceTest": "cláusula prevê direitos, identidade, contato e relação remanescente T, cláusula contradiz um desses itens F, cessão ou texto não aferido U; resultado apenas documental."
+  },
+  {
+    "candidateId": "RC16-art-8-par-2-inc-V-al-a-base",
+    "disposition": "structural-only-slice",
+    "rationale": "Delimitável a presença de conteúdo de insumos de identificação, qualificação, risco, fraude e PLD-FT; condição responsabilidade da prestadora permanece na leitura sem afirmar evento.",
+    "action": "Localizar F-CLAUSULA-INSUMOS-KYC por contrato e declaração da condição; RC16-A-09 requer precisão e resolução externa; não comprovar KYC realizado.",
+    "acceptanceTest": "cláusula lista insumos e responsabilidade T, texto transfere responsabilidade à tomadora F, domínio não revisado U; resultado apenas documental."
+  },
+  {
+    "candidateId": "RC16-art-8-par-2-inc-V-al-b-base",
+    "disposition": "structural-only-slice",
+    "rationale": "Delimitável a presença de conteúdo de informação clara e precisa de tarifas da prestadora; condição tarifa de serviço da prestadora permanece na leitura sem afirmar evento.",
+    "action": "Localizar F-CLAUSULA-INFO-TARIFA por contrato e declaração da condição; RC16-A-09 requer julgamento humano de clareza e precisão; não inventar índice.",
+    "acceptanceTest": "cláusula obriga comunicação de tarifa da prestadora T, texto atribui cobrança própria à tomadora F, clareza ou precisão não revisada U; resultado apenas documental."
+  },
+  {
+    "candidateId": "RC16-art-8-par-2-inc-III-base",
+    "disposition": "structural-only-slice",
+    "rationale": "Esclarecimento sobre serviços, portabilidade e cessão é composição de conteúdo, não exigência incondicional de ocorrência.",
+    "action": "Apresentar F-CLAUSULA-INFO-SERVICO, INFO-PORTABILIDADE e INFO-CESSAO como ramos de cláusula; preservar §§6º, interesse e cessão.",
+    "acceptanceTest": "Cláusula de serviço T, portabilidade F, cessão U não colapsam numa autorização; evento não inferido."
+  },
+  {
+    "candidateId": "RC16-art-8-par-2-inc-V-base",
+    "disposition": "structural-only-slice",
+    "rationale": "Insumos para controles e comunicação de tarifa são obrigações contratuais diferentes; RC16-A-09 permanece.",
+    "action": "Separar F-CLAUSULA-INSUMOS-KYC de F-CLAUSULA-INFO-TARIFA e manter prestadora como responsável; validar precisão em revisão humana.",
+    "acceptanceTest": "Insumos T e aviso de tarifa ausente confirmado F; conteúdo não avaliado U; nenhum prova execução."
+  },
+  {
+    "candidateId": "RC16-art-8-par-4-base",
+    "disposition": "technical-slice",
+    "rationale": "Critérios de relevância devem ser documentados e classificação prévia de nuvem considerada somente quando existente.",
+    "action": "Separar F-RELEVANCIA-CRITERIOS de implicação F-CLASSIFICACAO-NUVEM-EXISTE → F-CLASSIFICACAO-NUVEM-CONSIDERADA; RC16-A-07 mantém meritório aberto.",
+    "acceptanceTest": "Critérios T, classificação existente T e consideração F; existência U mantém ramo U, sem adotar limiar."
+  },
+  {
+    "candidateId": "RC16-art-8-par-4-inc-II-base",
+    "disposition": "technical-slice",
+    "rationale": "A guarda de existência distingue classificação ausente de classificação não investigada.",
+    "action": "Avaliar F-CLASSIFICACAO-NUVEM-CONSIDERADA somente sob F-CLASSIFICACAO-NUVEM-EXISTE, com versão da disciplina de nuvem e RC16-A-07.",
+    "acceptanceTest": "Existente e considerada T; existente e ignorada F; existência desconhecida U; ausência comprovada fora do recorte."
+  },
+  {
+    "candidateId": "RC16-art-8-par-6-base",
+    "disposition": "structural-only-slice",
+    "rationale": "Regime de resolução e encerramento são condições contratualmente previstas, não fatos necessários de execução.",
+    "action": "Separar os sete F-CLAUSULA-* do agrupador, preservar ramos I/II, prazo e extensão como metadado e condições de conteúdo.",
+    "acceptanceTest": "Cláusulas de acesso T, aviso F e continuidade U permanecem distintas; não inferir regime em curso."
+  },
+  {
+    "candidateId": "RC16-art-8-par-6-inc-I-al-a-base",
+    "disposition": "structural-only-slice",
+    "rationale": "A cláusula deve prever acesso do responsável pelo regime a elementos em posse da tomadora, sem prova de entrega.",
+    "action": "Vincular F-CLAUSULA-ACESSO-REGIME e distinguir responsável, tomadora e posse; não armazenar códigos reais no modelo.",
+    "acceptanceTest": "Acesso previsto T; cláusula exclui documentação em posse F; posse/trecho incerto U."
+  },
+  {
+    "candidateId": "RC16-art-8-par-6-inc-I-al-b-base",
+    "disposition": "profile-extension-required",
+    "rationale": "A previsão de pelo menos 30 dias é conteúdo; validação futura da antecedência exige operador mínimo e data prevista, RC16-A-16.",
+    "action": "Separar F-CLAUSULA-AVISO-REGIME de eventos notificação/intenção e interrupção prevista; implementar elapsed mínimo sob calendário revisado.",
+    "acceptanceTest": "Em calendário sintético declarado 30 dias T, 29 F, data prevista ausente U; presença da cláusula não prova envio."
+  },
+  {
+    "candidateId": "RC16-art-8-par-6-inc-I-al-b-item-1-base",
+    "disposition": "profile-extension-required",
+    "rationale": "O pedido do responsável pelo regime aciona prazo adicional de 30 dias; não é extensão automática.",
+    "action": "Manter F-CLAUSULA-EXTENSAO-REGIME e modelar evento de pedido, ator autorizado, data inicialmente prevista e extensão; revisar RC16-A-16.",
+    "acceptanceTest": "Pedido do responsável com extensão documentada de 30 dias T; extensão menor F; pedido ou marco incerto U; sem pedido não conclui dever."
+  },
+  {
+    "candidateId": "RC16-art-8-par-6-inc-I-al-b-item-2-base",
+    "disposition": "technical-slice",
+    "rationale": "Inadimplemento da remuneração não elimina previsão de aviso; distingue conteúdo de motivo real.",
+    "action": "Manter F-CLAUSULA-AVISO-INADIMPLEMENTO, motivo vinculado à remuneração do inciso III; eventual cálculo temporal segue revisão RC16-A-16.",
+    "acceptanceTest": "Cláusula inclui inadimplemento T, isenta expressamente aviso nesse caso F, redação não avaliada U; evento não presumido."
+  },
+  {
+    "candidateId": "RC16-art-8-par-6-inc-II-al-a-base",
+    "disposition": "structural-only-slice",
+    "rationale": "Prever continuidade ou não preserva alternativas, não impõe continuidade.",
+    "action": "Vincular F-CLAUSULA-CONTINUIDADE-ENCERRAMENTO ao objeto contratual e condição de encerramento.",
+    "acceptanceTest": "Alternativa de continuidade/não continuidade prevista T; omissão confirmada F; cenário de encerramento incerto U."
+  },
+  {
+    "candidateId": "RC16-art-8-par-6-inc-II-al-b-base",
+    "disposition": "structural-only-slice",
+    "rationale": "Transparência sobre consequências é conteúdo exigido, sem medir transparência material por cláusula.",
+    "action": "Localizar F-CLAUSULA-TRANSPARENCIA-ENCERRAMENTO com ator tomadora e destinatário cliente; revisar consequências de ambas alternativas.",
+    "acceptanceTest": "Cláusula sobre ambas consequências T; exclui esclarecimento da não continuidade F; precisão não avaliada U."
+  },
+  {
+    "candidateId": "RC16-art-8-par-6-inc-II-al-c-base",
+    "disposition": "external-or-human-blocked",
+    "rationale": "A opção do cliente de encerrar relacionamento é qualificada por “no que couber”, que não pode ser presumido.",
+    "action": "Preservar F-CLAUSULA-OPCAO-ENCERRAMENTO e avaliar âmbito por prestadora/tomadora mediante revisão de aplicabilidade.",
+    "acceptanceTest": "Opção prevista em relação aplicável documentada; aplicabilidade incerta U; não inventar decisão do cliente, nem encerrar automaticamente."
+  },
+  {
+    "candidateId": "RC16-art-9-caput-availability",
+    "disposition": "technical-slice",
+    "rationale": "Responsabilidade por disponibilidade é fato em serviço da prestadora, não medida material garantida. RC16-A-12 mantém critério aberto.",
+    "action": "Ancorar F-GARANTIA-DISPONIBILIDADE sob F-SERVICO-PRESTADORA e avaliação de observações de disponibilidade; não impor SLO, tecnologia ou limiar sem revisão.",
+    "acceptanceTest": "avaliação de observações de disponibilidade registrada T no recorte de responsabilidade, indisponibilidade em desacordo com critério revisado exige revisão F sobre observação, critério ou observação ausente U; sem declarar conformidade."
+  },
+  {
+    "candidateId": "RC16-art-9-caput-confidentiality",
+    "disposition": "technical-slice",
+    "rationale": "Responsabilidade por sigilo é fato em serviço da prestadora, não medida material garantida. RC16-A-12 mantém critério aberto.",
+    "action": "Ancorar F-GARANTIA-SIGILO sob F-SERVICO-PRESTADORA e avaliação das evidências de acesso autorizado; não impor SLO, tecnologia ou limiar sem revisão.",
+    "acceptanceTest": "avaliação das evidências de acesso autorizado registrada T no recorte de responsabilidade, exposição indevida documentada exige revisão F sobre observação, evidência de proteção não revisada U; sem declarar conformidade."
+  },
+  {
+    "candidateId": "RC16-art-9-caput-integrity",
+    "disposition": "technical-slice",
+    "rationale": "Responsabilidade por integridade é fato em serviço da prestadora, não medida material garantida. RC16-A-12 mantém critério aberto.",
+    "action": "Ancorar F-GARANTIA-INTEGRIDADE sob F-SERVICO-PRESTADORA e avaliação de integridade de dados/serviço; não impor SLO, tecnologia ou limiar sem revisão.",
+    "acceptanceTest": "avaliação de integridade de dados/serviço registrada T no recorte de responsabilidade, alteração indevida confirmada exige revisão F sobre observação, resultado de verificação ausente U; sem declarar conformidade."
+  },
+  {
+    "candidateId": "RC16-art-9-caput-reliability",
+    "disposition": "technical-slice",
+    "rationale": "Responsabilidade por confiabilidade é fato em serviço da prestadora, não medida material garantida. RC16-A-12 mantém critério aberto.",
+    "action": "Ancorar F-GARANTIA-CONFIABILIDADE sob F-SERVICO-PRESTADORA e avaliação de falhas e recuperação; não impor SLO, tecnologia ou limiar sem revisão.",
+    "acceptanceTest": "avaliação de falhas e recuperação registrada T no recorte de responsabilidade, falha registrada contra critério revisado exige revisão F sobre observação, critério ou observações ausentes U; sem declarar conformidade."
+  },
+  {
+    "candidateId": "RC16-art-9-caput-security",
+    "disposition": "technical-slice",
+    "rationale": "Responsabilidade por segurança é fato em serviço da prestadora, não medida material garantida. RC16-A-12 mantém critério aberto.",
+    "action": "Ancorar F-GARANTIA-SEGURANCA sob F-SERVICO-PRESTADORA e avaliação de controles de segurança; não impor SLO, tecnologia ou limiar sem revisão.",
+    "acceptanceTest": "avaliação de controles de segurança registrada T no recorte de responsabilidade, lacuna de segurança confirmada exige revisão F sobre observação, controle não avaliado U; sem declarar conformidade."
+  },
+  {
+    "candidateId": "RC16-art-9-caput-regulation",
+    "disposition": "external-or-human-blocked",
+    "rationale": "Legislação e regulamentação aplicáveis ao serviço requerem inventário normativo versionado e interpretação RC16-A-12.",
+    "action": "Resolver normas externas por F-SERVICO-PRESTADORA e documentar F-GARANTIA-REGULACAO com localização de revisão; responsabilidade não prova cumprimento.",
+    "acceptanceTest": "Fonte ausente U, norma inaplicável documentada fora do recorte; observações de disponibilidade não validam legislação."
+  },
+  {
+    "candidateId": "RC16-art-9-caput-base",
+    "disposition": "technical-slice",
+    "rationale": "Cinco propriedades e regulação aplicável exigem evidências independentes, sem somar em aprovação.",
+    "action": "Separar seis F-GARANTIA-* por serviço e prestadora, preservar RC16-A-12 e validar cada critério externamente.",
+    "acceptanceTest": "Disponibilidade T não mascara sigilo F ou regulação U; resultados por dimensão, sem aprovação global."
+  }
+]
