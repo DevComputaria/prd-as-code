@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { Command, CommanderError, Option } from 'commander';
 import { readFileSync } from 'node:fs';
+import { parseDocument } from 'yaml';
 import { resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { packageRoot, services } from '../../bootstrap.js';
@@ -43,6 +44,19 @@ for (const name of ['graph', 'trace', 'impact', 'context']) {
 }
 cli.command('test').description('Execute typed decision cases; report unbound Gherkin scenarios').option('--require-tests', 'fail when no cases are present').option('--require-bound-scenarios', 'fail when scenarios have no decision-case binding')
   .action(options => { const r = service().test(); const passed = r.passed && (!options.requireTests || r.tests.length > 0) && (!options.requireBoundScenarios || !r.unboundScenarios.length); out({ ...r, passed }); if (!passed) process.exitCode = 1; });
+cli.command('observe').description('Read-only synthetic factual observation of a draft RuleFormalization; never compliance')
+  .argument('<id>').option('--describe','show exact native snapshot contract').option('--snapshot <json-file>','synthetic snapshot bound to candidate digest')
+  .action((id,opts)=>{
+    if(Boolean(opts.describe)===Boolean(opts.snapshot))throw new IntentError('USAGE_ERROR','Choose exactly one of --describe or --snapshot.');
+    const s=service();if(opts.describe){out(s.describeObservation(id));return;}
+    let input:unknown;
+    try{
+      const text=readFileSync(resolve(opts.snapshot),'utf8');input=JSON.parse(text);
+      const doc=parseDocument(text,{uniqueKeys:true,strict:true});
+      if(doc.errors.length||doc.warnings.length)throw new Error([...doc.errors,...doc.warnings].map(e=>e.message).join('; '));
+    }catch(e){throw new IntentError('INVALID_OBSERVATION_SNAPSHOT',(e as Error).message);}
+    out(s.observe(id,input));
+  });
 const decision = cli.command('decision').description('Evaluate supported decision tables');
 decision.command('evaluate').argument('<id>').requiredOption('--input <json>', 'typed input object').action((id, opts) => { const a = service().load().artifacts.find(s => s.artifact.metadata.id === id && s.artifact.kind === 'Decision'); if (!a) throw new IntentError('UNKNOWN_DECISION', id); out(evaluateDecision(a.artifact.spec as unknown as DecisionSpec, JSON.parse(opts.input))); });
 decision.command('analyze').argument('<id>').action(id => { const a = service().load().artifacts.find(s => s.artifact.metadata.id === id && s.artifact.kind === 'Decision'); if (!a) throw new IntentError('UNKNOWN_DECISION', id); const result = analyzeDecision(a.artifact.spec as unknown as DecisionSpec); out(result); if (result.status !== 'valid') process.exitCode = 1; });

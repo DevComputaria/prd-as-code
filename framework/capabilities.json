@@ -152,15 +152,17 @@
         "local binding shape, references and role types",
         "strict unsupported diagnostic and Evidence promotion block",
         "explicit direct-child rule anchors with pinned projection provenance and conservative lexical lifting",
-        "bounded per-branch propositional abstraction and inconclusive diagnostics"
+        "bounded per-branch propositional abstraction and inconclusive diagnostics",
+        "read-only native factual observation with explicit synthetic inventory, T/F/U and local quantifiers",
+        "snapshot contract bound to native RuleFormalization ID and digest"
       ],
       "unsupported": [
-        "native factual evaluation",
         "deontic inference",
         "arbitrary cross-document or unverified structural composition",
         "temporal computation",
         "legal approval",
-        "complete OMG SBVR conformance"
+        "complete OMG SBVR conformance",
+        "native temporal events and exclusivity constraints"
       ]
     }
   },

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-010-caput--regra--ramos-separados-da-alteracao-exclusiva-de-nome--5bc19fcca617",
+    "digest": "sha256:0ada9d2fb4165ef6df985fb60cf49d7fa8d36362e5c270611c62f7440f65d297"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC17-C-INST": {
+        "members": [
+          "I-NATIVE"
+        ],
+        "complete": true
+      },
+      "TERM-RC17-C-ALTERACAO": {
+        "members": [
+          "A-NATIVE"
+        ],
+        "complete": true
+      },
+      "TERM-RC17-C-BCB": {
+        "members": [
+          "BCB-1"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC17-F-ALTERACAO-UNICA",
+        "bindings": {
+          "instituicao": "I-NATIVE",
+          "alteracao": "A-NATIVE"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC17-F-EFETIVA-NOME",
+        "bindings": {
+          "instituicao": "I-NATIVE",
+          "alteracao": "A-NATIVE"
+        },
+        "value": "F"
+      },
+      {
+        "fact": "FACT-RC17-F-COMUNICA-NOME",
+        "bindings": {
+          "instituicao": "I-NATIVE",
+          "alteracao": "A-NATIVE",
+          "autoridade": "BCB-1"
+        },
+        "value": "T"
+      }
+    ],
+    "events": []
+  }
+}

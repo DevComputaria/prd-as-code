@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- REG-21 / NATIVE-03: adaptador real do RuleFormalization compilado ao
+  avaliador factual open-world; CLI observe --describe/--snapshot,
+  tipos e fatos a partir do produto, snapshot sintético vinculado ao
+  ID/digest. 6 RFORM avaliados, 25 casos reexecutados e 8 novos na
+  composição RC17 corrigida, 68 observações. 990 digests e dois
+  ReviewRecord preservados; 981 decisões históricas, sem Evidence
+  ou promoção jurídica. NATIVE-04–05 pendentes.
+
 - REG-20 / NATIVE-02: composição candidata com âncoras explícitas de
   BusinessRule filho por ID/digest e catálogo/fragmento fixados, AST
   lexical preservada e diagnósticos proposicionais locais limitados.

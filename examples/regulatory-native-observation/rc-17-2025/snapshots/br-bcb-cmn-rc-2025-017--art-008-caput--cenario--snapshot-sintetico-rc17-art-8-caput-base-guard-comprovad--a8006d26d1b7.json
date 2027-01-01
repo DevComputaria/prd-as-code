@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-008-caput--regra--guardas-documentais-e-excecoes-independentes-do-art-8o--eba5dfad6417",
+    "digest": "sha256:ad1d2d595f4ee988990c9e61f2a8abdda679dccf1f78d0dac7b994fff784d075"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC17-C-INST": {
+        "members": [
+          "I"
+        ],
+        "complete": true
+      },
+      "TERM-RC17-C-VINCULO": {
+        "members": [
+          "V"
+        ],
+        "complete": true
+      },
+      "TERM-RC17-C-ART8-ENTIDADE": {
+        "members": [
+          "E"
+        ],
+        "complete": true
+      },
+      "TERM-RC17-C-ART8-AVALIACAO-INCISOS": {
+        "members": [
+          "A"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC17-F-ART8-OFERTA",
+        "bindings": {
+          "vinculo": "V"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC17-F-ART8-NAO-SUJEITA",
+        "bindings": {
+          "entidade": "E"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC17-F-ART8-INCISOS-ENQUADRAMENTO",
+        "bindings": {
+          "avaliacao": "A",
+          "instituicao": "I",
+          "vinculo": "V",
+          "entidade": "E"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC17-F-ART8-EXCECAO-I",
+        "bindings": {
+          "vinculo": "V",
+          "entidade": "E"
+        },
+        "value": "F"
+      },
+      {
+        "fact": "FACT-RC17-F-ART8-EXCECAO-II",
+        "bindings": {
+          "vinculo": "V"
+        },
+        "value": "F"
+      },
+      {
+        "fact": "FACT-RC17-F-ART8-FIRMA-VINCULO",
+        "bindings": {
+          "instituicao": "I",
+          "vinculo": "V",
+          "entidade": "E"
+        },
+        "value": "T"
+      }
+    ],
+    "events": []
+  }
+}

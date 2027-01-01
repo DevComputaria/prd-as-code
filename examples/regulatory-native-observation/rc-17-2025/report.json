@@ -1,0 +1,2148 @@
+{
+  "schemaVersion": "regulatory-native-03-report/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "catalogSha256": {
+      "16": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "17": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d"
+    },
+    "reg15LockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "pins": {
+    "merge": "05665c446b7959ad3793eb7e81e6831fa05b2044",
+    "nativeLocks": {
+      "16": "341d9c6d24d78f728017055cffcf3b169dd1e9abc11c0cf7393b453beb52abee",
+      "17": "caa0386ca6f78d1cb90616847d3f443978cd705a571bfbf460a3b924b66e7d8c"
+    },
+    "compositionLocks": {
+      "16": "2f049b76a138bbf91cb35beb8560e274d21504b1ce2960b0b1ca1df8552e93c5",
+      "17": "d0c414b44b260fa1141783980ba9906c74b34b756672098197124b2506405ef9"
+    },
+    "experimentalLocks": {
+      "16": "70ba5bcad842a3de4b73a687464e0998351411292e3e6d58d131a6cfa81318f4",
+      "17": "88331f38a667d3a6cc385f11ab8192cbb672a83d777d90c56126c3b500840fa7"
+    }
+  },
+  "resolution": 17,
+  "stage": "NATIVE-03",
+  "formalizations": 3,
+  "priorCasesReexecuted": 10,
+  "newCorrectedCases": 8,
+  "observations": 26,
+  "preservedArtifacts": 275,
+  "reviewRecords": 2,
+  "historicalDecisionCases": 215,
+  "strictGate": "blocked",
+  "claim": "synthetic-factual-observation-only",
+  "operationalEvidence": "not-collected",
+  "candidates": [
+    {
+      "candidateId": "RC17-art-8-caput-base",
+      "formalization": {
+        "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-008-caput--regra--guardas-documentais-e-excecoes-independentes-do-art-8o--eba5dfad6417",
+        "digest": "sha256:ad1d2d595f4ee988990c9e61f2a8abdda679dccf1f78d0dac7b994fff784d075"
+      },
+      "businessRule": {
+        "ref": "BR-RC17-art-8-caput-base",
+        "digest": "sha256:03dad040205bd5cdbb693fe2183bf285da4f4504a27efb32b2d4ce6d8a47dea0"
+      },
+      "caseOrigin": "prior-experimental-parity",
+      "experimentalReference": {
+        "file": "models/br-bcb-cmn-rc-2025-017--art-008-caput--regra--guardas-documentais-e-excecoes-independentes-do-art-8o--d94f46c7a25e.yaml",
+        "digest": "c7a485e5e5aa4b59de7c8ba48532d24a67c07f715df5a42ad95169e1ab50c7b1",
+        "priorParity": true
+      },
+      "snapshotContract": {
+        "schemaVersion": "sbvr-observation/v1",
+        "formalization": {
+          "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-008-caput--regra--guardas-documentais-e-excecoes-independentes-do-art-8o--eba5dfad6417",
+          "digest": "sha256:ad1d2d595f4ee988990c9e61f2a8abdda679dccf1f78d0dac7b994fff784d075"
+        },
+        "businessRule": {
+          "ref": "BR-RC17-art-8-caput-base",
+          "digest": "sha256:03dad040205bd5cdbb693fe2183bf285da4f4504a27efb32b2d4ce6d8a47dea0"
+        },
+        "datasetKind": "synthetic",
+        "types": [
+          "TERM-RC17-C-ART8-AVALIACAO-INCISOS",
+          "TERM-RC17-C-ART8-ENTIDADE",
+          "TERM-RC17-C-INST",
+          "TERM-RC17-C-VINCULO"
+        ],
+        "predicates": {
+          "FACT-RC17-F-ART8-EXCECAO-I": {
+            "vinculo": "TERM-RC17-C-VINCULO",
+            "entidade": "TERM-RC17-C-ART8-ENTIDADE"
+          },
+          "FACT-RC17-F-ART8-EXCECAO-II": {
+            "vinculo": "TERM-RC17-C-VINCULO"
+          },
+          "FACT-RC17-F-ART8-FIRMA-VINCULO": {
+            "instituicao": "TERM-RC17-C-INST",
+            "vinculo": "TERM-RC17-C-VINCULO",
+            "entidade": "TERM-RC17-C-ART8-ENTIDADE"
+          },
+          "FACT-RC17-F-ART8-INCISOS-ENQUADRAMENTO": {
+            "avaliacao": "TERM-RC17-C-ART8-AVALIACAO-INCISOS",
+            "instituicao": "TERM-RC17-C-INST",
+            "vinculo": "TERM-RC17-C-VINCULO",
+            "entidade": "TERM-RC17-C-ART8-ENTIDADE"
+          },
+          "FACT-RC17-F-ART8-NAO-SUJEITA": {
+            "entidade": "TERM-RC17-C-ART8-ENTIDADE"
+          },
+          "FACT-RC17-F-ART8-OFERTA": {
+            "vinculo": "TERM-RC17-C-VINCULO"
+          }
+        },
+        "eventTypes": {},
+        "claim": "synthetic-factual-observation-only",
+        "strictGate": "blocked",
+        "operationalEvidence": "not-collected"
+      },
+      "examplePath": "snapshots/br-bcb-cmn-rc-2025-017--art-008-caput--cenario--snapshot-sintetico-rc17-art-8-caput-base-guard-comprovad--a8006d26d1b7.json",
+      "cases": [
+        {
+          "id": "GUARD_COMPROVADO_SEM_EXCECOES_NO_RECORTE",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-008-caput--regra--guardas-documentais-e-excecoes-independentes-do-art-8o--eba5dfad6417",
+              "digest": "sha256:ad1d2d595f4ee988990c9e61f2a8abdda679dccf1f78d0dac7b994fff784d075"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "I"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-VINCULO": {
+                  "members": [
+                    "V"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-ART8-ENTIDADE": {
+                  "members": [
+                    "E"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-ART8-AVALIACAO-INCISOS": {
+                  "members": [
+                    "A"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-ART8-OFERTA",
+                  "bindings": {
+                    "vinculo": "V"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-ART8-NAO-SUJEITA",
+                  "bindings": {
+                    "entidade": "E"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-ART8-INCISOS-ENQUADRAMENTO",
+                  "bindings": {
+                    "avaliacao": "A",
+                    "instituicao": "I",
+                    "vinculo": "V",
+                    "entidade": "E"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-ART8-EXCECAO-I",
+                  "bindings": {
+                    "vinculo": "V",
+                    "entidade": "E"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC17-F-ART8-EXCECAO-II",
+                  "bindings": {
+                    "vinculo": "V"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC17-F-ART8-FIRMA-VINCULO",
+                  "bindings": {
+                    "instituicao": "I",
+                    "vinculo": "V",
+                    "entidade": "E"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-INCIDENCIA",
+                "bindings": {
+                  "i": "I",
+                  "v": "V",
+                  "e": "E",
+                  "a": "A"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-INCIDENCIA",
+                "bindings": {
+                  "i": "I",
+                  "v": "V",
+                  "e": "E",
+                  "a": "A"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": []
+          }
+        },
+        {
+          "id": "EXCECAO_I_DOCUMENTADA",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-008-caput--regra--guardas-documentais-e-excecoes-independentes-do-art-8o--eba5dfad6417",
+              "digest": "sha256:ad1d2d595f4ee988990c9e61f2a8abdda679dccf1f78d0dac7b994fff784d075"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "I"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-VINCULO": {
+                  "members": [
+                    "V"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-ART8-ENTIDADE": {
+                  "members": [
+                    "E"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-ART8-AVALIACAO-INCISOS": {
+                  "members": [
+                    "A"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-ART8-OFERTA",
+                  "bindings": {
+                    "vinculo": "V"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-ART8-NAO-SUJEITA",
+                  "bindings": {
+                    "entidade": "E"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-ART8-INCISOS-ENQUADRAMENTO",
+                  "bindings": {
+                    "avaliacao": "A",
+                    "instituicao": "I",
+                    "vinculo": "V",
+                    "entidade": "E"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-ART8-EXCECAO-I",
+                  "bindings": {
+                    "vinculo": "V",
+                    "entidade": "E"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-ART8-FIRMA-VINCULO",
+                  "bindings": {
+                    "instituicao": "I",
+                    "vinculo": "V",
+                    "entidade": "E"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-INCIDENCIA",
+                "bindings": {
+                  "i": "I",
+                  "v": "V",
+                  "e": "E",
+                  "a": "A"
+                },
+                "scope": "exception-documented",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-INCIDENCIA",
+                "bindings": {
+                  "i": "I",
+                  "v": "V",
+                  "e": "E",
+                  "a": "A"
+                },
+                "scope": "exception-documented",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          }
+        },
+        {
+          "id": "EXCECAO_AUSENTE_NAO_EQUIVALE_F",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-008-caput--regra--guardas-documentais-e-excecoes-independentes-do-art-8o--eba5dfad6417",
+              "digest": "sha256:ad1d2d595f4ee988990c9e61f2a8abdda679dccf1f78d0dac7b994fff784d075"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "I"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-VINCULO": {
+                  "members": [
+                    "V"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-ART8-ENTIDADE": {
+                  "members": [
+                    "E"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-ART8-AVALIACAO-INCISOS": {
+                  "members": [
+                    "A"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-ART8-OFERTA",
+                  "bindings": {
+                    "vinculo": "V"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-ART8-NAO-SUJEITA",
+                  "bindings": {
+                    "entidade": "E"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-ART8-INCISOS-ENQUADRAMENTO",
+                  "bindings": {
+                    "avaliacao": "A",
+                    "instituicao": "I",
+                    "vinculo": "V",
+                    "entidade": "E"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-ART8-EXCECAO-I",
+                  "bindings": {
+                    "vinculo": "V",
+                    "entidade": "E"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC17-F-ART8-FIRMA-VINCULO",
+                  "bindings": {
+                    "instituicao": "I",
+                    "vinculo": "V",
+                    "entidade": "E"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-INCIDENCIA",
+                "bindings": {
+                  "i": "I",
+                  "v": "V",
+                  "e": "E",
+                  "a": "A"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-INCIDENCIA",
+                "bindings": {
+                  "i": "I",
+                  "v": "V",
+                  "e": "E",
+                  "a": "A"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          }
+        },
+        {
+          "id": "COMPOSICAO_INCISOS_SEM_AVALIACAO",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-008-caput--regra--guardas-documentais-e-excecoes-independentes-do-art-8o--eba5dfad6417",
+              "digest": "sha256:ad1d2d595f4ee988990c9e61f2a8abdda679dccf1f78d0dac7b994fff784d075"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "I"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-VINCULO": {
+                  "members": [
+                    "V"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-ART8-ENTIDADE": {
+                  "members": [
+                    "E"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-ART8-AVALIACAO-INCISOS": {
+                  "members": [
+                    "A"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-ART8-OFERTA",
+                  "bindings": {
+                    "vinculo": "V"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-ART8-NAO-SUJEITA",
+                  "bindings": {
+                    "entidade": "E"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-ART8-EXCECAO-I",
+                  "bindings": {
+                    "vinculo": "V",
+                    "entidade": "E"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC17-F-ART8-EXCECAO-II",
+                  "bindings": {
+                    "vinculo": "V"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC17-F-ART8-FIRMA-VINCULO",
+                  "bindings": {
+                    "instituicao": "I",
+                    "vinculo": "V",
+                    "entidade": "E"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-INCIDENCIA",
+                "bindings": {
+                  "i": "I",
+                  "v": "V",
+                  "e": "E",
+                  "a": "A"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-INCIDENCIA",
+                "bindings": {
+                  "i": "I",
+                  "v": "V",
+                  "e": "E",
+                  "a": "A"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          }
+        },
+        {
+          "id": "VINCULO_FORA_OFERTA_COMPROVADO",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-008-caput--regra--guardas-documentais-e-excecoes-independentes-do-art-8o--eba5dfad6417",
+              "digest": "sha256:ad1d2d595f4ee988990c9e61f2a8abdda679dccf1f78d0dac7b994fff784d075"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "I"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-VINCULO": {
+                  "members": [
+                    "V"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-ART8-ENTIDADE": {
+                  "members": [
+                    "E"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-ART8-AVALIACAO-INCISOS": {
+                  "members": [
+                    "A"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-ART8-OFERTA",
+                  "bindings": {
+                    "vinculo": "V"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC17-F-ART8-NAO-SUJEITA",
+                  "bindings": {
+                    "entidade": "E"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-ART8-INCISOS-ENQUADRAMENTO",
+                  "bindings": {
+                    "avaliacao": "A",
+                    "instituicao": "I",
+                    "vinculo": "V",
+                    "entidade": "E"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-ART8-FIRMA-VINCULO",
+                  "bindings": {
+                    "instituicao": "I",
+                    "vinculo": "V",
+                    "entidade": "E"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-INCIDENCIA",
+                "bindings": {
+                  "i": "I",
+                  "v": "V",
+                  "e": "E",
+                  "a": "A"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-INCIDENCIA",
+                "bindings": {
+                  "i": "I",
+                  "v": "V",
+                  "e": "E",
+                  "a": "A"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          }
+        }
+      ]
+    },
+    {
+      "candidateId": "RC17-art-9-par-2-inc-II-base",
+      "formalization": {
+        "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--regra--elaborar-e-apresentar-o-mesmo-plano--ec7b5457039d",
+        "digest": "sha256:0205ed170d8354a708e2871c8f5dfe243c16c817b3db5f44e39b11aed80a6b0e"
+      },
+      "businessRule": {
+        "ref": "BR-RC17-art-9-par-2-inc-II-base",
+        "digest": "sha256:4b891d46c848fd57aa15c44b493f434d2c3ea4ac8f3b292bf0b3506c47953fe4"
+      },
+      "caseOrigin": "prior-experimental-parity",
+      "experimentalReference": {
+        "file": "models/br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--regra--elaborar-e-apresentar-o-mesmo-plano--b17daa1488d1.yaml",
+        "digest": "4cddc31ed73c4f3c84904327d89343da6b21d68b6ee8e62606101d694ae31978",
+        "priorParity": true
+      },
+      "snapshotContract": {
+        "schemaVersion": "sbvr-observation/v1",
+        "formalization": {
+          "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--regra--elaborar-e-apresentar-o-mesmo-plano--ec7b5457039d",
+          "digest": "sha256:0205ed170d8354a708e2871c8f5dfe243c16c817b3db5f44e39b11aed80a6b0e"
+        },
+        "businessRule": {
+          "ref": "BR-RC17-art-9-par-2-inc-II-base",
+          "digest": "sha256:4b891d46c848fd57aa15c44b493f434d2c3ea4ac8f3b292bf0b3506c47953fe4"
+        },
+        "datasetKind": "synthetic",
+        "types": [
+          "TERM-RC17-C-BCB",
+          "TERM-RC17-C-INST",
+          "TERM-RC17-C-PLANO"
+        ],
+        "predicates": {
+          "FACT-RC17-F-APRESENTA-PLANO": {
+            "instituicao": "TERM-RC17-C-INST",
+            "plano": "TERM-RC17-C-PLANO",
+            "autoridade": "TERM-RC17-C-BCB"
+          },
+          "FACT-RC17-F-DESACORDO": {
+            "instituicao": "TERM-RC17-C-INST"
+          },
+          "FACT-RC17-F-ELABORA-PLANO": {
+            "instituicao": "TERM-RC17-C-INST",
+            "plano": "TERM-RC17-C-PLANO"
+          }
+        },
+        "eventTypes": {},
+        "claim": "synthetic-factual-observation-only",
+        "strictGate": "blocked",
+        "operationalEvidence": "not-collected"
+      },
+      "examplePath": "snapshots/br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--cenario--snapshot-sintetico-rc17-art-9-par-2-inc-ii-base-mesmo-pl--756c47f6bd71.json",
+      "cases": [
+        {
+          "id": "MESMO_PLANO_ELABORADO_E_APRESENTADO",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--regra--elaborar-e-apresentar-o-mesmo-plano--ec7b5457039d",
+              "digest": "sha256:0205ed170d8354a708e2871c8f5dfe243c16c817b3db5f44e39b11aed80a6b0e"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "I"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-PLANO": {
+                  "members": [
+                    "P1",
+                    "P2"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-BCB": {
+                  "members": [
+                    "BCB"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-DESACORDO",
+                  "bindings": {
+                    "instituicao": "I"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-ELABORA-PLANO",
+                  "bindings": {
+                    "instituicao": "I",
+                    "plano": "P2"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-APRESENTA-PLANO",
+                  "bindings": {
+                    "instituicao": "I",
+                    "plano": "P2",
+                    "autoridade": "BCB"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-ELABORA-APRESENTA",
+                "bindings": {
+                  "i": "I"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-ELABORA-APRESENTA",
+                "bindings": {
+                  "i": "I"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": []
+          }
+        },
+        {
+          "id": "ELABORACAO_APRESENTACAO_EM_PLANOS_DISTINTOS",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--regra--elaborar-e-apresentar-o-mesmo-plano--ec7b5457039d",
+              "digest": "sha256:0205ed170d8354a708e2871c8f5dfe243c16c817b3db5f44e39b11aed80a6b0e"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "I"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-PLANO": {
+                  "members": [
+                    "P1",
+                    "P2"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-BCB": {
+                  "members": [
+                    "BCB"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-DESACORDO",
+                  "bindings": {
+                    "instituicao": "I"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-ELABORA-PLANO",
+                  "bindings": {
+                    "instituicao": "I",
+                    "plano": "P1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-APRESENTA-PLANO",
+                  "bindings": {
+                    "instituicao": "I",
+                    "plano": "P1",
+                    "autoridade": "BCB"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC17-F-ELABORA-PLANO",
+                  "bindings": {
+                    "instituicao": "I",
+                    "plano": "P2"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC17-F-APRESENTA-PLANO",
+                  "bindings": {
+                    "instituicao": "I",
+                    "plano": "P2",
+                    "autoridade": "BCB"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-ELABORA-APRESENTA",
+                "bindings": {
+                  "i": "I"
+                },
+                "scope": "applicable",
+                "assertion": "F"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-ELABORA-APRESENTA",
+                "bindings": {
+                  "i": "I"
+                },
+                "scope": "applicable",
+                "assertion": "F"
+              }
+            ],
+            "incompleteBranches": []
+          }
+        },
+        {
+          "id": "APRESENTACAO_DESCONHECIDA",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--regra--elaborar-e-apresentar-o-mesmo-plano--ec7b5457039d",
+              "digest": "sha256:0205ed170d8354a708e2871c8f5dfe243c16c817b3db5f44e39b11aed80a6b0e"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "I"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-PLANO": {
+                  "members": [
+                    "P1",
+                    "P2"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-BCB": {
+                  "members": [
+                    "BCB"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-DESACORDO",
+                  "bindings": {
+                    "instituicao": "I"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-ELABORA-PLANO",
+                  "bindings": {
+                    "instituicao": "I",
+                    "plano": "P1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-ELABORA-PLANO",
+                  "bindings": {
+                    "instituicao": "I",
+                    "plano": "P2"
+                  },
+                  "value": "F"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-ELABORA-APRESENTA",
+                "bindings": {
+                  "i": "I"
+                },
+                "scope": "applicable",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-ELABORA-APRESENTA",
+                "bindings": {
+                  "i": "I"
+                },
+                "scope": "applicable",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          }
+        },
+        {
+          "id": "PLANOS_INCOMPLETOS_SEM_TESTEMUNHA",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--regra--elaborar-e-apresentar-o-mesmo-plano--ec7b5457039d",
+              "digest": "sha256:0205ed170d8354a708e2871c8f5dfe243c16c817b3db5f44e39b11aed80a6b0e"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "I"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-PLANO": {
+                  "members": [
+                    "P1",
+                    "P2"
+                  ],
+                  "complete": false
+                },
+                "TERM-RC17-C-BCB": {
+                  "members": [
+                    "BCB"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-DESACORDO",
+                  "bindings": {
+                    "instituicao": "I"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-ELABORA-PLANO",
+                  "bindings": {
+                    "instituicao": "I",
+                    "plano": "P1"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-APRESENTA-PLANO",
+                  "bindings": {
+                    "instituicao": "I",
+                    "plano": "P1",
+                    "autoridade": "BCB"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC17-F-ELABORA-PLANO",
+                  "bindings": {
+                    "instituicao": "I",
+                    "plano": "P2"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC17-F-APRESENTA-PLANO",
+                  "bindings": {
+                    "instituicao": "I",
+                    "plano": "P2",
+                    "autoridade": "BCB"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-ELABORA-APRESENTA",
+                "bindings": {
+                  "i": "I"
+                },
+                "scope": "applicable",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-ELABORA-APRESENTA",
+                "bindings": {
+                  "i": "I"
+                },
+                "scope": "applicable",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          }
+        },
+        {
+          "id": "GUARDA_DESACORDO_AUSENTE",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--regra--elaborar-e-apresentar-o-mesmo-plano--ec7b5457039d",
+              "digest": "sha256:0205ed170d8354a708e2871c8f5dfe243c16c817b3db5f44e39b11aed80a6b0e"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "I"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-PLANO": {
+                  "members": [
+                    "P1",
+                    "P2"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-BCB": {
+                  "members": [
+                    "BCB"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-ELABORA-PLANO",
+                  "bindings": {
+                    "instituicao": "I",
+                    "plano": "P2"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-APRESENTA-PLANO",
+                  "bindings": {
+                    "instituicao": "I",
+                    "plano": "P2",
+                    "autoridade": "BCB"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-ELABORA-APRESENTA",
+                "bindings": {
+                  "i": "I"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-ELABORA-APRESENTA",
+                "bindings": {
+                  "i": "I"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          }
+        }
+      ]
+    },
+    {
+      "candidateId": "RC17-art-10-caput-base",
+      "formalization": {
+        "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-010-caput--regra--ramos-separados-da-alteracao-exclusiva-de-nome--5bc19fcca617",
+        "digest": "sha256:0ada9d2fb4165ef6df985fb60cf49d7fa8d36362e5c270611c62f7440f65d297"
+      },
+      "businessRule": {
+        "ref": "BR-RC17-art-10-caput-base",
+        "digest": "sha256:5dc1f2c41f0f6b94ff32b353e40e4a795be00256ff3a900aa13d0d81ab1eb2ae"
+      },
+      "caseOrigin": "new-corrected-composition",
+      "experimentalReference": {
+        "file": "models/br-bcb-cmn-rc-2025-017--art-010-caput--regra--ramos-separados-da-alteracao-exclusiva-de-nome--005fdc4d6982.yaml",
+        "digest": "39df143c2e9f848ab51d2fef6a6511bd0fdb00446102387e08f978463e144e48",
+        "priorParity": false
+      },
+      "correctedCasesSha256": "ff27f76425d19e379ae236ee1ede025ce01bde08f358fdef330a638ddb6a2b27",
+      "snapshotContract": {
+        "schemaVersion": "sbvr-observation/v1",
+        "formalization": {
+          "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-010-caput--regra--ramos-separados-da-alteracao-exclusiva-de-nome--5bc19fcca617",
+          "digest": "sha256:0ada9d2fb4165ef6df985fb60cf49d7fa8d36362e5c270611c62f7440f65d297"
+        },
+        "businessRule": {
+          "ref": "BR-RC17-art-10-caput-base",
+          "digest": "sha256:5dc1f2c41f0f6b94ff32b353e40e4a795be00256ff3a900aa13d0d81ab1eb2ae"
+        },
+        "datasetKind": "synthetic",
+        "types": [
+          "TERM-RC17-C-ALTERACAO",
+          "TERM-RC17-C-BCB",
+          "TERM-RC17-C-INST"
+        ],
+        "predicates": {
+          "FACT-RC17-F-ALTERACAO-UNICA": {
+            "instituicao": "TERM-RC17-C-INST",
+            "alteracao": "TERM-RC17-C-ALTERACAO"
+          },
+          "FACT-RC17-F-COMUNICA-NOME": {
+            "instituicao": "TERM-RC17-C-INST",
+            "alteracao": "TERM-RC17-C-ALTERACAO",
+            "autoridade": "TERM-RC17-C-BCB"
+          },
+          "FACT-RC17-F-EFETIVA-NOME": {
+            "instituicao": "TERM-RC17-C-INST",
+            "alteracao": "TERM-RC17-C-ALTERACAO"
+          }
+        },
+        "eventTypes": {},
+        "claim": "synthetic-factual-observation-only",
+        "strictGate": "blocked",
+        "operationalEvidence": "not-collected"
+      },
+      "examplePath": "snapshots/br-bcb-cmn-rc-2025-017--art-010-caput--cenario--snapshot-sintetico-rc17-art-10-caput-base-native-efetiva--b75472cdcaa5.json",
+      "cases": [
+        {
+          "id": "NATIVE_EFETIVACAO_NEGADA_MESMO_COM_FATO_COMUNICACAO",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-010-caput--regra--ramos-separados-da-alteracao-exclusiva-de-nome--5bc19fcca617",
+              "digest": "sha256:0ada9d2fb4165ef6df985fb60cf49d7fa8d36362e5c270611c62f7440f65d297"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "I-NATIVE"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-ALTERACAO": {
+                  "members": [
+                    "A-NATIVE"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-BCB": {
+                  "members": [
+                    "BCB-1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-ALTERACAO-UNICA",
+                  "bindings": {
+                    "instituicao": "I-NATIVE",
+                    "alteracao": "A-NATIVE"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-EFETIVA-NOME",
+                  "bindings": {
+                    "instituicao": "I-NATIVE",
+                    "alteracao": "A-NATIVE"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC17-F-COMUNICA-NOME",
+                  "bindings": {
+                    "instituicao": "I-NATIVE",
+                    "alteracao": "A-NATIVE",
+                    "autoridade": "BCB-1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-EFETIVA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "applicable",
+                "assertion": "F"
+              },
+              {
+                "branchId": "B-COMUNICA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-EFETIVA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "applicable",
+                "assertion": "F"
+              },
+              {
+                "branchId": "B-COMUNICA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          }
+        },
+        {
+          "id": "NATIVE_EFETIVACAO_AUSENTE_MESMO_COM_FATO_COMUNICACAO",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-010-caput--regra--ramos-separados-da-alteracao-exclusiva-de-nome--5bc19fcca617",
+              "digest": "sha256:0ada9d2fb4165ef6df985fb60cf49d7fa8d36362e5c270611c62f7440f65d297"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "I-NATIVE"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-ALTERACAO": {
+                  "members": [
+                    "A-NATIVE"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-BCB": {
+                  "members": [
+                    "BCB-1"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-ALTERACAO-UNICA",
+                  "bindings": {
+                    "instituicao": "I-NATIVE",
+                    "alteracao": "A-NATIVE"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-COMUNICA-NOME",
+                  "bindings": {
+                    "instituicao": "I-NATIVE",
+                    "alteracao": "A-NATIVE",
+                    "autoridade": "BCB-1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-EFETIVA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "applicable",
+                "assertion": "U"
+              },
+              {
+                "branchId": "B-COMUNICA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-EFETIVA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "applicable",
+                "assertion": "U"
+              },
+              {
+                "branchId": "B-COMUNICA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "unknown",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          }
+        },
+        {
+          "id": "NATIVE_TESTEMUNHA_COMUNICACAO_ENTRE_DUAS_AUTORIDADES",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-010-caput--regra--ramos-separados-da-alteracao-exclusiva-de-nome--5bc19fcca617",
+              "digest": "sha256:0ada9d2fb4165ef6df985fb60cf49d7fa8d36362e5c270611c62f7440f65d297"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "I-NATIVE"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-ALTERACAO": {
+                  "members": [
+                    "A-NATIVE"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-BCB": {
+                  "members": [
+                    "BCB-1",
+                    "BCB-2"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-ALTERACAO-UNICA",
+                  "bindings": {
+                    "instituicao": "I-NATIVE",
+                    "alteracao": "A-NATIVE"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-EFETIVA-NOME",
+                  "bindings": {
+                    "instituicao": "I-NATIVE",
+                    "alteracao": "A-NATIVE"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-COMUNICA-NOME",
+                  "bindings": {
+                    "instituicao": "I-NATIVE",
+                    "alteracao": "A-NATIVE",
+                    "autoridade": "BCB-1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC17-F-COMUNICA-NOME",
+                  "bindings": {
+                    "instituicao": "I-NATIVE",
+                    "alteracao": "A-NATIVE",
+                    "autoridade": "BCB-2"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-EFETIVA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "B-COMUNICA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-EFETIVA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "B-COMUNICA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": []
+          }
+        },
+        {
+          "id": "NATIVE_TODAS_TESTEMUNHAS_NEGADAS_DOMINIO_COMPLETO",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-010-caput--regra--ramos-separados-da-alteracao-exclusiva-de-nome--5bc19fcca617",
+              "digest": "sha256:0ada9d2fb4165ef6df985fb60cf49d7fa8d36362e5c270611c62f7440f65d297"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "I-NATIVE"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-ALTERACAO": {
+                  "members": [
+                    "A-NATIVE"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-BCB": {
+                  "members": [
+                    "BCB-1",
+                    "BCB-2"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-ALTERACAO-UNICA",
+                  "bindings": {
+                    "instituicao": "I-NATIVE",
+                    "alteracao": "A-NATIVE"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-EFETIVA-NOME",
+                  "bindings": {
+                    "instituicao": "I-NATIVE",
+                    "alteracao": "A-NATIVE"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-COMUNICA-NOME",
+                  "bindings": {
+                    "instituicao": "I-NATIVE",
+                    "alteracao": "A-NATIVE",
+                    "autoridade": "BCB-1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC17-F-COMUNICA-NOME",
+                  "bindings": {
+                    "instituicao": "I-NATIVE",
+                    "alteracao": "A-NATIVE",
+                    "autoridade": "BCB-2"
+                  },
+                  "value": "F"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-EFETIVA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "B-COMUNICA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "applicable",
+                "assertion": "F"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-EFETIVA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "B-COMUNICA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "applicable",
+                "assertion": "F"
+              }
+            ],
+            "incompleteBranches": []
+          }
+        },
+        {
+          "id": "NATIVE_TESTEMUNHAS_NEGADAS_DOMINIO_INCOMPLETO",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-010-caput--regra--ramos-separados-da-alteracao-exclusiva-de-nome--5bc19fcca617",
+              "digest": "sha256:0ada9d2fb4165ef6df985fb60cf49d7fa8d36362e5c270611c62f7440f65d297"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "I-NATIVE"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-ALTERACAO": {
+                  "members": [
+                    "A-NATIVE"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-BCB": {
+                  "members": [
+                    "BCB-1",
+                    "BCB-2"
+                  ],
+                  "complete": false
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-ALTERACAO-UNICA",
+                  "bindings": {
+                    "instituicao": "I-NATIVE",
+                    "alteracao": "A-NATIVE"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-EFETIVA-NOME",
+                  "bindings": {
+                    "instituicao": "I-NATIVE",
+                    "alteracao": "A-NATIVE"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-COMUNICA-NOME",
+                  "bindings": {
+                    "instituicao": "I-NATIVE",
+                    "alteracao": "A-NATIVE",
+                    "autoridade": "BCB-1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC17-F-COMUNICA-NOME",
+                  "bindings": {
+                    "instituicao": "I-NATIVE",
+                    "alteracao": "A-NATIVE",
+                    "autoridade": "BCB-2"
+                  },
+                  "value": "F"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-EFETIVA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "B-COMUNICA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "applicable",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-EFETIVA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "B-COMUNICA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "applicable",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          }
+        },
+        {
+          "id": "NATIVE_EXCLUSIVIDADE_NEGADA_COM_EFETIVACAO_E_COMUNICACAO",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-010-caput--regra--ramos-separados-da-alteracao-exclusiva-de-nome--5bc19fcca617",
+              "digest": "sha256:0ada9d2fb4165ef6df985fb60cf49d7fa8d36362e5c270611c62f7440f65d297"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "I-NATIVE"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-ALTERACAO": {
+                  "members": [
+                    "A-NATIVE"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-BCB": {
+                  "members": [
+                    "BCB-1",
+                    "BCB-2"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-ALTERACAO-UNICA",
+                  "bindings": {
+                    "instituicao": "I-NATIVE",
+                    "alteracao": "A-NATIVE"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC17-F-EFETIVA-NOME",
+                  "bindings": {
+                    "instituicao": "I-NATIVE",
+                    "alteracao": "A-NATIVE"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-COMUNICA-NOME",
+                  "bindings": {
+                    "instituicao": "I-NATIVE",
+                    "alteracao": "A-NATIVE",
+                    "autoridade": "BCB-1"
+                  },
+                  "value": "F"
+                },
+                {
+                  "fact": "FACT-RC17-F-COMUNICA-NOME",
+                  "bindings": {
+                    "instituicao": "I-NATIVE",
+                    "alteracao": "A-NATIVE",
+                    "autoridade": "BCB-2"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-EFETIVA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "B-COMUNICA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-EFETIVA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              },
+              {
+                "branchId": "B-COMUNICA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "outside-slice",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          }
+        },
+        {
+          "id": "NATIVE_DOMINIO_COMPLETO_MAS_FATO_COMUNICACAO_AUSENTE",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-010-caput--regra--ramos-separados-da-alteracao-exclusiva-de-nome--5bc19fcca617",
+              "digest": "sha256:0ada9d2fb4165ef6df985fb60cf49d7fa8d36362e5c270611c62f7440f65d297"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "I-NATIVE"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-ALTERACAO": {
+                  "members": [
+                    "A-NATIVE"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-BCB": {
+                  "members": [
+                    "BCB-1",
+                    "BCB-2"
+                  ],
+                  "complete": true
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-ALTERACAO-UNICA",
+                  "bindings": {
+                    "instituicao": "I-NATIVE",
+                    "alteracao": "A-NATIVE"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-EFETIVA-NOME",
+                  "bindings": {
+                    "instituicao": "I-NATIVE",
+                    "alteracao": "A-NATIVE"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-COMUNICA-NOME",
+                  "bindings": {
+                    "instituicao": "I-NATIVE",
+                    "alteracao": "A-NATIVE",
+                    "autoridade": "BCB-1"
+                  },
+                  "value": "F"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-EFETIVA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "B-COMUNICA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "applicable",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-EFETIVA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "B-COMUNICA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "applicable",
+                "assertion": "U"
+              }
+            ],
+            "incompleteBranches": []
+          }
+        },
+        {
+          "id": "NATIVE_TESTEMUNHA_POSITIVA_COM_DOMINIOS_INCOMPLETOS",
+          "input": {
+            "schemaVersion": "sbvr-observation/v1",
+            "formalization": {
+              "ref": "RFORM-br-bcb-cmn-rc-2025-017--art-010-caput--regra--ramos-separados-da-alteracao-exclusiva-de-nome--5bc19fcca617",
+              "digest": "sha256:0ada9d2fb4165ef6df985fb60cf49d7fa8d36362e5c270611c62f7440f65d297"
+            },
+            "datasetKind": "synthetic",
+            "snapshot": {
+              "domains": {
+                "TERM-RC17-C-INST": {
+                  "members": [
+                    "I-NATIVE"
+                  ],
+                  "complete": false
+                },
+                "TERM-RC17-C-ALTERACAO": {
+                  "members": [
+                    "A-NATIVE"
+                  ],
+                  "complete": true
+                },
+                "TERM-RC17-C-BCB": {
+                  "members": [
+                    "BCB-1"
+                  ],
+                  "complete": false
+                }
+              },
+              "facts": [
+                {
+                  "fact": "FACT-RC17-F-ALTERACAO-UNICA",
+                  "bindings": {
+                    "instituicao": "I-NATIVE",
+                    "alteracao": "A-NATIVE"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-EFETIVA-NOME",
+                  "bindings": {
+                    "instituicao": "I-NATIVE",
+                    "alteracao": "A-NATIVE"
+                  },
+                  "value": "T"
+                },
+                {
+                  "fact": "FACT-RC17-F-COMUNICA-NOME",
+                  "bindings": {
+                    "instituicao": "I-NATIVE",
+                    "alteracao": "A-NATIVE",
+                    "autoridade": "BCB-1"
+                  },
+                  "value": "T"
+                }
+              ],
+              "events": []
+            }
+          },
+          "expected": {
+            "observations": [
+              {
+                "branchId": "B-EFETIVA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "B-COMUNICA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": [
+              "B-EFETIVA",
+              "B-COMUNICA"
+            ]
+          },
+          "observed": {
+            "observations": [
+              {
+                "branchId": "B-EFETIVA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              },
+              {
+                "branchId": "B-COMUNICA",
+                "bindings": {
+                  "i": "I-NATIVE",
+                  "a": "A-NATIVE"
+                },
+                "scope": "applicable",
+                "assertion": "T"
+              }
+            ],
+            "incompleteBranches": [
+              "B-EFETIVA",
+              "B-COMUNICA"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
