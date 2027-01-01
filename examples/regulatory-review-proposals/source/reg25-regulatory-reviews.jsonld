@@ -1,0 +1,748 @@
+{
+  "@context": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "lex": "https://github.com/DevComputaria/LexFlow#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "urn:github:account:16365313",
+      "@type": "prov:Agent",
+      "lex:githubLogin": "marcialwushu",
+      "lex:competence": "not-verified"
+    },
+    {
+      "@id": "urn:lexflow:software:devfuleragem-assisted-submission",
+      "@type": "prov:SoftwareAgent",
+      "rdfs:label": "Assistant-mediated submission"
+    },
+    {
+      "@id": "urn:sha256:9a107d719200009cc99ce90b58f57126f787d8b42e25646f174e0f5686ab4a57",
+      "@type": "prov:Entity",
+      "prov:atLocation": {
+        "@id": "https://github.com/DevComputaria/LexFlow/blob/cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6/normative/catalogs/rc16-normative-catalog.yaml"
+      },
+      "lex:sha256": "9a107d719200009cc99ce90b58f57126f787d8b42e25646f174e0f5686ab4a57"
+    },
+    {
+      "@id": "urn:sha256:5bb4de4e5534d24007548bc9a617fca49201bbf53cf3f8b7cf024c6bed92d92e",
+      "@type": "prov:Entity",
+      "prov:atLocation": {
+        "@id": "https://github.com/DevComputaria/prd-as-code/blob/c6ddf8f3bccb2f9b1356e92d379c1a7baf55f47b/examples/regulatory-native-technical/rc-16-2025/projection-lock.json"
+      },
+      "lex:sha256": "5bb4de4e5534d24007548bc9a617fca49201bbf53cf3f8b7cf024c6bed92d92e"
+    },
+    {
+      "@id": "urn:lexflow:submission:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e",
+      "@type": "prov:Activity",
+      "prov:used": [
+        {
+          "@id": "urn:sha256:9a107d719200009cc99ce90b58f57126f787d8b42e25646f174e0f5686ab4a57"
+        },
+        {
+          "@id": "urn:sha256:5bb4de4e5534d24007548bc9a617fca49201bbf53cf3f8b7cf024c6bed92d92e"
+        }
+      ],
+      "prov:wasAssociatedWith": [
+        {
+          "@id": "urn:github:account:16365313"
+        },
+        {
+          "@id": "urn:lexflow:software:devfuleragem-assisted-submission"
+        }
+      ],
+      "prov:endedAtTime": {
+        "@value": "2027-01-01T05:19:46Z",
+        "@type": "xsd:dateTime"
+      }
+    },
+    {
+      "@id": "urn:github:issuecomment:8273821320:sha256:6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e",
+      "@type": "prov:Entity",
+      "prov:atLocation": {
+        "@id": "https://github.com/DevComputaria/LexFlow/issues/24#issuecomment-8273821320"
+      },
+      "prov:wasAttributedTo": {
+        "@id": "urn:github:account:16365313"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "urn:lexflow:submission:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e"
+      },
+      "lex:sha256": "6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e",
+      "lex:updatedAt": "2027-01-01T05:19:46Z",
+      "prov:generatedAtTime": {
+        "@value": "2027-01-01T05:19:46Z",
+        "@type": "xsd:dateTime"
+      }
+    },
+    {
+      "@id": "urn:sha256:014166b999d0c9884da7a327f3305715be3365462f45ddefd278811107b060f2",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:github:issuecomment:8273821320:sha256:6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e"
+      },
+      "lex:sha256": "014166b999d0c9884da7a327f3305715be3365462f45ddefd278811107b060f2"
+    },
+    {
+      "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:sha256:014166b999d0c9884da7a327f3305715be3365462f45ddefd278811107b060f2"
+      },
+      "lex:competence": "not-verified",
+      "lex:legalApproval": "not-granted",
+      "lex:strictGate": "blocked",
+      "lex:operationalEvidence": "not-collected",
+      "lex:submissionMode": "assistant-mediated-user-authorized",
+      "lex:reviewRole": "engenharia"
+    },
+    {
+      "@id": "urn:prd:question:Q-RC16-A01:sha256:c2a9d4e3a83ca21e8f9813034b96ba430553cd3e30c1d7f068c69616165d658f",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:sha256:5bb4de4e5534d24007548bc9a617fca49201bbf53cf3f8b7cf024c6bed92d92e"
+      },
+      "lex:questionId": "Q-RC16-A01",
+      "lex:digest": "sha256:c2a9d4e3a83ca21e8f9813034b96ba430553cd3e30c1d7f068c69616165d658f"
+    },
+    {
+      "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e:answer:Q-RC16-A01",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e"
+      },
+      "lex:reviewsQuestion": {
+        "@id": "urn:prd:question:Q-RC16-A01:sha256:c2a9d4e3a83ca21e8f9813034b96ba430553cd3e30c1d7f068c69616165d658f"
+      },
+      "lex:alternative": "A",
+      "lex:disposition": "recomendar"
+    },
+    {
+      "@id": "urn:prd:question:Q-RC16-A02:sha256:620e9b15074702bc73adf8ffcce01ecf2170912cc5322991cb8dc51585cf62b8",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:sha256:5bb4de4e5534d24007548bc9a617fca49201bbf53cf3f8b7cf024c6bed92d92e"
+      },
+      "lex:questionId": "Q-RC16-A02",
+      "lex:digest": "sha256:620e9b15074702bc73adf8ffcce01ecf2170912cc5322991cb8dc51585cf62b8"
+    },
+    {
+      "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e:answer:Q-RC16-A02",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e"
+      },
+      "lex:reviewsQuestion": {
+        "@id": "urn:prd:question:Q-RC16-A02:sha256:620e9b15074702bc73adf8ffcce01ecf2170912cc5322991cb8dc51585cf62b8"
+      },
+      "lex:alternative": "B",
+      "lex:disposition": "recomendar"
+    },
+    {
+      "@id": "urn:prd:question:Q-RC16-A03:sha256:a53b3f75e32fc976eb12ad0887238e8ec49df4edc206c5f7c0e433f9349b0f60",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:sha256:5bb4de4e5534d24007548bc9a617fca49201bbf53cf3f8b7cf024c6bed92d92e"
+      },
+      "lex:questionId": "Q-RC16-A03",
+      "lex:digest": "sha256:a53b3f75e32fc976eb12ad0887238e8ec49df4edc206c5f7c0e433f9349b0f60"
+    },
+    {
+      "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e:answer:Q-RC16-A03",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e"
+      },
+      "lex:reviewsQuestion": {
+        "@id": "urn:prd:question:Q-RC16-A03:sha256:a53b3f75e32fc976eb12ad0887238e8ec49df4edc206c5f7c0e433f9349b0f60"
+      },
+      "lex:alternative": "A",
+      "lex:disposition": "recomendar"
+    },
+    {
+      "@id": "urn:prd:question:Q-RC16-A04:sha256:bafc9b05675d9af93ccb50941b60ba54f91b0fd2ef8a15d1d79c1b3b8166bd20",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:sha256:5bb4de4e5534d24007548bc9a617fca49201bbf53cf3f8b7cf024c6bed92d92e"
+      },
+      "lex:questionId": "Q-RC16-A04",
+      "lex:digest": "sha256:bafc9b05675d9af93ccb50941b60ba54f91b0fd2ef8a15d1d79c1b3b8166bd20"
+    },
+    {
+      "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e:answer:Q-RC16-A04",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e"
+      },
+      "lex:reviewsQuestion": {
+        "@id": "urn:prd:question:Q-RC16-A04:sha256:bafc9b05675d9af93ccb50941b60ba54f91b0fd2ef8a15d1d79c1b3b8166bd20"
+      },
+      "lex:alternative": "A",
+      "lex:disposition": "recomendar"
+    },
+    {
+      "@id": "urn:prd:question:Q-RC16-A05:sha256:0d5481772821e4b88c2240ea701d3bcfb8d9b64afa334b5ae0e5def4481cf2bf",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:sha256:5bb4de4e5534d24007548bc9a617fca49201bbf53cf3f8b7cf024c6bed92d92e"
+      },
+      "lex:questionId": "Q-RC16-A05",
+      "lex:digest": "sha256:0d5481772821e4b88c2240ea701d3bcfb8d9b64afa334b5ae0e5def4481cf2bf"
+    },
+    {
+      "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e:answer:Q-RC16-A05",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e"
+      },
+      "lex:reviewsQuestion": {
+        "@id": "urn:prd:question:Q-RC16-A05:sha256:0d5481772821e4b88c2240ea701d3bcfb8d9b64afa334b5ae0e5def4481cf2bf"
+      },
+      "lex:alternative": "A",
+      "lex:disposition": "recomendar"
+    },
+    {
+      "@id": "urn:prd:question:Q-RC16-A06:sha256:a1c801f30cebb6e672087654b15aabede5d62dedaab7eac5ffe6a8f8707105cc",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:sha256:5bb4de4e5534d24007548bc9a617fca49201bbf53cf3f8b7cf024c6bed92d92e"
+      },
+      "lex:questionId": "Q-RC16-A06",
+      "lex:digest": "sha256:a1c801f30cebb6e672087654b15aabede5d62dedaab7eac5ffe6a8f8707105cc"
+    },
+    {
+      "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e:answer:Q-RC16-A06",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e"
+      },
+      "lex:reviewsQuestion": {
+        "@id": "urn:prd:question:Q-RC16-A06:sha256:a1c801f30cebb6e672087654b15aabede5d62dedaab7eac5ffe6a8f8707105cc"
+      },
+      "lex:alternative": "A",
+      "lex:disposition": "recomendar"
+    },
+    {
+      "@id": "urn:prd:question:Q-RC16-A07:sha256:8d02c3904ffdd6082cb778d0d95d3c64b201b7210c32b3dbd22dcb5856b1cc26",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:sha256:5bb4de4e5534d24007548bc9a617fca49201bbf53cf3f8b7cf024c6bed92d92e"
+      },
+      "lex:questionId": "Q-RC16-A07",
+      "lex:digest": "sha256:8d02c3904ffdd6082cb778d0d95d3c64b201b7210c32b3dbd22dcb5856b1cc26"
+    },
+    {
+      "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e:answer:Q-RC16-A07",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e"
+      },
+      "lex:reviewsQuestion": {
+        "@id": "urn:prd:question:Q-RC16-A07:sha256:8d02c3904ffdd6082cb778d0d95d3c64b201b7210c32b3dbd22dcb5856b1cc26"
+      },
+      "lex:alternative": "A",
+      "lex:disposition": "recomendar"
+    },
+    {
+      "@id": "urn:prd:question:Q-RC16-A08:sha256:fd8d927ef8ece0693d01dff5a2a99cc86e46f6e70dd50df92478699fab610025",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:sha256:5bb4de4e5534d24007548bc9a617fca49201bbf53cf3f8b7cf024c6bed92d92e"
+      },
+      "lex:questionId": "Q-RC16-A08",
+      "lex:digest": "sha256:fd8d927ef8ece0693d01dff5a2a99cc86e46f6e70dd50df92478699fab610025"
+    },
+    {
+      "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e:answer:Q-RC16-A08",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e"
+      },
+      "lex:reviewsQuestion": {
+        "@id": "urn:prd:question:Q-RC16-A08:sha256:fd8d927ef8ece0693d01dff5a2a99cc86e46f6e70dd50df92478699fab610025"
+      },
+      "lex:alternative": "A",
+      "lex:disposition": "recomendar"
+    },
+    {
+      "@id": "urn:prd:question:Q-RC16-A09:sha256:0252e31451fcc85e65b26517152c72878ffe7e9e8c683c5bf04cdb6d7e666863",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:sha256:5bb4de4e5534d24007548bc9a617fca49201bbf53cf3f8b7cf024c6bed92d92e"
+      },
+      "lex:questionId": "Q-RC16-A09",
+      "lex:digest": "sha256:0252e31451fcc85e65b26517152c72878ffe7e9e8c683c5bf04cdb6d7e666863"
+    },
+    {
+      "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e:answer:Q-RC16-A09",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e"
+      },
+      "lex:reviewsQuestion": {
+        "@id": "urn:prd:question:Q-RC16-A09:sha256:0252e31451fcc85e65b26517152c72878ffe7e9e8c683c5bf04cdb6d7e666863"
+      },
+      "lex:alternative": "B",
+      "lex:disposition": "recomendar"
+    },
+    {
+      "@id": "urn:prd:question:Q-RC16-A10:sha256:a827e5ce71d1727a9cdcbf55ff8ff11f8de0edf4cc4025e42809ef0a43af85e8",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:sha256:5bb4de4e5534d24007548bc9a617fca49201bbf53cf3f8b7cf024c6bed92d92e"
+      },
+      "lex:questionId": "Q-RC16-A10",
+      "lex:digest": "sha256:a827e5ce71d1727a9cdcbf55ff8ff11f8de0edf4cc4025e42809ef0a43af85e8"
+    },
+    {
+      "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e:answer:Q-RC16-A10",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e"
+      },
+      "lex:reviewsQuestion": {
+        "@id": "urn:prd:question:Q-RC16-A10:sha256:a827e5ce71d1727a9cdcbf55ff8ff11f8de0edf4cc4025e42809ef0a43af85e8"
+      },
+      "lex:alternative": "A",
+      "lex:disposition": "recomendar"
+    },
+    {
+      "@id": "urn:prd:question:Q-RC16-A11:sha256:3ea500855f717ec47e0f07ff19e145319c1021b8b0b977c24bdf337a96e796db",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:sha256:5bb4de4e5534d24007548bc9a617fca49201bbf53cf3f8b7cf024c6bed92d92e"
+      },
+      "lex:questionId": "Q-RC16-A11",
+      "lex:digest": "sha256:3ea500855f717ec47e0f07ff19e145319c1021b8b0b977c24bdf337a96e796db"
+    },
+    {
+      "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e:answer:Q-RC16-A11",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e"
+      },
+      "lex:reviewsQuestion": {
+        "@id": "urn:prd:question:Q-RC16-A11:sha256:3ea500855f717ec47e0f07ff19e145319c1021b8b0b977c24bdf337a96e796db"
+      },
+      "lex:alternative": "B",
+      "lex:disposition": "recomendar"
+    },
+    {
+      "@id": "urn:prd:question:Q-RC16-A12:sha256:0893e9bd662ded0f8e46cafbfa2a606e17c68a724a0cf39cd4adee6b03c7bf2e",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:sha256:5bb4de4e5534d24007548bc9a617fca49201bbf53cf3f8b7cf024c6bed92d92e"
+      },
+      "lex:questionId": "Q-RC16-A12",
+      "lex:digest": "sha256:0893e9bd662ded0f8e46cafbfa2a606e17c68a724a0cf39cd4adee6b03c7bf2e"
+    },
+    {
+      "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e:answer:Q-RC16-A12",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e"
+      },
+      "lex:reviewsQuestion": {
+        "@id": "urn:prd:question:Q-RC16-A12:sha256:0893e9bd662ded0f8e46cafbfa2a606e17c68a724a0cf39cd4adee6b03c7bf2e"
+      },
+      "lex:alternative": "A",
+      "lex:disposition": "recomendar"
+    },
+    {
+      "@id": "urn:prd:question:Q-RC16-A13:sha256:7ab52531f5f8c0c44a1a3860312e114eef5f1feb5f6f20ade721838da3d967af",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:sha256:5bb4de4e5534d24007548bc9a617fca49201bbf53cf3f8b7cf024c6bed92d92e"
+      },
+      "lex:questionId": "Q-RC16-A13",
+      "lex:digest": "sha256:7ab52531f5f8c0c44a1a3860312e114eef5f1feb5f6f20ade721838da3d967af"
+    },
+    {
+      "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e:answer:Q-RC16-A13",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e"
+      },
+      "lex:reviewsQuestion": {
+        "@id": "urn:prd:question:Q-RC16-A13:sha256:7ab52531f5f8c0c44a1a3860312e114eef5f1feb5f6f20ade721838da3d967af"
+      },
+      "lex:alternative": "B",
+      "lex:disposition": "recomendar"
+    },
+    {
+      "@id": "urn:prd:question:Q-RC16-A14:sha256:fa300f197ce9fa9f1e72e51bc3d2734c55201f0070bab57b6c5ce7db4a766b32",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:sha256:5bb4de4e5534d24007548bc9a617fca49201bbf53cf3f8b7cf024c6bed92d92e"
+      },
+      "lex:questionId": "Q-RC16-A14",
+      "lex:digest": "sha256:fa300f197ce9fa9f1e72e51bc3d2734c55201f0070bab57b6c5ce7db4a766b32"
+    },
+    {
+      "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e:answer:Q-RC16-A14",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e"
+      },
+      "lex:reviewsQuestion": {
+        "@id": "urn:prd:question:Q-RC16-A14:sha256:fa300f197ce9fa9f1e72e51bc3d2734c55201f0070bab57b6c5ce7db4a766b32"
+      },
+      "lex:alternative": "A",
+      "lex:disposition": "recomendar"
+    },
+    {
+      "@id": "urn:prd:question:Q-RC16-A15:sha256:d19c8f9d6b786827edd15c9244d96ca000324794f9402f13ba6a3519f3aaaf1e",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:sha256:5bb4de4e5534d24007548bc9a617fca49201bbf53cf3f8b7cf024c6bed92d92e"
+      },
+      "lex:questionId": "Q-RC16-A15",
+      "lex:digest": "sha256:d19c8f9d6b786827edd15c9244d96ca000324794f9402f13ba6a3519f3aaaf1e"
+    },
+    {
+      "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e:answer:Q-RC16-A15",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e"
+      },
+      "lex:reviewsQuestion": {
+        "@id": "urn:prd:question:Q-RC16-A15:sha256:d19c8f9d6b786827edd15c9244d96ca000324794f9402f13ba6a3519f3aaaf1e"
+      },
+      "lex:alternative": "A",
+      "lex:disposition": "recomendar"
+    },
+    {
+      "@id": "urn:prd:question:Q-RC16-A16:sha256:24464340a01ecdd2de47b61f61119ed5dfed2075066ea8790e307abb9233d8d1",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:sha256:5bb4de4e5534d24007548bc9a617fca49201bbf53cf3f8b7cf024c6bed92d92e"
+      },
+      "lex:questionId": "Q-RC16-A16",
+      "lex:digest": "sha256:24464340a01ecdd2de47b61f61119ed5dfed2075066ea8790e307abb9233d8d1"
+    },
+    {
+      "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e:answer:Q-RC16-A16",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:lexflow:regulatory-review:github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e"
+      },
+      "lex:reviewsQuestion": {
+        "@id": "urn:prd:question:Q-RC16-A16:sha256:24464340a01ecdd2de47b61f61119ed5dfed2075066ea8790e307abb9233d8d1"
+      },
+      "lex:alternative": "A",
+      "lex:disposition": "recomendar"
+    },
+    {
+      "@id": "urn:sha256:035594798bc0d3a636b8ab7de2596c31e93993e65a44cf895d243aae9eec3e36",
+      "@type": "prov:Entity",
+      "prov:atLocation": {
+        "@id": "https://github.com/DevComputaria/LexFlow/blob/cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6/normative/catalogs/rc17-normative-catalog.yaml"
+      },
+      "lex:sha256": "035594798bc0d3a636b8ab7de2596c31e93993e65a44cf895d243aae9eec3e36"
+    },
+    {
+      "@id": "urn:sha256:9e5597b9f2e665d0283bc87ab3f29afd55d30afe2bcfc2680ba1ed61b708f0cd",
+      "@type": "prov:Entity",
+      "prov:atLocation": {
+        "@id": "https://github.com/DevComputaria/prd-as-code/blob/c6ddf8f3bccb2f9b1356e92d379c1a7baf55f47b/examples/regulatory-native-technical/rc-17-2025/projection-lock.json"
+      },
+      "lex:sha256": "9e5597b9f2e665d0283bc87ab3f29afd55d30afe2bcfc2680ba1ed61b708f0cd"
+    },
+    {
+      "@id": "urn:lexflow:submission:github-comment-8287712126-sha256-cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d",
+      "@type": "prov:Activity",
+      "prov:used": [
+        {
+          "@id": "urn:sha256:035594798bc0d3a636b8ab7de2596c31e93993e65a44cf895d243aae9eec3e36"
+        },
+        {
+          "@id": "urn:sha256:9e5597b9f2e665d0283bc87ab3f29afd55d30afe2bcfc2680ba1ed61b708f0cd"
+        }
+      ],
+      "prov:wasAssociatedWith": [
+        {
+          "@id": "urn:github:account:16365313"
+        },
+        {
+          "@id": "urn:lexflow:software:devfuleragem-assisted-submission"
+        }
+      ],
+      "prov:endedAtTime": {
+        "@value": "2027-01-01T18:17:29Z",
+        "@type": "xsd:dateTime"
+      }
+    },
+    {
+      "@id": "urn:github:issuecomment:8287712126:sha256:cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d",
+      "@type": "prov:Entity",
+      "prov:atLocation": {
+        "@id": "https://github.com/DevComputaria/LexFlow/issues/25#issuecomment-8287712126"
+      },
+      "prov:wasAttributedTo": {
+        "@id": "urn:github:account:16365313"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "urn:lexflow:submission:github-comment-8287712126-sha256-cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d"
+      },
+      "lex:sha256": "cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d",
+      "lex:updatedAt": "2027-01-01T18:17:29Z",
+      "prov:generatedAtTime": {
+        "@value": "2027-01-01T18:17:29Z",
+        "@type": "xsd:dateTime"
+      }
+    },
+    {
+      "@id": "urn:sha256:0e06cde99f73cf35195fc58c2c5eabb2af4a26edb420a97a59444378e5b85b7f",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:github:issuecomment:8287712126:sha256:cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d"
+      },
+      "lex:sha256": "0e06cde99f73cf35195fc58c2c5eabb2af4a26edb420a97a59444378e5b85b7f"
+    },
+    {
+      "@id": "urn:lexflow:regulatory-review:github-comment-8287712126-sha256-cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:sha256:0e06cde99f73cf35195fc58c2c5eabb2af4a26edb420a97a59444378e5b85b7f"
+      },
+      "lex:competence": "not-verified",
+      "lex:legalApproval": "not-granted",
+      "lex:strictGate": "blocked",
+      "lex:operationalEvidence": "not-collected",
+      "lex:submissionMode": "assistant-mediated-user-authorized",
+      "lex:reviewRole": "engenharia"
+    },
+    {
+      "@id": "urn:prd:question:Q-RC17-A01:sha256:07f9d2460a56c239b939fab638178f183b1171e45d1364464de5e1be16407bc1",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:sha256:9e5597b9f2e665d0283bc87ab3f29afd55d30afe2bcfc2680ba1ed61b708f0cd"
+      },
+      "lex:questionId": "Q-RC17-A01",
+      "lex:digest": "sha256:07f9d2460a56c239b939fab638178f183b1171e45d1364464de5e1be16407bc1"
+    },
+    {
+      "@id": "urn:lexflow:regulatory-review:github-comment-8287712126-sha256-cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d:answer:Q-RC17-A01",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:lexflow:regulatory-review:github-comment-8287712126-sha256-cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d"
+      },
+      "lex:reviewsQuestion": {
+        "@id": "urn:prd:question:Q-RC17-A01:sha256:07f9d2460a56c239b939fab638178f183b1171e45d1364464de5e1be16407bc1"
+      },
+      "lex:alternative": "A",
+      "lex:disposition": "recomendar"
+    },
+    {
+      "@id": "urn:prd:question:Q-RC17-A02:sha256:e97d337731c584d8564d8f1d35ce7bd245b57222bcb034455feca4bead0d1ebf",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:sha256:9e5597b9f2e665d0283bc87ab3f29afd55d30afe2bcfc2680ba1ed61b708f0cd"
+      },
+      "lex:questionId": "Q-RC17-A02",
+      "lex:digest": "sha256:e97d337731c584d8564d8f1d35ce7bd245b57222bcb034455feca4bead0d1ebf"
+    },
+    {
+      "@id": "urn:lexflow:regulatory-review:github-comment-8287712126-sha256-cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d:answer:Q-RC17-A02",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:lexflow:regulatory-review:github-comment-8287712126-sha256-cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d"
+      },
+      "lex:reviewsQuestion": {
+        "@id": "urn:prd:question:Q-RC17-A02:sha256:e97d337731c584d8564d8f1d35ce7bd245b57222bcb034455feca4bead0d1ebf"
+      },
+      "lex:alternative": "A",
+      "lex:disposition": "recomendar"
+    },
+    {
+      "@id": "urn:prd:question:Q-RC17-A05:sha256:5900a5e3423f8ce3fd9f1b4ba3724135c79d26331574fcea77f26a891c5921a4",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:sha256:9e5597b9f2e665d0283bc87ab3f29afd55d30afe2bcfc2680ba1ed61b708f0cd"
+      },
+      "lex:questionId": "Q-RC17-A05",
+      "lex:digest": "sha256:5900a5e3423f8ce3fd9f1b4ba3724135c79d26331574fcea77f26a891c5921a4"
+    },
+    {
+      "@id": "urn:lexflow:regulatory-review:github-comment-8287712126-sha256-cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d:answer:Q-RC17-A05",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:lexflow:regulatory-review:github-comment-8287712126-sha256-cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d"
+      },
+      "lex:reviewsQuestion": {
+        "@id": "urn:prd:question:Q-RC17-A05:sha256:5900a5e3423f8ce3fd9f1b4ba3724135c79d26331574fcea77f26a891c5921a4"
+      },
+      "lex:alternative": "A",
+      "lex:disposition": "recomendar"
+    },
+    {
+      "@id": "urn:prd:question:Q-RC17-A06:sha256:a41176a051af46453fd9991dedce85ad1de1eff12e6be2e1c5d96c98693d1c1c",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:sha256:9e5597b9f2e665d0283bc87ab3f29afd55d30afe2bcfc2680ba1ed61b708f0cd"
+      },
+      "lex:questionId": "Q-RC17-A06",
+      "lex:digest": "sha256:a41176a051af46453fd9991dedce85ad1de1eff12e6be2e1c5d96c98693d1c1c"
+    },
+    {
+      "@id": "urn:lexflow:regulatory-review:github-comment-8287712126-sha256-cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d:answer:Q-RC17-A06",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:lexflow:regulatory-review:github-comment-8287712126-sha256-cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d"
+      },
+      "lex:reviewsQuestion": {
+        "@id": "urn:prd:question:Q-RC17-A06:sha256:a41176a051af46453fd9991dedce85ad1de1eff12e6be2e1c5d96c98693d1c1c"
+      },
+      "lex:alternative": "B",
+      "lex:disposition": "recomendar"
+    },
+    {
+      "@id": "urn:prd:question:Q-RC17-A07:sha256:6005a13445ac71719c538cb584f0f76b84abd35328c7fd4abb0c2a4cd8cc4622",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:sha256:9e5597b9f2e665d0283bc87ab3f29afd55d30afe2bcfc2680ba1ed61b708f0cd"
+      },
+      "lex:questionId": "Q-RC17-A07",
+      "lex:digest": "sha256:6005a13445ac71719c538cb584f0f76b84abd35328c7fd4abb0c2a4cd8cc4622"
+    },
+    {
+      "@id": "urn:lexflow:regulatory-review:github-comment-8287712126-sha256-cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d:answer:Q-RC17-A07",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:lexflow:regulatory-review:github-comment-8287712126-sha256-cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d"
+      },
+      "lex:reviewsQuestion": {
+        "@id": "urn:prd:question:Q-RC17-A07:sha256:6005a13445ac71719c538cb584f0f76b84abd35328c7fd4abb0c2a4cd8cc4622"
+      },
+      "lex:alternative": "B",
+      "lex:disposition": "recomendar"
+    },
+    {
+      "@id": "urn:prd:question:Q-RC17-A08:sha256:d0a2df177feaa3ed102bfaa98ba04de9bce66d757fcb6aaae053cc8d067bee6d",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:sha256:9e5597b9f2e665d0283bc87ab3f29afd55d30afe2bcfc2680ba1ed61b708f0cd"
+      },
+      "lex:questionId": "Q-RC17-A08",
+      "lex:digest": "sha256:d0a2df177feaa3ed102bfaa98ba04de9bce66d757fcb6aaae053cc8d067bee6d"
+    },
+    {
+      "@id": "urn:lexflow:regulatory-review:github-comment-8287712126-sha256-cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d:answer:Q-RC17-A08",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:lexflow:regulatory-review:github-comment-8287712126-sha256-cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d"
+      },
+      "lex:reviewsQuestion": {
+        "@id": "urn:prd:question:Q-RC17-A08:sha256:d0a2df177feaa3ed102bfaa98ba04de9bce66d757fcb6aaae053cc8d067bee6d"
+      },
+      "lex:alternative": "B",
+      "lex:disposition": "recomendar"
+    },
+    {
+      "@id": "urn:prd:question:Q-RC17-A09:sha256:6bb43aae8d7aa54f586f9c4840f96e043f6bfa84017e5cf0fd4aaeb9ff144053",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:sha256:9e5597b9f2e665d0283bc87ab3f29afd55d30afe2bcfc2680ba1ed61b708f0cd"
+      },
+      "lex:questionId": "Q-RC17-A09",
+      "lex:digest": "sha256:6bb43aae8d7aa54f586f9c4840f96e043f6bfa84017e5cf0fd4aaeb9ff144053"
+    },
+    {
+      "@id": "urn:lexflow:regulatory-review:github-comment-8287712126-sha256-cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d:answer:Q-RC17-A09",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:lexflow:regulatory-review:github-comment-8287712126-sha256-cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d"
+      },
+      "lex:reviewsQuestion": {
+        "@id": "urn:prd:question:Q-RC17-A09:sha256:6bb43aae8d7aa54f586f9c4840f96e043f6bfa84017e5cf0fd4aaeb9ff144053"
+      },
+      "lex:alternative": "B",
+      "lex:disposition": "recomendar"
+    },
+    {
+      "@id": "urn:prd:question:Q-RC17-A10:sha256:7b56be56acea0822f1e2719d30cc4d6d70f6cdc8b655212903a24c3dd2434bc4",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:sha256:9e5597b9f2e665d0283bc87ab3f29afd55d30afe2bcfc2680ba1ed61b708f0cd"
+      },
+      "lex:questionId": "Q-RC17-A10",
+      "lex:digest": "sha256:7b56be56acea0822f1e2719d30cc4d6d70f6cdc8b655212903a24c3dd2434bc4"
+    },
+    {
+      "@id": "urn:lexflow:regulatory-review:github-comment-8287712126-sha256-cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d:answer:Q-RC17-A10",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:lexflow:regulatory-review:github-comment-8287712126-sha256-cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d"
+      },
+      "lex:reviewsQuestion": {
+        "@id": "urn:prd:question:Q-RC17-A10:sha256:7b56be56acea0822f1e2719d30cc4d6d70f6cdc8b655212903a24c3dd2434bc4"
+      },
+      "lex:alternative": "B",
+      "lex:disposition": "recomendar"
+    },
+    {
+      "@id": "urn:prd:question:Q-RC17-A11:sha256:cb4dcfcad204517f0f534359178a4a4cefab05b6df1c8d0473762913e679c0d0",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:sha256:9e5597b9f2e665d0283bc87ab3f29afd55d30afe2bcfc2680ba1ed61b708f0cd"
+      },
+      "lex:questionId": "Q-RC17-A11",
+      "lex:digest": "sha256:cb4dcfcad204517f0f534359178a4a4cefab05b6df1c8d0473762913e679c0d0"
+    },
+    {
+      "@id": "urn:lexflow:regulatory-review:github-comment-8287712126-sha256-cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d:answer:Q-RC17-A11",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:lexflow:regulatory-review:github-comment-8287712126-sha256-cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d"
+      },
+      "lex:reviewsQuestion": {
+        "@id": "urn:prd:question:Q-RC17-A11:sha256:cb4dcfcad204517f0f534359178a4a4cefab05b6df1c8d0473762913e679c0d0"
+      },
+      "lex:alternative": "A",
+      "lex:disposition": "recomendar"
+    },
+    {
+      "@id": "urn:prd:question:Q-RC17-A12:sha256:5b921d102fdbd9e0be4073659caef64954e5371b0416106f26e1966c37269887",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:sha256:9e5597b9f2e665d0283bc87ab3f29afd55d30afe2bcfc2680ba1ed61b708f0cd"
+      },
+      "lex:questionId": "Q-RC17-A12",
+      "lex:digest": "sha256:5b921d102fdbd9e0be4073659caef64954e5371b0416106f26e1966c37269887"
+    },
+    {
+      "@id": "urn:lexflow:regulatory-review:github-comment-8287712126-sha256-cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d:answer:Q-RC17-A12",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:lexflow:regulatory-review:github-comment-8287712126-sha256-cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d"
+      },
+      "lex:reviewsQuestion": {
+        "@id": "urn:prd:question:Q-RC17-A12:sha256:5b921d102fdbd9e0be4073659caef64954e5371b0416106f26e1966c37269887"
+      },
+      "lex:alternative": "A",
+      "lex:disposition": "recomendar"
+    },
+    {
+      "@id": "urn:prd:question:Q-RC17-A13:sha256:7ce6b28bf3201c8845df631714b6addee84851651a4df40a6df1906e27fe0074",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:sha256:9e5597b9f2e665d0283bc87ab3f29afd55d30afe2bcfc2680ba1ed61b708f0cd"
+      },
+      "lex:questionId": "Q-RC17-A13",
+      "lex:digest": "sha256:7ce6b28bf3201c8845df631714b6addee84851651a4df40a6df1906e27fe0074"
+    },
+    {
+      "@id": "urn:lexflow:regulatory-review:github-comment-8287712126-sha256-cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d:answer:Q-RC17-A13",
+      "@type": "prov:Entity",
+      "prov:wasDerivedFrom": {
+        "@id": "urn:lexflow:regulatory-review:github-comment-8287712126-sha256-cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d"
+      },
+      "lex:reviewsQuestion": {
+        "@id": "urn:prd:question:Q-RC17-A13:sha256:7ce6b28bf3201c8845df631714b6addee84851651a4df40a6df1906e27fe0074"
+      },
+      "lex:alternative": "A",
+      "lex:disposition": "recomendar"
+    }
+  ]
+}

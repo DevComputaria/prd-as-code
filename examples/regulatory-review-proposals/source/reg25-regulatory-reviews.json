@@ -1,0 +1,858 @@
+{
+  "schemaVersion": "lexflow-regulatory-review-records/v1",
+  "sourceRevision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+  "prdRevision": "c6ddf8f3bccb2f9b1356e92d379c1a7baf55f47b",
+  "pinsSha256": "0aa15b3c13b4ef1b82c94f18e253103f85489d0ba1a515779dc8136a2e919944",
+  "reviewStatus": "pending-independent-validation",
+  "strictGate": "blocked",
+  "records": [
+    {
+      "id": "github-comment-8273821320-sha256-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e",
+      "resolution": 16,
+      "reviewKind": "technical-recommendation",
+      "source": {
+        "repository": "DevComputaria/LexFlow",
+        "issue": 24,
+        "commentId": 8273821320,
+        "url": "https://github.com/DevComputaria/LexFlow/issues/24#issuecomment-8273821320",
+        "account": {
+          "login": "marcialwushu",
+          "id": 16365313
+        },
+        "createdAt": "2027-01-01T05:19:46Z",
+        "updatedAt": "2027-01-01T05:19:46Z",
+        "bodySha256": "6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e",
+        "receiptSha256": "014166b999d0c9884da7a327f3305715be3365462f45ddefd278811107b060f2",
+        "receiptPath": "reviews/reg25/receipts/8273821320-6176d0be77a08114a2ff0d58fca8e8aa041bd0fc874e391bcb37ea8b74352c3e.json"
+      },
+      "form": {
+        "schemaVersion": "lexflow-regulatory-review-response/v1",
+        "resolution": 16,
+        "reviewRole": "engenharia",
+        "reviewAuthority": "Contribuição técnica de Engenharia/Arquitetura; delegação formal não verificada",
+        "authorityVerificationRef": null,
+        "conflictOfInterest": "inexistente",
+        "submissionMode": "assistida",
+        "sourceRevision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+        "prdRevision": "c6ddf8f3bccb2f9b1356e92d379c1a7baf55f47b",
+        "projectionSha256": "5bb4de4e5534d24007548bc9a617fca49201bbf53cf3f8b7cf024c6bed92d92e",
+        "answers": [
+          {
+            "questionId": "Q-RC16-A01",
+            "questionDigest": "sha256:c2a9d4e3a83ca21e8f9813034b96ba430553cd3e30c1d7f068c69616165d658f",
+            "selectedAlternative": "A",
+            "disposition": "recomendar",
+            "interpretation": "Avaliar o serviço e papel contratual caso a caso",
+            "rationale": "Classificação por serviço e papel contratual evita depender apenas do rótulo comercial do modelo.",
+            "conditionsAndExceptions": [
+              "Classificar cada serviço de forma individual; casos híbridos sem enquadramento inequívoco continuam sujeitos à revisão."
+            ],
+            "sourceReferences": [
+              "2025/normativos_52766#art-3-par-unico",
+              "2025/normativos_52766#art-3-par-unico-inc-I",
+              "2025/normativos_52766#art-3-par-unico-inc-II",
+              "2025/normativos_52766#art-3-par-unico-inc-III",
+              "2025/normativos_52766#art-3-par-unico-inc-IV"
+            ],
+            "evidenceRequirements": [
+              "Inventário de serviços, contratos, matriz de responsabilidades e fluxos de prestação."
+            ],
+            "evidenceReferences": [],
+            "affectedArtifacts": [],
+            "openPoints": [
+              "Critério de fronteira para modelos híbridos; mapear regras afetadas pelos fragmentos antes da alteração."
+            ]
+          },
+          {
+            "questionId": "Q-RC16-A02",
+            "questionDigest": "sha256:620e9b15074702bc73adf8ffcce01ecf2170912cc5322991cb8dc51585cf62b8",
+            "selectedAlternative": "B",
+            "disposition": "recomendar",
+            "interpretation": "Registrar manifestação regulatória aplicável e revisão do enquadramento",
+            "rationale": "A manifestação regulatória rastreável permite revisão explícita do enquadramento sem inferir autorização.",
+            "conditionsAndExceptions": [
+              "Registrar natureza, vigência, escopo e aplicabilidade da manifestação; não presumir inclusão por mera opinião ou ausência de vedação."
+            ],
+            "sourceReferences": [
+              "2025/normativos_52766#art-4-caput",
+              "2025/normativos_52766#art-4-inc-I",
+              "2025/normativos_52766#art-4-inc-I-al-a",
+              "2025/normativos_52766#art-4-inc-I-al-b",
+              "2025/normativos_52766#art-4-inc-I-al-c",
+              "2025/normativos_52766#art-4-inc-I-al-d",
+              "2025/normativos_52766#art-4-inc-II",
+              "2025/normativos_52766#art-4-inc-III",
+              "2025/normativos_52766#art-4-inc-IV",
+              "2025/normativos_52766#art-4-inc-V",
+              "2025/normativos_52766#art-4-par-6-inc-I",
+              "2025/normativos_52766#art-4-par-6-inc-II",
+              "2025/normativos_52766#art-4-par-6-inc-III"
+            ],
+            "evidenceRequirements": [
+              "Referência verificável da manifestação/ato, versão, análise de aplicabilidade por serviço."
+            ],
+            "evidenceReferences": [],
+            "affectedArtifacts": [
+              "BR-RC16-art-4-caput-base",
+              "BR-RC16-art-4-par-6-inc-III-base"
+            ],
+            "openPoints": [
+              "Formalizar qual manifestação é suficiente para inclusão no escopo."
+            ]
+          },
+          {
+            "questionId": "Q-RC16-A03",
+            "questionDigest": "sha256:a53b3f75e32fc976eb12ad0887238e8ec49df4edc206c5f7c0e433f9349b0f60",
+            "selectedAlternative": "A",
+            "disposition": "recomendar",
+            "interpretation": "Matriz de normas por arranjo e serviço",
+            "rationale": "Uma matriz permite verificar e versionar requisitos específicos de cada arranjo e serviço.",
+            "conditionsAndExceptions": [
+              "Indicar versão vigente, critérios aplicáveis, exceções e lacunas; matriz não comprova aderência por si."
+            ],
+            "sourceReferences": [
+              "2025/normativos_52766#art-4-par-3"
+            ],
+            "evidenceRequirements": [
+              "Matriz arranjo-serviço-norma, controles associados e resultados de verificação."
+            ],
+            "evidenceReferences": [],
+            "affectedArtifacts": [
+              "BR-RC16-art-4-par-3-base"
+            ],
+            "openPoints": [
+              "Revisar as lacunas de interoperabilidade e normas externas."
+            ]
+          },
+          {
+            "questionId": "Q-RC16-A04",
+            "questionDigest": "sha256:bafc9b05675d9af93ccb50941b60ba54f91b0fd2ef8a15d1d79c1b3b8166bd20",
+            "selectedAlternative": "A",
+            "disposition": "recomendar",
+            "interpretation": "Analisar deveres e fluxos de atendimento contratados",
+            "rationale": "Deveres e fluxos contratados fornecem base auditável para distinguir papéis.",
+            "conditionsAndExceptions": [
+              "Mapear funções e limites contratuais; discrepância entre contrato e operação exige revisão, não aprovação automática."
+            ],
+            "sourceReferences": [
+              "2025/normativos_52766#art-6-inc-I",
+              "2025/normativos_52766#art-8-par-1"
+            ],
+            "evidenceRequirements": [
+              "Contrato vigente, matriz de papéis e fluxos de atendimento, evidência de execução."
+            ],
+            "evidenceReferences": [],
+            "affectedArtifacts": [
+              "BR-RC16-art-6-inc-I-base",
+              "BR-RC16-art-8-par-1-base"
+            ],
+            "openPoints": [
+              "Validar a fronteira entre atuação em nome da prestadora e disponibilização de BaaS."
+            ]
+          },
+          {
+            "questionId": "Q-RC16-A05",
+            "questionDigest": "sha256:0d5481772821e4b88c2240ea701d3bcfb8d9b64afa334b5ae0e5def4481cf2bf",
+            "selectedAlternative": "A",
+            "disposition": "recomendar",
+            "interpretation": "Revisar termos identificados por catálogo documentado",
+            "rationale": "Catálogo documentado possibilita triagem reproduzível e rastreável dos termos.",
+            "conditionsAndExceptions": [
+              "Versionar catálogo, origem, termos e regras de triagem; manter similares/incertos para revisão contextual."
+            ],
+            "sourceReferences": [
+              "2025/normativos_52766#art-6-inc-VI"
+            ],
+            "evidenceRequirements": [
+              "Catálogo de termos, critérios aprovados, inventário de nomes e resultados de triagem."
+            ],
+            "evidenceReferences": [],
+            "affectedArtifacts": [
+              "BR-RC16-art-6-inc-VI-base"
+            ],
+            "openPoints": [
+              "Validar abrangência, idiomas e semelhanças sem inferência automática de vedação."
+            ]
+          },
+          {
+            "questionId": "Q-RC16-A06",
+            "questionDigest": "sha256:a1c801f30cebb6e672087654b15aabede5d62dedaab7eac5ffe6a8f8707105cc",
+            "selectedAlternative": "A",
+            "disposition": "recomendar",
+            "interpretation": "Dossiê de evidências por dimensão de capacidade",
+            "rationale": "Dossiê por dimensão torna verificáveis cobertura e lacunas da capacidade.",
+            "conditionsAndExceptions": [
+              "Cada dimensão aplicável deve referenciar evidência, responsável, escopo e data; suficiência requer revisão."
+            ],
+            "sourceReferences": [
+              "2025/normativos_52766#art-7-inc-II",
+              "2025/normativos_52766#art-7-inc-II-al-a",
+              "2025/normativos_52766#art-7-inc-II-al-b",
+              "2025/normativos_52766#art-7-inc-II-al-c",
+              "2025/normativos_52766#art-7-inc-II-al-d",
+              "2025/normativos_52766#art-7-inc-II-al-e",
+              "2025/normativos_52766#art-7-inc-II-al-f",
+              "2025/normativos_52766#art-7-inc-II-al-g",
+              "2025/normativos_52766#art-7-inc-II-al-h",
+              "2025/normativos_52766#art-7-par-5"
+            ],
+            "evidenceRequirements": [
+              "Dossiê de capacidade por dimensão, documentação de controles e respectivos testes/auditorias."
+            ],
+            "evidenceReferences": [],
+            "affectedArtifacts": [
+              "BR-RC16-art-7-inc-II-al-a-base",
+              "BR-RC16-art-7-inc-II-al-b-base",
+              "BR-RC16-art-7-inc-II-al-c-availability",
+              "BR-RC16-art-7-inc-II-al-c-base",
+              "BR-RC16-art-7-inc-II-al-c-confidentiality",
+              "BR-RC16-art-7-inc-II-al-c-integrity",
+              "BR-RC16-art-7-inc-II-al-c-recovery",
+              "BR-RC16-art-7-inc-II-al-d-base",
+              "BR-RC16-art-7-inc-II-al-e-base",
+              "BR-RC16-art-7-inc-II-al-f-base",
+              "BR-RC16-art-7-inc-II-al-g-base",
+              "BR-RC16-art-7-inc-II-al-h-base",
+              "BR-RC16-art-7-inc-II-base",
+              "BR-RC16-art-7-par-5-base"
+            ],
+            "openPoints": [
+              "Definir critérios de suficiência por dimensão sem inventar limiares normativos."
+            ]
+          },
+          {
+            "questionId": "Q-RC16-A07",
+            "questionDigest": "sha256:8d02c3904ffdd6082cb778d0d95d3c64b201b7210c32b3dbd22dcb5856b1cc26",
+            "selectedAlternative": "A",
+            "disposition": "recomendar",
+            "interpretation": "Avaliar classificação existente de nuvem/processamento",
+            "rationale": "Reutilizar classificação documentada de nuvem/processamento evita duplicidade de critérios.",
+            "conditionsAndExceptions": [
+              "Verificar aplicabilidade e versão; casos não classificados ou divergentes permanecem pendentes."
+            ],
+            "sourceReferences": [
+              "2025/normativos_52766#art-8-par-4",
+              "2025/normativos_52766#art-8-par-4-inc-I",
+              "2025/normativos_52766#art-8-par-4-inc-II"
+            ],
+            "evidenceRequirements": [
+              "Inventário de terceirização, classificação de relevância, norma de origem e registros de notificação quando aplicável."
+            ],
+            "evidenceReferences": [],
+            "affectedArtifacts": [
+              "BR-RC16-art-8-par-4-base",
+              "BR-RC16-art-8-par-4-inc-I-base",
+              "BR-RC16-art-8-par-4-inc-II-base"
+            ],
+            "openPoints": [
+              "Validar enquadramento de serviços não cobertos e critérios externos."
+            ]
+          },
+          {
+            "questionId": "Q-RC16-A08",
+            "questionDigest": "sha256:fd8d927ef8ece0693d01dff5a2a99cc86e46f6e70dd50df92478699fab610025",
+            "selectedAlternative": "A",
+            "disposition": "recomendar",
+            "interpretation": "Avaliar condições e etapas contratuais",
+            "rationale": "As condições e etapas contratuais são rastreáveis para identificar possíveis obstáculos.",
+            "conditionsAndExceptions": [
+              "Mapear cada etapa, restrição, condição e responsabilidade; não concluir inexistência de barreira somente pelo contrato."
+            ],
+            "sourceReferences": [
+              "2025/normativos_52766#art-8-par-3"
+            ],
+            "evidenceRequirements": [
+              "Contratos e termos, fluxos de portabilidade e registros de avaliação."
+            ],
+            "evidenceReferences": [],
+            "affectedArtifacts": [
+              "BR-RC16-art-8-par-3-base"
+            ],
+            "openPoints": [
+              "Definir o critério jurídico de barreira e validação da operação real."
+            ]
+          },
+          {
+            "questionId": "Q-RC16-A09",
+            "questionDigest": "sha256:0252e31451fcc85e65b26517152c72878ffe7e9e8c683c5bf04cdb6d7e666863",
+            "selectedAlternative": "B",
+            "disposition": "recomendar",
+            "interpretation": "Testes qualitativos de compreensão e rastreio das fontes tarifárias",
+            "rationale": "Testes qualitativos e rastreio das fontes permitem verificar compreensão e consistência das tarifas.",
+            "conditionsAndExceptions": [
+              "Definir protocolo, público e fonte tarifária versionada; não inventar percentual mínimo de compreensão."
+            ],
+            "sourceReferences": [
+              "2025/normativos_52766#art-8-par-2-inc-V",
+              "2025/normativos_52766#art-8-par-2-inc-V-al-a",
+              "2025/normativos_52766#art-8-par-2-inc-V-al-b",
+              "2025/normativos_52766#art-15-par-unico"
+            ],
+            "evidenceRequirements": [
+              "Tabela tarifária de origem, comunicações, metodologia e resultados de testes qualitativos."
+            ],
+            "evidenceReferences": [],
+            "affectedArtifacts": [
+              "BR-RC16-art-15-par-unico-base",
+              "BR-RC16-art-8-par-2-inc-V-al-a-base",
+              "BR-RC16-art-8-par-2-inc-V-al-b-base",
+              "BR-RC16-art-8-par-2-inc-V-base"
+            ],
+            "openPoints": [
+              "Validar suficiência do teste e critérios de clareza/precisão."
+            ]
+          },
+          {
+            "questionId": "Q-RC16-A10",
+            "questionDigest": "sha256:a827e5ce71d1727a9cdcbf55ff8ff11f8de0edf4cc4025e42809ef0a43af85e8",
+            "selectedAlternative": "A",
+            "disposition": "recomendar",
+            "interpretation": "Registrar fundamentação específica de ato supervisor",
+            "rationale": "Fundamentação específica preserva a rastreabilidade do ato supervisor e sua competência.",
+            "conditionsAndExceptions": [
+              "Registrar ato e fundamento aplicável; não gerar ato ou decisão do BCB por inferência."
+            ],
+            "sourceReferences": [
+              "2025/normativos_52766#art-24-caput",
+              "2025/normativos_52766#art-24-inc-I",
+              "2025/normativos_52766#art-24-inc-II"
+            ],
+            "evidenceRequirements": [
+              "Ato supervisor verificável, fonte, data, escopo e fundamento documentado."
+            ],
+            "evidenceReferences": [],
+            "affectedArtifacts": [
+              "BR-RC16-art-24-caput-base",
+              "BR-RC16-art-24-inc-I-base",
+              "BR-RC16-art-24-inc-II-base"
+            ],
+            "openPoints": [
+              "Manter discricionariedade do supervisor fora de decisões automatizadas."
+            ]
+          },
+          {
+            "questionId": "Q-RC16-A11",
+            "questionDigest": "sha256:3ea500855f717ec47e0f07ff19e145319c1021b8b0b977c24bdf337a96e796db",
+            "selectedAlternative": "B",
+            "disposition": "recomendar",
+            "interpretation": "Avaliar matriz de risco agregada, explicitando lacunas por fator",
+            "rationale": "Matriz agregada favorece visão consolidada sem perder lacunas individuais.",
+            "conditionsAndExceptions": [
+              "Preservar fatores, evidências e lacunas individualmente; não compensar ausência de evidência por pontuação agregada."
+            ],
+            "sourceReferences": [
+              "2025/normativos_52766#art-7-inc-I",
+              "2025/normativos_52766#art-7-par-4"
+            ],
+            "evidenceRequirements": [
+              "Matriz de riscos, perfil da tomadora, exposição e evidências por fator."
+            ],
+            "evidenceReferences": [],
+            "affectedArtifacts": [
+              "BR-RC16-art-7-inc-I-base",
+              "BR-RC16-art-7-par-4-base"
+            ],
+            "openPoints": [
+              "Revisar critérios de agregação e limites de suficiência."
+            ]
+          },
+          {
+            "questionId": "Q-RC16-A12",
+            "questionDigest": "sha256:0893e9bd662ded0f8e46cafbfa2a606e17c68a724a0cf39cd4adee6b03c7bf2e",
+            "selectedAlternative": "A",
+            "disposition": "recomendar",
+            "interpretation": "Mapear controles por ambiente e responsável",
+            "rationale": "Mapeamento por ambiente e responsável facilita atribuição de controles e evidência.",
+            "conditionsAndExceptions": [
+              "Identificar interfaces e controles compartilhados sem transferir automaticamente obrigações regulatórias."
+            ],
+            "sourceReferences": [
+              "2025/normativos_52766#art-9-caput",
+              "2025/normativos_52766#art-9-par-unico"
+            ],
+            "evidenceRequirements": [
+              "Inventário de ambientes, matriz de responsabilidades e registros dos controles de segurança e sigilo."
+            ],
+            "evidenceReferences": [],
+            "affectedArtifacts": [
+              "BR-RC16-art-9-caput-availability",
+              "BR-RC16-art-9-caput-base",
+              "BR-RC16-art-9-caput-confidentiality",
+              "BR-RC16-art-9-caput-integrity",
+              "BR-RC16-art-9-caput-regulation",
+              "BR-RC16-art-9-caput-reliability",
+              "BR-RC16-art-9-caput-security",
+              "BR-RC16-art-9-par-unico-base"
+            ],
+            "openPoints": [
+              "Validar responsabilidades compartilhadas e limites jurídicos."
+            ]
+          },
+          {
+            "questionId": "Q-RC16-A13",
+            "questionDigest": "sha256:7ab52531f5f8c0c44a1a3860312e114eef5f1feb5f6f20ade721838da3d967af",
+            "selectedAlternative": "B",
+            "disposition": "recomendar",
+            "interpretation": "Avaliar cenários de conflito e revisão formal de alçadas",
+            "rationale": "Cenários de conflito e revisão formal de alçadas permitem verificar riscos do acúmulo de funções.",
+            "conditionsAndExceptions": [
+              "Registrar cenários, decisão e aprovador competente; não tratar ausência de cenário registrado como ausência comprovada de conflito."
+            ],
+            "sourceReferences": [
+              "2025/normativos_52766#art-13-par-unico"
+            ],
+            "evidenceRequirements": [
+              "Matriz de alçadas, atribuições, cenários, atas ou referências formais de revisão."
+            ],
+            "evidenceReferences": [],
+            "affectedArtifacts": [
+              "BR-RC16-art-13-par-unico-base"
+            ],
+            "openPoints": [
+              "Validar independência, segregação e decisão competente."
+            ]
+          },
+          {
+            "questionId": "Q-RC16-A14",
+            "questionDigest": "sha256:fa300f197ce9fa9f1e72e51bc3d2734c55201f0070bab57b6c5ce7db4a766b32",
+            "selectedAlternative": "A",
+            "disposition": "recomendar",
+            "interpretation": "Inventariar canais e fluxos com evidências de cada dimensão",
+            "rationale": "Inventário por canal e fluxo permite rastrear as dimensões de qualidade e relacionamento.",
+            "conditionsAndExceptions": [
+              "Registrar evidências por dimensão aplicável e canal; ausência de cobertura não equivale à conformidade."
+            ],
+            "sourceReferences": [
+              "2025/normativos_52766#art-14-inc-I",
+              "2025/normativos_52766#art-14-inc-II"
+            ],
+            "evidenceRequirements": [
+              "Inventário de canais, jornadas, evidências de identificação/acessibilidade, visibilidade, qualidade e tempestividade."
+            ],
+            "evidenceReferences": [],
+            "affectedArtifacts": [
+              "BR-RC16-art-14-inc-I-base",
+              "BR-RC16-art-14-inc-II-base"
+            ],
+            "openPoints": [
+              "Validar critérios de suficiência e aplicabilidade por canal."
+            ]
+          },
+          {
+            "questionId": "Q-RC16-A15",
+            "questionDigest": "sha256:d19c8f9d6b786827edd15c9244d96ca000324794f9402f13ba6a3519f3aaaf1e",
+            "selectedAlternative": "A",
+            "disposition": "recomendar",
+            "interpretation": "Adotar critérios e padrões pactuados revisados e versionados",
+            "rationale": "Critérios pactuados versionados permitem reproduzir avaliação de métricas e medidas contratuais.",
+            "conditionsAndExceptions": [
+              "Revisar escopo, versões e fundamentos; critérios pactuados não substituem requisito normativo nem autorizam medida automática."
+            ],
+            "sourceReferences": [
+              "2025/normativos_52766#art-17-inc-II",
+              "2025/normativos_52766#art-17-inc-III",
+              "2025/normativos_52766#art-18-caput",
+              "2025/normativos_52766#art-18-inc-I",
+              "2025/normativos_52766#art-18-inc-II",
+              "2025/normativos_52766#art-18-par-1"
+            ],
+            "evidenceRequirements": [
+              "SLA, critérios aprovados, métricas, registros de irregularidades e decisões contratuais."
+            ],
+            "evidenceReferences": [],
+            "affectedArtifacts": [
+              "BR-RC16-art-17-inc-II-base",
+              "BR-RC16-art-17-inc-III-base",
+              "BR-RC16-art-17-inc-III-correct",
+              "BR-RC16-art-17-inc-III-detect",
+              "BR-RC16-art-18-caput-base",
+              "BR-RC16-art-18-inc-I-base",
+              "BR-RC16-art-18-inc-II-base",
+              "BR-RC16-art-18-par-1-base",
+              "BR-RC16-art-18-par-1-formalize",
+              "BR-RC16-art-18-par-1-measures"
+            ],
+            "openPoints": [
+              "Validar adequação, gravidade e limites de medidas contratuais."
+            ]
+          },
+          {
+            "questionId": "Q-RC16-A16",
+            "questionDigest": "sha256:24464340a01ecdd2de47b61f61119ed5dfed2075066ea8790e307abb9233d8d1",
+            "selectedAlternative": "A",
+            "disposition": "recomendar",
+            "interpretation": "Registrar datas e eventos com prova documental",
+            "rationale": "Eventos documentados permitem rastrear início e término dos prazos sem inferir datas.",
+            "conditionsAndExceptions": [
+              "Vincular cada evento ao documento e à regra aplicável; contagem controversa ou incompleta requer revisão."
+            ],
+            "sourceReferences": [
+              "2025/normativos_52766#art-8-par-6-inc-I-al-b",
+              "2025/normativos_52766#art-8-par-6-inc-I-al-b-item-1",
+              "2025/normativos_52766#art-8-par-6-inc-I-al-b-item-2",
+              "2025/normativos_52766#art-21-inc-I-al-a",
+              "2025/normativos_52766#art-21-inc-I-al-b",
+              "2025/normativos_52766#art-21-inc-II"
+            ],
+            "evidenceRequirements": [
+              "Registro de eventos, datas e documentos de notificação, extensão e retenção."
+            ],
+            "evidenceReferences": [],
+            "affectedArtifacts": [
+              "BR-RC16-art-21-inc-I-al-a-base",
+              "BR-RC16-art-21-inc-I-al-b-base",
+              "BR-RC16-art-21-inc-II-base",
+              "BR-RC16-art-8-par-6-inc-I-al-b-base",
+              "BR-RC16-art-8-par-6-inc-I-al-b-item-1-base",
+              "BR-RC16-art-8-par-6-inc-I-al-b-item-2-base"
+            ],
+            "openPoints": [
+              "Validar marcos, método de contagem e hipóteses de interrupção."
+            ]
+          }
+        ],
+        "recommendation": "encaminhar-para-revisao-independente",
+        "reviewNotes": "16 propostas técnicas (12 A; 4 B). Fonte e projeção ancoradas na issue. Validar vigência normativa, fundamentação, autoridade e evidências com responsáveis competentes. As referências a BusinessRule indicam dependências da projeção, não autorização para alterar regras. A01 requer mapeamento por fragmento. Não constitui parecer jurídico, confirmação de conformidade, nem PROV-O definitivo."
+      },
+      "submissionMode": "assistant-mediated-user-authorized",
+      "competence": "not-verified",
+      "legalApproval": "not-granted",
+      "operationalEvidence": "not-collected",
+      "strictGate": "blocked"
+    },
+    {
+      "id": "github-comment-8287712126-sha256-cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d",
+      "resolution": 17,
+      "reviewKind": "technical-recommendation",
+      "source": {
+        "repository": "DevComputaria/LexFlow",
+        "issue": 25,
+        "commentId": 8287712126,
+        "url": "https://github.com/DevComputaria/LexFlow/issues/25#issuecomment-8287712126",
+        "account": {
+          "login": "marcialwushu",
+          "id": 16365313
+        },
+        "createdAt": "2027-01-01T18:17:29Z",
+        "updatedAt": "2027-01-01T18:17:29Z",
+        "bodySha256": "cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d",
+        "receiptSha256": "0e06cde99f73cf35195fc58c2c5eabb2af4a26edb420a97a59444378e5b85b7f",
+        "receiptPath": "reviews/reg25/receipts/8287712126-cfe98becf2370d6f12be1b219c7d5aa28c795ba4978e60f47f5153ef1419c59d.json"
+      },
+      "form": {
+        "schemaVersion": "lexflow-regulatory-review-response/v1",
+        "resolution": 17,
+        "reviewRole": "engenharia",
+        "reviewAuthority": "Contribuição técnica de Engenharia/Arquitetura; delegação formal não verificada",
+        "authorityVerificationRef": null,
+        "conflictOfInterest": "inexistente",
+        "submissionMode": "assistida",
+        "sourceRevision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+        "prdRevision": "c6ddf8f3bccb2f9b1356e92d379c1a7baf55f47b",
+        "projectionSha256": "9e5597b9f2e665d0283bc87ab3f29afd55d30afe2bcfc2680ba1ed61b708f0cd",
+        "answers": [
+          {
+            "questionId": "Q-RC17-A01",
+            "questionDigest": "sha256:07f9d2460a56c239b939fab638178f183b1171e45d1364464de5e1be16407bc1",
+            "selectedAlternative": "A",
+            "disposition": "recomendar",
+            "interpretation": "Avaliação humana do nome e peças por contexto",
+            "rationale": "A revisão contextual torna rastreável a avaliação do nome e das peças em relação à atividade autorizada.",
+            "conditionsAndExceptions": [
+              "Registrar atividade autorizada, tipo institucional, contexto, canal e responsável. Não confundir parecer interno com validação jurídica."
+            ],
+            "sourceReferences": [
+              "2025/normativos_52767#art-2-caput",
+              "2025/normativos_52767#art-3-par-1-inc-I",
+              "2025/normativos_52767#art-4-caput",
+              "2025/normativos_52767#art-7-inc-I",
+              "2025/normativos_52767#art-7-inc-II",
+              "2025/normativos_52767#art-7-inc-III"
+            ],
+            "evidenceRequirements": [
+              "Inventário de nomenclatura, peças por canal, cadastro oficial e registro das revisões."
+            ],
+            "evidenceReferences": [],
+            "affectedArtifacts": [
+              "BR-RC17-art-2-caput-base",
+              "BR-RC17-art-4-caput-base",
+              "BR-RC17-art-7-inc-I-base",
+              "BR-RC17-art-7-inc-II-base",
+              "BR-RC17-art-7-inc-III-base"
+            ],
+            "openPoints": [
+              "Definir suficiência de clareza e casos de dúvida por canal."
+            ]
+          },
+          {
+            "questionId": "Q-RC17-A02",
+            "questionDigest": "sha256:e97d337731c584d8564d8f1d35ce7bd245b57222bcb034455feca4bead0d1ebf",
+            "selectedAlternative": "A",
+            "disposition": "recomendar",
+            "interpretation": "Triagem linguística com revisão de casos",
+            "rationale": "A triagem linguística permite identificar casos suspeitos de forma reproduzível, sem impor limiar normativo inventado.",
+            "conditionsAndExceptions": [
+              "Documentar léxico, heurísticas e versão; resultados são candidatos à revisão humana, não decisão automática."
+            ],
+            "sourceReferences": [
+              "2025/normativos_52767#art-3-caput"
+            ],
+            "evidenceRequirements": [
+              "Catálogo de termos, regras de triagem, testes de similaridade e conclusões documentadas."
+            ],
+            "evidenceReferences": [],
+            "affectedArtifacts": [
+              "BR-RC17-art-3-caput-base"
+            ],
+            "openPoints": [
+              "Validar semelhança e contexto, inclusive idiomas e falsos positivos."
+            ]
+          },
+          {
+            "questionId": "Q-RC17-A05",
+            "questionDigest": "sha256:5900a5e3423f8ce3fd9f1b4ba3724135c79d26331574fcea77f26a891c5921a4",
+            "selectedAlternative": "A",
+            "disposition": "recomendar",
+            "interpretation": "Avaliar objeto e papel na cadeia de oferta",
+            "rationale": "Objeto contratual e papel na cadeia permitem rastrear a natureza da atividade sem depender do rótulo comercial.",
+            "conditionsAndExceptions": [
+              "Mapear objeto, escopo, contraparte e fluxo de oferta; divergências da operação efetiva exigem revisão."
+            ],
+            "sourceReferences": [
+              "2025/normativos_52767#art-8-inc-I",
+              "2025/normativos_52767#art-8-inc-II"
+            ],
+            "evidenceRequirements": [
+              "Contratos vigentes, catálogo de serviços, matriz de responsabilidades e fluxo de oferta."
+            ],
+            "evidenceReferences": [],
+            "affectedArtifacts": [],
+            "openPoints": [
+              "Mapear impacto por fragmento antes de alterar a projeção; validar critérios de distinção."
+            ]
+          },
+          {
+            "questionId": "Q-RC17-A06",
+            "questionDigest": "sha256:a41176a051af46453fd9991dedce85ad1de1eff12e6be2e1c5d96c98693d1c1c",
+            "selectedAlternative": "B",
+            "disposition": "recomendar",
+            "interpretation": "Avaliar cada contrato com fundamentação de papel acessório",
+            "rationale": "A análise individual documenta por que um serviço poderia ser enquadrado como acessório ou operacional.",
+            "conditionsAndExceptions": [
+              "Avaliar a hipótese específica e fundamento por contrato; não presumir exceção por analogia ou classificação interna."
+            ],
+            "sourceReferences": [
+              "2025/normativos_52767#art-8-par-2-inc-II"
+            ],
+            "evidenceRequirements": [
+              "Contrato, descrição funcional do serviço, fluxo e justificativa revisada por responsável competente."
+            ],
+            "evidenceReferences": [],
+            "affectedArtifacts": [],
+            "openPoints": [
+              "Mapear impacto por fragmento e validar admissibilidade da exceção."
+            ]
+          },
+          {
+            "questionId": "Q-RC17-A07",
+            "questionDigest": "sha256:6005a13445ac71719c538cb584f0f76b84abd35328c7fd4abb0c2a4cd8cc4622",
+            "selectedAlternative": "B",
+            "disposition": "recomendar",
+            "interpretation": "Plano documentado com revisão de complexidade e evidências",
+            "rationale": "Plano documentado torna verificáveis complexidade, marcos, procedimentos e justificativas de prazo.",
+            "conditionsAndExceptions": [
+              "Vincular dependências, responsáveis, escopo e evidência; não inferir prorrogação ou aprovação do plano."
+            ],
+            "sourceReferences": [
+              "2025/normativos_52767#art-9-par-2-inc-I"
+            ],
+            "evidenceRequirements": [
+              "Plano versionado, análise de dependências, cronograma, evidências e registros de revisão."
+            ],
+            "evidenceReferences": [],
+            "affectedArtifacts": [
+              "BR-RC17-art-9-par-2-inc-I-base",
+              "BR-RC17-art-9-par-2-inc-I-duration",
+              "BR-RC17-art-9-par-2-inc-I-procedures",
+              "BR-RC17-art-9-par-2-inc-I-steps"
+            ],
+            "openPoints": [
+              "Validar suficiência do plano e compatibilidade dos prazos com a norma vigente."
+            ]
+          },
+          {
+            "questionId": "Q-RC17-A08",
+            "questionDigest": "sha256:d0a2df177feaa3ed102bfaa98ba04de9bce66d757fcb6aaae053cc8d067bee6d",
+            "selectedAlternative": "B",
+            "disposition": "recomendar",
+            "interpretation": "Linha do tempo por instituição com revisão de cada marco",
+            "rationale": "Linha do tempo institucional facilita coordenação de obrigações distintas sem colapsar os marcos.",
+            "conditionsAndExceptions": [
+              "Preservar identificadores separados para cada evento, obrigação e evidência; cálculo e marco jurídico sujeitos à revisão."
+            ],
+            "sourceReferences": [
+              "2025/normativos_52767#art-9-par-5",
+              "2025/normativos_52767#art-10-inc-II"
+            ],
+            "evidenceRequirements": [
+              "Linha do tempo, documentos dos eventos, protocolos de comunicação e memória de cálculo."
+            ],
+            "evidenceReferences": [],
+            "affectedArtifacts": [
+              "BR-RC17-art-10-inc-II-base",
+              "BR-RC17-art-9-par-5-base"
+            ],
+            "openPoints": [
+              "Validar marcos de contagem e não reutilizar uma comunicação como prova da outra sem fundamento."
+            ]
+          },
+          {
+            "questionId": "Q-RC17-A09",
+            "questionDigest": "sha256:6bb43aae8d7aa54f586f9c4840f96e043f6bfa84017e5cf0fd4aaeb9ff144053",
+            "selectedAlternative": "B",
+            "disposition": "recomendar",
+            "interpretation": "Obter orientação sobre adequação e complementação documental",
+            "rationale": "Orientação documentada permite tratar situações processuais sem inferir marco ou decisão inexistente.",
+            "conditionsAndExceptions": [
+              "Registrar fase, documentos já protocolizados e orientação competente; ausência de orientação permanece pendente."
+            ],
+            "sourceReferences": [
+              "2025/normativos_52767#art-11-caput"
+            ],
+            "evidenceRequirements": [
+              "Protocolo, estado processual, inventário documental e referência verificável da orientação, quando obtida."
+            ],
+            "evidenceReferences": [],
+            "affectedArtifacts": [],
+            "openPoints": [
+              "Mapear impacto por fragmento; validar aplicabilidade e complementação documental. Não implica pedido de contato externo."
+            ]
+          },
+          {
+            "questionId": "Q-RC17-A10",
+            "questionDigest": "sha256:7b56be56acea0822f1e2719d30cc4d6d70f6cdc8b655212903a24c3dd2434bc4",
+            "selectedAlternative": "B",
+            "disposition": "recomendar",
+            "interpretation": "Registrar verificações separadas e só avaliar permissão após validação jurídica da composição",
+            "rationale": "Verificações separadas preservam a evidência de cada condição e evitam inferir permissão a partir de apenas uma.",
+            "conditionsAndExceptions": [
+              "Manter resultados individuais e só avaliar composição após revisão competente; nenhuma evidência isolada autoriza uso."
+            ],
+            "sourceReferences": [
+              "2025/normativos_52767#art-3-par-1",
+              "2025/normativos_52767#art-3-par-1-inc-I",
+              "2025/normativos_52767#art-3-par-1-inc-II"
+            ],
+            "evidenceRequirements": [
+              "Documentação de pertencimento ao conglomerado, nome e tipo institucional, evidências para cada condição."
+            ],
+            "evidenceReferences": [],
+            "affectedArtifacts": [
+              "BR-RC17-art-3-par-1-base"
+            ],
+            "openPoints": [
+              "Validar a composição jurídica e manter permissões não resolvidas fora do gate estrito."
+            ]
+          },
+          {
+            "questionId": "Q-RC17-A11",
+            "questionDigest": "sha256:cb4dcfcad204517f0f534359178a4a4cefab05b6df1c8d0473762913e679c0d0",
+            "selectedAlternative": "A",
+            "disposition": "recomendar",
+            "interpretation": "Avaliar incidência conjunta das duas condições",
+            "rationale": "Avaliar a incidência conjunta é a hipótese escolhida para análise, não interpretação jurídica confirmada.",
+            "conditionsAndExceptions": [
+              "Preservar avaliação independente dos incisos, testar cenários com um ou ambos presentes e manter resultado de vedação inconclusivo até validação jurídica da composição."
+            ],
+            "sourceReferences": [
+              "2025/normativos_52767#art-8-caput",
+              "2025/normativos_52767#art-8-inc-I",
+              "2025/normativos_52767#art-8-inc-II"
+            ],
+            "evidenceRequirements": [
+              "Contrato, classificação de atividade, nomenclatura e evidências distintas para os incisos I e II."
+            ],
+            "evidenceReferences": [],
+            "affectedArtifacts": [
+              "BR-RC17-art-8-caput-base"
+            ],
+            "openPoints": [
+              "Resolver se a incidência normativa é cumulativa ou independente; não enfraquecer controles enquanto pendente."
+            ]
+          },
+          {
+            "questionId": "Q-RC17-A12",
+            "questionDigest": "sha256:5b921d102fdbd9e0be4073659caef64954e5371b0416106f26e1966c37269887",
+            "selectedAlternative": "A",
+            "disposition": "recomendar",
+            "interpretation": "Triagem contextual por atividade e tipo",
+            "rationale": "Triagem por atividade e tipo facilita identificar termos que requerem revisão contextual.",
+            "conditionsAndExceptions": [
+              "Relacionar cada caso à hipótese específica de exceção e seu fundamento; triagem não concede exceção."
+            ],
+            "sourceReferences": [
+              "2025/normativos_52767#art-5-caput",
+              "2025/normativos_52767#art-5-par-1",
+              "2025/normativos_52767#art-5-par-2",
+              "2025/normativos_52767#art-5-par-3"
+            ],
+            "evidenceRequirements": [
+              "Inventário de conteúdo, catálogo de termos e atividades, identificação institucional e documentação das hipóteses."
+            ],
+            "evidenceReferences": [],
+            "affectedArtifacts": [
+              "BR-RC17-art-5-caput-base",
+              "BR-RC17-art-5-par-1-base",
+              "BR-RC17-art-5-par-2-base",
+              "BR-RC17-art-5-par-3-base"
+            ],
+            "openPoints": [
+              "Validar o alcance de cada exceção e sua aplicabilidade ao caso concreto."
+            ]
+          },
+          {
+            "questionId": "Q-RC17-A13",
+            "questionDigest": "sha256:7ce6b28bf3201c8845df631714b6addee84851651a4df40a6df1906e27fe0074",
+            "selectedAlternative": "A",
+            "disposition": "recomendar",
+            "interpretation": "Eventos separados com cálculo revisado",
+            "rationale": "Eventos separados e memória de cálculo revisada permitem distinguir prazos e obrigações.",
+            "conditionsAndExceptions": [
+              "Registrar início, término, fonte documental, obrigação e método de contagem; casos controversos permanecem pendentes."
+            ],
+            "sourceReferences": [
+              "2025/normativos_52767#art-9-par-2-inc-II",
+              "2025/normativos_52767#art-9-par-3",
+              "2025/normativos_52767#art-9-par-5",
+              "2025/normativos_52767#art-10-inc-I",
+              "2025/normativos_52767#art-10-inc-II"
+            ],
+            "evidenceRequirements": [
+              "Plano e protocolos, eventos de adequação e comunicação, documentos e memória de cálculo."
+            ],
+            "evidenceReferences": [],
+            "affectedArtifacts": [
+              "BR-RC17-art-10-inc-I-base",
+              "BR-RC17-art-10-inc-II-base",
+              "BR-RC17-art-9-par-2-inc-II-base",
+              "BR-RC17-art-9-par-2-inc-II-prepare",
+              "BR-RC17-art-9-par-2-inc-II-submit",
+              "BR-RC17-art-9-par-3-base",
+              "BR-RC17-art-9-par-5-base"
+            ],
+            "openPoints": [
+              "Validar calendário, marcos e hipóteses de contagem sem inferir datas ausentes."
+            ]
+          }
+        ],
+        "recommendation": "encaminhar-para-revisao-independente",
+        "reviewNotes": "11 propostas técnicas (6 A; 5 B). Fonte e projeção ancoradas na issue. Validar vigência normativa, fundamentação, autoridade e evidências. As referências a BusinessRule indicam dependências da projeção, não autorização para alterar regras. A05, A06 e A09 requerem mapeamento por fragmento. A10 e A11 exigem revisão explícita da composição jurídica. Não constitui parecer jurídico, confirmação de conformidade, nem PROV-O definitivo. A03/A04 permanecem nas issues #12/#13."
+      },
+      "submissionMode": "assistant-mediated-user-authorized",
+      "competence": "not-verified",
+      "legalApproval": "not-granted",
+      "operationalEvidence": "not-collected",
+      "strictGate": "blocked"
+    }
+  ]
+}

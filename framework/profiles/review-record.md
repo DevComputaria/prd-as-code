@@ -37,3 +37,11 @@ GitHub, não autentica produtor e não prova equivalência jurídica.
 A integridade das fontes externas e a projeção determinística são
 verificadas pelo adaptador do piloto, descrito em
 [examples/regulatory-review](../../examples/regulatory-review/README.md).
+
+A partir de REG-25, [o importador de propostas RC16/RC17](../../examples/regulatory-review-proposals/README.md)
+também consome o formulário versionado de revisão geral (27 respostas),
+mantendo os dois registros históricos do piloto RC17 art. 6º intactos.
+O mesmo perfil v1 não promove respostas a aprovação. O formulário
+original e o vínculo por pergunta/digest permanecem disponíveis no
+export e no relatório de impacto. Uma referência candidata a regra ou
+requisito não demonstra que o alvo foi materialmente validado.
