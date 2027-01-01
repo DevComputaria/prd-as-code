@@ -1,0 +1,2358 @@
+[
+  {
+    "requirementId": "REQ-RC16-R08",
+    "slug": "escopo-contrato",
+    "title": "Triagem do escopo contratual",
+    "sourceFragments": [
+      "art-4-caput"
+    ],
+    "acceptanceRefs": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "rationale": "Considera o inventário dos serviços e os vínculos documentais de categoria/versão, sem aprovar o contrato ou determinar enquadramento jurídico de serviço inovador.",
+    "inputs": [
+      {
+        "name": "inventario",
+        "type": "string",
+        "values": [
+          "SO_CATEGORIAS_CONFIRMADAS",
+          "CONTEM_FORA_ESCOPO",
+          "SEM_SERVICOS",
+          "CATEGORIA_PENDENTE"
+        ]
+      },
+      {
+        "name": "referencias",
+        "type": "string",
+        "values": [
+          "TODAS_IDENTIFICADAS",
+          "AUSENTES"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "inventario": "CONTEM_FORA_ESCOPO",
+          "referencias": "*"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "inventario": "SEM_SERVICOS",
+          "referencias": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "inventario": "CATEGORIA_PENDENTE",
+          "referencias": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "inventario": "SO_CATEGORIAS_CONFIRMADAS",
+          "referencias": "TODAS_IDENTIFICADAS"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "inventario": "SO_CATEGORIAS_CONFIRMADAS",
+          "referencias": "AUSENTES"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Escopo listado e vínculos documentados",
+        "input": {
+          "inventario": "SO_CATEGORIAS_CONFIRMADAS",
+          "referencias": "TODAS_IDENTIFICADAS"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Serviço fora do rol junto aos admitidos",
+        "input": {
+          "inventario": "CONTEM_FORA_ESCOPO",
+          "referencias": "TODAS_IDENTIFICADAS"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Nenhum serviço definido",
+        "input": {
+          "inventario": "SEM_SERVICOS",
+          "referencias": "AUSENTES"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Serviço ainda não classificado",
+        "input": {
+          "inventario": "CATEGORIA_PENDENTE",
+          "referencias": "TODAS_IDENTIFICADAS"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Categorias sem versão de referência",
+        "input": {
+          "inventario": "SO_CATEGORIAS_CONFIRMADAS",
+          "referencias": "AUSENTES"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC16-R13",
+    "slug": "ampliacao-escopo",
+    "title": "Fundamento documental de categoria adicional",
+    "sourceFragments": [
+      "art-4-inc-V"
+    ],
+    "acceptanceRefs": [
+      1,
+      2
+    ],
+    "rationale": "Triage da referência específica do BCB e da vigência documentada, sem validar mérito do ato ou promover mudança.",
+    "inputs": [
+      {
+        "name": "ato",
+        "type": "string",
+        "values": [
+          "IDENTIFICADO",
+          "AUSENTE"
+        ]
+      },
+      {
+        "name": "vigencia",
+        "type": "string",
+        "values": [
+          "APLICAVEL",
+          "NAO_APLICAVEL",
+          "INDETERMINADA"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "ato": "AUSENTE",
+          "vigencia": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "ato": "IDENTIFICADO",
+          "vigencia": "APLICAVEL"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "ato": "IDENTIFICADO",
+          "vigencia": "NAO_APLICAVEL"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "ato": "IDENTIFICADO",
+          "vigencia": "INDETERMINADA"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Ato dispositivo versão e vigência referenciados",
+        "input": {
+          "ato": "IDENTIFICADO",
+          "vigencia": "APLICAVEL"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Ato identificado mas fora da vigência aplicável",
+        "input": {
+          "ato": "IDENTIFICADO",
+          "vigencia": "NAO_APLICAVEL"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Ato sem fundamento disponível",
+        "input": {
+          "ato": "AUSENTE",
+          "vigencia": "INDETERMINADA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Vigência não demonstrada",
+        "input": {
+          "ato": "IDENTIFICADO",
+          "vigencia": "INDETERMINADA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC16-R15",
+    "slug": "integracao-contrato",
+    "title": "Confronto documental de integração",
+    "sourceFragments": [
+      "art-4-par-1-inc-II"
+    ],
+    "acceptanceRefs": [
+      1,
+      2,
+      3
+    ],
+    "rationale": "Compara o canal observado ao procedimento contratual versionado; não prescreve arquitetura nem executa teste de conectividade.",
+    "inputs": [
+      {
+        "name": "procedimento",
+        "type": "string",
+        "values": [
+          "VERSAO_IDENTIFICADA",
+          "AUSENTE"
+        ]
+      },
+      {
+        "name": "integracao",
+        "type": "string",
+        "values": [
+          "CORRESPONDE",
+          "DIVERGE",
+          "NAO_OBSERVADA"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "procedimento": "AUSENTE",
+          "integracao": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "procedimento": "VERSAO_IDENTIFICADA",
+          "integracao": "CORRESPONDE"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "procedimento": "VERSAO_IDENTIFICADA",
+          "integracao": "DIVERGE"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "procedimento": "VERSAO_IDENTIFICADA",
+          "integracao": "NAO_OBSERVADA"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Canal observado coincide com procedimento versionado",
+        "input": {
+          "procedimento": "VERSAO_IDENTIFICADA",
+          "integracao": "CORRESPONDE"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Integração difere do procedimento",
+        "input": {
+          "procedimento": "VERSAO_IDENTIFICADA",
+          "integracao": "DIVERGE"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Procedimento não localizado",
+        "input": {
+          "procedimento": "AUSENTE",
+          "integracao": "NAO_OBSERVADA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Sem observação da integração",
+        "input": {
+          "procedimento": "VERSAO_IDENTIFICADA",
+          "integracao": "NAO_OBSERVADA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC16-R20",
+    "slug": "rotulo-contrato",
+    "title": "Separação do contrato fora de escopo",
+    "sourceFragments": [
+      "art-4-par-6-inc-I",
+      "art-4-par-6-inc-II"
+    ],
+    "acceptanceRefs": [
+      1,
+      2
+    ],
+    "rationale": "Associa classificação previamente documentada ao rótulo e fundamento de histórico; casos inovadores seguem inconclusivos.",
+    "inputs": [
+      {
+        "name": "categoria",
+        "type": "string",
+        "values": [
+          "ABRANGIDA",
+          "EXCLUIDA",
+          "INCERTA"
+        ]
+      },
+      {
+        "name": "rotulo",
+        "type": "string",
+        "values": [
+          "BAAS",
+          "OUTRO",
+          "AUSENTE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "categoria": "INCERTA",
+          "rotulo": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "categoria": "ABRANGIDA",
+          "rotulo": "BAAS"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "categoria": "ABRANGIDA",
+          "rotulo": "OUTRO"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "categoria": "ABRANGIDA",
+          "rotulo": "AUSENTE"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "categoria": "EXCLUIDA",
+          "rotulo": "BAAS"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "categoria": "EXCLUIDA",
+          "rotulo": "OUTRO"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "categoria": "EXCLUIDA",
+          "rotulo": "AUSENTE"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Contrato classificado BaaS e rótulo coerente",
+        "input": {
+          "categoria": "ABRANGIDA",
+          "rotulo": "BAAS"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Contrato excluído separado em rótulo próprio",
+        "input": {
+          "categoria": "EXCLUIDA",
+          "rotulo": "OUTRO"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Contrato fora da lista indevidamente rotulado",
+        "input": {
+          "categoria": "EXCLUIDA",
+          "rotulo": "BAAS"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Serviço inovador sem categoria conclusiva",
+        "input": {
+          "categoria": "INCERTA",
+          "rotulo": "BAAS"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Rótulo ausente para categoria confirmada",
+        "input": {
+          "categoria": "ABRANGIDA",
+          "rotulo": "AUSENTE"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Categoria abrangida mas outro rótulo requer contexto",
+        "input": {
+          "categoria": "ABRANGIDA",
+          "rotulo": "OUTRO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Categoria excluída sem rótulo registrado",
+        "input": {
+          "categoria": "EXCLUIDA",
+          "rotulo": "AUSENTE"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC16-R21",
+    "slug": "rotulo-oferta",
+    "title": "Triagem antes da publicação da oferta",
+    "sourceFragments": [
+      "art-4-par-6-inc-III"
+    ],
+    "acceptanceRefs": [
+      1,
+      2
+    ],
+    "rationale": "Compara classificação documental do escopo e rótulo apresentado ao cliente; não autoriza publicação nem substitui revisão.",
+    "inputs": [
+      {
+        "name": "categoriaContrato",
+        "type": "string",
+        "values": [
+          "ABRANGIDA",
+          "FORA_ESCOPO",
+          "INDEFINIDA"
+        ]
+      },
+      {
+        "name": "rotuloOferta",
+        "type": "string",
+        "values": [
+          "BAAS",
+          "OUTRO"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "categoriaContrato": "INDEFINIDA",
+          "rotuloOferta": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "categoriaContrato": "ABRANGIDA",
+          "rotuloOferta": "BAAS"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "categoriaContrato": "ABRANGIDA",
+          "rotuloOferta": "OUTRO"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "categoriaContrato": "FORA_ESCOPO",
+          "rotuloOferta": "BAAS"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "categoriaContrato": "FORA_ESCOPO",
+          "rotuloOferta": "OUTRO"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Oferta BaaS com contrato classificado",
+        "input": {
+          "categoriaContrato": "ABRANGIDA",
+          "rotuloOferta": "BAAS"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Oferta usa rótulo BaaS fora do escopo",
+        "input": {
+          "categoriaContrato": "FORA_ESCOPO",
+          "rotuloOferta": "BAAS"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Oferta não BaaS com contrato fora do escopo",
+        "input": {
+          "categoriaContrato": "FORA_ESCOPO",
+          "rotuloOferta": "OUTRO"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Sem revisão do enquadramento",
+        "input": {
+          "categoriaContrato": "INDEFINIDA",
+          "rotuloOferta": "BAAS"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Oferta não BaaS em relação abrangida exige contexto",
+        "input": {
+          "categoriaContrato": "ABRANGIDA",
+          "rotuloOferta": "OUTRO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC16-R24",
+    "slug": "aprovacao-orgao",
+    "title": "Evidência de aprovação pelo órgão competente",
+    "sourceFragments": [
+      "art-5-par-2"
+    ],
+    "acceptanceRefs": [
+      1,
+      2,
+      3
+    ],
+    "rationale": "Usa órgão identificado no documento de aprovação e estrutura institucional comprovada; ausência de conselho não se presume da falta de informação.",
+    "inputs": [
+      {
+        "name": "estrutura",
+        "type": "string",
+        "values": [
+          "CONSELHO_EXISTE",
+          "SEM_CONSELHO",
+          "INCERTA"
+        ]
+      },
+      {
+        "name": "documento",
+        "type": "string",
+        "values": [
+          "CONSELHO",
+          "DIRETORIA",
+          "AUSENTE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "estrutura": "INCERTA",
+          "documento": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "estrutura": "CONSELHO_EXISTE",
+          "documento": "CONSELHO"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "estrutura": "CONSELHO_EXISTE",
+          "documento": "DIRETORIA"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "estrutura": "CONSELHO_EXISTE",
+          "documento": "AUSENTE"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "estrutura": "SEM_CONSELHO",
+          "documento": "DIRETORIA"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "estrutura": "SEM_CONSELHO",
+          "documento": "CONSELHO"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "estrutura": "SEM_CONSELHO",
+          "documento": "AUSENTE"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Conselho existente aprovou política",
+        "input": {
+          "estrutura": "CONSELHO_EXISTE",
+          "documento": "CONSELHO"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Diretoria aprovou com conselho existente",
+        "input": {
+          "estrutura": "CONSELHO_EXISTE",
+          "documento": "DIRETORIA"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Inexistência de conselho demonstrada e diretoria aprovou",
+        "input": {
+          "estrutura": "SEM_CONSELHO",
+          "documento": "DIRETORIA"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Documento contradiz ausência de conselho",
+        "input": {
+          "estrutura": "SEM_CONSELHO",
+          "documento": "CONSELHO"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Não se conhece estrutura institucional",
+        "input": {
+          "estrutura": "INCERTA",
+          "documento": "DIRETORIA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Aprovação não localizada",
+        "input": {
+          "estrutura": "CONSELHO_EXISTE",
+          "documento": "AUSENTE"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Sem conselho e sem documento de diretoria",
+        "input": {
+          "estrutura": "SEM_CONSELHO",
+          "documento": "AUSENTE"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC16-R26",
+    "slug": "exclusividade-conta-vista",
+    "title": "Triagem de contrato vigente de conta à vista",
+    "sourceFragments": [
+      "art-6-inc-II"
+    ],
+    "acceptanceRefs": [
+      2,
+      3
+    ],
+    "rationale": "A existência de outro contrato vigente para depósitos à vista e a comprovação da exceção institucional/conglomerado são distintas; não autoriza a contratação.",
+    "inputs": [
+      {
+        "name": "outroContratoVista",
+        "type": "string",
+        "values": [
+          "VIGENTE",
+          "NAO_IDENTIFICADO_BUSCA_DOCUMENTADA",
+          "SEM_VISIBILIDADE"
+        ]
+      },
+      {
+        "name": "excecao",
+        "type": "string",
+        "values": [
+          "COMPROVADA",
+          "NAO_APLICAVEL",
+          "INCERTA"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "outroContratoVista": "SEM_VISIBILIDADE",
+          "excecao": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "outroContratoVista": "NAO_IDENTIFICADO_BUSCA_DOCUMENTADA",
+          "excecao": "*"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "outroContratoVista": "VIGENTE",
+          "excecao": "COMPROVADA"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "outroContratoVista": "VIGENTE",
+          "excecao": "NAO_APLICAVEL"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "outroContratoVista": "VIGENTE",
+          "excecao": "INCERTA"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Outro contrato à vista e exceção comprovada",
+        "input": {
+          "outroContratoVista": "VIGENTE",
+          "excecao": "COMPROVADA"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Conflito vigente e exceção não se aplica",
+        "input": {
+          "outroContratoVista": "VIGENTE",
+          "excecao": "NAO_APLICAVEL"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Busca documentada não identificou contrato do tipo",
+        "input": {
+          "outroContratoVista": "NAO_IDENTIFICADO_BUSCA_DOCUMENTADA",
+          "excecao": "INCERTA"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Sem visibilidade dos contratos",
+        "input": {
+          "outroContratoVista": "SEM_VISIBILIDADE",
+          "excecao": "COMPROVADA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Conflito encontrado mas exceção indeterminada",
+        "input": {
+          "outroContratoVista": "VIGENTE",
+          "excecao": "INCERTA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC16-R31",
+    "slug": "conglomerado-excecao",
+    "title": "Evidência da exceção prudencial",
+    "sourceFragments": [
+      "art-6-par-unico"
+    ],
+    "acceptanceRefs": [
+      1,
+      2,
+      3
+    ],
+    "rationale": "Conferência da aplicabilidade restrita aos incisos II a V e dos dois elementos cumulativos, sem concluir permissão geral de contratar.",
+    "inputs": [
+      {
+        "name": "inciso",
+        "type": "string",
+        "values": [
+          "II_A_V",
+          "OUTRO",
+          "INDEFINIDO"
+        ]
+      },
+      {
+        "name": "condicao",
+        "type": "string",
+        "values": [
+          "AUTORIZADA_MESMO_CONGLOMERADO",
+          "FALTA_UM_ELEMENTO",
+          "INCERTA"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "inciso": "OUTRO",
+          "condicao": "*"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "inciso": "INDEFINIDO",
+          "condicao": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "inciso": "II_A_V",
+          "condicao": "AUTORIZADA_MESMO_CONGLOMERADO"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "inciso": "II_A_V",
+          "condicao": "FALTA_UM_ELEMENTO"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "inciso": "II_A_V",
+          "condicao": "INCERTA"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Exceção no recorte com duas condições comprovadas",
+        "input": {
+          "inciso": "II_A_V",
+          "condicao": "AUTORIZADA_MESMO_CONGLOMERADO"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Tentativa de aplicar exceção a outro inciso",
+        "input": {
+          "inciso": "OUTRO",
+          "condicao": "AUTORIZADA_MESMO_CONGLOMERADO"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Elemento cumulativo comprovadamente ausente",
+        "input": {
+          "inciso": "II_A_V",
+          "condicao": "FALTA_UM_ELEMENTO"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Inciso não identificado",
+        "input": {
+          "inciso": "INDEFINIDO",
+          "condicao": "INCERTA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Conglomerado ou autorização incertos",
+        "input": {
+          "inciso": "II_A_V",
+          "condicao": "INCERTA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC16-R32",
+    "slug": "fase-diligencia",
+    "title": "Acompanhamento prévio e durante prestação",
+    "sourceFragments": [
+      "art-7-caput"
+    ],
+    "acceptanceRefs": [
+      1,
+      2,
+      3
+    ],
+    "rationale": "Compara a fase do recorte retrospectivamente avaliado e registros localizados dos procedimentos, sem atestar efetividade nem inventar frequência.",
+    "inputs": [
+      {
+        "name": "fase",
+        "type": "string",
+        "values": [
+          "PRE_CONTRATACAO",
+          "PRESTACAO",
+          "INDEFINIDA"
+        ]
+      },
+      {
+        "name": "registro",
+        "type": "string",
+        "values": [
+          "PREVIO_E_DURANTE",
+          "APENAS_PREVIO",
+          "SOMENTE_DURANTE",
+          "SEM_DADOS"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "fase": "INDEFINIDA",
+          "registro": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "fase": "PRE_CONTRATACAO",
+          "registro": "PREVIO_E_DURANTE"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "fase": "PRE_CONTRATACAO",
+          "registro": "APENAS_PREVIO"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "fase": "PRE_CONTRATACAO",
+          "registro": "SOMENTE_DURANTE"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "fase": "PRE_CONTRATACAO",
+          "registro": "SEM_DADOS"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "fase": "PRESTACAO",
+          "registro": "PREVIO_E_DURANTE"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "fase": "PRESTACAO",
+          "registro": "APENAS_PREVIO"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "fase": "PRESTACAO",
+          "registro": "SOMENTE_DURANTE"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "fase": "PRESTACAO",
+          "registro": "SEM_DADOS"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Pré-contratação com histórico prévio",
+        "input": {
+          "fase": "PRE_CONTRATACAO",
+          "registro": "APENAS_PREVIO"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Durante prestação só constam registros prévios",
+        "input": {
+          "fase": "PRESTACAO",
+          "registro": "APENAS_PREVIO"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Na prestação constam ambas fases",
+        "input": {
+          "fase": "PRESTACAO",
+          "registro": "PREVIO_E_DURANTE"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Fase desconhecida",
+        "input": {
+          "fase": "INDEFINIDA",
+          "registro": "SEM_DADOS"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Pré-contratação sem registro prévio apesar de registro durante",
+        "input": {
+          "fase": "PRE_CONTRATACAO",
+          "registro": "SOMENTE_DURANTE"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Prestação sem registros prévios localizados",
+        "input": {
+          "fase": "PRESTACAO",
+          "registro": "SOMENTE_DURANTE"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Prévia sem dados",
+        "input": {
+          "fase": "PRE_CONTRATACAO",
+          "registro": "SEM_DADOS"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Prestação sem dados",
+        "input": {
+          "fase": "PRESTACAO",
+          "registro": "SEM_DADOS"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Registros prévios e durante disponíveis na consulta",
+        "input": {
+          "fase": "PRE_CONTRATACAO",
+          "registro": "PREVIO_E_DURANTE"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC16-R36",
+    "slug": "dados-disponibilidade",
+    "title": "Evidência de acesso a dados de disponibilidade",
+    "sourceFragments": [
+      "art-7-par-2"
+    ],
+    "acceptanceRefs": [
+      1,
+      2,
+      3
+    ],
+    "rationale": "Distingue observação de indisponibilidade do serviço de ausência de informação; não define SLO nem verifica serviço real.",
+    "inputs": [
+      {
+        "name": "acesso",
+        "type": "string",
+        "values": [
+          "CONFIRMADO",
+          "NEGADO",
+          "INCERTO"
+        ]
+      },
+      {
+        "name": "informacao",
+        "type": "string",
+        "values": [
+          "DISPONIVEL",
+          "INDISPONIVEL",
+          "SEM_DADO"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "acesso": "NEGADO",
+          "informacao": "*"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "acesso": "INCERTO",
+          "informacao": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "acesso": "CONFIRMADO",
+          "informacao": "DISPONIVEL"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "acesso": "CONFIRMADO",
+          "informacao": "INDISPONIVEL"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "acesso": "CONFIRMADO",
+          "informacao": "SEM_DADO"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Acesso confirmado a dado sobre serviço disponível",
+        "input": {
+          "acesso": "CONFIRMADO",
+          "informacao": "DISPONIVEL"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Acesso confirmado a informação de indisponibilidade",
+        "input": {
+          "acesso": "CONFIRMADO",
+          "informacao": "INDISPONIVEL"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Prestadora teve acesso negado",
+        "input": {
+          "acesso": "NEGADO",
+          "informacao": "DISPONIVEL"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Acesso não demonstrado",
+        "input": {
+          "acesso": "INCERTO",
+          "informacao": "SEM_DADO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Acesso ao canal mas falta informação para o período",
+        "input": {
+          "acesso": "CONFIRMADO",
+          "informacao": "SEM_DADO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC16-R39",
+    "slug": "certificacao-auditoria",
+    "title": "Evidência da alternativa de diligência escolhida",
+    "sourceFragments": [
+      "art-7-par-5"
+    ],
+    "acceptanceRefs": [
+      1,
+      2,
+      3
+    ],
+    "rationale": "Triage da documentação de uma faculdade escolhida, não exige certificação e auditoria simultâneas nem equipara documento à avaliação integral.",
+    "inputs": [
+      {
+        "name": "escolha",
+        "type": "string",
+        "values": [
+          "CERTIFICACAO",
+          "AUDITORIA",
+          "NAO_DOCUMENTADA"
+        ]
+      },
+      {
+        "name": "evidencia",
+        "type": "string",
+        "values": [
+          "ESCOPO_IDENTIFICADO",
+          "DIVERGENTE",
+          "AUSENTE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "escolha": "NAO_DOCUMENTADA",
+          "evidencia": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "escolha": "CERTIFICACAO",
+          "evidencia": "ESCOPO_IDENTIFICADO"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "escolha": "CERTIFICACAO",
+          "evidencia": "DIVERGENTE"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "escolha": "CERTIFICACAO",
+          "evidencia": "AUSENTE"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "escolha": "AUDITORIA",
+          "evidencia": "ESCOPO_IDENTIFICADO"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "escolha": "AUDITORIA",
+          "evidencia": "DIVERGENTE"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "escolha": "AUDITORIA",
+          "evidencia": "AUSENTE"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Certificação escolhida e escopo identificado",
+        "input": {
+          "escolha": "CERTIFICACAO",
+          "evidencia": "ESCOPO_IDENTIFICADO"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Auditoria escolhida e escopo identificado",
+        "input": {
+          "escolha": "AUDITORIA",
+          "evidencia": "ESCOPO_IDENTIFICADO"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Certificação de escopo divergente",
+        "input": {
+          "escolha": "CERTIFICACAO",
+          "evidencia": "DIVERGENTE"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Auditoria de escopo divergente",
+        "input": {
+          "escolha": "AUDITORIA",
+          "evidencia": "DIVERGENTE"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Escolha não documentada",
+        "input": {
+          "escolha": "NAO_DOCUMENTADA",
+          "evidencia": "AUSENTE"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Certificação sem evidência",
+        "input": {
+          "escolha": "CERTIFICACAO",
+          "evidencia": "AUSENTE"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Auditoria sem evidência",
+        "input": {
+          "escolha": "AUDITORIA",
+          "evidencia": "AUSENTE"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC16-R47",
+    "slug": "aviso-resolucao",
+    "title": "Regime de resolução: antecedência documental",
+    "sourceFragments": [
+      "art-8-par-6-inc-I",
+      "art-8-par-6-inc-I-al-a",
+      "art-8-par-6-inc-I-al-b",
+      "art-8-par-6-inc-I-al-b-item-1",
+      "art-8-par-6-inc-I-al-b-item-2"
+    ],
+    "acceptanceRefs": [
+      1,
+      2,
+      4
+    ],
+    "rationale": "Avalia apenas antecedência informada da notificação no regime de resolução e previsão de extensão; descumprimento da remuneração não justifica dispensá-la. Não calcula datas nem autoriza interrupção.",
+    "inputs": [
+      {
+        "name": "antecedencia",
+        "type": "string",
+        "values": [
+          "PELO_MENOS_30D",
+          "MENOR_30D",
+          "NAO_DEMONSTRADA"
+        ]
+      },
+      {
+        "name": "extensao",
+        "type": "string",
+        "values": [
+          "PREVISTA",
+          "EXPLICITAMENTE_AFASTADA",
+          "NAO_LOCALIZADA"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "antecedencia": "MENOR_30D",
+          "extensao": "*"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "antecedencia": "NAO_DEMONSTRADA",
+          "extensao": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "antecedencia": "PELO_MENOS_30D",
+          "extensao": "PREVISTA"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "antecedencia": "PELO_MENOS_30D",
+          "extensao": "EXPLICITAMENTE_AFASTADA"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "antecedencia": "PELO_MENOS_30D",
+          "extensao": "NAO_LOCALIZADA"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Prazo mínimo documentado e cláusula de extensão prevista",
+        "input": {
+          "antecedencia": "PELO_MENOS_30D",
+          "extensao": "PREVISTA"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Notificação com antecedência menor que 30 dias",
+        "input": {
+          "antecedencia": "MENOR_30D",
+          "extensao": "PREVISTA"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Cláusula exclui extensão solicitada",
+        "input": {
+          "antecedencia": "PELO_MENOS_30D",
+          "extensao": "EXPLICITAMENTE_AFASTADA"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Antecedência não demonstrada",
+        "input": {
+          "antecedencia": "NAO_DEMONSTRADA",
+          "extensao": "PREVISTA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Previsão de extensão não localizada",
+        "input": {
+          "antecedencia": "PELO_MENOS_30D",
+          "extensao": "NAO_LOCALIZADA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC16-R58",
+    "slug": "conflito-diretor",
+    "title": "Acúmulo de funções e conflito de interesses",
+    "sourceFragments": [
+      "art-13-par-unico"
+    ],
+    "acceptanceRefs": [
+      1,
+      2,
+      3
+    ],
+    "rationale": "Representa acúmulo confirmado e análise de conflito comprovável; não presume ausência de conflito sem evidência.",
+    "inputs": [
+      {
+        "name": "acumulo",
+        "type": "string",
+        "values": [
+          "EXISTE",
+          "NAO_EXISTE",
+          "INDETERMINADO"
+        ]
+      },
+      {
+        "name": "avaliacao",
+        "type": "string",
+        "values": [
+          "SEM_CONFLITO",
+          "CONFLITO_IDENTIFICADO",
+          "NAO_REALIZADA"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "acumulo": "INDETERMINADO",
+          "avaliacao": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "acumulo": "NAO_EXISTE",
+          "avaliacao": "SEM_CONFLITO"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "acumulo": "NAO_EXISTE",
+          "avaliacao": "CONFLITO_IDENTIFICADO"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "acumulo": "NAO_EXISTE",
+          "avaliacao": "NAO_REALIZADA"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "acumulo": "EXISTE",
+          "avaliacao": "SEM_CONFLITO"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "acumulo": "EXISTE",
+          "avaliacao": "CONFLITO_IDENTIFICADO"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "acumulo": "EXISTE",
+          "avaliacao": "NAO_REALIZADA"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Acúmulo com análise documentada sem conflito",
+        "input": {
+          "acumulo": "EXISTE",
+          "avaliacao": "SEM_CONFLITO"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Acúmulo com conflito identificado",
+        "input": {
+          "acumulo": "EXISTE",
+          "avaliacao": "CONFLITO_IDENTIFICADO"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Acúmulo sem avaliação",
+        "input": {
+          "acumulo": "EXISTE",
+          "avaliacao": "NAO_REALIZADA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Acúmulo não existe conforme registro",
+        "input": {
+          "acumulo": "NAO_EXISTE",
+          "avaliacao": "NAO_REALIZADA"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Inexistência de acúmulo com avaliação sem conflito",
+        "input": {
+          "acumulo": "NAO_EXISTE",
+          "avaliacao": "SEM_CONFLITO"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Inexistência informada contradiz conflito registrado",
+        "input": {
+          "acumulo": "NAO_EXISTE",
+          "avaliacao": "CONFLITO_IDENTIFICADO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Não se conhece acúmulo",
+        "input": {
+          "acumulo": "INDETERMINADO",
+          "avaliacao": "NAO_REALIZADA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC16-R64",
+    "slug": "versao-tarifa",
+    "title": "Rastreabilidade da informação tarifária",
+    "sourceFragments": [
+      "art-15-par-unico"
+    ],
+    "acceptanceRefs": [
+      1,
+      2
+    ],
+    "rationale": "Verifica registros de versão e transmissão, sem inventar critério de clareza/precisão das tarifas que permanece A-09.",
+    "inputs": [
+      {
+        "name": "versao",
+        "type": "string",
+        "values": [
+          "COINCIDE",
+          "DIVERGE",
+          "INCERTA"
+        ]
+      },
+      {
+        "name": "transmissao",
+        "type": "string",
+        "values": [
+          "REGISTRADA",
+          "AUSENTE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "versao": "DIVERGE",
+          "transmissao": "*"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "versao": "INCERTA",
+          "transmissao": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "versao": "COINCIDE",
+          "transmissao": "REGISTRADA"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "versao": "COINCIDE",
+          "transmissao": "AUSENTE"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Versão coincide e transmissão registrada",
+        "input": {
+          "versao": "COINCIDE",
+          "transmissao": "REGISTRADA"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Versões tarifárias divergem",
+        "input": {
+          "versao": "DIVERGE",
+          "transmissao": "REGISTRADA"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Versão de origem não demonstrada",
+        "input": {
+          "versao": "INCERTA",
+          "transmissao": "REGISTRADA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Versão coincide mas transmissão sem evidência",
+        "input": {
+          "versao": "COINCIDE",
+          "transmissao": "AUSENTE"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC16-R68",
+    "slug": "auditoria-anual",
+    "title": "Evidência de teste periódico da auditoria interna",
+    "sourceFragments": [
+      "art-17-par-unico"
+    ],
+    "acceptanceRefs": [
+      1,
+      2,
+      3
+    ],
+    "rationale": "Classifica observações documentadas no período esperado, segundo calendário revisado; não calcula ciclo anual, não equipara outros testes e não atesta efetividade.",
+    "inputs": [
+      {
+        "name": "periodo",
+        "type": "string",
+        "values": [
+          "TESTE_NO_PERIODO",
+          "AUSENCIA_CONFIRMADA",
+          "INDETERMINADO"
+        ]
+      },
+      {
+        "name": "autoria",
+        "type": "string",
+        "values": [
+          "AUDITORIA_INTERNA",
+          "OUTRA",
+          "INCERTA"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "periodo": "AUSENCIA_CONFIRMADA",
+          "autoria": "*"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "periodo": "INDETERMINADO",
+          "autoria": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "periodo": "TESTE_NO_PERIODO",
+          "autoria": "AUDITORIA_INTERNA"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "periodo": "TESTE_NO_PERIODO",
+          "autoria": "OUTRA"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "periodo": "TESTE_NO_PERIODO",
+          "autoria": "INCERTA"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Teste do mecanismo no período pela auditoria interna",
+        "input": {
+          "periodo": "TESTE_NO_PERIODO",
+          "autoria": "AUDITORIA_INTERNA"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Ausência confirmada no período anual esperado",
+        "input": {
+          "periodo": "AUSENCIA_CONFIRMADA",
+          "autoria": "INCERTA"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Teste feito por outra área",
+        "input": {
+          "periodo": "TESTE_NO_PERIODO",
+          "autoria": "OUTRA"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Calendário ou comprovação temporal indeterminados",
+        "input": {
+          "periodo": "INDETERMINADO",
+          "autoria": "AUDITORIA_INTERNA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Teste com autoria não identificada",
+        "input": {
+          "periodo": "TESTE_NO_PERIODO",
+          "autoria": "INCERTA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC16-R74",
+    "slug": "cadastro-tomadoras",
+    "title": "Confronto de cadastro, reporte e divulgação",
+    "sourceFragments": [
+      "art-20-caput",
+      "art-20-inc-I",
+      "art-20-inc-II"
+    ],
+    "acceptanceRefs": [
+      1,
+      2,
+      3
+    ],
+    "rationale": "Compara registros para contratos vigentes e evidência de disponibilização; não realiza reporte nem define formato regulatório.",
+    "inputs": [
+      {
+        "name": "cadastro",
+        "type": "string",
+        "values": [
+          "CONTRATO_VIGENTE_IDENTIFICADO",
+          "ESTADO_INCERTO"
+        ]
+      },
+      {
+        "name": "destinos",
+        "type": "string",
+        "values": [
+          "CORRESPONDEM",
+          "DIVERGEM",
+          "SEM_CONFIRMACAO"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "cadastro": "ESTADO_INCERTO",
+          "destinos": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "cadastro": "CONTRATO_VIGENTE_IDENTIFICADO",
+          "destinos": "CORRESPONDEM"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "cadastro": "CONTRATO_VIGENTE_IDENTIFICADO",
+          "destinos": "DIVERGEM"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "cadastro": "CONTRATO_VIGENTE_IDENTIFICADO",
+          "destinos": "SEM_CONFIRMACAO"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Lista vigente corresponde a publicação e informação ao BCB",
+        "input": {
+          "cadastro": "CONTRATO_VIGENTE_IDENTIFICADO",
+          "destinos": "CORRESPONDEM"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Cadastro de tomadora difere da publicação ou reporte",
+        "input": {
+          "cadastro": "CONTRATO_VIGENTE_IDENTIFICADO",
+          "destinos": "DIVERGEM"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Vigência contratual não determinada",
+        "input": {
+          "cadastro": "ESTADO_INCERTO",
+          "destinos": "CORRESPONDEM"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Sem confirmação de disponibilização",
+        "input": {
+          "cadastro": "CONTRATO_VIGENTE_IDENTIFICADO",
+          "destinos": "SEM_CONFIRMACAO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC16-art-21-inc-I-al-a-base-CONSTRAINT",
+    "slug": "retencao-doc-procedimentos",
+    "title": "Retenção de documentação de procedimentos",
+    "sourceFragments": [
+      "art-21-inc-I-al-a"
+    ],
+    "acceptanceRefs": [
+      1
+    ],
+    "rationale": "Verifica o evento inicial documentado e o intervalo observado em relação ao mínimo de 5 anos, sem autorizar descarte após prazo ou substituir evidência de manutenção à disposição.",
+    "inputs": [
+      {
+        "name": "evento",
+        "type": "string",
+        "values": [
+          "EXTINCAO_CONTRATO",
+          "OUTRO",
+          "INCERTO"
+        ]
+      },
+      {
+        "name": "intervalo",
+        "type": "string",
+        "values": [
+          "ATENDE_MINIMO",
+          "INFERIOR_MINIMO",
+          "NAO_DEMONSTRADO"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "evento": "OUTRO",
+          "intervalo": "*"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "evento": "INCERTO",
+          "intervalo": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "evento": "EXTINCAO_CONTRATO",
+          "intervalo": "ATENDE_MINIMO"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "evento": "EXTINCAO_CONTRATO",
+          "intervalo": "INFERIOR_MINIMO"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "evento": "EXTINCAO_CONTRATO",
+          "intervalo": "NAO_DEMONSTRADO"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Evento correto com retenção mínima documentada",
+        "input": {
+          "evento": "EXTINCAO_CONTRATO",
+          "intervalo": "ATENDE_MINIMO"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Intervalo inferior ao mínimo expresso",
+        "input": {
+          "evento": "EXTINCAO_CONTRATO",
+          "intervalo": "INFERIOR_MINIMO"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Contagem vinculada a evento incorreto",
+        "input": {
+          "evento": "OUTRO",
+          "intervalo": "ATENDE_MINIMO"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Evento inicial desconhecido",
+        "input": {
+          "evento": "INCERTO",
+          "intervalo": "ATENDE_MINIMO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Evento correto sem comprovação de intervalo",
+        "input": {
+          "evento": "EXTINCAO_CONTRATO",
+          "intervalo": "NAO_DEMONSTRADO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC16-art-21-inc-I-al-b-base-CONSTRAINT",
+    "slug": "retencao-contrato",
+    "title": "Retenção de contrato extinto",
+    "sourceFragments": [
+      "art-21-inc-I-al-b"
+    ],
+    "acceptanceRefs": [
+      1
+    ],
+    "rationale": "Verifica o evento inicial documentado e o intervalo observado em relação ao mínimo de 5 anos, sem autorizar descarte após prazo ou substituir evidência de manutenção à disposição.",
+    "inputs": [
+      {
+        "name": "evento",
+        "type": "string",
+        "values": [
+          "EXTINCAO_CONTRATO",
+          "OUTRO",
+          "INCERTO"
+        ]
+      },
+      {
+        "name": "intervalo",
+        "type": "string",
+        "values": [
+          "ATENDE_MINIMO",
+          "INFERIOR_MINIMO",
+          "NAO_DEMONSTRADO"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "evento": "OUTRO",
+          "intervalo": "*"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "evento": "INCERTO",
+          "intervalo": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "evento": "EXTINCAO_CONTRATO",
+          "intervalo": "ATENDE_MINIMO"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "evento": "EXTINCAO_CONTRATO",
+          "intervalo": "INFERIOR_MINIMO"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "evento": "EXTINCAO_CONTRATO",
+          "intervalo": "NAO_DEMONSTRADO"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Evento correto com retenção mínima documentada",
+        "input": {
+          "evento": "EXTINCAO_CONTRATO",
+          "intervalo": "ATENDE_MINIMO"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Intervalo inferior ao mínimo expresso",
+        "input": {
+          "evento": "EXTINCAO_CONTRATO",
+          "intervalo": "INFERIOR_MINIMO"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Contagem vinculada a evento incorreto",
+        "input": {
+          "evento": "OUTRO",
+          "intervalo": "ATENDE_MINIMO"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Evento inicial desconhecido",
+        "input": {
+          "evento": "INCERTO",
+          "intervalo": "ATENDE_MINIMO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Evento correto sem comprovação de intervalo",
+        "input": {
+          "evento": "EXTINCAO_CONTRATO",
+          "intervalo": "NAO_DEMONSTRADO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC16-art-21-inc-II-base-CONSTRAINT",
+    "slug": "retencao-registro-controle",
+    "title": "Retenção de registro de aplicação de controle",
+    "sourceFragments": [
+      "art-21-inc-II"
+    ],
+    "acceptanceRefs": [
+      1
+    ],
+    "rationale": "Verifica o evento inicial documentado e o intervalo observado em relação ao mínimo de 10 anos, sem autorizar descarte após prazo ou substituir evidência de manutenção à disposição.",
+    "inputs": [
+      {
+        "name": "evento",
+        "type": "string",
+        "values": [
+          "APLICACAO_MECANISMO",
+          "OUTRO",
+          "INCERTO"
+        ]
+      },
+      {
+        "name": "intervalo",
+        "type": "string",
+        "values": [
+          "ATENDE_MINIMO",
+          "INFERIOR_MINIMO",
+          "NAO_DEMONSTRADO"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "evento": "OUTRO",
+          "intervalo": "*"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "evento": "INCERTO",
+          "intervalo": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "evento": "APLICACAO_MECANISMO",
+          "intervalo": "ATENDE_MINIMO"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "evento": "APLICACAO_MECANISMO",
+          "intervalo": "INFERIOR_MINIMO"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "evento": "APLICACAO_MECANISMO",
+          "intervalo": "NAO_DEMONSTRADO"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Evento correto com retenção mínima documentada",
+        "input": {
+          "evento": "APLICACAO_MECANISMO",
+          "intervalo": "ATENDE_MINIMO"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Intervalo inferior ao mínimo expresso",
+        "input": {
+          "evento": "APLICACAO_MECANISMO",
+          "intervalo": "INFERIOR_MINIMO"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Contagem vinculada a evento incorreto",
+        "input": {
+          "evento": "OUTRO",
+          "intervalo": "ATENDE_MINIMO"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Evento inicial desconhecido",
+        "input": {
+          "evento": "INCERTO",
+          "intervalo": "ATENDE_MINIMO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Evento correto sem comprovação de intervalo",
+        "input": {
+          "evento": "APLICACAO_MECANISMO",
+          "intervalo": "NAO_DEMONSTRADO"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  },
+  {
+    "requirementId": "REQ-RC16-R80",
+    "slug": "manifestacao-previa",
+    "title": "Cronologia da manifestação da prestadora",
+    "sourceFragments": [
+      "art-24-par-unico"
+    ],
+    "acceptanceRefs": [
+      1,
+      2
+    ],
+    "rationale": "Avalia existência do documento e sequência perante decisão supervisora, sem inferir validade/invalidez da medida.",
+    "inputs": [
+      {
+        "name": "manifestacao",
+        "type": "string",
+        "values": [
+          "DOCUMENTADA",
+          "SEM_DOCUMENTO"
+        ]
+      },
+      {
+        "name": "cronologia",
+        "type": "string",
+        "values": [
+          "PRECEDE",
+          "DECISAO_ANTERIOR",
+          "INDETERMINADA"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "when": {
+          "manifestacao": "SEM_DOCUMENTO",
+          "cronologia": "*"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      },
+      {
+        "when": {
+          "manifestacao": "DOCUMENTADA",
+          "cronologia": "PRECEDE"
+        },
+        "then": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "when": {
+          "manifestacao": "DOCUMENTADA",
+          "cronologia": "DECISAO_ANTERIOR"
+        },
+        "then": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "when": {
+          "manifestacao": "DOCUMENTADA",
+          "cronologia": "INDETERMINADA"
+        },
+        "then": "REVISAR_EVIDENCIA"
+      }
+    ],
+    "cases": [
+      {
+        "name": "Manifestação documentada precede decisão",
+        "input": {
+          "manifestacao": "DOCUMENTADA",
+          "cronologia": "PRECEDE"
+        },
+        "expected": "RECORTE_DOCUMENTADO"
+      },
+      {
+        "name": "Decisão antecede manifestação registrada",
+        "input": {
+          "manifestacao": "DOCUMENTADA",
+          "cronologia": "DECISAO_ANTERIOR"
+        },
+        "expected": "REVISAR_DIVERGENCIA"
+      },
+      {
+        "name": "Manifestação não localizada",
+        "input": {
+          "manifestacao": "SEM_DOCUMENTO",
+          "cronologia": "INDETERMINADA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      },
+      {
+        "name": "Documento encontrado mas data não confirmada",
+        "input": {
+          "manifestacao": "DOCUMENTADA",
+          "cronologia": "INDETERMINADA"
+        },
+        "expected": "REVISAR_EVIDENCIA"
+      }
+    ]
+  }
+]

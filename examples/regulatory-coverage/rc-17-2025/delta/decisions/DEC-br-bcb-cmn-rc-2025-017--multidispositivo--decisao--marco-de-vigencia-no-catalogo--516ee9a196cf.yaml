@@ -1,0 +1,89 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--multidispositivo--decisao--marco-de-vigencia-no-catalogo--516ee9a196cf
+  title: Marco de vigência no catálogo
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: fonteVigencia
+      type: string
+      values:
+        - PUBLICACAO_E_VIGENCIA_COM_FONTE_VERSIONADA
+        - FONTE_ALTERADA_SEM_REVISAO
+        - REGISTRO_INCOMPLETO
+    - name: marcoControle
+      type: string
+      values:
+        - MARCO_VIGENCIA_CORRESPONDENTE
+        - MARCO_SUBSTITUIDO_POR_EVENTO_POSTERIOR
+        - CONTROLE_NAO_AVALIADO
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--marco-de-vigencia-no-catalogo-publicacao-e-vigencia-com--0744bf66831b
+      when:
+        fonteVigencia: PUBLICACAO_E_VIGENCIA_COM_FONTE_VERSIONADA
+        marcoControle: MARCO_VIGENCIA_CORRESPONDENTE
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--marco-de-vigencia-no-catalogo-publicacao-e-vigencia-com--03c8f4e65189
+      when:
+        fonteVigencia: PUBLICACAO_E_VIGENCIA_COM_FONTE_VERSIONADA
+        marcoControle: MARCO_SUBSTITUIDO_POR_EVENTO_POSTERIOR
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--marco-de-vigencia-no-catalogo-publicacao-e-vigencia-com--6d77bbe99ece
+      when:
+        fonteVigencia: PUBLICACAO_E_VIGENCIA_COM_FONTE_VERSIONADA
+        marcoControle: CONTROLE_NAO_AVALIADO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--marco-de-vigencia-no-catalogo-fonte-alterada-sem-revisao--3f1c43254d5b
+      when:
+        fonteVigencia: FONTE_ALTERADA_SEM_REVISAO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--marco-de-vigencia-no-catalogo-registro-incompleto-revisa--21b8ccec70c6
+      when:
+        fonteVigencia: REGISTRO_INCOMPLETO
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--controle-dependente-usa-marco-registrado--2888b6fb36d3
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--controle-dependente-usa-marco-registrado--bac44968e372
+      input:
+        fonteVigencia: PUBLICACAO_E_VIGENCIA_COM_FONTE_VERSIONADA
+        marcoControle: MARCO_VIGENCIA_CORRESPONDENTE
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--controle-usa-indevidamente-evento-posterior--d31dbd011ff8
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--controle-usa-indevidamente-evento-posterior--ce43e77c6b99
+      input:
+        fonteVigencia: PUBLICACAO_E_VIGENCIA_COM_FONTE_VERSIONADA
+        marcoControle: MARCO_SUBSTITUIDO_POR_EVENTO_POSTERIOR
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--controle-nao-avaliado--6ccd8148d98c
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--controle-nao-avaliado--0c69220cbf65
+      input:
+        fonteVigencia: PUBLICACAO_E_VIGENCIA_COM_FONTE_VERSIONADA
+        marcoControle: CONTROLE_NAO_AVALIADO
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--fonte-alterada-sem-revisao--9ec980a7b2b3
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--fonte-alterada-sem-revisao--3340319ea1da
+      input:
+        fonteVigencia: FONTE_ALTERADA_SEM_REVISAO
+        marcoControle: MARCO_VIGENCIA_CORRESPONDENTE
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--registro-incompleto--26a15a1eb9d9
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--registro-incompleto--5d2f99e9e82e
+      input:
+        fonteVigencia: REGISTRO_INCOMPLETO
+        marcoControle: MARCO_SUBSTITUIDO_POR_EVENTO_POSTERIOR
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R36
+  - relation: governed-by
+    target: BR-RC17-R36

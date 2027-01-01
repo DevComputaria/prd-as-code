@@ -1,0 +1,84 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--multidispositivo--decisao--confronto-de-cadastro-reporte-e-divulgacao--2fa272063f52
+  title: Confronto de cadastro, reporte e divulgação
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: cadastro
+      type: string
+      values:
+        - CONTRATO_VIGENTE_IDENTIFICADO
+        - ESTADO_INCERTO
+    - name: destinos
+      type: string
+      values:
+        - CORRESPONDEM
+        - DIVERGEM
+        - SEM_CONFIRMACAO
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--confronto-de-cadastro-reporte-e-divulgacao-estado-incert--e16f0b439125
+      when:
+        cadastro: ESTADO_INCERTO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--confronto-de-cadastro-reporte-e-divulgacao-contrato-vige--a4b05902f4d1
+      when:
+        cadastro: CONTRATO_VIGENTE_IDENTIFICADO
+        destinos: CORRESPONDEM
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--confronto-de-cadastro-reporte-e-divulgacao-contrato-vige--3ed5144d3deb
+      when:
+        cadastro: CONTRATO_VIGENTE_IDENTIFICADO
+        destinos: DIVERGEM
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--confronto-de-cadastro-reporte-e-divulgacao-contrato-vige--2ecd0aadb97e
+      when:
+        cadastro: CONTRATO_VIGENTE_IDENTIFICADO
+        destinos: SEM_CONFIRMACAO
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--lista-vigente-corresponde-a-publicacao-e-informacao-ao-b--96f379d0b8e8
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--lista-vigente-corresponde-a-publicacao-e-informacao-ao-b--4d812267f237
+      input:
+        cadastro: CONTRATO_VIGENTE_IDENTIFICADO
+        destinos: CORRESPONDEM
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--cadastro-de-tomadora-difere-da-publicacao-ou-reporte--e5eb64f5457a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--cadastro-de-tomadora-difere-da-publicacao-ou-reporte--29eec0fc7836
+      input:
+        cadastro: CONTRATO_VIGENTE_IDENTIFICADO
+        destinos: DIVERGEM
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--vigencia-contratual-nao-determinada--895be0a74702
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--vigencia-contratual-nao-determinada--f80f524251f7
+      input:
+        cadastro: ESTADO_INCERTO
+        destinos: CORRESPONDEM
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--sem-confirmacao-de-disponibilizacao--722fc0711e91
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--sem-confirmacao-de-disponibilizacao--af4c29b80dfd
+      input:
+        cadastro: CONTRATO_VIGENTE_IDENTIFICADO
+        destinos: SEM_CONFIRMACAO
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R74
+  - relation: governed-by
+    target: BR-RC16-R74
+  - relation: governed-by
+    target: BR-RC16-art-20-caput-base
+  - relation: governed-by
+    target: BR-RC16-art-20-inc-I-base
+  - relation: governed-by
+    target: BR-RC16-art-20-inc-II-base

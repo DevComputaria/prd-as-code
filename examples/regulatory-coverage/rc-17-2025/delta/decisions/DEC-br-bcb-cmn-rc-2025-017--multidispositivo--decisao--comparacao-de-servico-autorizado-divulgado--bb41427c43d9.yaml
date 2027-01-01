@@ -1,0 +1,91 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--multidispositivo--decisao--comparacao-de-servico-autorizado-divulgado--bb41427c43d9
+  title: Comparação de serviço autorizado divulgado
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: categoriaServico
+      type: string
+      values:
+        - CATEGORIA_E_AUTORIZACAO_DOCUMENTADAS
+        - CATEGORIA_INCERTA
+        - AUTORIZACAO_SEM_EVIDENCIA
+    - name: divulgacaoServico
+      type: string
+      values:
+        - SERVICO_PRESENTE_COM_REVISAO
+        - SERVICO_OMITIDO_OU_DIVERGENTE
+        - ALCANCE_OU_CLAREZA_INCERTOS
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--comparacao-de-servico-autorizado-divulgado-categoria-e-a--8f834f9dd11f
+      when:
+        categoriaServico: CATEGORIA_E_AUTORIZACAO_DOCUMENTADAS
+        divulgacaoServico: SERVICO_PRESENTE_COM_REVISAO
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--comparacao-de-servico-autorizado-divulgado-categoria-e-a--851e186d7546
+      when:
+        categoriaServico: CATEGORIA_E_AUTORIZACAO_DOCUMENTADAS
+        divulgacaoServico: SERVICO_OMITIDO_OU_DIVERGENTE
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--comparacao-de-servico-autorizado-divulgado-categoria-e-a--3381c89d0680
+      when:
+        categoriaServico: CATEGORIA_E_AUTORIZACAO_DOCUMENTADAS
+        divulgacaoServico: ALCANCE_OU_CLAREZA_INCERTOS
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--comparacao-de-servico-autorizado-divulgado-categoria-inc--3d1fd872f8e8
+      when:
+        categoriaServico: CATEGORIA_INCERTA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--comparacao-de-servico-autorizado-divulgado-autorizacao-s--b1f65911757e
+      when:
+        categoriaServico: AUTORIZACAO_SEM_EVIDENCIA
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--servico-autorizado-encontrado--cf5736f3f44e
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--servico-autorizado-encontrado--7154dccbd43d
+      input:
+        categoriaServico: CATEGORIA_E_AUTORIZACAO_DOCUMENTADAS
+        divulgacaoServico: SERVICO_PRESENTE_COM_REVISAO
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--servico-ausente-da-peca--21f025f62aa9
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--servico-ausente-da-peca--eada9c70719d
+      input:
+        categoriaServico: CATEGORIA_E_AUTORIZACAO_DOCUMENTADAS
+        divulgacaoServico: SERVICO_OMITIDO_OU_DIVERGENTE
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--alcance-nao-revisado--d074be1b5ab3
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--alcance-nao-revisado--63af6891045b
+      input:
+        categoriaServico: CATEGORIA_E_AUTORIZACAO_DOCUMENTADAS
+        divulgacaoServico: ALCANCE_OU_CLAREZA_INCERTOS
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--categoria-nao-determinada--7e8342d92008
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--categoria-nao-determinada--1a13103e731a
+      input:
+        categoriaServico: CATEGORIA_INCERTA
+        divulgacaoServico: SERVICO_PRESENTE_COM_REVISAO
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--autorizacao-sem-prova--5c828379913f
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--autorizacao-sem-prova--dbf47c988bc2
+      input:
+        categoriaServico: AUTORIZACAO_SEM_EVIDENCIA
+        divulgacaoServico: SERVICO_PRESENTE_COM_REVISAO
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R14
+  - relation: governed-by
+    target: BR-RC17-R14
+  - relation: governed-by
+    target: BR-RC17-art-7-inc-II-base

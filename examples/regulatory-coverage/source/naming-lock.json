@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "regulatory-naming-lock/v1",
+  "sourceRevision": "c9698f6bf740ad1c40be73cf776f67396bdbc9dd",
+  "glossarySha256": "d32ef9c2f48c7d909178b1f6e46add3164f282569099cc1073cdc8cf205dfc0e",
+  "resolutions": [
+    {
+      "resolution": 16,
+      "actKey": "br-bcb-cmn-rc-2025-016",
+      "path": "naming/rc16-name-index.json",
+      "sha256": "a32eeba4753c168627c9e3b07909637be1b31f55cdb13a5b2e167997231bdb30",
+      "counts": {
+        "auditoria": 2,
+        "candidato": 165,
+        "catalogo": 2,
+        "dispositivo": 173,
+        "entrega": 2,
+        "fato": 216,
+        "fato-candidato": 165,
+        "fato-legado": 10,
+        "lexema": 179,
+        "questao": 16,
+        "regra": 81,
+        "termo": 34,
+        "termo-legado": 11
+      },
+      "total": 1056
+    },
+    {
+      "resolution": 17,
+      "actKey": "br-bcb-cmn-rc-2025-017",
+      "path": "naming/rc17-name-index.json",
+      "sha256": "2db5af1b9e46c3b71ed5497364976a2071139a4c6a99e5b38c576286d2207f47",
+      "counts": {
+        "auditoria": 2,
+        "candidato": 35,
+        "catalogo": 2,
+        "dispositivo": 47,
+        "entrega": 2,
+        "fato": 67,
+        "fato-candidato": 34,
+        "fato-legado": 13,
+        "lexema": 38,
+        "questao": 13,
+        "regra": 36,
+        "termo": 28,
+        "termo-legado": 84
+      },
+      "total": 401
+    }
+  ]
+}

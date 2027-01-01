@@ -1,0 +1,89 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-021-inc-i-al-b--decisao--retencao-de-contrato-extinto--dd2dfd7c2df5
+  title: Retenção de contrato extinto
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: evento
+      type: string
+      values:
+        - EXTINCAO_CONTRATO
+        - OUTRO
+        - INCERTO
+    - name: intervalo
+      type: string
+      values:
+        - ATENDE_MINIMO
+        - INFERIOR_MINIMO
+        - NAO_DEMONSTRADO
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-021-inc-i-al-b--linha-decisao--retencao-de-contrato-extinto-outro-revisar-divergencia--f91651106825
+      when:
+        evento: OUTRO
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-021-inc-i-al-b--linha-decisao--retencao-de-contrato-extinto-incerto-revisar-evidencia--cb32553d269e
+      when:
+        evento: INCERTO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-021-inc-i-al-b--linha-decisao--retencao-de-contrato-extinto-extincao-contrato-atende-mi--3b7c36143664
+      when:
+        evento: EXTINCAO_CONTRATO
+        intervalo: ATENDE_MINIMO
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-021-inc-i-al-b--linha-decisao--retencao-de-contrato-extinto-extincao-contrato-inferior--943cc84c2f4c
+      when:
+        evento: EXTINCAO_CONTRATO
+        intervalo: INFERIOR_MINIMO
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-021-inc-i-al-b--linha-decisao--retencao-de-contrato-extinto-extincao-contrato-nao-demon--91e842de51e1
+      when:
+        evento: EXTINCAO_CONTRATO
+        intervalo: NAO_DEMONSTRADO
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-021-inc-i-al-b--caso-teste--evento-correto-com-retencao-minima-documentada--f6dc890a8be7
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-021-inc-i-al-b--cenario--evento-correto-com-retencao-minima-documentada--705cdab54719
+      input:
+        evento: EXTINCAO_CONTRATO
+        intervalo: ATENDE_MINIMO
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-021-inc-i-al-b--caso-teste--intervalo-inferior-ao-minimo-expresso--bb0178cf848f
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-021-inc-i-al-b--cenario--intervalo-inferior-ao-minimo-expresso--6f06633c7161
+      input:
+        evento: EXTINCAO_CONTRATO
+        intervalo: INFERIOR_MINIMO
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-021-inc-i-al-b--caso-teste--contagem-vinculada-a-evento-incorreto--2053206f686a
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-021-inc-i-al-b--cenario--contagem-vinculada-a-evento-incorreto--98c63956df86
+      input:
+        evento: OUTRO
+        intervalo: ATENDE_MINIMO
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-021-inc-i-al-b--caso-teste--evento-inicial-desconhecido--ac070023002d
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-021-inc-i-al-b--cenario--evento-inicial-desconhecido--7097586e1f23
+      input:
+        evento: INCERTO
+        intervalo: ATENDE_MINIMO
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-021-inc-i-al-b--caso-teste--evento-correto-sem-comprovacao-de-intervalo--d691a765c080
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-021-inc-i-al-b--cenario--evento-correto-sem-comprovacao-de-intervalo--c0375e08819e
+      input:
+        evento: EXTINCAO_CONTRATO
+        intervalo: NAO_DEMONSTRADO
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-art-21-inc-I-al-b-base-CONSTRAINT
+  - relation: governed-by
+    target: BR-RC16-art-21-inc-I-al-b-base

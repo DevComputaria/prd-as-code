@@ -1,0 +1,80 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-024-par-unico--decisao--cronologia-da-manifestacao-da-prestadora--d3c95bc3f158
+  title: Cronologia da manifestação da prestadora
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: manifestacao
+      type: string
+      values:
+        - DOCUMENTADA
+        - SEM_DOCUMENTO
+    - name: cronologia
+      type: string
+      values:
+        - PRECEDE
+        - DECISAO_ANTERIOR
+        - INDETERMINADA
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-024-par-unico--linha-decisao--cronologia-da-manifestacao-da-prestadora-sem-documento-r--bf6aee70928f
+      when:
+        manifestacao: SEM_DOCUMENTO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-024-par-unico--linha-decisao--cronologia-da-manifestacao-da-prestadora-documentada-pre--8124281cb50c
+      when:
+        manifestacao: DOCUMENTADA
+        cronologia: PRECEDE
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-024-par-unico--linha-decisao--cronologia-da-manifestacao-da-prestadora-documentada-dec--3f24cf9228d5
+      when:
+        manifestacao: DOCUMENTADA
+        cronologia: DECISAO_ANTERIOR
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-024-par-unico--linha-decisao--cronologia-da-manifestacao-da-prestadora-documentada-ind--72d862cd8630
+      when:
+        manifestacao: DOCUMENTADA
+        cronologia: INDETERMINADA
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-024-par-unico--caso-teste--manifestacao-documentada-precede-decisao--856591a25301
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-024-par-unico--cenario--manifestacao-documentada-precede-decisao--887e80dcb5fa
+      input:
+        manifestacao: DOCUMENTADA
+        cronologia: PRECEDE
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-024-par-unico--caso-teste--decisao-antecede-manifestacao-registrada--1e8d7d318652
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-024-par-unico--cenario--decisao-antecede-manifestacao-registrada--383dfc126e61
+      input:
+        manifestacao: DOCUMENTADA
+        cronologia: DECISAO_ANTERIOR
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-024-par-unico--caso-teste--manifestacao-nao-localizada--9372cff05f2b
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-024-par-unico--cenario--manifestacao-nao-localizada--38372ddca2fd
+      input:
+        manifestacao: SEM_DOCUMENTO
+        cronologia: INDETERMINADA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-024-par-unico--caso-teste--documento-encontrado-mas-data-nao-confirmada--c623418b312e
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-024-par-unico--cenario--documento-encontrado-mas-data-nao-confirmada--7f6c811ba7aa
+      input:
+        manifestacao: DOCUMENTADA
+        cronologia: INDETERMINADA
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R80
+  - relation: governed-by
+    target: BR-RC16-R80
+  - relation: governed-by
+    target: BR-RC16-art-24-par-unico-base

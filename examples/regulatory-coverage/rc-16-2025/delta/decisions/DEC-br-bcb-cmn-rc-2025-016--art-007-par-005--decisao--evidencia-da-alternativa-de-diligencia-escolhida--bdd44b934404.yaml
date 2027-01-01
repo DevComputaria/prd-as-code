@@ -1,0 +1,114 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-007-par-005--decisao--evidencia-da-alternativa-de-diligencia-escolhida--bdd44b934404
+  title: Evidência da alternativa de diligência escolhida
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: escolha
+      type: string
+      values:
+        - CERTIFICACAO
+        - AUDITORIA
+        - NAO_DOCUMENTADA
+    - name: evidencia
+      type: string
+      values:
+        - ESCOPO_IDENTIFICADO
+        - DIVERGENTE
+        - AUSENTE
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-005--linha-decisao--evidencia-da-alternativa-de-diligencia-escolhida-nao-doc--b8eff4783dd7
+      when:
+        escolha: NAO_DOCUMENTADA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-005--linha-decisao--evidencia-da-alternativa-de-diligencia-escolhida-certifi--5bb6353c7d6b
+      when:
+        escolha: CERTIFICACAO
+        evidencia: ESCOPO_IDENTIFICADO
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-005--linha-decisao--evidencia-da-alternativa-de-diligencia-escolhida-certifi--e57028a5eb63
+      when:
+        escolha: CERTIFICACAO
+        evidencia: DIVERGENTE
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-005--linha-decisao--evidencia-da-alternativa-de-diligencia-escolhida-certifi--99171e246162
+      when:
+        escolha: CERTIFICACAO
+        evidencia: AUSENTE
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-005--linha-decisao--evidencia-da-alternativa-de-diligencia-escolhida-auditor--6e9ca225e75a
+      when:
+        escolha: AUDITORIA
+        evidencia: ESCOPO_IDENTIFICADO
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-005--linha-decisao--evidencia-da-alternativa-de-diligencia-escolhida-auditor--3d336d87950f
+      when:
+        escolha: AUDITORIA
+        evidencia: DIVERGENTE
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-007-par-005--linha-decisao--evidencia-da-alternativa-de-diligencia-escolhida-auditor--4abd665c10c6
+      when:
+        escolha: AUDITORIA
+        evidencia: AUSENTE
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-005--caso-teste--certificacao-escolhida-e-escopo-identificado--c344ecb76299
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-005--cenario--certificacao-escolhida-e-escopo-identificado--98ed311abf03
+      input:
+        escolha: CERTIFICACAO
+        evidencia: ESCOPO_IDENTIFICADO
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-005--caso-teste--auditoria-escolhida-e-escopo-identificado--e88d6344c960
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-005--cenario--auditoria-escolhida-e-escopo-identificado--236fca3d1242
+      input:
+        escolha: AUDITORIA
+        evidencia: ESCOPO_IDENTIFICADO
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-005--caso-teste--certificacao-de-escopo-divergente--6de70b23147b
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-005--cenario--certificacao-de-escopo-divergente--1d730761665e
+      input:
+        escolha: CERTIFICACAO
+        evidencia: DIVERGENTE
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-005--caso-teste--auditoria-de-escopo-divergente--830eeafe8fd6
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-005--cenario--auditoria-de-escopo-divergente--00c494b78ee5
+      input:
+        escolha: AUDITORIA
+        evidencia: DIVERGENTE
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-005--caso-teste--escolha-nao-documentada--bb0d0952203b
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-005--cenario--escolha-nao-documentada--519f08ab93cf
+      input:
+        escolha: NAO_DOCUMENTADA
+        evidencia: AUSENTE
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-005--caso-teste--certificacao-sem-evidencia--19035c6c380d
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-005--cenario--certificacao-sem-evidencia--ee8116bd60bb
+      input:
+        escolha: CERTIFICACAO
+        evidencia: AUSENTE
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-007-par-005--caso-teste--auditoria-sem-evidencia--0554cf1faa40
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-007-par-005--cenario--auditoria-sem-evidencia--1f2b20320237
+      input:
+        escolha: AUDITORIA
+        evidencia: AUSENTE
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R39
+  - relation: governed-by
+    target: BR-RC16-R39
+  - relation: governed-by
+    target: BR-RC16-art-7-par-5-base

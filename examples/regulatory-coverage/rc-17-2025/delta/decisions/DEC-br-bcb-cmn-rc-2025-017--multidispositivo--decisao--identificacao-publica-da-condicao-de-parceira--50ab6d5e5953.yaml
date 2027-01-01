@@ -1,0 +1,89 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--multidispositivo--decisao--identificacao-publica-da-condicao-de-parceira--50ab6d5e5953
+  title: Identificação pública da condição de parceira
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: contextoParceiro
+      type: string
+      values:
+        - ENTIDADE_VINCULO_CANAL_IDENTIFICADOS
+        - VINCULO_INDETERMINADO
+        - EVIDENCIA_CONTEUDO_AUSENTE
+    - name: condicaoDivulgada
+      type: string
+      values:
+        - CONDICAO_EXPLICITADA_NA_REVISAO
+        - CONDICAO_NAO_EXPLICITADA_NA_REVISAO
+        - SEM_REVISAO_HUMANA
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--identificacao-publica-da-condicao-de-parceira-entidade-v--459867f54fac
+      when:
+        contextoParceiro: ENTIDADE_VINCULO_CANAL_IDENTIFICADOS
+        condicaoDivulgada: CONDICAO_EXPLICITADA_NA_REVISAO
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--identificacao-publica-da-condicao-de-parceira-entidade-v--cf979f86eb5f
+      when:
+        contextoParceiro: ENTIDADE_VINCULO_CANAL_IDENTIFICADOS
+        condicaoDivulgada: CONDICAO_NAO_EXPLICITADA_NA_REVISAO
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--identificacao-publica-da-condicao-de-parceira-entidade-v--f00da58431f5
+      when:
+        contextoParceiro: ENTIDADE_VINCULO_CANAL_IDENTIFICADOS
+        condicaoDivulgada: SEM_REVISAO_HUMANA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--identificacao-publica-da-condicao-de-parceira-vinculo-in--cfe0cff53187
+      when:
+        contextoParceiro: VINCULO_INDETERMINADO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--identificacao-publica-da-condicao-de-parceira-evidencia--46a3a8933da5
+      when:
+        contextoParceiro: EVIDENCIA_CONTEUDO_AUSENTE
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--condicao-explicitada-na-peca-identificada--6c4c8ed62248
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--condicao-explicitada-na-peca-identificada--1b30bfc69757
+      input:
+        contextoParceiro: ENTIDADE_VINCULO_CANAL_IDENTIFICADOS
+        condicaoDivulgada: CONDICAO_EXPLICITADA_NA_REVISAO
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--condicao-nao-explicitada--069fc6a3e741
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--condicao-nao-explicitada--ec9cc6db7a42
+      input:
+        contextoParceiro: ENTIDADE_VINCULO_CANAL_IDENTIFICADOS
+        condicaoDivulgada: CONDICAO_NAO_EXPLICITADA_NA_REVISAO
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--sem-analise-humana--e0152fe1e1dc
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--sem-analise-humana--7f12623482e2
+      input:
+        contextoParceiro: ENTIDADE_VINCULO_CANAL_IDENTIFICADOS
+        condicaoDivulgada: SEM_REVISAO_HUMANA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--vinculo-incerto--cdc41272c53a
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--vinculo-incerto--06180c105ccb
+      input:
+        contextoParceiro: VINCULO_INDETERMINADO
+        condicaoDivulgada: CONDICAO_EXPLICITADA_NA_REVISAO
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--peca-nao-comprovada--21c675687dbe
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--peca-nao-comprovada--004e2377d008
+      input:
+        contextoParceiro: EVIDENCIA_CONTEUDO_AUSENTE
+        condicaoDivulgada: CONDICAO_NAO_EXPLICITADA_NA_REVISAO
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R18
+  - relation: governed-by
+    target: BR-RC17-R18

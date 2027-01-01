@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "regulatory-naming/v1",
+  "pattern": "<jurisdiction>-<issuers>-<actType>-<year>-<number>--<scope>--<kind>--<purpose>--<stableKey>",
+  "language": "pt-BR",
+  "actTypes": {
+    "rc": "Resolução Conjunta",
+    "res": "Resolução",
+    "in": "Instrução Normativa",
+    "circ": "Circular",
+    "lei": "Lei",
+    "dec": "Decreto",
+    "port": "Portaria"
+  },
+  "kinds": {
+    "dispositivo": "Unidade textual do ato normativo",
+    "candidato": "Candidato a regra de negócio derivado de dispositivo",
+    "regra": "Regra de negócio histórica ou formalizada",
+    "questao": "Questão de interpretação em aberto",
+    "termo": "Conceito tipado do vocabulário",
+    "fato": "Tipo de fato com papéis tipados",
+    "termo-legado": "Conceito narrativo legado",
+    "fato-legado": "Leitura de fato legada sem tipagem",
+    "lexema": "Designação candidata sem definição estabelecida",
+    "fato-candidato": "Candidato lexical, não uma formulação tipada",
+    "requisito": "Requisito de produto com critérios de aceite",
+    "decisao": "Modelo determinístico de decisão",
+    "linha-decisao": "Linha de tabela de decisão",
+    "cenario": "Cenário de comportamento especificado",
+    "caso-teste": "Caso executável do modelo",
+    "revisao": "Registro de manifestação ou revisão humana",
+    "evidencia": "Artefato de evidência com identidade de execução",
+    "processo": "Modelo de processo",
+    "catalogo": "Catálogo ou projeção versionada",
+    "auditoria": "Registro de auditoria de um escopo",
+    "entrega": "Etapa de engenharia que afeta um ato"
+  },
+  "scopes": {
+    "geral": "Vocabulário ou artefato transversal sem dispositivo único comprovado",
+    "multidispositivo": "Mais de um dispositivo explicitamente associado; consultar fragmentRefs",
+    "art-N": "Artigo; preservar caput, parágrafo, inciso, alínea, item quando presentes",
+    "anexo-N / item-N / capitulo-N / secao-N / titulo-N": "Escopos alternativos quando a fonte usa esses dispositivos"
+  },
+  "delivery": {
+    "pattern": "REG-<number>[A-Z]",
+    "meaning": "Identificador da etapa de engenharia, nunca número de ato ou dispositivo jurídico.",
+    "separation": "A etapa é metadado de proveniência; a identidade estável não muda a cada entrega."
+  },
+  "rules": {
+    "numberMinimumWidth": 3,
+    "purposeMaximumLength": 56,
+    "stableKeyLength": 12,
+    "stableKeyAlgorithm": "sha256 UTF-8 of namespace + LF + originalId, first 12 lowercase hex characters",
+    "purposeAlgorithm": "NFKD, remove combining marks/non-ASCII, lowercase, non-alphanumeric runs to hyphen, trim, truncate to 56 then trim trailing hyphen",
+    "legacyPolicy": "Alias canônico aditivo; manter identificadores, paths, source locks e digests históricos. Novos artefatos usam nome semântico desde a origem; aplicar migração explícita somente após revalidar referências.",
+    "noInferredLocator": "Sem dispositivo inequívoco usar geral ou multidispositivo e guardar fragmentRefs; nunca inventar artigo.",
+    "idStability": "Congelar canonicalName publicado. Alteração de título não altera identidade; revisão futura deve reutilizar registro anterior ou registrar alias de migração."
+  }
+}

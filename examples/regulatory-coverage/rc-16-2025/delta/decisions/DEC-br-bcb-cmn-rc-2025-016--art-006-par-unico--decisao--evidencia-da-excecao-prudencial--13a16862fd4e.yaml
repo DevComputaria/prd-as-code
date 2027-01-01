@@ -1,0 +1,89 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-006-par-unico--decisao--evidencia-da-excecao-prudencial--13a16862fd4e
+  title: Evidência da exceção prudencial
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: inciso
+      type: string
+      values:
+        - II_A_V
+        - OUTRO
+        - INDEFINIDO
+    - name: condicao
+      type: string
+      values:
+        - AUTORIZADA_MESMO_CONGLOMERADO
+        - FALTA_UM_ELEMENTO
+        - INCERTA
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-par-unico--linha-decisao--evidencia-da-excecao-prudencial-outro-revisar-divergenci--d63c6ad02941
+      when:
+        inciso: OUTRO
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-par-unico--linha-decisao--evidencia-da-excecao-prudencial-indefinido-revisar-evide--6ec5e3cf5bd2
+      when:
+        inciso: INDEFINIDO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-par-unico--linha-decisao--evidencia-da-excecao-prudencial-ii-a-v-autorizada-mesmo--a1028b8e9b2e
+      when:
+        inciso: II_A_V
+        condicao: AUTORIZADA_MESMO_CONGLOMERADO
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-par-unico--linha-decisao--evidencia-da-excecao-prudencial-ii-a-v-falta-um-elemento--f2c0acb21fc3
+      when:
+        inciso: II_A_V
+        condicao: FALTA_UM_ELEMENTO
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-par-unico--linha-decisao--evidencia-da-excecao-prudencial-ii-a-v-incerta-revisar-e--b348ad64fb68
+      when:
+        inciso: II_A_V
+        condicao: INCERTA
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-par-unico--caso-teste--excecao-no-recorte-com-duas-condicoes-comprovadas--db0f5718f8a2
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-par-unico--cenario--excecao-no-recorte-com-duas-condicoes-comprovadas--7adbded4e87b
+      input:
+        inciso: II_A_V
+        condicao: AUTORIZADA_MESMO_CONGLOMERADO
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-par-unico--caso-teste--tentativa-de-aplicar-excecao-a-outro-inciso--f87decef2e08
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-par-unico--cenario--tentativa-de-aplicar-excecao-a-outro-inciso--4d6de10fca2f
+      input:
+        inciso: OUTRO
+        condicao: AUTORIZADA_MESMO_CONGLOMERADO
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-par-unico--caso-teste--elemento-cumulativo-comprovadamente-ausente--f7c74410e21e
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-par-unico--cenario--elemento-cumulativo-comprovadamente-ausente--91eb15deafb8
+      input:
+        inciso: II_A_V
+        condicao: FALTA_UM_ELEMENTO
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-par-unico--caso-teste--inciso-nao-identificado--e6584f713711
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-par-unico--cenario--inciso-nao-identificado--9d3aa6bbcd64
+      input:
+        inciso: INDEFINIDO
+        condicao: INCERTA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-par-unico--caso-teste--conglomerado-ou-autorizacao-incertos--1a82fd9092bd
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-par-unico--cenario--conglomerado-ou-autorizacao-incertos--99bab20d518b
+      input:
+        inciso: II_A_V
+        condicao: INCERTA
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R31
+  - relation: governed-by
+    target: BR-RC16-R31

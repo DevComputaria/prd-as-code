@@ -1,0 +1,112 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--multidispositivo--decisao--separacao-do-contrato-fora-de-escopo--572d5d0cae64
+  title: Separação do contrato fora de escopo
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: categoria
+      type: string
+      values:
+        - ABRANGIDA
+        - EXCLUIDA
+        - INCERTA
+    - name: rotulo
+      type: string
+      values:
+        - BAAS
+        - OUTRO
+        - AUSENTE
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--separacao-do-contrato-fora-de-escopo-incerta-revisar-evi--eb845f6261c0
+      when:
+        categoria: INCERTA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--separacao-do-contrato-fora-de-escopo-abrangida-baas-reco--1303f99fb8e8
+      when:
+        categoria: ABRANGIDA
+        rotulo: BAAS
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--separacao-do-contrato-fora-de-escopo-abrangida-outro-rev--e0b70905115d
+      when:
+        categoria: ABRANGIDA
+        rotulo: OUTRO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--separacao-do-contrato-fora-de-escopo-abrangida-ausente-r--b25ec11394d0
+      when:
+        categoria: ABRANGIDA
+        rotulo: AUSENTE
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--separacao-do-contrato-fora-de-escopo-excluida-baas-revis--5615b8221de0
+      when:
+        categoria: EXCLUIDA
+        rotulo: BAAS
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--separacao-do-contrato-fora-de-escopo-excluida-outro-reco--33084d09998d
+      when:
+        categoria: EXCLUIDA
+        rotulo: OUTRO
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--multidispositivo--linha-decisao--separacao-do-contrato-fora-de-escopo-excluida-ausente-re--76267248a9d1
+      when:
+        categoria: EXCLUIDA
+        rotulo: AUSENTE
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--contrato-classificado-baas-e-rotulo-coerente--15e4d99dc2df
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--contrato-classificado-baas-e-rotulo-coerente--95452a5e79d3
+      input:
+        categoria: ABRANGIDA
+        rotulo: BAAS
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--contrato-excluido-separado-em-rotulo-proprio--53778a5e9ffa
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--contrato-excluido-separado-em-rotulo-proprio--a2122b4be6c4
+      input:
+        categoria: EXCLUIDA
+        rotulo: OUTRO
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--contrato-fora-da-lista-indevidamente-rotulado--213d10da7f0f
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--contrato-fora-da-lista-indevidamente-rotulado--0f6e73cc2e61
+      input:
+        categoria: EXCLUIDA
+        rotulo: BAAS
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--servico-inovador-sem-categoria-conclusiva--58108fe82eaa
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--servico-inovador-sem-categoria-conclusiva--d372b83f6d5e
+      input:
+        categoria: INCERTA
+        rotulo: BAAS
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--rotulo-ausente-para-categoria-confirmada--8b55545c370c
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--rotulo-ausente-para-categoria-confirmada--60c37245e742
+      input:
+        categoria: ABRANGIDA
+        rotulo: AUSENTE
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--categoria-abrangida-mas-outro-rotulo-requer-contexto--352eb32d3405
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--categoria-abrangida-mas-outro-rotulo-requer-contexto--84a9070e77cf
+      input:
+        categoria: ABRANGIDA
+        rotulo: OUTRO
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--multidispositivo--caso-teste--categoria-excluida-sem-rotulo-registrado--a729a3ea3a57
+      scenario: SCN-br-bcb-cmn-rc-2025-016--multidispositivo--cenario--categoria-excluida-sem-rotulo-registrado--d645df4e881b
+      input:
+        categoria: EXCLUIDA
+        rotulo: AUSENTE
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R20
+  - relation: governed-by
+    target: BR-RC16-R20

@@ -1,0 +1,89 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--multidispositivo--decisao--conferencia-de-termos-do-conglomerado--a66e2a8afe6c
+  title: Conferência de termos do conglomerado
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: composicaoConglomerado
+      type: string
+      values:
+        - LISTA_COM_FONTE
+        - SEM_FONTE
+        - INDETERMINADA
+    - name: termoInstitucional
+      type: string
+      values:
+        - TIPO_INTEGRANTE
+        - TIPO_SUJEITO_AUTORIZACAO_NAO_INTEGRANTE
+        - SIGNIFICADO_INDETERMINADO
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--conferencia-de-termos-do-conglomerado-lista-com-fonte-ti--e6baa724d02f
+      when:
+        composicaoConglomerado: LISTA_COM_FONTE
+        termoInstitucional: TIPO_INTEGRANTE
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--conferencia-de-termos-do-conglomerado-lista-com-fonte-ti--b39ad27879ef
+      when:
+        composicaoConglomerado: LISTA_COM_FONTE
+        termoInstitucional: TIPO_SUJEITO_AUTORIZACAO_NAO_INTEGRANTE
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--conferencia-de-termos-do-conglomerado-lista-com-fonte-si--c61b1c8e07ce
+      when:
+        composicaoConglomerado: LISTA_COM_FONTE
+        termoInstitucional: SIGNIFICADO_INDETERMINADO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--conferencia-de-termos-do-conglomerado-sem-fonte-revisar--f73e7c40d86f
+      when:
+        composicaoConglomerado: SEM_FONTE
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--conferencia-de-termos-do-conglomerado-indeterminada-revi--51449f525099
+      when:
+        composicaoConglomerado: INDETERMINADA
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--tipo-constante-da-composicao-documentada--dba7aa36e223
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--tipo-constante-da-composicao-documentada--40cc07b2d86a
+      input:
+        composicaoConglomerado: LISTA_COM_FONTE
+        termoInstitucional: TIPO_INTEGRANTE
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--termo-de-tipo-nao-integrante--4ffde424940a
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--termo-de-tipo-nao-integrante--9e540eb103b1
+      input:
+        composicaoConglomerado: LISTA_COM_FONTE
+        termoInstitucional: TIPO_SUJEITO_AUTORIZACAO_NAO_INTEGRANTE
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--termo-sem-classificacao--a0cc824f41fb
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--termo-sem-classificacao--fc45fdc3297b
+      input:
+        composicaoConglomerado: LISTA_COM_FONTE
+        termoInstitucional: SIGNIFICADO_INDETERMINADO
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--composicao-sem-fonte--a0d049dfc254
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--composicao-sem-fonte--543249655205
+      input:
+        composicaoConglomerado: SEM_FONTE
+        termoInstitucional: TIPO_INTEGRANTE
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--composicao-incerta-mesmo-com-indicio--25d0e4a6c099
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--composicao-incerta-mesmo-com-indicio--0ee84440893e
+      input:
+        composicaoConglomerado: INDETERMINADA
+        termoInstitucional: TIPO_SUJEITO_AUTORIZACAO_NAO_INTEGRANTE
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R05
+  - relation: governed-by
+    target: BR-RC17-R05

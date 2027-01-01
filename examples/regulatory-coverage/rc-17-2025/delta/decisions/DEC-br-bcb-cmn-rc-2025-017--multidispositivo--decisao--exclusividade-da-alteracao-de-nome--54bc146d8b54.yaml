@@ -1,0 +1,89 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--multidispositivo--decisao--exclusividade-da-alteracao-de-nome--54bc146d8b54
+  title: Exclusividade da alteração de nome
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: levantamento
+      type: string
+      values:
+        - LACUNAS_INVENTARIADAS_COM_EVIDENCIA
+        - LEVANTAMENTO_INCOMPLETO
+        - LEVANTAMENTO_AUSENTE
+    - name: escopoAlteracao
+      type: string
+      values:
+        - APENAS_NOME_COM_ACOMPANHAMENTO_VINCULADO
+        - OUTRA_LACUNA_DOCUMENTADA
+        - ESCOPO_OU_VINCULO_INDETERMINADO
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--exclusividade-da-alteracao-de-nome-lacunas-inventariadas--1457237c8db3
+      when:
+        levantamento: LACUNAS_INVENTARIADAS_COM_EVIDENCIA
+        escopoAlteracao: APENAS_NOME_COM_ACOMPANHAMENTO_VINCULADO
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--exclusividade-da-alteracao-de-nome-lacunas-inventariadas--d1f7c37df843
+      when:
+        levantamento: LACUNAS_INVENTARIADAS_COM_EVIDENCIA
+        escopoAlteracao: OUTRA_LACUNA_DOCUMENTADA
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--exclusividade-da-alteracao-de-nome-lacunas-inventariadas--071a9cb3de74
+      when:
+        levantamento: LACUNAS_INVENTARIADAS_COM_EVIDENCIA
+        escopoAlteracao: ESCOPO_OU_VINCULO_INDETERMINADO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--exclusividade-da-alteracao-de-nome-levantamento-incomple--bdb1b5c277f3
+      when:
+        levantamento: LEVANTAMENTO_INCOMPLETO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--exclusividade-da-alteracao-de-nome-levantamento-ausente--6c2bff6121ba
+      when:
+        levantamento: LEVANTAMENTO_AUSENTE
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--mudanca-exclusiva-documentada-e-vinculada--fa0583686c8d
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--mudanca-exclusiva-documentada-e-vinculada--262e03497306
+      input:
+        levantamento: LACUNAS_INVENTARIADAS_COM_EVIDENCIA
+        escopoAlteracao: APENAS_NOME_COM_ACOMPANHAMENTO_VINCULADO
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--outra-lacuna-conhecida--848012db762a
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--outra-lacuna-conhecida--24c8d913eb52
+      input:
+        levantamento: LACUNAS_INVENTARIADAS_COM_EVIDENCIA
+        escopoAlteracao: OUTRA_LACUNA_DOCUMENTADA
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--escopo-ou-acompanhamento-indeterminado--e5031354c7b4
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--escopo-ou-acompanhamento-indeterminado--afba4ef9e9cf
+      input:
+        levantamento: LACUNAS_INVENTARIADAS_COM_EVIDENCIA
+        escopoAlteracao: ESCOPO_OU_VINCULO_INDETERMINADO
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--levantamento-parcial--17ac7ac14a4f
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--levantamento-parcial--52a0261622a4
+      input:
+        levantamento: LEVANTAMENTO_INCOMPLETO
+        escopoAlteracao: APENAS_NOME_COM_ACOMPANHAMENTO_VINCULADO
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--sem-levantamento--8a872243e6b2
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--sem-levantamento--70a46b3322c8
+      input:
+        levantamento: LEVANTAMENTO_AUSENTE
+        escopoAlteracao: OUTRA_LACUNA_DOCUMENTADA
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R27
+  - relation: governed-by
+    target: BR-RC17-R27

@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- REG-13B: glossário de nomes semânticos e crosswalk LexFlow/PRD aditivo,
+  1555 entidades e elementos de teste indexados, novos IDs com nome
+  canônico por ato/dispositivo/finalidade, histórico preservado.
+  141 contratos de especificação e mutações negativas por requisito;
+  37 novos modelos de decisão, 192 casos (222 com históricos), 46/141
+  requisitos com cenário direto; 95 sem cenário direto. Evidência
+  operacional não coletada e gate estrito bloqueado.
+
 - REG-12: revisão aditiva sobre REG-11, auditadas 159 formulações parciais,
   7 regras revisadas com condições e composição explícitas, 1 Term e
   7 FactType novos, 15 YAML nativos. Pins de fonte, locks e testes de

@@ -1,0 +1,91 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--multidispositivo--decisao--identificacao-publica-do-tipo-institucional--106f8c64316e
+  title: Identificação pública do tipo institucional
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: pecaAutorizacao
+      type: string
+      values:
+        - VERSAO_E_AUTORIZACAO_PRESENTES
+        - AUTORIZACAO_AUSENTE
+        - CANAL_NAO_AVALIADO
+    - name: revisaoTipo
+      type: string
+      values:
+        - TIPO_RECONHECIVEL
+        - TIPO_NAO_RECONHECIVEL
+        - SEM_REVISAO
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--identificacao-publica-do-tipo-institucional-versao-e-aut--19b369487533
+      when:
+        pecaAutorizacao: VERSAO_E_AUTORIZACAO_PRESENTES
+        revisaoTipo: TIPO_RECONHECIVEL
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--identificacao-publica-do-tipo-institucional-versao-e-aut--2bf9993980b1
+      when:
+        pecaAutorizacao: VERSAO_E_AUTORIZACAO_PRESENTES
+        revisaoTipo: TIPO_NAO_RECONHECIVEL
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--identificacao-publica-do-tipo-institucional-versao-e-aut--8079c05fa840
+      when:
+        pecaAutorizacao: VERSAO_E_AUTORIZACAO_PRESENTES
+        revisaoTipo: SEM_REVISAO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--identificacao-publica-do-tipo-institucional-autorizacao--484886a20ba6
+      when:
+        pecaAutorizacao: AUTORIZACAO_AUSENTE
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--identificacao-publica-do-tipo-institucional-canal-nao-av--00d5d6832260
+      when:
+        pecaAutorizacao: CANAL_NAO_AVALIADO
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--peca-e-tipo-com-avaliacao-favoravel--0bec0602f68c
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--peca-e-tipo-com-avaliacao-favoravel--95a4ba3f488b
+      input:
+        pecaAutorizacao: VERSAO_E_AUTORIZACAO_PRESENTES
+        revisaoTipo: TIPO_RECONHECIVEL
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--revisao-indica-tipo-nao-reconhecivel--7a3decc432b4
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--revisao-indica-tipo-nao-reconhecivel--ee114c5b69a3
+      input:
+        pecaAutorizacao: VERSAO_E_AUTORIZACAO_PRESENTES
+        revisaoTipo: TIPO_NAO_RECONHECIVEL
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--peca-sem-avaliacao-humana--59e759354de6
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--peca-sem-avaliacao-humana--291982e9741f
+      input:
+        pecaAutorizacao: VERSAO_E_AUTORIZACAO_PRESENTES
+        revisaoTipo: SEM_REVISAO
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--autorizacao-ausente--02f8e54a316f
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--autorizacao-ausente--b678b911c129
+      input:
+        pecaAutorizacao: AUTORIZACAO_AUSENTE
+        revisaoTipo: TIPO_RECONHECIVEL
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--canal-nao-avaliado--2193da6a1789
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--canal-nao-avaliado--64938affa829
+      input:
+        pecaAutorizacao: CANAL_NAO_AVALIADO
+        revisaoTipo: TIPO_RECONHECIVEL
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R07
+  - relation: governed-by
+    target: BR-RC17-R07
+  - relation: governed-by
+    target: BR-RC17-art-4-caput-base

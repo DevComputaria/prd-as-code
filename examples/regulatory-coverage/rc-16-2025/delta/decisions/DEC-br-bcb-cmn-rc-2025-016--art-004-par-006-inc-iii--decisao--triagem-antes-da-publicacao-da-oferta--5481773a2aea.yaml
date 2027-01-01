@@ -1,0 +1,91 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-004-par-006-inc-iii--decisao--triagem-antes-da-publicacao-da-oferta--5481773a2aea
+  title: Triagem antes da publicação da oferta
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: categoriaContrato
+      type: string
+      values:
+        - ABRANGIDA
+        - FORA_ESCOPO
+        - INDEFINIDA
+    - name: rotuloOferta
+      type: string
+      values:
+        - BAAS
+        - OUTRO
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-par-006-inc-iii--linha-decisao--triagem-antes-da-publicacao-da-oferta-indefinida-revisar--05346166ce84
+      when:
+        categoriaContrato: INDEFINIDA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-par-006-inc-iii--linha-decisao--triagem-antes-da-publicacao-da-oferta-abrangida-baas-rec--b681fa98dc14
+      when:
+        categoriaContrato: ABRANGIDA
+        rotuloOferta: BAAS
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-par-006-inc-iii--linha-decisao--triagem-antes-da-publicacao-da-oferta-abrangida-outro-re--c3f4b61ea6d4
+      when:
+        categoriaContrato: ABRANGIDA
+        rotuloOferta: OUTRO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-par-006-inc-iii--linha-decisao--triagem-antes-da-publicacao-da-oferta-fora-escopo-baas-r--6f58b4143993
+      when:
+        categoriaContrato: FORA_ESCOPO
+        rotuloOferta: BAAS
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-par-006-inc-iii--linha-decisao--triagem-antes-da-publicacao-da-oferta-fora-escopo-outro--ea8abd26b1b5
+      when:
+        categoriaContrato: FORA_ESCOPO
+        rotuloOferta: OUTRO
+      then: RECORTE_DOCUMENTADO
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-par-006-inc-iii--caso-teste--oferta-baas-com-contrato-classificado--b7d398dc9927
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-par-006-inc-iii--cenario--oferta-baas-com-contrato-classificado--addadf420194
+      input:
+        categoriaContrato: ABRANGIDA
+        rotuloOferta: BAAS
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-par-006-inc-iii--caso-teste--oferta-usa-rotulo-baas-fora-do-escopo--ed2496690291
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-par-006-inc-iii--cenario--oferta-usa-rotulo-baas-fora-do-escopo--bac960206daa
+      input:
+        categoriaContrato: FORA_ESCOPO
+        rotuloOferta: BAAS
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-par-006-inc-iii--caso-teste--oferta-nao-baas-com-contrato-fora-do-escopo--a991cee01f38
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-par-006-inc-iii--cenario--oferta-nao-baas-com-contrato-fora-do-escopo--cd34330299b7
+      input:
+        categoriaContrato: FORA_ESCOPO
+        rotuloOferta: OUTRO
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-par-006-inc-iii--caso-teste--sem-revisao-do-enquadramento--71d5f31ce322
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-par-006-inc-iii--cenario--sem-revisao-do-enquadramento--1061990c12e6
+      input:
+        categoriaContrato: INDEFINIDA
+        rotuloOferta: BAAS
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-par-006-inc-iii--caso-teste--oferta-nao-baas-em-relacao-abrangida-exige-contexto--b16283f4310d
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-par-006-inc-iii--cenario--oferta-nao-baas-em-relacao-abrangida-exige-contexto--336ef435f512
+      input:
+        categoriaContrato: ABRANGIDA
+        rotuloOferta: OUTRO
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R21
+  - relation: governed-by
+    target: BR-RC16-R21
+  - relation: governed-by
+    target: BR-RC16-art-4-par-6-inc-III-base

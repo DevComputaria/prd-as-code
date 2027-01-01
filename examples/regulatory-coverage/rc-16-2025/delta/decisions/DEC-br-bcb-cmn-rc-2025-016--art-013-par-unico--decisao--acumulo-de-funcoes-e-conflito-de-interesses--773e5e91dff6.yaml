@@ -1,0 +1,114 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-013-par-unico--decisao--acumulo-de-funcoes-e-conflito-de-interesses--773e5e91dff6
+  title: Acúmulo de funções e conflito de interesses
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: acumulo
+      type: string
+      values:
+        - EXISTE
+        - NAO_EXISTE
+        - INDETERMINADO
+    - name: avaliacao
+      type: string
+      values:
+        - SEM_CONFLITO
+        - CONFLITO_IDENTIFICADO
+        - NAO_REALIZADA
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-013-par-unico--linha-decisao--acumulo-de-funcoes-e-conflito-de-interesses-indeterminad--fcb5258670fb
+      when:
+        acumulo: INDETERMINADO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-013-par-unico--linha-decisao--acumulo-de-funcoes-e-conflito-de-interesses-nao-existe-s--8b64cd09391f
+      when:
+        acumulo: NAO_EXISTE
+        avaliacao: SEM_CONFLITO
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-013-par-unico--linha-decisao--acumulo-de-funcoes-e-conflito-de-interesses-nao-existe-c--9dfe5858d1df
+      when:
+        acumulo: NAO_EXISTE
+        avaliacao: CONFLITO_IDENTIFICADO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-013-par-unico--linha-decisao--acumulo-de-funcoes-e-conflito-de-interesses-nao-existe-n--a9eac7669dff
+      when:
+        acumulo: NAO_EXISTE
+        avaliacao: NAO_REALIZADA
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-013-par-unico--linha-decisao--acumulo-de-funcoes-e-conflito-de-interesses-existe-sem-c--489013047a6d
+      when:
+        acumulo: EXISTE
+        avaliacao: SEM_CONFLITO
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-013-par-unico--linha-decisao--acumulo-de-funcoes-e-conflito-de-interesses-existe-confl--233c7413f3bc
+      when:
+        acumulo: EXISTE
+        avaliacao: CONFLITO_IDENTIFICADO
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-013-par-unico--linha-decisao--acumulo-de-funcoes-e-conflito-de-interesses-existe-nao-r--da532b0c39bb
+      when:
+        acumulo: EXISTE
+        avaliacao: NAO_REALIZADA
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-013-par-unico--caso-teste--acumulo-com-analise-documentada-sem-conflito--15958298f3eb
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-013-par-unico--cenario--acumulo-com-analise-documentada-sem-conflito--4064300e178c
+      input:
+        acumulo: EXISTE
+        avaliacao: SEM_CONFLITO
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-013-par-unico--caso-teste--acumulo-com-conflito-identificado--e3ec9e1516df
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-013-par-unico--cenario--acumulo-com-conflito-identificado--4e526a4c4636
+      input:
+        acumulo: EXISTE
+        avaliacao: CONFLITO_IDENTIFICADO
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-013-par-unico--caso-teste--acumulo-sem-avaliacao--d52f10198769
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-013-par-unico--cenario--acumulo-sem-avaliacao--22062df3aadc
+      input:
+        acumulo: EXISTE
+        avaliacao: NAO_REALIZADA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-013-par-unico--caso-teste--acumulo-nao-existe-conforme-registro--2c95a6cacaf1
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-013-par-unico--cenario--acumulo-nao-existe-conforme-registro--cd1292a5724e
+      input:
+        acumulo: NAO_EXISTE
+        avaliacao: NAO_REALIZADA
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-013-par-unico--caso-teste--inexistencia-de-acumulo-com-avaliacao-sem-conflito--435b079f4245
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-013-par-unico--cenario--inexistencia-de-acumulo-com-avaliacao-sem-conflito--abd3027165dd
+      input:
+        acumulo: NAO_EXISTE
+        avaliacao: SEM_CONFLITO
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-013-par-unico--caso-teste--inexistencia-informada-contradiz-conflito-registrado--5404ca15e299
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-013-par-unico--cenario--inexistencia-informada-contradiz-conflito-registrado--b33e9de7bc14
+      input:
+        acumulo: NAO_EXISTE
+        avaliacao: CONFLITO_IDENTIFICADO
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-013-par-unico--caso-teste--nao-se-conhece-acumulo--4ebcb0ba5b57
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-013-par-unico--cenario--nao-se-conhece-acumulo--bc7804470d52
+      input:
+        acumulo: INDETERMINADO
+        avaliacao: NAO_REALIZADA
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R58
+  - relation: governed-by
+    target: BR-RC16-R58
+  - relation: governed-by
+    target: BR-RC16-art-13-par-unico-base

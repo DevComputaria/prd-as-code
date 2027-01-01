@@ -1,0 +1,91 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-006-inc-ii--decisao--triagem-de-contrato-vigente-de-conta-a-vista--fa3473ebfa81
+  title: Triagem de contrato vigente de conta à vista
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: outroContratoVista
+      type: string
+      values:
+        - VIGENTE
+        - NAO_IDENTIFICADO_BUSCA_DOCUMENTADA
+        - SEM_VISIBILIDADE
+    - name: excecao
+      type: string
+      values:
+        - COMPROVADA
+        - NAO_APLICAVEL
+        - INCERTA
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-ii--linha-decisao--triagem-de-contrato-vigente-de-conta-a-vista-sem-visibil--289e3cd76d42
+      when:
+        outroContratoVista: SEM_VISIBILIDADE
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-ii--linha-decisao--triagem-de-contrato-vigente-de-conta-a-vista-nao-identif--f44d826d8944
+      when:
+        outroContratoVista: NAO_IDENTIFICADO_BUSCA_DOCUMENTADA
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-ii--linha-decisao--triagem-de-contrato-vigente-de-conta-a-vista-vigente-com--c3c2b0184bc6
+      when:
+        outroContratoVista: VIGENTE
+        excecao: COMPROVADA
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-ii--linha-decisao--triagem-de-contrato-vigente-de-conta-a-vista-vigente-nao--24924950912b
+      when:
+        outroContratoVista: VIGENTE
+        excecao: NAO_APLICAVEL
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-006-inc-ii--linha-decisao--triagem-de-contrato-vigente-de-conta-a-vista-vigente-inc--06d2f7d10e63
+      when:
+        outroContratoVista: VIGENTE
+        excecao: INCERTA
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-ii--caso-teste--outro-contrato-a-vista-e-excecao-comprovada--0529f938e472
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-ii--cenario--outro-contrato-a-vista-e-excecao-comprovada--7c39eb92e591
+      input:
+        outroContratoVista: VIGENTE
+        excecao: COMPROVADA
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-ii--caso-teste--conflito-vigente-e-excecao-nao-se-aplica--0de7224533c8
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-ii--cenario--conflito-vigente-e-excecao-nao-se-aplica--f84e2fc2cba1
+      input:
+        outroContratoVista: VIGENTE
+        excecao: NAO_APLICAVEL
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-ii--caso-teste--busca-documentada-nao-identificou-contrato-do-tipo--4c2594edbbb5
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-ii--cenario--busca-documentada-nao-identificou-contrato-do-tipo--4da7af8363f4
+      input:
+        outroContratoVista: NAO_IDENTIFICADO_BUSCA_DOCUMENTADA
+        excecao: INCERTA
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-ii--caso-teste--sem-visibilidade-dos-contratos--639ad148774f
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-ii--cenario--sem-visibilidade-dos-contratos--e8dd31b1d7da
+      input:
+        outroContratoVista: SEM_VISIBILIDADE
+        excecao: COMPROVADA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-006-inc-ii--caso-teste--conflito-encontrado-mas-excecao-indeterminada--1a0078d524af
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-006-inc-ii--cenario--conflito-encontrado-mas-excecao-indeterminada--89aca557643d
+      input:
+        outroContratoVista: VIGENTE
+        excecao: INCERTA
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R26
+  - relation: governed-by
+    target: BR-RC16-R26
+  - relation: governed-by
+    target: BR-RC16-art-6-inc-II-base

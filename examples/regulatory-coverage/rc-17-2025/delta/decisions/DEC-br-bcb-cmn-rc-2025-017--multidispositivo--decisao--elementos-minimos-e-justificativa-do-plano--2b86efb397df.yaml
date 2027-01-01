@@ -1,0 +1,97 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-017--multidispositivo--decisao--elementos-minimos-e-justificativa-do-plano--2b86efb397df
+  title: Elementos mínimos e justificativa do plano
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: planoVersionado
+      type: string
+      values:
+        - VERSAO_E_LACUNAS_IDENTIFICADAS
+        - PLANO_SEM_VERSAO
+        - LACUNAS_NAO_IDENTIFICADAS
+    - name: camposJustificativa
+      type: string
+      values:
+        - CAMPOS_E_JUSTIFICATIVA_REGISTRADOS
+        - CAMPO_MINIMO_AUSENTE
+        - COMPLEXIDADE_NAO_AVALIADA
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--elementos-minimos-e-justificativa-do-plano-versao-e-lacu--b1e2e9d9b6e4
+      when:
+        planoVersionado: VERSAO_E_LACUNAS_IDENTIFICADAS
+        camposJustificativa: CAMPOS_E_JUSTIFICATIVA_REGISTRADOS
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--elementos-minimos-e-justificativa-do-plano-versao-e-lacu--63daa037d0be
+      when:
+        planoVersionado: VERSAO_E_LACUNAS_IDENTIFICADAS
+        camposJustificativa: CAMPO_MINIMO_AUSENTE
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--elementos-minimos-e-justificativa-do-plano-versao-e-lacu--2fd684742238
+      when:
+        planoVersionado: VERSAO_E_LACUNAS_IDENTIFICADAS
+        camposJustificativa: COMPLEXIDADE_NAO_AVALIADA
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--elementos-minimos-e-justificativa-do-plano-plano-sem-ver--eef307ed244c
+      when:
+        planoVersionado: PLANO_SEM_VERSAO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-017--multidispositivo--linha-decisao--elementos-minimos-e-justificativa-do-plano-lacunas-nao-i--1139a2cace5b
+      when:
+        planoVersionado: LACUNAS_NAO_IDENTIFICADAS
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--campos-e-justificativa-estao-registrados--789fa984d895
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--campos-e-justificativa-estao-registrados--9a26a9df1d6d
+      input:
+        planoVersionado: VERSAO_E_LACUNAS_IDENTIFICADAS
+        camposJustificativa: CAMPOS_E_JUSTIFICATIVA_REGISTRADOS
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--prazo-ou-etapa-ausente--df86ee76c344
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--prazo-ou-etapa-ausente--3c030d5b14f2
+      input:
+        planoVersionado: VERSAO_E_LACUNAS_IDENTIFICADAS
+        camposJustificativa: CAMPO_MINIMO_AUSENTE
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--complexidade-sem-avaliacao--e7be43c59c25
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--complexidade-sem-avaliacao--450a8b1d2480
+      input:
+        planoVersionado: VERSAO_E_LACUNAS_IDENTIFICADAS
+        camposJustificativa: COMPLEXIDADE_NAO_AVALIADA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--plano-nao-versionado--8221587eda82
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--plano-nao-versionado--fc35192074ae
+      input:
+        planoVersionado: PLANO_SEM_VERSAO
+        camposJustificativa: CAMPOS_E_JUSTIFICATIVA_REGISTRADOS
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-017--multidispositivo--caso-teste--lacunas-nao-identificadas--efcc15d6fe67
+      scenario: SCN-br-bcb-cmn-rc-2025-017--multidispositivo--cenario--lacunas-nao-identificadas--82354e9d1db1
+      input:
+        planoVersionado: LACUNAS_NAO_IDENTIFICADAS
+        camposJustificativa: CAMPOS_E_JUSTIFICATIVA_REGISTRADOS
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC17-R24
+  - relation: governed-by
+    target: BR-RC17-R24
+  - relation: governed-by
+    target: BR-RC17-art-9-par-2-inc-I-base
+  - relation: governed-by
+    target: BR-RC17-art-9-par-2-inc-I-steps
+  - relation: governed-by
+    target: BR-RC17-art-9-par-2-inc-I-procedures
+  - relation: governed-by
+    target: BR-RC17-art-9-par-2-inc-I-duration

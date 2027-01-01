@@ -1,0 +1,80 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-004-par-001-inc-ii--decisao--confronto-documental-de-integracao--6b6abc92616e
+  title: Confronto documental de integração
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: procedimento
+      type: string
+      values:
+        - VERSAO_IDENTIFICADA
+        - AUSENTE
+    - name: integracao
+      type: string
+      values:
+        - CORRESPONDE
+        - DIVERGE
+        - NAO_OBSERVADA
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-par-001-inc-ii--linha-decisao--confronto-documental-de-integracao-ausente-revisar-evide--a8a72cd9b118
+      when:
+        procedimento: AUSENTE
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-par-001-inc-ii--linha-decisao--confronto-documental-de-integracao-versao-identificada-c--a8dcdb0bb980
+      when:
+        procedimento: VERSAO_IDENTIFICADA
+        integracao: CORRESPONDE
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-par-001-inc-ii--linha-decisao--confronto-documental-de-integracao-versao-identificada-d--88848941b785
+      when:
+        procedimento: VERSAO_IDENTIFICADA
+        integracao: DIVERGE
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-004-par-001-inc-ii--linha-decisao--confronto-documental-de-integracao-versao-identificada-n--4a8efead5d2d
+      when:
+        procedimento: VERSAO_IDENTIFICADA
+        integracao: NAO_OBSERVADA
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-par-001-inc-ii--caso-teste--canal-observado-coincide-com-procedimento-versionado--acf595b2b72d
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-par-001-inc-ii--cenario--canal-observado-coincide-com-procedimento-versionado--bc520a45664a
+      input:
+        procedimento: VERSAO_IDENTIFICADA
+        integracao: CORRESPONDE
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-par-001-inc-ii--caso-teste--integracao-difere-do-procedimento--779ff75aa877
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-par-001-inc-ii--cenario--integracao-difere-do-procedimento--db35a826c786
+      input:
+        procedimento: VERSAO_IDENTIFICADA
+        integracao: DIVERGE
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-par-001-inc-ii--caso-teste--procedimento-nao-localizado--1db43118dbf8
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-par-001-inc-ii--cenario--procedimento-nao-localizado--77b44ad10b05
+      input:
+        procedimento: AUSENTE
+        integracao: NAO_OBSERVADA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-004-par-001-inc-ii--caso-teste--sem-observacao-da-integracao--588e4becfea4
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-004-par-001-inc-ii--cenario--sem-observacao-da-integracao--da93f2d6a98a
+      input:
+        procedimento: VERSAO_IDENTIFICADA
+        integracao: NAO_OBSERVADA
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R15
+  - relation: governed-by
+    target: BR-RC16-R15
+  - relation: governed-by
+    target: BR-RC16-art-4-par-1-inc-II-base

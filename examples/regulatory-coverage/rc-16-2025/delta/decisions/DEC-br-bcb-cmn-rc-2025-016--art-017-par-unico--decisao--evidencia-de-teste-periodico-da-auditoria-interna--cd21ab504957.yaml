@@ -1,0 +1,91 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: Decision
+metadata:
+  id: DEC-br-bcb-cmn-rc-2025-016--art-017-par-unico--decisao--evidencia-de-teste-periodico-da-auditoria-interna--cd21ab504957
+  title: Evidência de teste periódico da auditoria interna
+  status: draft
+spec:
+  profile: dmn-table/v1
+  hitPolicy: UNIQUE
+  inputs:
+    - name: periodo
+      type: string
+      values:
+        - TESTE_NO_PERIODO
+        - AUSENCIA_CONFIRMADA
+        - INDETERMINADO
+    - name: autoria
+      type: string
+      values:
+        - AUDITORIA_INTERNA
+        - OUTRA
+        - INCERTA
+  output:
+    name: resultado
+    type: string
+    values:
+      - RECORTE_DOCUMENTADO
+      - REVISAR_DIVERGENCIA
+      - REVISAR_EVIDENCIA
+  rules:
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-017-par-unico--linha-decisao--evidencia-de-teste-periodico-da-auditoria-interna-ausenc--db960ace22ed
+      when:
+        periodo: AUSENCIA_CONFIRMADA
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-017-par-unico--linha-decisao--evidencia-de-teste-periodico-da-auditoria-interna-indete--04c1182015e0
+      when:
+        periodo: INDETERMINADO
+      then: REVISAR_EVIDENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-017-par-unico--linha-decisao--evidencia-de-teste-periodico-da-auditoria-interna-teste--e9b1e2dbe382
+      when:
+        periodo: TESTE_NO_PERIODO
+        autoria: AUDITORIA_INTERNA
+      then: RECORTE_DOCUMENTADO
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-017-par-unico--linha-decisao--evidencia-de-teste-periodico-da-auditoria-interna-teste--e4f275f91b0d
+      when:
+        periodo: TESTE_NO_PERIODO
+        autoria: OUTRA
+      then: REVISAR_DIVERGENCIA
+    - id: DROW-br-bcb-cmn-rc-2025-016--art-017-par-unico--linha-decisao--evidencia-de-teste-periodico-da-auditoria-interna-teste--0707d2abee33
+      when:
+        periodo: TESTE_NO_PERIODO
+        autoria: INCERTA
+      then: REVISAR_EVIDENCIA
+  cases:
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-017-par-unico--caso-teste--teste-do-mecanismo-no-periodo-pela-auditoria-interna--3c8e28e68671
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-017-par-unico--cenario--teste-do-mecanismo-no-periodo-pela-auditoria-interna--b7a1058d8eb1
+      input:
+        periodo: TESTE_NO_PERIODO
+        autoria: AUDITORIA_INTERNA
+      expected: RECORTE_DOCUMENTADO
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-017-par-unico--caso-teste--ausencia-confirmada-no-periodo-anual-esperado--ac04bde0e960
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-017-par-unico--cenario--ausencia-confirmada-no-periodo-anual-esperado--0fc7a76f00e7
+      input:
+        periodo: AUSENCIA_CONFIRMADA
+        autoria: INCERTA
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-017-par-unico--caso-teste--teste-feito-por-outra-area--6d8d5b7e5ddc
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-017-par-unico--cenario--teste-feito-por-outra-area--19b9e58e3374
+      input:
+        periodo: TESTE_NO_PERIODO
+        autoria: OUTRA
+      expected: REVISAR_DIVERGENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-017-par-unico--caso-teste--calendario-ou-comprovacao-temporal-indeterminados--32add0926c43
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-017-par-unico--cenario--calendario-ou-comprovacao-temporal-indeterminados--dd31605aa411
+      input:
+        periodo: INDETERMINADO
+        autoria: AUDITORIA_INTERNA
+      expected: REVISAR_EVIDENCIA
+    - id: CASE-br-bcb-cmn-rc-2025-016--art-017-par-unico--caso-teste--teste-com-autoria-nao-identificada--9996ac54e152
+      scenario: SCN-br-bcb-cmn-rc-2025-016--art-017-par-unico--cenario--teste-com-autoria-nao-identificada--030bb33150a5
+      input:
+        periodo: TESTE_NO_PERIODO
+        autoria: INCERTA
+      expected: REVISAR_EVIDENCIA
+links:
+  - relation: satisfies
+    target: REQ-RC16-R68
+  - relation: governed-by
+    target: BR-RC16-R68
+  - relation: governed-by
+    target: BR-RC16-art-17-par-unico-base
