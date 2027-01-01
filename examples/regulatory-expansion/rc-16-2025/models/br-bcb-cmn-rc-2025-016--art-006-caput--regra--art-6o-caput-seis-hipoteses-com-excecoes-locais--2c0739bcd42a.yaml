@@ -1,0 +1,852 @@
+apiVersion: sbvr-experimental/v1
+kind: ExperimentalRuleModel
+metadata:
+  name: br-bcb-cmn-rc-2025-016--art-006-caput--regra--art-6o-caput-seis-hipoteses-com-excecoes-locais--2c0739bcd42a
+  status: draft
+spec:
+  sourcePin:
+    repository: DevComputaria/LexFlow
+    revision: cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6
+    catalogSha256:
+      "16": 471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7
+      "17": 16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d
+    reg15LockSha256: 01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353
+  sourceCandidate: RC16-art-6-caput-base
+  canonicalCandidate: br-bcb-cmn-rc-2025-016--art-006-caput--candidato--vedar-formalizacao-contratos-nas-hipoteses-dos-incisos--29280c73a702
+  target:
+    ref: BR-RC16-art-6-caput-base
+    digest: sha256:f5b55ba1c30f96f9508609798c67a10ce302dae851efb302d93ec84f3f1af974
+  sourceLocator: 2025/normativos_52766#art-6-caput
+  sourceTextSha256: cd290ac578838b11ad37b40deae5615750eff886b9935061bce913e9a04da368
+  modality: prohibition
+  reviewStatus: pending
+  strictGate: blocked
+  originalLimitations:
+    - Veda formalização nas hipóteses enumeradas; exceções permanecem dentro de cada ramo, sem liberar contratação automaticamente. Negação de exceção exige demonstração, não ausência de dados; alcance da composição e nomenclatura pendentes.
+  questionRefs: []
+  model:
+    candidateId: RC16-art-6-caput-base
+    title: Art. 6º caput — seis hipóteses com exceções locais
+    limitations:
+      - Veda formalização nas hipóteses enumeradas; exceções permanecem dentro de cada ramo, sem liberar contratação automaticamente. Negação de exceção exige demonstração, não ausência de dados; alcance da composição e nomenclatura pendentes.
+      - A apresentação é por ramo e não converte ausência de ramo aplicável em permissão. Não resolve finalidade de correspondente, similaridade de nomenclatura ou regulamentação específica.
+    types:
+      - C-PROPOSTA
+      - C-PRESTADORA
+      - C-TOMADORA
+    predicates:
+      F-FINALIDADE-CORRESPONDENTE:
+        proposta: C-PROPOSTA
+      F-FORMALIZA-PROPOSTA:
+        prestadora: C-PRESTADORA
+        proposta: C-PROPOSTA
+      F-MESMO-CONGLOMERADO:
+        prestadora: C-PRESTADORA
+        tomadora: C-TOMADORA
+      F-NOMENCLATURA-REGRA-ESPECIFICA:
+        tomadora: C-TOMADORA
+      F-PARTES-PROPOSTA:
+        proposta: C-PROPOSTA
+        prestadora: C-PRESTADORA
+        tomadora: C-TOMADORA
+      F-REGULADA-TOMADORA:
+        tomadora: C-TOMADORA
+      F-TERMO-SFN-SPB:
+        tomadora: C-TOMADORA
+      F-TOMADORA-ART1:
+        tomadora: C-TOMADORA
+      F-VIGENTE-OUTRA-POSPAGA:
+        tomadora: C-TOMADORA
+        prestadora: C-PRESTADORA
+      F-VIGENTE-OUTRA-POUPANCA:
+        tomadora: C-TOMADORA
+        prestadora: C-PRESTADORA
+      F-VIGENTE-OUTRA-PREPAGA:
+        tomadora: C-TOMADORA
+        prestadora: C-PRESTADORA
+      F-VIGENTE-OUTRA-VISTA:
+        tomadora: C-TOMADORA
+        prestadora: C-PRESTADORA
+    eventTypes: {}
+    branches:
+      - id: inc-I
+        bind:
+          - variable: c
+            concept: C-PROPOSTA
+          - variable: p
+            concept: C-PRESTADORA
+          - variable: t
+            concept: C-TOMADORA
+        when:
+          op: all
+          operands:
+            - op: fact
+              fact: F-PARTES-PROPOSTA
+              bindings:
+                proposta: c
+                prestadora: p
+                tomadora: t
+            - op: fact
+              fact: F-FINALIDADE-CORRESPONDENTE
+              bindings:
+                proposta: c
+        assertion:
+          op: fact
+          fact: F-FORMALIZA-PROPOSTA
+          bindings:
+            prestadora: p
+            proposta: c
+      - id: inc-II
+        bind:
+          - variable: c
+            concept: C-PROPOSTA
+          - variable: p
+            concept: C-PRESTADORA
+          - variable: t
+            concept: C-TOMADORA
+        when:
+          op: all
+          operands:
+            - op: fact
+              fact: F-PARTES-PROPOSTA
+              bindings:
+                proposta: c
+                prestadora: p
+                tomadora: t
+            - op: fact
+              fact: F-VIGENTE-OUTRA-VISTA
+              bindings:
+                tomadora: t
+                prestadora: p
+        assertion:
+          op: fact
+          fact: F-FORMALIZA-PROPOSTA
+          bindings:
+            prestadora: p
+            proposta: c
+        unless:
+          op: all
+          operands:
+            - op: fact
+              fact: F-TOMADORA-ART1
+              bindings:
+                tomadora: t
+            - op: fact
+              fact: F-MESMO-CONGLOMERADO
+              bindings:
+                prestadora: p
+                tomadora: t
+      - id: inc-III
+        bind:
+          - variable: c
+            concept: C-PROPOSTA
+          - variable: p
+            concept: C-PRESTADORA
+          - variable: t
+            concept: C-TOMADORA
+        when:
+          op: all
+          operands:
+            - op: fact
+              fact: F-PARTES-PROPOSTA
+              bindings:
+                proposta: c
+                prestadora: p
+                tomadora: t
+            - op: fact
+              fact: F-VIGENTE-OUTRA-POUPANCA
+              bindings:
+                tomadora: t
+                prestadora: p
+        assertion:
+          op: fact
+          fact: F-FORMALIZA-PROPOSTA
+          bindings:
+            prestadora: p
+            proposta: c
+        unless:
+          op: all
+          operands:
+            - op: fact
+              fact: F-TOMADORA-ART1
+              bindings:
+                tomadora: t
+            - op: fact
+              fact: F-MESMO-CONGLOMERADO
+              bindings:
+                prestadora: p
+                tomadora: t
+      - id: inc-IV
+        bind:
+          - variable: c
+            concept: C-PROPOSTA
+          - variable: p
+            concept: C-PRESTADORA
+          - variable: t
+            concept: C-TOMADORA
+        when:
+          op: all
+          operands:
+            - op: fact
+              fact: F-PARTES-PROPOSTA
+              bindings:
+                proposta: c
+                prestadora: p
+                tomadora: t
+            - op: fact
+              fact: F-VIGENTE-OUTRA-PREPAGA
+              bindings:
+                tomadora: t
+                prestadora: p
+        assertion:
+          op: fact
+          fact: F-FORMALIZA-PROPOSTA
+          bindings:
+            prestadora: p
+            proposta: c
+        unless:
+          op: all
+          operands:
+            - op: fact
+              fact: F-TOMADORA-ART1
+              bindings:
+                tomadora: t
+            - op: fact
+              fact: F-MESMO-CONGLOMERADO
+              bindings:
+                prestadora: p
+                tomadora: t
+      - id: inc-V
+        bind:
+          - variable: c
+            concept: C-PROPOSTA
+          - variable: p
+            concept: C-PRESTADORA
+          - variable: t
+            concept: C-TOMADORA
+        when:
+          op: all
+          operands:
+            - op: fact
+              fact: F-PARTES-PROPOSTA
+              bindings:
+                proposta: c
+                prestadora: p
+                tomadora: t
+            - op: fact
+              fact: F-VIGENTE-OUTRA-POSPAGA
+              bindings:
+                tomadora: t
+                prestadora: p
+        assertion:
+          op: fact
+          fact: F-FORMALIZA-PROPOSTA
+          bindings:
+            prestadora: p
+            proposta: c
+        unless:
+          op: all
+          operands:
+            - op: fact
+              fact: F-TOMADORA-ART1
+              bindings:
+                tomadora: t
+            - op: fact
+              fact: F-MESMO-CONGLOMERADO
+              bindings:
+                prestadora: p
+                tomadora: t
+      - id: inc-VI
+        bind:
+          - variable: c
+            concept: C-PROPOSTA
+          - variable: p
+            concept: C-PRESTADORA
+          - variable: t
+            concept: C-TOMADORA
+        when:
+          op: all
+          operands:
+            - op: fact
+              fact: F-PARTES-PROPOSTA
+              bindings:
+                proposta: c
+                prestadora: p
+                tomadora: t
+            - op: fact
+              fact: F-TERMO-SFN-SPB
+              bindings:
+                tomadora: t
+        assertion:
+          op: fact
+          fact: F-FORMALIZA-PROPOSTA
+          bindings:
+            prestadora: p
+            proposta: c
+        unless:
+          op: all
+          operands:
+            - op: fact
+              fact: F-REGULADA-TOMADORA
+              bindings:
+                tomadora: t
+            - op: fact
+              fact: F-NOMENCLATURA-REGRA-ESPECIFICA
+              bindings:
+                tomadora: t
+  cases:
+    - id: same-group-does-not-exempt-correspondent
+      domains:
+        C-PROPOSTA:
+          members:
+            - c1
+          complete: true
+        C-PRESTADORA:
+          members:
+            - p1
+          complete: true
+        C-TOMADORA:
+          members:
+            - t1
+          complete: true
+      facts:
+        - fact: F-PARTES-PROPOSTA
+          bindings:
+            proposta: c1
+            prestadora: p1
+            tomadora: t1
+          value: T
+        - fact: F-FINALIDADE-CORRESPONDENTE
+          bindings:
+            proposta: c1
+          value: T
+        - fact: F-VIGENTE-OUTRA-VISTA
+          bindings:
+            tomadora: t1
+            prestadora: p1
+          value: T
+        - fact: F-VIGENTE-OUTRA-POUPANCA
+          bindings:
+            tomadora: t1
+            prestadora: p1
+          value: T
+        - fact: F-VIGENTE-OUTRA-PREPAGA
+          bindings:
+            tomadora: t1
+            prestadora: p1
+          value: T
+        - fact: F-VIGENTE-OUTRA-POSPAGA
+          bindings:
+            tomadora: t1
+            prestadora: p1
+          value: T
+        - fact: F-TOMADORA-ART1
+          bindings:
+            tomadora: t1
+          value: T
+        - fact: F-MESMO-CONGLOMERADO
+          bindings:
+            prestadora: p1
+            tomadora: t1
+          value: T
+        - fact: F-TERMO-SFN-SPB
+          bindings:
+            tomadora: t1
+          value: T
+        - fact: F-REGULADA-TOMADORA
+          bindings:
+            tomadora: t1
+          value: T
+        - fact: F-NOMENCLATURA-REGRA-ESPECIFICA
+          bindings:
+            tomadora: t1
+          value: T
+        - fact: F-FORMALIZA-PROPOSTA
+          bindings:
+            prestadora: p1
+            proposta: c1
+          value: T
+      events: []
+      expected:
+        - branchId: inc-I
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: applicable
+          assertion: T
+        - branchId: inc-II
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: exception-documented
+          assertion: U
+        - branchId: inc-III
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: exception-documented
+          assertion: U
+        - branchId: inc-IV
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: exception-documented
+          assertion: U
+        - branchId: inc-V
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: exception-documented
+          assertion: U
+        - branchId: inc-VI
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: exception-documented
+          assertion: U
+      expectedIncompleteBranches: []
+    - id: nomenclature-exception-distinct
+      domains:
+        C-PROPOSTA:
+          members:
+            - c1
+          complete: true
+        C-PRESTADORA:
+          members:
+            - p1
+          complete: true
+        C-TOMADORA:
+          members:
+            - t1
+          complete: true
+      facts:
+        - fact: F-PARTES-PROPOSTA
+          bindings:
+            proposta: c1
+            prestadora: p1
+            tomadora: t1
+          value: T
+        - fact: F-FINALIDADE-CORRESPONDENTE
+          bindings:
+            proposta: c1
+          value: F
+        - fact: F-VIGENTE-OUTRA-VISTA
+          bindings:
+            tomadora: t1
+            prestadora: p1
+          value: T
+        - fact: F-VIGENTE-OUTRA-POUPANCA
+          bindings:
+            tomadora: t1
+            prestadora: p1
+          value: T
+        - fact: F-VIGENTE-OUTRA-PREPAGA
+          bindings:
+            tomadora: t1
+            prestadora: p1
+          value: T
+        - fact: F-VIGENTE-OUTRA-POSPAGA
+          bindings:
+            tomadora: t1
+            prestadora: p1
+          value: T
+        - fact: F-TOMADORA-ART1
+          bindings:
+            tomadora: t1
+          value: T
+        - fact: F-MESMO-CONGLOMERADO
+          bindings:
+            prestadora: p1
+            tomadora: t1
+          value: T
+        - fact: F-TERMO-SFN-SPB
+          bindings:
+            tomadora: t1
+          value: T
+        - fact: F-REGULADA-TOMADORA
+          bindings:
+            tomadora: t1
+          value: T
+        - fact: F-NOMENCLATURA-REGRA-ESPECIFICA
+          bindings:
+            tomadora: t1
+          value: F
+        - fact: F-FORMALIZA-PROPOSTA
+          bindings:
+            prestadora: p1
+            proposta: c1
+          value: T
+      events: []
+      expected:
+        - branchId: inc-I
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: outside-slice
+          assertion: U
+        - branchId: inc-II
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: exception-documented
+          assertion: U
+        - branchId: inc-III
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: exception-documented
+          assertion: U
+        - branchId: inc-IV
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: exception-documented
+          assertion: U
+        - branchId: inc-V
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: exception-documented
+          assertion: U
+        - branchId: inc-VI
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: applicable
+          assertion: T
+      expectedIncompleteBranches: []
+    - id: different-modalities-and-unknown-exception
+      domains:
+        C-PROPOSTA:
+          members:
+            - c1
+          complete: true
+        C-PRESTADORA:
+          members:
+            - p1
+          complete: true
+        C-TOMADORA:
+          members:
+            - t1
+          complete: true
+      facts:
+        - fact: F-PARTES-PROPOSTA
+          bindings:
+            proposta: c1
+            prestadora: p1
+            tomadora: t1
+          value: T
+        - fact: F-FINALIDADE-CORRESPONDENTE
+          bindings:
+            proposta: c1
+          value: F
+        - fact: F-VIGENTE-OUTRA-VISTA
+          bindings:
+            tomadora: t1
+            prestadora: p1
+          value: F
+        - fact: F-VIGENTE-OUTRA-POUPANCA
+          bindings:
+            tomadora: t1
+            prestadora: p1
+          value: T
+        - fact: F-VIGENTE-OUTRA-PREPAGA
+          bindings:
+            tomadora: t1
+            prestadora: p1
+          value: F
+        - fact: F-VIGENTE-OUTRA-POSPAGA
+          bindings:
+            tomadora: t1
+            prestadora: p1
+          value: T
+        - fact: F-TOMADORA-ART1
+          bindings:
+            tomadora: t1
+          value: T
+        - fact: F-TERMO-SFN-SPB
+          bindings:
+            tomadora: t1
+          value: F
+        - fact: F-FORMALIZA-PROPOSTA
+          bindings:
+            prestadora: p1
+            proposta: c1
+          value: T
+      events: []
+      expected:
+        - branchId: inc-I
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: outside-slice
+          assertion: U
+        - branchId: inc-II
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: outside-slice
+          assertion: U
+        - branchId: inc-III
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: unknown
+          assertion: U
+        - branchId: inc-IV
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: outside-slice
+          assertion: U
+        - branchId: inc-V
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: unknown
+          assertion: U
+        - branchId: inc-VI
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: outside-slice
+          assertion: U
+      expectedIncompleteBranches: []
+    - id: confirmed-counterpart-outside
+      domains:
+        C-PROPOSTA:
+          members:
+            - c1
+          complete: true
+        C-PRESTADORA:
+          members:
+            - p1
+          complete: true
+        C-TOMADORA:
+          members:
+            - t1
+          complete: true
+      facts:
+        - fact: F-PARTES-PROPOSTA
+          bindings:
+            proposta: c1
+            prestadora: p1
+            tomadora: t1
+          value: F
+        - fact: F-FINALIDADE-CORRESPONDENTE
+          bindings:
+            proposta: c1
+          value: T
+        - fact: F-VIGENTE-OUTRA-VISTA
+          bindings:
+            tomadora: t1
+            prestadora: p1
+          value: T
+        - fact: F-VIGENTE-OUTRA-POUPANCA
+          bindings:
+            tomadora: t1
+            prestadora: p1
+          value: T
+        - fact: F-VIGENTE-OUTRA-PREPAGA
+          bindings:
+            tomadora: t1
+            prestadora: p1
+          value: T
+        - fact: F-VIGENTE-OUTRA-POSPAGA
+          bindings:
+            tomadora: t1
+            prestadora: p1
+          value: T
+        - fact: F-TOMADORA-ART1
+          bindings:
+            tomadora: t1
+          value: T
+        - fact: F-MESMO-CONGLOMERADO
+          bindings:
+            prestadora: p1
+            tomadora: t1
+          value: T
+        - fact: F-TERMO-SFN-SPB
+          bindings:
+            tomadora: t1
+          value: T
+        - fact: F-REGULADA-TOMADORA
+          bindings:
+            tomadora: t1
+          value: T
+        - fact: F-NOMENCLATURA-REGRA-ESPECIFICA
+          bindings:
+            tomadora: t1
+          value: T
+        - fact: F-FORMALIZA-PROPOSTA
+          bindings:
+            prestadora: p1
+            proposta: c1
+          value: T
+      events: []
+      expected:
+        - branchId: inc-I
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: outside-slice
+          assertion: U
+        - branchId: inc-II
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: outside-slice
+          assertion: U
+        - branchId: inc-III
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: outside-slice
+          assertion: U
+        - branchId: inc-IV
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: outside-slice
+          assertion: U
+        - branchId: inc-V
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: outside-slice
+          assertion: U
+        - branchId: inc-VI
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: outside-slice
+          assertion: U
+      expectedIncompleteBranches: []
+    - id: formalization-negative-only-active-poupanca
+      domains:
+        C-PROPOSTA:
+          members:
+            - c1
+          complete: true
+        C-PRESTADORA:
+          members:
+            - p1
+          complete: true
+        C-TOMADORA:
+          members:
+            - t1
+          complete: true
+      facts:
+        - fact: F-PARTES-PROPOSTA
+          bindings:
+            proposta: c1
+            prestadora: p1
+            tomadora: t1
+          value: T
+        - fact: F-FINALIDADE-CORRESPONDENTE
+          bindings:
+            proposta: c1
+          value: F
+        - fact: F-VIGENTE-OUTRA-VISTA
+          bindings:
+            tomadora: t1
+            prestadora: p1
+          value: F
+        - fact: F-VIGENTE-OUTRA-POUPANCA
+          bindings:
+            tomadora: t1
+            prestadora: p1
+          value: T
+        - fact: F-VIGENTE-OUTRA-PREPAGA
+          bindings:
+            tomadora: t1
+            prestadora: p1
+          value: F
+        - fact: F-VIGENTE-OUTRA-POSPAGA
+          bindings:
+            tomadora: t1
+            prestadora: p1
+          value: F
+        - fact: F-TOMADORA-ART1
+          bindings:
+            tomadora: t1
+          value: F
+        - fact: F-TERMO-SFN-SPB
+          bindings:
+            tomadora: t1
+          value: F
+        - fact: F-FORMALIZA-PROPOSTA
+          bindings:
+            prestadora: p1
+            proposta: c1
+          value: F
+      events: []
+      expected:
+        - branchId: inc-I
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: outside-slice
+          assertion: U
+        - branchId: inc-II
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: outside-slice
+          assertion: U
+        - branchId: inc-III
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: applicable
+          assertion: F
+        - branchId: inc-IV
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: outside-slice
+          assertion: U
+        - branchId: inc-V
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: outside-slice
+          assertion: U
+        - branchId: inc-VI
+          bindings:
+            c: c1
+            p: p1
+            t: t1
+          scope: outside-slice
+          assertion: U
+      expectedIncompleteBranches: []
+  claim: synthetic-factual-observation-only

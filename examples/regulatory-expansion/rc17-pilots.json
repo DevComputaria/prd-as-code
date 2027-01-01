@@ -1,0 +1,2430 @@
+[
+  {
+    "candidateId": "RC17-art-8-caput-base",
+    "title": "Guardas documentais e exceções independentes do art. 8º",
+    "limitations": [
+      "A-11: os predicados F-ART8-INC-I e F-ART8-INC-II registram evidências separadas; não se introduz all/any para sua composição. F-ART8-INCISOS-ENQUADRAMENTO é entrada de revisão humana documentada, não resultado inferido pelo modelo nem substituto da interpretação pendente.",
+      "Sem avaliação válida do vínculo e dos dois incisos não há decisão automática. A ausência de prova de sujeição à autorização, de evidência dos incisos ou de evidência de exceção não autoriza concluir a vedação, nem sua não incidência.",
+      "As hipóteses do § 2º são preservadas como exceções separadas, somente quando comprovadas; o modelo não decide enquadramento à legislação do inciso I nem classifica atividades acessórias/operacionais do inciso II (A-05/A-06).",
+      "A modalidade prohibition é herdada do candidato; a asserção positiva representa a conduta objeto da vedação, não uma permissão ou ordem de contratação. Art. 8º § 1º e seu prazo são tratados separadamente.",
+      "Formulação parcial de incidência condicionada à avaliação; não aprovada, não executável como decisão de conformidade, não resolve A-11 e não modifica o gate de promoção pendente.",
+      "A-11 permanece pendente; o fato de enquadramento é entrada documental sintética, não composição inferida de incisos. Exceção documentada não aprova contratação."
+    ],
+    "types": [
+      "C-INST",
+      "C-VINCULO",
+      "C-ART8-ENTIDADE",
+      "C-ART8-AVALIACAO-INCISOS"
+    ],
+    "predicates": {
+      "F-ART8-OFERTA": {
+        "vinculo": "C-VINCULO"
+      },
+      "F-ART8-NAO-SUJEITA": {
+        "entidade": "C-ART8-ENTIDADE"
+      },
+      "F-ART8-INCISOS-ENQUADRAMENTO": {
+        "avaliacao": "C-ART8-AVALIACAO-INCISOS",
+        "instituicao": "C-INST",
+        "vinculo": "C-VINCULO",
+        "entidade": "C-ART8-ENTIDADE"
+      },
+      "F-ART8-EXCECAO-I": {
+        "vinculo": "C-VINCULO",
+        "entidade": "C-ART8-ENTIDADE"
+      },
+      "F-ART8-EXCECAO-II": {
+        "vinculo": "C-VINCULO"
+      },
+      "F-ART8-FIRMA-VINCULO": {
+        "instituicao": "C-INST",
+        "vinculo": "C-VINCULO",
+        "entidade": "C-ART8-ENTIDADE"
+      }
+    },
+    "eventTypes": {},
+    "branches": [
+      {
+        "id": "B-INCIDENCIA",
+        "bind": [
+          {
+            "variable": "i",
+            "concept": "C-INST"
+          },
+          {
+            "variable": "v",
+            "concept": "C-VINCULO"
+          },
+          {
+            "variable": "e",
+            "concept": "C-ART8-ENTIDADE"
+          },
+          {
+            "variable": "a",
+            "concept": "C-ART8-AVALIACAO-INCISOS"
+          }
+        ],
+        "assertion": {
+          "op": "fact",
+          "fact": "F-ART8-FIRMA-VINCULO",
+          "bindings": {
+            "instituicao": "i",
+            "vinculo": "v",
+            "entidade": "e"
+          }
+        },
+        "when": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "fact",
+              "fact": "F-ART8-OFERTA",
+              "bindings": {
+                "vinculo": "v"
+              }
+            },
+            {
+              "op": "fact",
+              "fact": "F-ART8-NAO-SUJEITA",
+              "bindings": {
+                "entidade": "e"
+              }
+            },
+            {
+              "op": "fact",
+              "fact": "F-ART8-INCISOS-ENQUADRAMENTO",
+              "bindings": {
+                "avaliacao": "a",
+                "instituicao": "i",
+                "vinculo": "v",
+                "entidade": "e"
+              }
+            }
+          ]
+        },
+        "unless": {
+          "op": "any",
+          "operands": [
+            {
+              "op": "fact",
+              "fact": "F-ART8-EXCECAO-I",
+              "bindings": {
+                "vinculo": "v",
+                "entidade": "e"
+              }
+            },
+            {
+              "op": "fact",
+              "fact": "F-ART8-EXCECAO-II",
+              "bindings": {
+                "vinculo": "v"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "cases": [
+      {
+        "id": "GUARD_COMPROVADO_SEM_EXCECOES_NO_RECORTE",
+        "domains": {
+          "C-INST": {
+            "members": [
+              "I"
+            ],
+            "complete": true
+          },
+          "C-VINCULO": {
+            "members": [
+              "V"
+            ],
+            "complete": true
+          },
+          "C-ART8-ENTIDADE": {
+            "members": [
+              "E"
+            ],
+            "complete": true
+          },
+          "C-ART8-AVALIACAO-INCISOS": {
+            "members": [
+              "A"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-ART8-OFERTA",
+            "bindings": {
+              "vinculo": "V"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-ART8-NAO-SUJEITA",
+            "bindings": {
+              "entidade": "E"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-ART8-INCISOS-ENQUADRAMENTO",
+            "bindings": {
+              "avaliacao": "A",
+              "instituicao": "I",
+              "vinculo": "V",
+              "entidade": "E"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-ART8-EXCECAO-I",
+            "bindings": {
+              "vinculo": "V",
+              "entidade": "E"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-ART8-EXCECAO-II",
+            "bindings": {
+              "vinculo": "V"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-ART8-FIRMA-VINCULO",
+            "bindings": {
+              "instituicao": "I",
+              "vinculo": "V",
+              "entidade": "E"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "B-INCIDENCIA",
+            "bindings": {
+              "i": "I",
+              "v": "V",
+              "e": "E",
+              "a": "A"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "EXCECAO_I_DOCUMENTADA",
+        "domains": {
+          "C-INST": {
+            "members": [
+              "I"
+            ],
+            "complete": true
+          },
+          "C-VINCULO": {
+            "members": [
+              "V"
+            ],
+            "complete": true
+          },
+          "C-ART8-ENTIDADE": {
+            "members": [
+              "E"
+            ],
+            "complete": true
+          },
+          "C-ART8-AVALIACAO-INCISOS": {
+            "members": [
+              "A"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-ART8-OFERTA",
+            "bindings": {
+              "vinculo": "V"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-ART8-NAO-SUJEITA",
+            "bindings": {
+              "entidade": "E"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-ART8-INCISOS-ENQUADRAMENTO",
+            "bindings": {
+              "avaliacao": "A",
+              "instituicao": "I",
+              "vinculo": "V",
+              "entidade": "E"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-ART8-EXCECAO-I",
+            "bindings": {
+              "vinculo": "V",
+              "entidade": "E"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-ART8-FIRMA-VINCULO",
+            "bindings": {
+              "instituicao": "I",
+              "vinculo": "V",
+              "entidade": "E"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "B-INCIDENCIA",
+            "bindings": {
+              "i": "I",
+              "v": "V",
+              "e": "E",
+              "a": "A"
+            },
+            "scope": "exception-documented",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "EXCECAO_AUSENTE_NAO_EQUIVALE_F",
+        "domains": {
+          "C-INST": {
+            "members": [
+              "I"
+            ],
+            "complete": true
+          },
+          "C-VINCULO": {
+            "members": [
+              "V"
+            ],
+            "complete": true
+          },
+          "C-ART8-ENTIDADE": {
+            "members": [
+              "E"
+            ],
+            "complete": true
+          },
+          "C-ART8-AVALIACAO-INCISOS": {
+            "members": [
+              "A"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-ART8-OFERTA",
+            "bindings": {
+              "vinculo": "V"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-ART8-NAO-SUJEITA",
+            "bindings": {
+              "entidade": "E"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-ART8-INCISOS-ENQUADRAMENTO",
+            "bindings": {
+              "avaliacao": "A",
+              "instituicao": "I",
+              "vinculo": "V",
+              "entidade": "E"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-ART8-EXCECAO-I",
+            "bindings": {
+              "vinculo": "V",
+              "entidade": "E"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-ART8-FIRMA-VINCULO",
+            "bindings": {
+              "instituicao": "I",
+              "vinculo": "V",
+              "entidade": "E"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "B-INCIDENCIA",
+            "bindings": {
+              "i": "I",
+              "v": "V",
+              "e": "E",
+              "a": "A"
+            },
+            "scope": "unknown",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "COMPOSICAO_INCISOS_SEM_AVALIACAO",
+        "domains": {
+          "C-INST": {
+            "members": [
+              "I"
+            ],
+            "complete": true
+          },
+          "C-VINCULO": {
+            "members": [
+              "V"
+            ],
+            "complete": true
+          },
+          "C-ART8-ENTIDADE": {
+            "members": [
+              "E"
+            ],
+            "complete": true
+          },
+          "C-ART8-AVALIACAO-INCISOS": {
+            "members": [
+              "A"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-ART8-OFERTA",
+            "bindings": {
+              "vinculo": "V"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-ART8-NAO-SUJEITA",
+            "bindings": {
+              "entidade": "E"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-ART8-EXCECAO-I",
+            "bindings": {
+              "vinculo": "V",
+              "entidade": "E"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-ART8-EXCECAO-II",
+            "bindings": {
+              "vinculo": "V"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-ART8-FIRMA-VINCULO",
+            "bindings": {
+              "instituicao": "I",
+              "vinculo": "V",
+              "entidade": "E"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "B-INCIDENCIA",
+            "bindings": {
+              "i": "I",
+              "v": "V",
+              "e": "E",
+              "a": "A"
+            },
+            "scope": "unknown",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "VINCULO_FORA_OFERTA_COMPROVADO",
+        "domains": {
+          "C-INST": {
+            "members": [
+              "I"
+            ],
+            "complete": true
+          },
+          "C-VINCULO": {
+            "members": [
+              "V"
+            ],
+            "complete": true
+          },
+          "C-ART8-ENTIDADE": {
+            "members": [
+              "E"
+            ],
+            "complete": true
+          },
+          "C-ART8-AVALIACAO-INCISOS": {
+            "members": [
+              "A"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-ART8-OFERTA",
+            "bindings": {
+              "vinculo": "V"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-ART8-NAO-SUJEITA",
+            "bindings": {
+              "entidade": "E"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-ART8-INCISOS-ENQUADRAMENTO",
+            "bindings": {
+              "avaliacao": "A",
+              "instituicao": "I",
+              "vinculo": "V",
+              "entidade": "E"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-ART8-FIRMA-VINCULO",
+            "bindings": {
+              "instituicao": "I",
+              "vinculo": "V",
+              "entidade": "E"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "B-INCIDENCIA",
+            "bindings": {
+              "i": "I",
+              "v": "V",
+              "e": "E",
+              "a": "A"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      }
+    ]
+  },
+  {
+    "candidateId": "RC17-art-9-par-1-base",
+    "title": "Testemunha local do plano no recorte de desacordo",
+    "limitations": [
+      "Exige determinação do desacordo, preserva as exceções §4 sem compor a dispensa de elaboração do plano.",
+      "Exceções a revisar no catálogo: art-9-par-4-inc-I, art-9-par-4-inc-II.",
+      "O predicado institucional de desacordo não individualiza lacunas e as exceções §4 continuam sem composição. A ausência de unless neste experimento não nega exceção; resultado é apenas testemunha factual no recorte."
+    ],
+    "types": [
+      "C-INST",
+      "C-PLANO"
+    ],
+    "predicates": {
+      "F-DESACORDO": {
+        "instituicao": "C-INST"
+      },
+      "F-ELABORA-PLANO": {
+        "instituicao": "C-INST",
+        "plano": "C-PLANO"
+      }
+    },
+    "eventTypes": {},
+    "branches": [
+      {
+        "id": "B-PLANO",
+        "bind": [
+          {
+            "variable": "i",
+            "concept": "C-INST"
+          }
+        ],
+        "assertion": {
+          "op": "exists",
+          "variable": "p",
+          "concept": "C-PLANO",
+          "body": {
+            "op": "fact",
+            "fact": "F-ELABORA-PLANO",
+            "bindings": {
+              "instituicao": "i",
+              "plano": "p"
+            }
+          }
+        },
+        "when": {
+          "op": "fact",
+          "fact": "F-DESACORDO",
+          "bindings": {
+            "instituicao": "i"
+          }
+        }
+      }
+    ],
+    "cases": [
+      {
+        "id": "TESTEMUNHA_PLANO_P2",
+        "domains": {
+          "C-INST": {
+            "members": [
+              "I"
+            ],
+            "complete": true
+          },
+          "C-PLANO": {
+            "members": [
+              "P1",
+              "P2"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-DESACORDO",
+            "bindings": {
+              "instituicao": "I"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-ELABORA-PLANO",
+            "bindings": {
+              "instituicao": "I",
+              "plano": "P1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-ELABORA-PLANO",
+            "bindings": {
+              "instituicao": "I",
+              "plano": "P2"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "B-PLANO",
+            "bindings": {
+              "i": "I"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "NENHUM_PLANO_EM_DOMINIO_COMPLETO",
+        "domains": {
+          "C-INST": {
+            "members": [
+              "I"
+            ],
+            "complete": true
+          },
+          "C-PLANO": {
+            "members": [
+              "P1",
+              "P2"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-DESACORDO",
+            "bindings": {
+              "instituicao": "I"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-ELABORA-PLANO",
+            "bindings": {
+              "instituicao": "I",
+              "plano": "P1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-ELABORA-PLANO",
+            "bindings": {
+              "instituicao": "I",
+              "plano": "P2"
+            },
+            "value": "F"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "B-PLANO",
+            "bindings": {
+              "i": "I"
+            },
+            "scope": "applicable",
+            "assertion": "F"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "NENHUM_TESTEMUNHO_DOMINIO_INCOMPLETO",
+        "domains": {
+          "C-INST": {
+            "members": [
+              "I"
+            ],
+            "complete": true
+          },
+          "C-PLANO": {
+            "members": [
+              "P1",
+              "P2"
+            ],
+            "complete": false
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-DESACORDO",
+            "bindings": {
+              "instituicao": "I"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-ELABORA-PLANO",
+            "bindings": {
+              "instituicao": "I",
+              "plano": "P1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-ELABORA-PLANO",
+            "bindings": {
+              "instituicao": "I",
+              "plano": "P2"
+            },
+            "value": "F"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "B-PLANO",
+            "bindings": {
+              "i": "I"
+            },
+            "scope": "applicable",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "DESACORDO_NAO_DETERMINADO",
+        "domains": {
+          "C-INST": {
+            "members": [
+              "I"
+            ],
+            "complete": true
+          },
+          "C-PLANO": {
+            "members": [
+              "P1",
+              "P2"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-ELABORA-PLANO",
+            "bindings": {
+              "instituicao": "I",
+              "plano": "P2"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "B-PLANO",
+            "bindings": {
+              "i": "I"
+            },
+            "scope": "unknown",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "DESACORDO_EXPLICITAMENTE_F",
+        "domains": {
+          "C-INST": {
+            "members": [
+              "I"
+            ],
+            "complete": true
+          },
+          "C-PLANO": {
+            "members": [
+              "P1",
+              "P2"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-DESACORDO",
+            "bindings": {
+              "instituicao": "I"
+            },
+            "value": "F"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "B-PLANO",
+            "bindings": {
+              "i": "I"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      }
+    ]
+  },
+  {
+    "candidateId": "RC17-art-9-par-2-inc-I-base",
+    "title": "Composição do conteúdo mínimo por testemunhas locais",
+    "limitations": [
+      "Não quantifica complexidade ou comprova suficiência do procedimento, etapa ou prazo. Prazo máximo do §3 é restrição temporal distinta.",
+      "Ambiguidades pendentes: RC17-A-07.",
+      "Modela somente existência de procedimento, etapa e prazo com fundamentação comum no modelo original; não garante suficiência dos conjuntos, complexidade adequada ou prazo jurídico."
+    ],
+    "types": [
+      "C-PLANO",
+      "C-PROCEDIMENTO",
+      "C-ETAPA",
+      "C-PRAZO",
+      "C-COMPLEXIDADE"
+    ],
+    "predicates": {
+      "F-PLANO-PROCEDIMENTO": {
+        "plano": "C-PLANO",
+        "procedimento": "C-PROCEDIMENTO"
+      },
+      "F-PLANO-ETAPA": {
+        "plano": "C-PLANO",
+        "etapa": "C-ETAPA"
+      },
+      "F-PLANO-PRAZO": {
+        "plano": "C-PLANO",
+        "prazo": "C-PRAZO"
+      },
+      "F-PROCEDIMENTO-BASE": {
+        "plano": "C-PLANO",
+        "procedimento": "C-PROCEDIMENTO",
+        "complexidade": "C-COMPLEXIDADE"
+      },
+      "F-ETAPA-BASE": {
+        "plano": "C-PLANO",
+        "etapa": "C-ETAPA",
+        "complexidade": "C-COMPLEXIDADE"
+      },
+      "F-PRAZO-BASE": {
+        "plano": "C-PLANO",
+        "prazo": "C-PRAZO",
+        "complexidade": "C-COMPLEXIDADE"
+      }
+    },
+    "eventTypes": {},
+    "branches": [
+      {
+        "id": "B-CONTEUDO",
+        "bind": [
+          {
+            "variable": "p",
+            "concept": "C-PLANO"
+          }
+        ],
+        "assertion": {
+          "op": "exists",
+          "variable": "r",
+          "concept": "C-PROCEDIMENTO",
+          "body": {
+            "op": "exists",
+            "variable": "e",
+            "concept": "C-ETAPA",
+            "body": {
+              "op": "exists",
+              "variable": "z",
+              "concept": "C-PRAZO",
+              "body": {
+                "op": "exists",
+                "variable": "c",
+                "concept": "C-COMPLEXIDADE",
+                "body": {
+                  "op": "all",
+                  "operands": [
+                    {
+                      "op": "fact",
+                      "fact": "F-PLANO-PROCEDIMENTO",
+                      "bindings": {
+                        "plano": "p",
+                        "procedimento": "r"
+                      }
+                    },
+                    {
+                      "op": "fact",
+                      "fact": "F-PLANO-ETAPA",
+                      "bindings": {
+                        "plano": "p",
+                        "etapa": "e"
+                      }
+                    },
+                    {
+                      "op": "fact",
+                      "fact": "F-PLANO-PRAZO",
+                      "bindings": {
+                        "plano": "p",
+                        "prazo": "z"
+                      }
+                    },
+                    {
+                      "op": "fact",
+                      "fact": "F-PROCEDIMENTO-BASE",
+                      "bindings": {
+                        "plano": "p",
+                        "procedimento": "r",
+                        "complexidade": "c"
+                      }
+                    },
+                    {
+                      "op": "fact",
+                      "fact": "F-ETAPA-BASE",
+                      "bindings": {
+                        "plano": "p",
+                        "etapa": "e",
+                        "complexidade": "c"
+                      }
+                    },
+                    {
+                      "op": "fact",
+                      "fact": "F-PRAZO-BASE",
+                      "bindings": {
+                        "plano": "p",
+                        "prazo": "z",
+                        "complexidade": "c"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "cases": [
+      {
+        "id": "MESMA_COMPLEXIDADE_TESTEMUNHA",
+        "domains": {
+          "C-PLANO": {
+            "members": [
+              "P"
+            ],
+            "complete": true
+          },
+          "C-PROCEDIMENTO": {
+            "members": [
+              "R"
+            ],
+            "complete": true
+          },
+          "C-ETAPA": {
+            "members": [
+              "E"
+            ],
+            "complete": true
+          },
+          "C-PRAZO": {
+            "members": [
+              "Z"
+            ],
+            "complete": true
+          },
+          "C-COMPLEXIDADE": {
+            "members": [
+              "C1",
+              "C2"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-PLANO-PROCEDIMENTO",
+            "bindings": {
+              "plano": "P",
+              "procedimento": "R"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-PLANO-ETAPA",
+            "bindings": {
+              "plano": "P",
+              "etapa": "E"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-PLANO-PRAZO",
+            "bindings": {
+              "plano": "P",
+              "prazo": "Z"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-PROCEDIMENTO-BASE",
+            "bindings": {
+              "plano": "P",
+              "procedimento": "R",
+              "complexidade": "C1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-ETAPA-BASE",
+            "bindings": {
+              "plano": "P",
+              "etapa": "E",
+              "complexidade": "C1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-PRAZO-BASE",
+            "bindings": {
+              "plano": "P",
+              "prazo": "Z",
+              "complexidade": "C1"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "B-CONTEUDO",
+            "bindings": {
+              "p": "P"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "FUNDAMENTACAO_DISTRIBUIDA_SEM_TESTEMUNHA_UNICA",
+        "domains": {
+          "C-PLANO": {
+            "members": [
+              "P"
+            ],
+            "complete": true
+          },
+          "C-PROCEDIMENTO": {
+            "members": [
+              "R"
+            ],
+            "complete": true
+          },
+          "C-ETAPA": {
+            "members": [
+              "E"
+            ],
+            "complete": true
+          },
+          "C-PRAZO": {
+            "members": [
+              "Z"
+            ],
+            "complete": true
+          },
+          "C-COMPLEXIDADE": {
+            "members": [
+              "C1",
+              "C2"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-PLANO-PROCEDIMENTO",
+            "bindings": {
+              "plano": "P",
+              "procedimento": "R"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-PLANO-ETAPA",
+            "bindings": {
+              "plano": "P",
+              "etapa": "E"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-PLANO-PRAZO",
+            "bindings": {
+              "plano": "P",
+              "prazo": "Z"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-PROCEDIMENTO-BASE",
+            "bindings": {
+              "plano": "P",
+              "procedimento": "R",
+              "complexidade": "C1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-ETAPA-BASE",
+            "bindings": {
+              "plano": "P",
+              "etapa": "E",
+              "complexidade": "C1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-PRAZO-BASE",
+            "bindings": {
+              "plano": "P",
+              "prazo": "Z",
+              "complexidade": "C1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-PROCEDIMENTO-BASE",
+            "bindings": {
+              "plano": "P",
+              "procedimento": "R",
+              "complexidade": "C2"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-ETAPA-BASE",
+            "bindings": {
+              "plano": "P",
+              "etapa": "E",
+              "complexidade": "C2"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-PRAZO-BASE",
+            "bindings": {
+              "plano": "P",
+              "prazo": "Z",
+              "complexidade": "C2"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "B-CONTEUDO",
+            "bindings": {
+              "p": "P"
+            },
+            "scope": "applicable",
+            "assertion": "F"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "FUNDAMENTACAO_INCOMPLETA",
+        "domains": {
+          "C-PLANO": {
+            "members": [
+              "P"
+            ],
+            "complete": true
+          },
+          "C-PROCEDIMENTO": {
+            "members": [
+              "R"
+            ],
+            "complete": true
+          },
+          "C-ETAPA": {
+            "members": [
+              "E"
+            ],
+            "complete": true
+          },
+          "C-PRAZO": {
+            "members": [
+              "Z"
+            ],
+            "complete": true
+          },
+          "C-COMPLEXIDADE": {
+            "members": [
+              "C1",
+              "C2"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-PLANO-PROCEDIMENTO",
+            "bindings": {
+              "plano": "P",
+              "procedimento": "R"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-PLANO-ETAPA",
+            "bindings": {
+              "plano": "P",
+              "etapa": "E"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-PLANO-PRAZO",
+            "bindings": {
+              "plano": "P",
+              "prazo": "Z"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-PROCEDIMENTO-BASE",
+            "bindings": {
+              "plano": "P",
+              "procedimento": "R",
+              "complexidade": "C1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-PRAZO-BASE",
+            "bindings": {
+              "plano": "P",
+              "prazo": "Z",
+              "complexidade": "C1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-PROCEDIMENTO-BASE",
+            "bindings": {
+              "plano": "P",
+              "procedimento": "R",
+              "complexidade": "C2"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-ETAPA-BASE",
+            "bindings": {
+              "plano": "P",
+              "etapa": "E",
+              "complexidade": "C2"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-PRAZO-BASE",
+            "bindings": {
+              "plano": "P",
+              "prazo": "Z",
+              "complexidade": "C2"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "B-CONTEUDO",
+            "bindings": {
+              "p": "P"
+            },
+            "scope": "applicable",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "BUSCA_INCOMPLETA_SEM_TESTEMUNHA",
+        "domains": {
+          "C-PLANO": {
+            "members": [
+              "P"
+            ],
+            "complete": true
+          },
+          "C-PROCEDIMENTO": {
+            "members": [
+              "R"
+            ],
+            "complete": true
+          },
+          "C-ETAPA": {
+            "members": [
+              "E"
+            ],
+            "complete": true
+          },
+          "C-PRAZO": {
+            "members": [
+              "Z"
+            ],
+            "complete": true
+          },
+          "C-COMPLEXIDADE": {
+            "members": [
+              "C1",
+              "C2"
+            ],
+            "complete": false
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-PLANO-PROCEDIMENTO",
+            "bindings": {
+              "plano": "P",
+              "procedimento": "R"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-PLANO-ETAPA",
+            "bindings": {
+              "plano": "P",
+              "etapa": "E"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-PLANO-PRAZO",
+            "bindings": {
+              "plano": "P",
+              "prazo": "Z"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-PROCEDIMENTO-BASE",
+            "bindings": {
+              "plano": "P",
+              "procedimento": "R",
+              "complexidade": "C1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-ETAPA-BASE",
+            "bindings": {
+              "plano": "P",
+              "etapa": "E",
+              "complexidade": "C1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-PRAZO-BASE",
+            "bindings": {
+              "plano": "P",
+              "prazo": "Z",
+              "complexidade": "C1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-PROCEDIMENTO-BASE",
+            "bindings": {
+              "plano": "P",
+              "procedimento": "R",
+              "complexidade": "C2"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-ETAPA-BASE",
+            "bindings": {
+              "plano": "P",
+              "etapa": "E",
+              "complexidade": "C2"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-PRAZO-BASE",
+            "bindings": {
+              "plano": "P",
+              "prazo": "Z",
+              "complexidade": "C2"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "B-CONTEUDO",
+            "bindings": {
+              "p": "P"
+            },
+            "scope": "applicable",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "TESTEMUNHA_ENCONTRADA_DOMINIO_INCOMPLETO",
+        "domains": {
+          "C-PLANO": {
+            "members": [
+              "P"
+            ],
+            "complete": true
+          },
+          "C-PROCEDIMENTO": {
+            "members": [
+              "R"
+            ],
+            "complete": true
+          },
+          "C-ETAPA": {
+            "members": [
+              "E"
+            ],
+            "complete": true
+          },
+          "C-PRAZO": {
+            "members": [
+              "Z"
+            ],
+            "complete": true
+          },
+          "C-COMPLEXIDADE": {
+            "members": [
+              "C1",
+              "C2"
+            ],
+            "complete": false
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-PLANO-PROCEDIMENTO",
+            "bindings": {
+              "plano": "P",
+              "procedimento": "R"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-PLANO-ETAPA",
+            "bindings": {
+              "plano": "P",
+              "etapa": "E"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-PLANO-PRAZO",
+            "bindings": {
+              "plano": "P",
+              "prazo": "Z"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-PROCEDIMENTO-BASE",
+            "bindings": {
+              "plano": "P",
+              "procedimento": "R",
+              "complexidade": "C2"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-ETAPA-BASE",
+            "bindings": {
+              "plano": "P",
+              "etapa": "E",
+              "complexidade": "C2"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-PRAZO-BASE",
+            "bindings": {
+              "plano": "P",
+              "prazo": "Z",
+              "complexidade": "C2"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "B-CONTEUDO",
+            "bindings": {
+              "p": "P"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      }
+    ]
+  },
+  {
+    "candidateId": "RC17-art-9-par-2-inc-II-base",
+    "title": "Elaborar e apresentar o mesmo plano",
+    "limitations": [
+      "Recorte de elaboração e apresentação do plano do §1; aplicabilidade e exceções do §4 não resolvidas. Prazo de 120 dias consta separado, sem cálculo de data final.",
+      "Ambiguidades pendentes: RC17-A-13.",
+      "Não calcula prazo de 120 dias, não resolve contagem A-13, não dispensa exceções §4. Eventual plano existente não demonstra conformidade."
+    ],
+    "types": [
+      "C-INST",
+      "C-PLANO",
+      "C-BCB"
+    ],
+    "predicates": {
+      "F-DESACORDO": {
+        "instituicao": "C-INST"
+      },
+      "F-ELABORA-PLANO": {
+        "instituicao": "C-INST",
+        "plano": "C-PLANO"
+      },
+      "F-APRESENTA-PLANO": {
+        "instituicao": "C-INST",
+        "plano": "C-PLANO",
+        "autoridade": "C-BCB"
+      }
+    },
+    "eventTypes": {},
+    "branches": [
+      {
+        "id": "B-ELABORA-APRESENTA",
+        "bind": [
+          {
+            "variable": "i",
+            "concept": "C-INST"
+          }
+        ],
+        "assertion": {
+          "op": "exists",
+          "variable": "p",
+          "concept": "C-PLANO",
+          "body": {
+            "op": "exists",
+            "variable": "b",
+            "concept": "C-BCB",
+            "body": {
+              "op": "all",
+              "operands": [
+                {
+                  "op": "fact",
+                  "fact": "F-ELABORA-PLANO",
+                  "bindings": {
+                    "instituicao": "i",
+                    "plano": "p"
+                  }
+                },
+                {
+                  "op": "fact",
+                  "fact": "F-APRESENTA-PLANO",
+                  "bindings": {
+                    "instituicao": "i",
+                    "plano": "p",
+                    "autoridade": "b"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "when": {
+          "op": "fact",
+          "fact": "F-DESACORDO",
+          "bindings": {
+            "instituicao": "i"
+          }
+        }
+      }
+    ],
+    "cases": [
+      {
+        "id": "MESMO_PLANO_ELABORADO_E_APRESENTADO",
+        "domains": {
+          "C-INST": {
+            "members": [
+              "I"
+            ],
+            "complete": true
+          },
+          "C-PLANO": {
+            "members": [
+              "P1",
+              "P2"
+            ],
+            "complete": true
+          },
+          "C-BCB": {
+            "members": [
+              "BCB"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-DESACORDO",
+            "bindings": {
+              "instituicao": "I"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-ELABORA-PLANO",
+            "bindings": {
+              "instituicao": "I",
+              "plano": "P2"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-APRESENTA-PLANO",
+            "bindings": {
+              "instituicao": "I",
+              "plano": "P2",
+              "autoridade": "BCB"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "B-ELABORA-APRESENTA",
+            "bindings": {
+              "i": "I"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "ELABORACAO_APRESENTACAO_EM_PLANOS_DISTINTOS",
+        "domains": {
+          "C-INST": {
+            "members": [
+              "I"
+            ],
+            "complete": true
+          },
+          "C-PLANO": {
+            "members": [
+              "P1",
+              "P2"
+            ],
+            "complete": true
+          },
+          "C-BCB": {
+            "members": [
+              "BCB"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-DESACORDO",
+            "bindings": {
+              "instituicao": "I"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-ELABORA-PLANO",
+            "bindings": {
+              "instituicao": "I",
+              "plano": "P1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-APRESENTA-PLANO",
+            "bindings": {
+              "instituicao": "I",
+              "plano": "P1",
+              "autoridade": "BCB"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-ELABORA-PLANO",
+            "bindings": {
+              "instituicao": "I",
+              "plano": "P2"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-APRESENTA-PLANO",
+            "bindings": {
+              "instituicao": "I",
+              "plano": "P2",
+              "autoridade": "BCB"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "B-ELABORA-APRESENTA",
+            "bindings": {
+              "i": "I"
+            },
+            "scope": "applicable",
+            "assertion": "F"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "APRESENTACAO_DESCONHECIDA",
+        "domains": {
+          "C-INST": {
+            "members": [
+              "I"
+            ],
+            "complete": true
+          },
+          "C-PLANO": {
+            "members": [
+              "P1",
+              "P2"
+            ],
+            "complete": true
+          },
+          "C-BCB": {
+            "members": [
+              "BCB"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-DESACORDO",
+            "bindings": {
+              "instituicao": "I"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-ELABORA-PLANO",
+            "bindings": {
+              "instituicao": "I",
+              "plano": "P1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-ELABORA-PLANO",
+            "bindings": {
+              "instituicao": "I",
+              "plano": "P2"
+            },
+            "value": "F"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "B-ELABORA-APRESENTA",
+            "bindings": {
+              "i": "I"
+            },
+            "scope": "applicable",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "PLANOS_INCOMPLETOS_SEM_TESTEMUNHA",
+        "domains": {
+          "C-INST": {
+            "members": [
+              "I"
+            ],
+            "complete": true
+          },
+          "C-PLANO": {
+            "members": [
+              "P1",
+              "P2"
+            ],
+            "complete": false
+          },
+          "C-BCB": {
+            "members": [
+              "BCB"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-DESACORDO",
+            "bindings": {
+              "instituicao": "I"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-ELABORA-PLANO",
+            "bindings": {
+              "instituicao": "I",
+              "plano": "P1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-APRESENTA-PLANO",
+            "bindings": {
+              "instituicao": "I",
+              "plano": "P1",
+              "autoridade": "BCB"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-ELABORA-PLANO",
+            "bindings": {
+              "instituicao": "I",
+              "plano": "P2"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-APRESENTA-PLANO",
+            "bindings": {
+              "instituicao": "I",
+              "plano": "P2",
+              "autoridade": "BCB"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "B-ELABORA-APRESENTA",
+            "bindings": {
+              "i": "I"
+            },
+            "scope": "applicable",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "GUARDA_DESACORDO_AUSENTE",
+        "domains": {
+          "C-INST": {
+            "members": [
+              "I"
+            ],
+            "complete": true
+          },
+          "C-PLANO": {
+            "members": [
+              "P1",
+              "P2"
+            ],
+            "complete": true
+          },
+          "C-BCB": {
+            "members": [
+              "BCB"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-ELABORA-PLANO",
+            "bindings": {
+              "instituicao": "I",
+              "plano": "P2"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-APRESENTA-PLANO",
+            "bindings": {
+              "instituicao": "I",
+              "plano": "P2",
+              "autoridade": "BCB"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "B-ELABORA-APRESENTA",
+            "bindings": {
+              "i": "I"
+            },
+            "scope": "unknown",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      }
+    ]
+  },
+  {
+    "candidateId": "RC17-art-10-caput-base",
+    "title": "Ramos separados da alteração exclusiva de nome",
+    "limitations": [
+      "Contexto da alteração exclusiva, com dois deveres e prazos de marcos distintos nos incisos. Não calcula os prazos.",
+      "Ramos representam separação estrutural dos incisos, sem computar prazos anuais/90 dias, definir incidência ou fazer inferência de adimplemento."
+    ],
+    "types": [
+      "C-INST",
+      "C-ALTERACAO",
+      "C-BCB"
+    ],
+    "predicates": {
+      "F-ALTERACAO-UNICA": {
+        "instituicao": "C-INST",
+        "alteracao": "C-ALTERACAO"
+      },
+      "F-EFETIVA-NOME": {
+        "instituicao": "C-INST",
+        "alteracao": "C-ALTERACAO"
+      },
+      "F-COMUNICA-NOME": {
+        "instituicao": "C-INST",
+        "alteracao": "C-ALTERACAO",
+        "autoridade": "C-BCB"
+      }
+    },
+    "eventTypes": {},
+    "branches": [
+      {
+        "id": "B-EFETIVA",
+        "bind": [
+          {
+            "variable": "i",
+            "concept": "C-INST"
+          },
+          {
+            "variable": "a",
+            "concept": "C-ALTERACAO"
+          }
+        ],
+        "assertion": {
+          "op": "fact",
+          "fact": "F-EFETIVA-NOME",
+          "bindings": {
+            "instituicao": "i",
+            "alteracao": "a"
+          }
+        },
+        "when": {
+          "op": "fact",
+          "fact": "F-ALTERACAO-UNICA",
+          "bindings": {
+            "instituicao": "i",
+            "alteracao": "a"
+          }
+        }
+      },
+      {
+        "id": "B-COMUNICA",
+        "bind": [
+          {
+            "variable": "i",
+            "concept": "C-INST"
+          },
+          {
+            "variable": "a",
+            "concept": "C-ALTERACAO"
+          }
+        ],
+        "assertion": {
+          "op": "exists",
+          "variable": "b",
+          "concept": "C-BCB",
+          "body": {
+            "op": "fact",
+            "fact": "F-COMUNICA-NOME",
+            "bindings": {
+              "instituicao": "i",
+              "alteracao": "a",
+              "autoridade": "b"
+            }
+          }
+        },
+        "when": {
+          "op": "fact",
+          "fact": "F-ALTERACAO-UNICA",
+          "bindings": {
+            "instituicao": "i",
+            "alteracao": "a"
+          }
+        }
+      }
+    ],
+    "cases": [
+      {
+        "id": "AMBOS_EVENTOS_OBSERVADOS",
+        "domains": {
+          "C-INST": {
+            "members": [
+              "I"
+            ],
+            "complete": true
+          },
+          "C-ALTERACAO": {
+            "members": [
+              "A"
+            ],
+            "complete": true
+          },
+          "C-BCB": {
+            "members": [
+              "BCB"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-ALTERACAO-UNICA",
+            "bindings": {
+              "instituicao": "I",
+              "alteracao": "A"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-EFETIVA-NOME",
+            "bindings": {
+              "instituicao": "I",
+              "alteracao": "A"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-COMUNICA-NOME",
+            "bindings": {
+              "instituicao": "I",
+              "alteracao": "A",
+              "autoridade": "BCB"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "B-EFETIVA",
+            "bindings": {
+              "i": "I",
+              "a": "A"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          },
+          {
+            "branchId": "B-COMUNICA",
+            "bindings": {
+              "i": "I",
+              "a": "A"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "EFETIVACAO_SEM_COMUNICACAO_CONHECIDA",
+        "domains": {
+          "C-INST": {
+            "members": [
+              "I"
+            ],
+            "complete": true
+          },
+          "C-ALTERACAO": {
+            "members": [
+              "A"
+            ],
+            "complete": true
+          },
+          "C-BCB": {
+            "members": [
+              "BCB"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-ALTERACAO-UNICA",
+            "bindings": {
+              "instituicao": "I",
+              "alteracao": "A"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-EFETIVA-NOME",
+            "bindings": {
+              "instituicao": "I",
+              "alteracao": "A"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-COMUNICA-NOME",
+            "bindings": {
+              "instituicao": "I",
+              "alteracao": "A",
+              "autoridade": "BCB"
+            },
+            "value": "F"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "B-EFETIVA",
+            "bindings": {
+              "i": "I",
+              "a": "A"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          },
+          {
+            "branchId": "B-COMUNICA",
+            "bindings": {
+              "i": "I",
+              "a": "A"
+            },
+            "scope": "applicable",
+            "assertion": "F"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "COMUNICACAO_DESCONHECIDA",
+        "domains": {
+          "C-INST": {
+            "members": [
+              "I"
+            ],
+            "complete": true
+          },
+          "C-ALTERACAO": {
+            "members": [
+              "A"
+            ],
+            "complete": true
+          },
+          "C-BCB": {
+            "members": [
+              "BCB"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-ALTERACAO-UNICA",
+            "bindings": {
+              "instituicao": "I",
+              "alteracao": "A"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-EFETIVA-NOME",
+            "bindings": {
+              "instituicao": "I",
+              "alteracao": "A"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "B-EFETIVA",
+            "bindings": {
+              "i": "I",
+              "a": "A"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          },
+          {
+            "branchId": "B-COMUNICA",
+            "bindings": {
+              "i": "I",
+              "a": "A"
+            },
+            "scope": "applicable",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "EXCLUSIVIDADE_NAO_COMPROVADA",
+        "domains": {
+          "C-INST": {
+            "members": [
+              "I"
+            ],
+            "complete": true
+          },
+          "C-ALTERACAO": {
+            "members": [
+              "A"
+            ],
+            "complete": true
+          },
+          "C-BCB": {
+            "members": [
+              "BCB"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-EFETIVA-NOME",
+            "bindings": {
+              "instituicao": "I",
+              "alteracao": "A"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-COMUNICA-NOME",
+            "bindings": {
+              "instituicao": "I",
+              "alteracao": "A",
+              "autoridade": "BCB"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "B-EFETIVA",
+            "bindings": {
+              "i": "I",
+              "a": "A"
+            },
+            "scope": "unknown",
+            "assertion": "U"
+          },
+          {
+            "branchId": "B-COMUNICA",
+            "bindings": {
+              "i": "I",
+              "a": "A"
+            },
+            "scope": "unknown",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "ALTERACAO_NAO_EXCLUSIVA",
+        "domains": {
+          "C-INST": {
+            "members": [
+              "I"
+            ],
+            "complete": true
+          },
+          "C-ALTERACAO": {
+            "members": [
+              "A"
+            ],
+            "complete": true
+          },
+          "C-BCB": {
+            "members": [
+              "BCB"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-ALTERACAO-UNICA",
+            "bindings": {
+              "instituicao": "I",
+              "alteracao": "A"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-EFETIVA-NOME",
+            "bindings": {
+              "instituicao": "I",
+              "alteracao": "A"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-COMUNICA-NOME",
+            "bindings": {
+              "instituicao": "I",
+              "alteracao": "A",
+              "autoridade": "BCB"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "B-EFETIVA",
+            "bindings": {
+              "i": "I",
+              "a": "A"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          },
+          {
+            "branchId": "B-COMUNICA",
+            "bindings": {
+              "i": "I",
+              "a": "A"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      }
+    ]
+  }
+]

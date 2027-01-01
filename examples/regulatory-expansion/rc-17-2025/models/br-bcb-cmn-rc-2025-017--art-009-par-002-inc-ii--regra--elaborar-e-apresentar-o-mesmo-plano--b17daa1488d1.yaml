@@ -1,0 +1,296 @@
+apiVersion: sbvr-experimental/v1
+kind: ExperimentalRuleModel
+metadata:
+  name: br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--regra--elaborar-e-apresentar-o-mesmo-plano--b17daa1488d1
+  status: draft
+spec:
+  sourcePin:
+    repository: DevComputaria/LexFlow
+    revision: cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6
+    catalogSha256:
+      "16": 471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7
+      "17": 16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d
+    reg15LockSha256: 01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353
+  sourceCandidate: RC17-art-9-par-2-inc-II-base
+  canonicalCandidate: br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--candidato--elaborar-e-apresentar-plano-ao-bcb--dbbbfb0cea9b
+  target:
+    ref: BR-RC17-art-9-par-2-inc-II-base
+    digest: sha256:4b891d46c848fd57aa15c44b493f434d2c3ea4ac8f3b292bf0b3506c47953fe4
+  sourceLocator: 2025/normativos_52767#art-9-par-2-inc-II
+  sourceTextSha256: 9e3cf468c85d29e3cd89417ea71d11deae9040c473ceb5c41ad108fe09866a16
+  modality: obligation
+  reviewStatus: pending
+  strictGate: blocked
+  originalLimitations:
+    - Recorte de elaboração e apresentação do plano do §1; aplicabilidade e exceções do §4 não resolvidas. Prazo de 120 dias consta separado, sem cálculo de data final.
+    - "Ambiguidades pendentes: RC17-A-13."
+  questionRefs:
+    - Q-RC17-A13
+  model:
+    candidateId: RC17-art-9-par-2-inc-II-base
+    title: Elaborar e apresentar o mesmo plano
+    limitations:
+      - Recorte de elaboração e apresentação do plano do §1; aplicabilidade e exceções do §4 não resolvidas. Prazo de 120 dias consta separado, sem cálculo de data final.
+      - "Ambiguidades pendentes: RC17-A-13."
+      - Não calcula prazo de 120 dias, não resolve contagem A-13, não dispensa exceções §4. Eventual plano existente não demonstra conformidade.
+    types:
+      - C-INST
+      - C-PLANO
+      - C-BCB
+    predicates:
+      F-DESACORDO:
+        instituicao: C-INST
+      F-ELABORA-PLANO:
+        instituicao: C-INST
+        plano: C-PLANO
+      F-APRESENTA-PLANO:
+        instituicao: C-INST
+        plano: C-PLANO
+        autoridade: C-BCB
+    eventTypes: {}
+    branches:
+      - id: B-ELABORA-APRESENTA
+        bind:
+          - variable: i
+            concept: C-INST
+        assertion:
+          op: exists
+          variable: p
+          concept: C-PLANO
+          body:
+            op: exists
+            variable: b
+            concept: C-BCB
+            body:
+              op: all
+              operands:
+                - op: fact
+                  fact: F-ELABORA-PLANO
+                  bindings:
+                    instituicao: i
+                    plano: p
+                - op: fact
+                  fact: F-APRESENTA-PLANO
+                  bindings:
+                    instituicao: i
+                    plano: p
+                    autoridade: b
+        when:
+          op: fact
+          fact: F-DESACORDO
+          bindings:
+            instituicao: i
+  cases:
+    - id: MESMO_PLANO_ELABORADO_E_APRESENTADO
+      domains:
+        C-INST:
+          members:
+            - I
+          complete: true
+        C-PLANO:
+          members:
+            - P1
+            - P2
+          complete: true
+        C-BCB:
+          members:
+            - BCB
+          complete: true
+      facts:
+        - fact: F-DESACORDO
+          bindings:
+            instituicao: I
+          value: T
+        - fact: F-ELABORA-PLANO
+          bindings:
+            instituicao: I
+            plano: P2
+          value: T
+        - fact: F-APRESENTA-PLANO
+          bindings:
+            instituicao: I
+            plano: P2
+            autoridade: BCB
+          value: T
+      events: []
+      expected:
+        - branchId: B-ELABORA-APRESENTA
+          bindings:
+            i: I
+          scope: applicable
+          assertion: T
+      expectedIncompleteBranches: []
+    - id: ELABORACAO_APRESENTACAO_EM_PLANOS_DISTINTOS
+      domains:
+        C-INST:
+          members:
+            - I
+          complete: true
+        C-PLANO:
+          members:
+            - P1
+            - P2
+          complete: true
+        C-BCB:
+          members:
+            - BCB
+          complete: true
+      facts:
+        - fact: F-DESACORDO
+          bindings:
+            instituicao: I
+          value: T
+        - fact: F-ELABORA-PLANO
+          bindings:
+            instituicao: I
+            plano: P1
+          value: T
+        - fact: F-APRESENTA-PLANO
+          bindings:
+            instituicao: I
+            plano: P1
+            autoridade: BCB
+          value: F
+        - fact: F-ELABORA-PLANO
+          bindings:
+            instituicao: I
+            plano: P2
+          value: F
+        - fact: F-APRESENTA-PLANO
+          bindings:
+            instituicao: I
+            plano: P2
+            autoridade: BCB
+          value: T
+      events: []
+      expected:
+        - branchId: B-ELABORA-APRESENTA
+          bindings:
+            i: I
+          scope: applicable
+          assertion: F
+      expectedIncompleteBranches: []
+    - id: APRESENTACAO_DESCONHECIDA
+      domains:
+        C-INST:
+          members:
+            - I
+          complete: true
+        C-PLANO:
+          members:
+            - P1
+            - P2
+          complete: true
+        C-BCB:
+          members:
+            - BCB
+          complete: true
+      facts:
+        - fact: F-DESACORDO
+          bindings:
+            instituicao: I
+          value: T
+        - fact: F-ELABORA-PLANO
+          bindings:
+            instituicao: I
+            plano: P1
+          value: T
+        - fact: F-ELABORA-PLANO
+          bindings:
+            instituicao: I
+            plano: P2
+          value: F
+      events: []
+      expected:
+        - branchId: B-ELABORA-APRESENTA
+          bindings:
+            i: I
+          scope: applicable
+          assertion: U
+      expectedIncompleteBranches: []
+    - id: PLANOS_INCOMPLETOS_SEM_TESTEMUNHA
+      domains:
+        C-INST:
+          members:
+            - I
+          complete: true
+        C-PLANO:
+          members:
+            - P1
+            - P2
+          complete: false
+        C-BCB:
+          members:
+            - BCB
+          complete: true
+      facts:
+        - fact: F-DESACORDO
+          bindings:
+            instituicao: I
+          value: T
+        - fact: F-ELABORA-PLANO
+          bindings:
+            instituicao: I
+            plano: P1
+          value: T
+        - fact: F-APRESENTA-PLANO
+          bindings:
+            instituicao: I
+            plano: P1
+            autoridade: BCB
+          value: F
+        - fact: F-ELABORA-PLANO
+          bindings:
+            instituicao: I
+            plano: P2
+          value: F
+        - fact: F-APRESENTA-PLANO
+          bindings:
+            instituicao: I
+            plano: P2
+            autoridade: BCB
+          value: T
+      events: []
+      expected:
+        - branchId: B-ELABORA-APRESENTA
+          bindings:
+            i: I
+          scope: applicable
+          assertion: U
+      expectedIncompleteBranches: []
+    - id: GUARDA_DESACORDO_AUSENTE
+      domains:
+        C-INST:
+          members:
+            - I
+          complete: true
+        C-PLANO:
+          members:
+            - P1
+            - P2
+          complete: true
+        C-BCB:
+          members:
+            - BCB
+          complete: true
+      facts:
+        - fact: F-ELABORA-PLANO
+          bindings:
+            instituicao: I
+            plano: P2
+          value: T
+        - fact: F-APRESENTA-PLANO
+          bindings:
+            instituicao: I
+            plano: P2
+            autoridade: BCB
+          value: T
+      events: []
+      expected:
+        - branchId: B-ELABORA-APRESENTA
+          bindings:
+            i: I
+          scope: unknown
+          assertion: U
+      expectedIncompleteBranches: []
+  claim: synthetic-factual-observation-only

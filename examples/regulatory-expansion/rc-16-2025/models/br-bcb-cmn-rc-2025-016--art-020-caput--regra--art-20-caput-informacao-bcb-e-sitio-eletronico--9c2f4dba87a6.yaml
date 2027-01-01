@@ -1,0 +1,360 @@
+apiVersion: sbvr-experimental/v1
+kind: ExperimentalRuleModel
+metadata:
+  name: br-bcb-cmn-rc-2025-016--art-020-caput--regra--art-20-caput-informacao-bcb-e-sitio-eletronico--9c2f4dba87a6
+  status: draft
+spec:
+  sourcePin:
+    repository: DevComputaria/LexFlow
+    revision: cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6
+    catalogSha256:
+      "16": 471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7
+      "17": 16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d
+    reg15LockSha256: 01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353
+  sourceCandidate: RC16-art-20-caput-base
+  canonicalCandidate: br-bcb-cmn-rc-2025-016--art-020-caput--candidato--manter-atualizadas-informacoes-sobre-tomadoras-com-contr--12bbbd47f5ed
+  target:
+    ref: BR-RC16-art-20-caput-base
+    digest: sha256:19d45c8602a28c8abf2683669d73f60ca19f20ab4d93ed7700370fcf13b9530c
+  sourceLocator: 2025/normativos_52766#art-20-caput
+  sourceTextSha256: 86b8536e1764121011b76d7f2be94253de1047be80b15c9f6fb4c6b20780c091
+  modality: obligation
+  reviewStatus: pending
+  strictGate: blocked
+  originalLimitations:
+    - Duas destinações distintas; forma de reporte externo pendente.
+    - O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.
+  questionRefs: []
+  model:
+    candidateId: RC16-art-20-caput-base
+    title: Art. 20 caput — informação BCB e sítio eletrônico
+    limitations:
+      - Duas destinações distintas; forma de reporte externo pendente.
+      - O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.
+      - Atualização é fato sintético; meio, periodicidade e conteúdo efetivo de reporte BCB não resolvidos. Não implica obrigação para contrato não vigente ou parte não identificada.
+    types:
+      - C-PRESTADORA
+      - C-TOMADORA
+      - C-CONTRATO
+    predicates:
+      F-CONTRATO-VIGENTE:
+        contrato: C-CONTRATO
+      F-INFO-TOMADORA-BCB:
+        prestadora: C-PRESTADORA
+        tomadora: C-TOMADORA
+      F-INFO-TOMADORA-SITE:
+        prestadora: C-PRESTADORA
+        tomadora: C-TOMADORA
+      F-PARTES-CONTRATO:
+        contrato: C-CONTRATO
+        prestadora: C-PRESTADORA
+        tomadora: C-TOMADORA
+    eventTypes: {}
+    branches:
+      - id: bcb
+        bind:
+          - variable: p
+            concept: C-PRESTADORA
+          - variable: t
+            concept: C-TOMADORA
+          - variable: c
+            concept: C-CONTRATO
+        when:
+          op: all
+          operands:
+            - op: fact
+              fact: F-PARTES-CONTRATO
+              bindings:
+                contrato: c
+                prestadora: p
+                tomadora: t
+            - op: fact
+              fact: F-CONTRATO-VIGENTE
+              bindings:
+                contrato: c
+        assertion:
+          op: fact
+          fact: F-INFO-TOMADORA-BCB
+          bindings:
+            prestadora: p
+            tomadora: t
+      - id: site
+        bind:
+          - variable: p
+            concept: C-PRESTADORA
+          - variable: t
+            concept: C-TOMADORA
+          - variable: c
+            concept: C-CONTRATO
+        when:
+          op: all
+          operands:
+            - op: fact
+              fact: F-PARTES-CONTRATO
+              bindings:
+                contrato: c
+                prestadora: p
+                tomadora: t
+            - op: fact
+              fact: F-CONTRATO-VIGENTE
+              bindings:
+                contrato: c
+        assertion:
+          op: fact
+          fact: F-INFO-TOMADORA-SITE
+          bindings:
+            prestadora: p
+            tomadora: t
+  cases:
+    - id: both-destinations
+      domains:
+        C-PRESTADORA:
+          members:
+            - p1
+          complete: true
+        C-TOMADORA:
+          members:
+            - t1
+          complete: true
+        C-CONTRATO:
+          members:
+            - c1
+          complete: true
+      facts:
+        - fact: F-PARTES-CONTRATO
+          bindings:
+            prestadora: p1
+            tomadora: t1
+            contrato: c1
+          value: T
+        - fact: F-CONTRATO-VIGENTE
+          bindings:
+            contrato: c1
+          value: T
+        - fact: F-INFO-TOMADORA-BCB
+          bindings:
+            prestadora: p1
+            tomadora: t1
+          value: T
+        - fact: F-INFO-TOMADORA-SITE
+          bindings:
+            prestadora: p1
+            tomadora: t1
+          value: T
+      events: []
+      expected:
+        - branchId: bcb
+          bindings:
+            p: p1
+            t: t1
+            c: c1
+          scope: applicable
+          assertion: T
+        - branchId: site
+          bindings:
+            p: p1
+            t: t1
+            c: c1
+          scope: applicable
+          assertion: T
+      expectedIncompleteBranches: []
+    - id: site-failed-bcb-observed
+      domains:
+        C-PRESTADORA:
+          members:
+            - p1
+          complete: true
+        C-TOMADORA:
+          members:
+            - t1
+          complete: true
+        C-CONTRATO:
+          members:
+            - c1
+          complete: true
+      facts:
+        - fact: F-PARTES-CONTRATO
+          bindings:
+            prestadora: p1
+            tomadora: t1
+            contrato: c1
+          value: T
+        - fact: F-CONTRATO-VIGENTE
+          bindings:
+            contrato: c1
+          value: T
+        - fact: F-INFO-TOMADORA-BCB
+          bindings:
+            prestadora: p1
+            tomadora: t1
+          value: T
+        - fact: F-INFO-TOMADORA-SITE
+          bindings:
+            prestadora: p1
+            tomadora: t1
+          value: F
+      events: []
+      expected:
+        - branchId: bcb
+          bindings:
+            p: p1
+            t: t1
+            c: c1
+          scope: applicable
+          assertion: T
+        - branchId: site
+          bindings:
+            p: p1
+            t: t1
+            c: c1
+          scope: applicable
+          assertion: F
+      expectedIncompleteBranches: []
+    - id: site-observed-bcb-unknown
+      domains:
+        C-PRESTADORA:
+          members:
+            - p1
+          complete: true
+        C-TOMADORA:
+          members:
+            - t1
+          complete: true
+        C-CONTRATO:
+          members:
+            - c1
+          complete: true
+      facts:
+        - fact: F-PARTES-CONTRATO
+          bindings:
+            prestadora: p1
+            tomadora: t1
+            contrato: c1
+          value: T
+        - fact: F-CONTRATO-VIGENTE
+          bindings:
+            contrato: c1
+          value: T
+        - fact: F-INFO-TOMADORA-SITE
+          bindings:
+            prestadora: p1
+            tomadora: t1
+          value: T
+      events: []
+      expected:
+        - branchId: bcb
+          bindings:
+            p: p1
+            t: t1
+            c: c1
+          scope: applicable
+          assertion: U
+        - branchId: site
+          bindings:
+            p: p1
+            t: t1
+            c: c1
+          scope: applicable
+          assertion: T
+      expectedIncompleteBranches: []
+    - id: contract-not-active
+      domains:
+        C-PRESTADORA:
+          members:
+            - p1
+          complete: true
+        C-TOMADORA:
+          members:
+            - t1
+          complete: true
+        C-CONTRATO:
+          members:
+            - c1
+          complete: true
+      facts:
+        - fact: F-PARTES-CONTRATO
+          bindings:
+            prestadora: p1
+            tomadora: t1
+            contrato: c1
+          value: T
+        - fact: F-CONTRATO-VIGENTE
+          bindings:
+            contrato: c1
+          value: F
+        - fact: F-INFO-TOMADORA-BCB
+          bindings:
+            prestadora: p1
+            tomadora: t1
+          value: T
+        - fact: F-INFO-TOMADORA-SITE
+          bindings:
+            prestadora: p1
+            tomadora: t1
+          value: T
+      events: []
+      expected:
+        - branchId: bcb
+          bindings:
+            p: p1
+            t: t1
+            c: c1
+          scope: outside-slice
+          assertion: U
+        - branchId: site
+          bindings:
+            p: p1
+            t: t1
+            c: c1
+          scope: outside-slice
+          assertion: U
+      expectedIncompleteBranches: []
+    - id: contract-vigencia-unknown
+      domains:
+        C-PRESTADORA:
+          members:
+            - p1
+          complete: true
+        C-TOMADORA:
+          members:
+            - t1
+          complete: true
+        C-CONTRATO:
+          members:
+            - c1
+          complete: true
+      facts:
+        - fact: F-PARTES-CONTRATO
+          bindings:
+            prestadora: p1
+            tomadora: t1
+            contrato: c1
+          value: T
+        - fact: F-INFO-TOMADORA-BCB
+          bindings:
+            prestadora: p1
+            tomadora: t1
+          value: T
+        - fact: F-INFO-TOMADORA-SITE
+          bindings:
+            prestadora: p1
+            tomadora: t1
+          value: T
+      events: []
+      expected:
+        - branchId: bcb
+          bindings:
+            p: p1
+            t: t1
+            c: c1
+          scope: unknown
+          assertion: U
+        - branchId: site
+          bindings:
+            p: p1
+            t: t1
+            c: c1
+          scope: unknown
+          assertion: U
+      expectedIncompleteBranches: []
+  claim: synthetic-factual-observation-only

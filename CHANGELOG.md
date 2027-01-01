@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- REG-17: expansão aditiva do perfil experimental em 11 modelos YAML
+  (6 RC16/5 RC17), 55 casos sintéticos adicionais, seleção e locks por
+  resolução. Matriz dos 94 candidatos de engenharia de perfil: 3 com
+  recortes REG16, 11 novos, 9 adiados após seleção, 71 não selecionados.
+  17 modelos/85 casos experimentais acumulados; 981 casos históricos
+  preservados. Nenhuma promoção de fórmula, decisão jurídica ou
+  evidência operacional; 159 parciais, 3 sem fórmula e 29 questões.
+
 - REG-16: avaliador experimental open-world com lógica forte de Kleene,
   quantificadores locais/domínio incompleto, guardas e exceções isoladas,
   datas sintéticas e rejeição de conflitos/tipos. 6 pilotos YAML de

@@ -1,0 +1,72 @@
+{
+  "selected": [
+    {
+      "candidateId": "RC16-art-6-inc-III-base",
+      "improvement": "Avaliação independente da vigência de outra prestadora para depósitos de poupança; exceção cumulativa local, sem extrapolar outras modalidades.",
+      "remainingLimitations": [
+        "Art. 6º, parágrafo único, é exceção cumulativa e restrita aos incisos II a V; não autoriza automaticamente a contratação. Vigência, escopo e conglomerado exigem comprovação. O texto explicita a categoria do contrato vigente com outra prestadora; a composição do escopo da nova proposta não recebe condição adicional sem revisão.",
+        "Fato de formalização é ocorrência; T não é autorização; F não prova conformidade integral. Inexistência de relacionamento não é deduzida por inventário incompleto."
+      ]
+    },
+    {
+      "candidateId": "RC16-art-6-inc-IV-base",
+      "improvement": "Avaliação independente da vigência de outra prestadora para contas de pagamento pré-pagas; exceção cumulativa local, sem extrapolar outras modalidades.",
+      "remainingLimitations": [
+        "Art. 6º, parágrafo único, é exceção cumulativa e restrita aos incisos II a V; não autoriza automaticamente a contratação. Vigência, escopo e conglomerado exigem comprovação. O texto explicita a categoria do contrato vigente com outra prestadora; a composição do escopo da nova proposta não recebe condição adicional sem revisão.",
+        "Fato de formalização é ocorrência; T não é autorização; F não prova conformidade integral. Inexistência de relacionamento não é deduzida por inventário incompleto."
+      ]
+    },
+    {
+      "candidateId": "RC16-art-6-inc-V-base",
+      "improvement": "Avaliação independente da vigência de outra prestadora para contas de pagamento pós-pagas; exceção cumulativa local, sem extrapolar outras modalidades.",
+      "remainingLimitations": [
+        "Art. 6º, parágrafo único, é exceção cumulativa e restrita aos incisos II a V; não autoriza automaticamente a contratação. Vigência, escopo e conglomerado exigem comprovação. O texto explicita a categoria do contrato vigente com outra prestadora; a composição do escopo da nova proposta não recebe condição adicional sem revisão.",
+        "Fato de formalização é ocorrência; T não é autorização; F não prova conformidade integral. Inexistência de relacionamento não é deduzida por inventário incompleto."
+      ]
+    },
+    {
+      "candidateId": "RC16-art-6-caput-base",
+      "improvement": "Separar OR agregado em observações por hipótese, deixando I sem exceção, II–V com exceção comum cumulativa restrita, VI com sua distinta exceção nomenclatural.",
+      "remainingLimitations": [
+        "Veda formalização nas hipóteses enumeradas; exceções permanecem dentro de cada ramo, sem liberar contratação automaticamente. Negação de exceção exige demonstração, não ausência de dados; alcance da composição e nomenclatura pendentes.",
+        "A apresentação é por ramo e não converte ausência de ramo aplicável em permissão. Não resolve finalidade de correspondente, similaridade de nomenclatura ou regulamentação específica."
+      ]
+    },
+    {
+      "candidateId": "RC16-art-10-par-3-base",
+      "improvement": "Decomposição explícita do agregado em três assertivas independentes, preservando a negação específica das duas condutas vedadas e condição comum de tarefa acessória de crédito.",
+      "remainingLimitations": [
+        "Agregado obrigatório inclui não realização das condutas proibidas. A regulação de sigilo exige revisão.",
+        "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.",
+        "Não determina atendimento à LC 105; fato de sigilo precisa evidência revisada. Ausência de acesso não prova ausência de fornecimento e vice-versa."
+      ]
+    },
+    {
+      "candidateId": "RC16-art-20-caput-base",
+      "improvement": "Separar as duas destinações do caput conforme incisos I–II, preservando contrato vigente como guarda e sem deduzir atualização de um destino a partir do outro.",
+      "remainingLimitations": [
+        "Duas destinações distintas; forma de reporte externo pendente.",
+        "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.",
+        "Atualização é fato sintético; meio, periodicidade e conteúdo efetivo de reporte BCB não resolvidos. Não implica obrigação para contrato não vigente ou parte não identificada."
+      ]
+    }
+  ],
+  "deferred": [
+    {
+      "candidateId": "RC16-art-4-par-6-inc-III-base",
+      "reason": "Classificação afirmativa fora do rol e escopo contratual dependem de resolução RC16-A-02; predicados atuais já isolam a condição, a decomposição adicional não elimina a lacuna."
+    },
+    {
+      "candidateId": "RC16-art-6-inc-VI-base",
+      "reason": "Recorte VI já é exercitado pelo caput neste lote com exceção própria; teste dedicado deve considerar evidência de nomenclatura e regulamentação específica RC16-A-05 sem inventar similaridade."
+    },
+    {
+      "candidateId": "RC16-art-17-caput-base",
+      "reason": "Existência de mecanismos é o único predicado assertivo; cobertura dos incisos e efetividade demandam outra decomposição e evidência; repetir predicado único não acrescenta melhoria de composição."
+    },
+    {
+      "candidateId": "RC16-art-4-par-1-inc-I-base",
+      "reason": "Escopo local do inciso I já validado no piloto caput §1 REG16; prioridade a hipóteses ainda não observadas."
+    }
+  ]
+}

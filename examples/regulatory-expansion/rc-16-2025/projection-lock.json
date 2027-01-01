@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "regulatory-expansion-lock/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "catalogSha256": {
+      "16": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "17": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d"
+    },
+    "reg15LockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "priorPin": {
+    "merge": "0513547317c5f369a5ab7769f90f53b05818b87b",
+    "locks": {
+      "16": "4f39f2d1b6867bac1a482d4136e1507c5ec46ad5bdcca66b91a23bbc2d6500bc",
+      "17": "8f43896bb1c938c2069fc807539c3b96af7911dde84fa42d1a3ae15b0fdf0eba"
+    }
+  },
+  "resolution": 16,
+  "pilotsSha256": "1e7107400282ae9ab75e1de3e131d214945709260c8721762096db383125234a",
+  "selectionSha256": "41440802a62b33fab80e340fd64ae36315e951d80a01a150d86aa2e22113a4e0",
+  "reportSha256": "6925127b8df7493a23c5333be5e4ed9d6ae9223b46c1de99209ffe0dc9e5043e",
+  "artifacts": {
+    "models/br-bcb-cmn-rc-2025-016--art-006-inc-iii--regra--art-6o-iii-ambito-de-depositos-de-poupanca--2197d68c9d64.yaml": "108c31130728070383c6b603025cf49bbf7f7aab4821fe22762d3b2555b96fcc",
+    "models/br-bcb-cmn-rc-2025-016--art-006-inc-iv--regra--art-6o-iv-ambito-de-contas-de-pagamento-pre-pagas--d349db0acef5.yaml": "a0136c58f3408b1c41c58574af0617b8eadfe6db54cb7d1e30f92eb85dc29e1f",
+    "models/br-bcb-cmn-rc-2025-016--art-006-inc-v--regra--art-6o-v-ambito-de-contas-de-pagamento-pos-pagas--5d7f984bf9bd.yaml": "d18130068a6c7e691b729d4db3a15b8375202d3ebf909cd6c3b63fa7344cb478",
+    "models/br-bcb-cmn-rc-2025-016--art-006-caput--regra--art-6o-caput-seis-hipoteses-com-excecoes-locais--2c0739bcd42a.yaml": "4d46490b0488fa858f1271906d4d5d70d45815577fe237ddfcff65df304c4c7b",
+    "models/br-bcb-cmn-rc-2025-016--art-010-par-003--regra--art-10-3-sigilo-acesso-scr-e-fornecimento-de-dados--ad4a0daa1633.yaml": "23e579a05bdc2d42866c2c9ba5fe6b4834268c98792b6e26441e288af45e8176",
+    "models/br-bcb-cmn-rc-2025-016--art-020-caput--regra--art-20-caput-informacao-bcb-e-sitio-eletronico--9c2f4dba87a6.yaml": "db7075fc403dd24c92129f9f5897d4d30b1b8aa19eb0561ee25e716db4fc9048"
+  }
+}

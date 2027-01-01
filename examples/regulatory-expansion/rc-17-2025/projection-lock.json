@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "regulatory-expansion-lock/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "catalogSha256": {
+      "16": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "17": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d"
+    },
+    "reg15LockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "priorPin": {
+    "merge": "0513547317c5f369a5ab7769f90f53b05818b87b",
+    "locks": {
+      "16": "4f39f2d1b6867bac1a482d4136e1507c5ec46ad5bdcca66b91a23bbc2d6500bc",
+      "17": "8f43896bb1c938c2069fc807539c3b96af7911dde84fa42d1a3ae15b0fdf0eba"
+    }
+  },
+  "resolution": 17,
+  "pilotsSha256": "11e5431c38e24741a61073adfe76f8e4c32cab201a9955451e1aa6478ab848fa",
+  "selectionSha256": "be82a8927e02603b9767605436944956d04605aba129b8a442d4a5ec4be4e668",
+  "reportSha256": "507944c2664f84a3e8eba3018445b38dcd99a0fd8d786594d1c6a229037fc253",
+  "artifacts": {
+    "models/br-bcb-cmn-rc-2025-017--art-008-caput--regra--guardas-documentais-e-excecoes-independentes-do-art-8o--d94f46c7a25e.yaml": "c7a485e5e5aa4b59de7c8ba48532d24a67c07f715df5a42ad95169e1ab50c7b1",
+    "models/br-bcb-cmn-rc-2025-017--art-009-par-001--regra--testemunha-local-do-plano-no-recorte-de-desacordo--ac77d02d0ab8.yaml": "e8e0c45efe3d648f5f6319f1ccd6f353659f2be0924e40f0b3f88a679196d359",
+    "models/br-bcb-cmn-rc-2025-017--art-009-par-002-inc-i--regra--composicao-do-conteudo-minimo-por-testemunhas-locais--5a3b35474a1f.yaml": "e2d01aeab96c171b4103c7e397aa6e57ddc5c710e52476efd0e0196613e97b33",
+    "models/br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--regra--elaborar-e-apresentar-o-mesmo-plano--b17daa1488d1.yaml": "4cddc31ed73c4f3c84904327d89343da6b21d68b6ee8e62606101d694ae31978",
+    "models/br-bcb-cmn-rc-2025-017--art-010-caput--regra--ramos-separados-da-alteracao-exclusiva-de-nome--005fdc4d6982.yaml": "39df143c2e9f848ab51d2fef6a6511bd0fdb00446102387e08f978463e144e48"
+  }
+}
