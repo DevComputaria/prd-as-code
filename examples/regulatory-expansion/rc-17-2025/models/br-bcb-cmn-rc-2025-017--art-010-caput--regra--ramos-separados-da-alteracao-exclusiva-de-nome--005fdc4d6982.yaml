@@ -1,0 +1,311 @@
+apiVersion: sbvr-experimental/v1
+kind: ExperimentalRuleModel
+metadata:
+  name: br-bcb-cmn-rc-2025-017--art-010-caput--regra--ramos-separados-da-alteracao-exclusiva-de-nome--005fdc4d6982
+  status: draft
+spec:
+  sourcePin:
+    repository: DevComputaria/LexFlow
+    revision: cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6
+    catalogSha256:
+      "16": 471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7
+      "17": 16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d
+    reg15LockSha256: 01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353
+  sourceCandidate: RC17-art-10-caput-base
+  canonicalCandidate: br-bcb-cmn-rc-2025-017--art-010-caput--candidato--adequar-nome-empresarial--4a5b15c102d5
+  target:
+    ref: BR-RC17-art-10-caput-base
+    digest: sha256:5dc1f2c41f0f6b94ff32b353e40e4a795be00256ff3a900aa13d0d81ab1eb2ae
+  sourceLocator: 2025/normativos_52767#art-10-caput
+  sourceTextSha256: 94340ce8bc6eb77271a52334370baf23f442969104b92f1f70fa30dfadce431a
+  modality: obligation
+  reviewStatus: pending
+  strictGate: blocked
+  originalLimitations:
+    - Contexto da alteração exclusiva, com dois deveres e prazos de marcos distintos nos incisos. Não calcula os prazos.
+  questionRefs: []
+  model:
+    candidateId: RC17-art-10-caput-base
+    title: Ramos separados da alteração exclusiva de nome
+    limitations:
+      - Contexto da alteração exclusiva, com dois deveres e prazos de marcos distintos nos incisos. Não calcula os prazos.
+      - Ramos representam separação estrutural dos incisos, sem computar prazos anuais/90 dias, definir incidência ou fazer inferência de adimplemento.
+    types:
+      - C-INST
+      - C-ALTERACAO
+      - C-BCB
+    predicates:
+      F-ALTERACAO-UNICA:
+        instituicao: C-INST
+        alteracao: C-ALTERACAO
+      F-EFETIVA-NOME:
+        instituicao: C-INST
+        alteracao: C-ALTERACAO
+      F-COMUNICA-NOME:
+        instituicao: C-INST
+        alteracao: C-ALTERACAO
+        autoridade: C-BCB
+    eventTypes: {}
+    branches:
+      - id: B-EFETIVA
+        bind:
+          - variable: i
+            concept: C-INST
+          - variable: a
+            concept: C-ALTERACAO
+        assertion:
+          op: fact
+          fact: F-EFETIVA-NOME
+          bindings:
+            instituicao: i
+            alteracao: a
+        when:
+          op: fact
+          fact: F-ALTERACAO-UNICA
+          bindings:
+            instituicao: i
+            alteracao: a
+      - id: B-COMUNICA
+        bind:
+          - variable: i
+            concept: C-INST
+          - variable: a
+            concept: C-ALTERACAO
+        assertion:
+          op: exists
+          variable: b
+          concept: C-BCB
+          body:
+            op: fact
+            fact: F-COMUNICA-NOME
+            bindings:
+              instituicao: i
+              alteracao: a
+              autoridade: b
+        when:
+          op: fact
+          fact: F-ALTERACAO-UNICA
+          bindings:
+            instituicao: i
+            alteracao: a
+  cases:
+    - id: AMBOS_EVENTOS_OBSERVADOS
+      domains:
+        C-INST:
+          members:
+            - I
+          complete: true
+        C-ALTERACAO:
+          members:
+            - A
+          complete: true
+        C-BCB:
+          members:
+            - BCB
+          complete: true
+      facts:
+        - fact: F-ALTERACAO-UNICA
+          bindings:
+            instituicao: I
+            alteracao: A
+          value: T
+        - fact: F-EFETIVA-NOME
+          bindings:
+            instituicao: I
+            alteracao: A
+          value: T
+        - fact: F-COMUNICA-NOME
+          bindings:
+            instituicao: I
+            alteracao: A
+            autoridade: BCB
+          value: T
+      events: []
+      expected:
+        - branchId: B-EFETIVA
+          bindings:
+            i: I
+            a: A
+          scope: applicable
+          assertion: T
+        - branchId: B-COMUNICA
+          bindings:
+            i: I
+            a: A
+          scope: applicable
+          assertion: T
+      expectedIncompleteBranches: []
+    - id: EFETIVACAO_SEM_COMUNICACAO_CONHECIDA
+      domains:
+        C-INST:
+          members:
+            - I
+          complete: true
+        C-ALTERACAO:
+          members:
+            - A
+          complete: true
+        C-BCB:
+          members:
+            - BCB
+          complete: true
+      facts:
+        - fact: F-ALTERACAO-UNICA
+          bindings:
+            instituicao: I
+            alteracao: A
+          value: T
+        - fact: F-EFETIVA-NOME
+          bindings:
+            instituicao: I
+            alteracao: A
+          value: T
+        - fact: F-COMUNICA-NOME
+          bindings:
+            instituicao: I
+            alteracao: A
+            autoridade: BCB
+          value: F
+      events: []
+      expected:
+        - branchId: B-EFETIVA
+          bindings:
+            i: I
+            a: A
+          scope: applicable
+          assertion: T
+        - branchId: B-COMUNICA
+          bindings:
+            i: I
+            a: A
+          scope: applicable
+          assertion: F
+      expectedIncompleteBranches: []
+    - id: COMUNICACAO_DESCONHECIDA
+      domains:
+        C-INST:
+          members:
+            - I
+          complete: true
+        C-ALTERACAO:
+          members:
+            - A
+          complete: true
+        C-BCB:
+          members:
+            - BCB
+          complete: true
+      facts:
+        - fact: F-ALTERACAO-UNICA
+          bindings:
+            instituicao: I
+            alteracao: A
+          value: T
+        - fact: F-EFETIVA-NOME
+          bindings:
+            instituicao: I
+            alteracao: A
+          value: T
+      events: []
+      expected:
+        - branchId: B-EFETIVA
+          bindings:
+            i: I
+            a: A
+          scope: applicable
+          assertion: T
+        - branchId: B-COMUNICA
+          bindings:
+            i: I
+            a: A
+          scope: applicable
+          assertion: U
+      expectedIncompleteBranches: []
+    - id: EXCLUSIVIDADE_NAO_COMPROVADA
+      domains:
+        C-INST:
+          members:
+            - I
+          complete: true
+        C-ALTERACAO:
+          members:
+            - A
+          complete: true
+        C-BCB:
+          members:
+            - BCB
+          complete: true
+      facts:
+        - fact: F-EFETIVA-NOME
+          bindings:
+            instituicao: I
+            alteracao: A
+          value: T
+        - fact: F-COMUNICA-NOME
+          bindings:
+            instituicao: I
+            alteracao: A
+            autoridade: BCB
+          value: T
+      events: []
+      expected:
+        - branchId: B-EFETIVA
+          bindings:
+            i: I
+            a: A
+          scope: unknown
+          assertion: U
+        - branchId: B-COMUNICA
+          bindings:
+            i: I
+            a: A
+          scope: unknown
+          assertion: U
+      expectedIncompleteBranches: []
+    - id: ALTERACAO_NAO_EXCLUSIVA
+      domains:
+        C-INST:
+          members:
+            - I
+          complete: true
+        C-ALTERACAO:
+          members:
+            - A
+          complete: true
+        C-BCB:
+          members:
+            - BCB
+          complete: true
+      facts:
+        - fact: F-ALTERACAO-UNICA
+          bindings:
+            instituicao: I
+            alteracao: A
+          value: F
+        - fact: F-EFETIVA-NOME
+          bindings:
+            instituicao: I
+            alteracao: A
+          value: T
+        - fact: F-COMUNICA-NOME
+          bindings:
+            instituicao: I
+            alteracao: A
+            autoridade: BCB
+          value: T
+      events: []
+      expected:
+        - branchId: B-EFETIVA
+          bindings:
+            i: I
+            a: A
+          scope: outside-slice
+          assertion: U
+        - branchId: B-COMUNICA
+          bindings:
+            i: I
+            a: A
+          scope: outside-slice
+          assertion: U
+      expectedIncompleteBranches: []
+  claim: synthetic-factual-observation-only

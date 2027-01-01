@@ -1,0 +1,462 @@
+apiVersion: sbvr-experimental/v1
+kind: ExperimentalRuleModel
+metadata:
+  name: br-bcb-cmn-rc-2025-016--art-010-par-003--regra--art-10-3-sigilo-acesso-scr-e-fornecimento-de-dados--ad4a0daa1633
+  status: draft
+spec:
+  sourcePin:
+    repository: DevComputaria/LexFlow
+    revision: cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6
+    catalogSha256:
+      "16": 471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7
+      "17": 16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d
+    reg15LockSha256: 01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353
+  sourceCandidate: RC16-art-10-par-3-base
+  canonicalCandidate: br-bcb-cmn-rc-2025-016--art-010-par-003--candidato--observar-sigilo-bancario-e-vedacao-de-acesso-forneciment--27f138136e12
+  target:
+    ref: BR-RC16-art-10-par-3-base
+    digest: sha256:373200c8e4e009328bb6d75e7e6a8b0063d8b7bbbc8f4e507d35646e86458035
+  sourceLocator: 2025/normativos_52766#art-10-par-3
+  sourceTextSha256: 1dd984df52361195e4fd99708ffb2a7f2c9e10ff41d292854671b16cf8903d13
+  modality: obligation
+  reviewStatus: pending
+  strictGate: blocked
+  originalLimitations:
+    - Agregado obrigatório inclui não realização das condutas proibidas. A regulação de sigilo exige revisão.
+    - O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.
+  questionRefs: []
+  model:
+    candidateId: RC16-art-10-par-3-base
+    title: Art. 10 §3 — sigilo, acesso SCR e fornecimento de dados
+    limitations:
+      - Agregado obrigatório inclui não realização das condutas proibidas. A regulação de sigilo exige revisão.
+      - O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.
+      - Não determina atendimento à LC 105; fato de sigilo precisa evidência revisada. Ausência de acesso não prova ausência de fornecimento e vice-versa.
+    types:
+      - C-PRESTADORA
+      - C-TOMADORA
+      - C-TAREFA-ACESSORIA
+    predicates:
+      F-DISPONIBILIZA-ACESSO-SCR:
+        prestadora: C-PRESTADORA
+        tomadora: C-TOMADORA
+        tarefa: C-TAREFA-ACESSORIA
+      F-FORNECE-DADOS-SCR:
+        prestadora: C-PRESTADORA
+        tomadora: C-TOMADORA
+        tarefa: C-TAREFA-ACESSORIA
+      F-SIGILO-BANCARIO-LC105:
+        prestadora: C-PRESTADORA
+        tarefa: C-TAREFA-ACESSORIA
+      F-TAREFA-CONTEXTO:
+        tarefa: C-TAREFA-ACESSORIA
+        prestadora: C-PRESTADORA
+        tomadora: C-TOMADORA
+      F-TAREFA-CREDITO:
+        tarefa: C-TAREFA-ACESSORIA
+    eventTypes: {}
+    branches:
+      - id: sigilo
+        bind:
+          - variable: p
+            concept: C-PRESTADORA
+          - variable: t
+            concept: C-TOMADORA
+          - variable: x
+            concept: C-TAREFA-ACESSORIA
+        when:
+          op: all
+          operands:
+            - op: fact
+              fact: F-TAREFA-CONTEXTO
+              bindings:
+                tarefa: x
+                prestadora: p
+                tomadora: t
+            - op: fact
+              fact: F-TAREFA-CREDITO
+              bindings:
+                tarefa: x
+        assertion:
+          op: fact
+          fact: F-SIGILO-BANCARIO-LC105
+          bindings:
+            prestadora: p
+            tarefa: x
+      - id: acesso-scr
+        bind:
+          - variable: p
+            concept: C-PRESTADORA
+          - variable: t
+            concept: C-TOMADORA
+          - variable: x
+            concept: C-TAREFA-ACESSORIA
+        when:
+          op: all
+          operands:
+            - op: fact
+              fact: F-TAREFA-CONTEXTO
+              bindings:
+                tarefa: x
+                prestadora: p
+                tomadora: t
+            - op: fact
+              fact: F-TAREFA-CREDITO
+              bindings:
+                tarefa: x
+        assertion:
+          op: not
+          operand:
+            op: fact
+            fact: F-DISPONIBILIZA-ACESSO-SCR
+            bindings:
+              prestadora: p
+              tomadora: t
+              tarefa: x
+      - id: dados-scr
+        bind:
+          - variable: p
+            concept: C-PRESTADORA
+          - variable: t
+            concept: C-TOMADORA
+          - variable: x
+            concept: C-TAREFA-ACESSORIA
+        when:
+          op: all
+          operands:
+            - op: fact
+              fact: F-TAREFA-CONTEXTO
+              bindings:
+                tarefa: x
+                prestadora: p
+                tomadora: t
+            - op: fact
+              fact: F-TAREFA-CREDITO
+              bindings:
+                tarefa: x
+        assertion:
+          op: not
+          operand:
+            op: fact
+            fact: F-FORNECE-DADOS-SCR
+            bindings:
+              prestadora: p
+              tomadora: t
+              tarefa: x
+  cases:
+    - id: all-three-factual-observations
+      domains:
+        C-PRESTADORA:
+          members:
+            - p1
+          complete: true
+        C-TOMADORA:
+          members:
+            - t1
+          complete: true
+        C-TAREFA-ACESSORIA:
+          members:
+            - x1
+          complete: true
+      facts:
+        - fact: F-TAREFA-CONTEXTO
+          bindings:
+            prestadora: p1
+            tomadora: t1
+            tarefa: x1
+          value: T
+        - fact: F-TAREFA-CREDITO
+          bindings:
+            tarefa: x1
+          value: T
+        - fact: F-SIGILO-BANCARIO-LC105
+          bindings:
+            prestadora: p1
+            tarefa: x1
+          value: T
+        - fact: F-DISPONIBILIZA-ACESSO-SCR
+          bindings:
+            prestadora: p1
+            tomadora: t1
+            tarefa: x1
+          value: F
+        - fact: F-FORNECE-DADOS-SCR
+          bindings:
+            prestadora: p1
+            tomadora: t1
+            tarefa: x1
+          value: F
+      events: []
+      expected:
+        - branchId: sigilo
+          bindings:
+            p: p1
+            t: t1
+            x: x1
+          scope: applicable
+          assertion: T
+        - branchId: acesso-scr
+          bindings:
+            p: p1
+            t: t1
+            x: x1
+          scope: applicable
+          assertion: T
+        - branchId: dados-scr
+          bindings:
+            p: p1
+            t: t1
+            x: x1
+          scope: applicable
+          assertion: T
+      expectedIncompleteBranches: []
+    - id: access-without-data-supply
+      domains:
+        C-PRESTADORA:
+          members:
+            - p1
+          complete: true
+        C-TOMADORA:
+          members:
+            - t1
+          complete: true
+        C-TAREFA-ACESSORIA:
+          members:
+            - x1
+          complete: true
+      facts:
+        - fact: F-TAREFA-CONTEXTO
+          bindings:
+            prestadora: p1
+            tomadora: t1
+            tarefa: x1
+          value: T
+        - fact: F-TAREFA-CREDITO
+          bindings:
+            tarefa: x1
+          value: T
+        - fact: F-SIGILO-BANCARIO-LC105
+          bindings:
+            prestadora: p1
+            tarefa: x1
+          value: T
+        - fact: F-DISPONIBILIZA-ACESSO-SCR
+          bindings:
+            prestadora: p1
+            tomadora: t1
+            tarefa: x1
+          value: T
+        - fact: F-FORNECE-DADOS-SCR
+          bindings:
+            prestadora: p1
+            tomadora: t1
+            tarefa: x1
+          value: F
+      events: []
+      expected:
+        - branchId: sigilo
+          bindings:
+            p: p1
+            t: t1
+            x: x1
+          scope: applicable
+          assertion: T
+        - branchId: acesso-scr
+          bindings:
+            p: p1
+            t: t1
+            x: x1
+          scope: applicable
+          assertion: F
+        - branchId: dados-scr
+          bindings:
+            p: p1
+            t: t1
+            x: x1
+          scope: applicable
+          assertion: T
+      expectedIncompleteBranches: []
+    - id: data-supply-without-access
+      domains:
+        C-PRESTADORA:
+          members:
+            - p1
+          complete: true
+        C-TOMADORA:
+          members:
+            - t1
+          complete: true
+        C-TAREFA-ACESSORIA:
+          members:
+            - x1
+          complete: true
+      facts:
+        - fact: F-TAREFA-CONTEXTO
+          bindings:
+            prestadora: p1
+            tomadora: t1
+            tarefa: x1
+          value: T
+        - fact: F-TAREFA-CREDITO
+          bindings:
+            tarefa: x1
+          value: T
+        - fact: F-SIGILO-BANCARIO-LC105
+          bindings:
+            prestadora: p1
+            tarefa: x1
+          value: T
+        - fact: F-DISPONIBILIZA-ACESSO-SCR
+          bindings:
+            prestadora: p1
+            tomadora: t1
+            tarefa: x1
+          value: F
+        - fact: F-FORNECE-DADOS-SCR
+          bindings:
+            prestadora: p1
+            tomadora: t1
+            tarefa: x1
+          value: T
+      events: []
+      expected:
+        - branchId: sigilo
+          bindings:
+            p: p1
+            t: t1
+            x: x1
+          scope: applicable
+          assertion: T
+        - branchId: acesso-scr
+          bindings:
+            p: p1
+            t: t1
+            x: x1
+          scope: applicable
+          assertion: T
+        - branchId: dados-scr
+          bindings:
+            p: p1
+            t: t1
+            x: x1
+          scope: applicable
+          assertion: F
+      expectedIncompleteBranches: []
+    - id: missing-data-and-sigilo
+      domains:
+        C-PRESTADORA:
+          members:
+            - p1
+          complete: true
+        C-TOMADORA:
+          members:
+            - t1
+          complete: true
+        C-TAREFA-ACESSORIA:
+          members:
+            - x1
+          complete: true
+      facts:
+        - fact: F-TAREFA-CONTEXTO
+          bindings:
+            prestadora: p1
+            tomadora: t1
+            tarefa: x1
+          value: T
+        - fact: F-TAREFA-CREDITO
+          bindings:
+            tarefa: x1
+          value: T
+        - fact: F-DISPONIBILIZA-ACESSO-SCR
+          bindings:
+            prestadora: p1
+            tomadora: t1
+            tarefa: x1
+          value: F
+      events: []
+      expected:
+        - branchId: sigilo
+          bindings:
+            p: p1
+            t: t1
+            x: x1
+          scope: applicable
+          assertion: U
+        - branchId: acesso-scr
+          bindings:
+            p: p1
+            t: t1
+            x: x1
+          scope: applicable
+          assertion: T
+        - branchId: dados-scr
+          bindings:
+            p: p1
+            t: t1
+            x: x1
+          scope: applicable
+          assertion: U
+      expectedIncompleteBranches: []
+    - id: credit-scope-unknown
+      domains:
+        C-PRESTADORA:
+          members:
+            - p1
+          complete: true
+        C-TOMADORA:
+          members:
+            - t1
+          complete: true
+        C-TAREFA-ACESSORIA:
+          members:
+            - x1
+          complete: true
+      facts:
+        - fact: F-TAREFA-CONTEXTO
+          bindings:
+            prestadora: p1
+            tomadora: t1
+            tarefa: x1
+          value: T
+        - fact: F-SIGILO-BANCARIO-LC105
+          bindings:
+            prestadora: p1
+            tarefa: x1
+          value: T
+        - fact: F-DISPONIBILIZA-ACESSO-SCR
+          bindings:
+            prestadora: p1
+            tomadora: t1
+            tarefa: x1
+          value: T
+        - fact: F-FORNECE-DADOS-SCR
+          bindings:
+            prestadora: p1
+            tomadora: t1
+            tarefa: x1
+          value: T
+      events: []
+      expected:
+        - branchId: sigilo
+          bindings:
+            p: p1
+            t: t1
+            x: x1
+          scope: unknown
+          assertion: U
+        - branchId: acesso-scr
+          bindings:
+            p: p1
+            t: t1
+            x: x1
+          scope: unknown
+          assertion: U
+        - branchId: dados-scr
+          bindings:
+            p: p1
+            t: t1
+            x: x1
+          scope: unknown
+          assertion: U
+      expectedIncompleteBranches: []
+  claim: synthetic-factual-observation-only

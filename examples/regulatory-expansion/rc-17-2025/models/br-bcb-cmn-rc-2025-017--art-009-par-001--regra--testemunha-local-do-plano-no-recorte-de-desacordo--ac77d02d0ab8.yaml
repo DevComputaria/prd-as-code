@@ -1,0 +1,217 @@
+apiVersion: sbvr-experimental/v1
+kind: ExperimentalRuleModel
+metadata:
+  name: br-bcb-cmn-rc-2025-017--art-009-par-001--regra--testemunha-local-do-plano-no-recorte-de-desacordo--ac77d02d0ab8
+  status: draft
+spec:
+  sourcePin:
+    repository: DevComputaria/LexFlow
+    revision: cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6
+    catalogSha256:
+      "16": 471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7
+      "17": 16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d
+    reg15LockSha256: 01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353
+  sourceCandidate: RC17-art-9-par-1-base
+  canonicalCandidate: br-bcb-cmn-rc-2025-017--art-009-par-001--candidato--elaborar-plano-de-adequacao--c4ec023f05e9
+  target:
+    ref: BR-RC17-art-9-par-1-base
+    digest: sha256:4c188029b1d157de54fc06f019206a7eac64b8aa7500971b61a2f90939af6f9f
+  sourceLocator: 2025/normativos_52767#art-9-par-1
+  sourceTextSha256: 6399498945e5c28d8f72e47d44508a80b6a75c7ae5d6315819e20daf5f79120f
+  modality: obligation
+  reviewStatus: pending
+  strictGate: blocked
+  originalLimitations:
+    - Exige determinação do desacordo, preserva as exceções §4 sem compor a dispensa de elaboração do plano.
+    - "Exceções a revisar no catálogo: art-9-par-4-inc-I, art-9-par-4-inc-II."
+  questionRefs: []
+  model:
+    candidateId: RC17-art-9-par-1-base
+    title: Testemunha local do plano no recorte de desacordo
+    limitations:
+      - Exige determinação do desacordo, preserva as exceções §4 sem compor a dispensa de elaboração do plano.
+      - "Exceções a revisar no catálogo: art-9-par-4-inc-I, art-9-par-4-inc-II."
+      - O predicado institucional de desacordo não individualiza lacunas e as exceções §4 continuam sem composição. A ausência de unless neste experimento não nega exceção; resultado é apenas testemunha factual no recorte.
+    types:
+      - C-INST
+      - C-PLANO
+    predicates:
+      F-DESACORDO:
+        instituicao: C-INST
+      F-ELABORA-PLANO:
+        instituicao: C-INST
+        plano: C-PLANO
+    eventTypes: {}
+    branches:
+      - id: B-PLANO
+        bind:
+          - variable: i
+            concept: C-INST
+        assertion:
+          op: exists
+          variable: p
+          concept: C-PLANO
+          body:
+            op: fact
+            fact: F-ELABORA-PLANO
+            bindings:
+              instituicao: i
+              plano: p
+        when:
+          op: fact
+          fact: F-DESACORDO
+          bindings:
+            instituicao: i
+  cases:
+    - id: TESTEMUNHA_PLANO_P2
+      domains:
+        C-INST:
+          members:
+            - I
+          complete: true
+        C-PLANO:
+          members:
+            - P1
+            - P2
+          complete: true
+      facts:
+        - fact: F-DESACORDO
+          bindings:
+            instituicao: I
+          value: T
+        - fact: F-ELABORA-PLANO
+          bindings:
+            instituicao: I
+            plano: P1
+          value: F
+        - fact: F-ELABORA-PLANO
+          bindings:
+            instituicao: I
+            plano: P2
+          value: T
+      events: []
+      expected:
+        - branchId: B-PLANO
+          bindings:
+            i: I
+          scope: applicable
+          assertion: T
+      expectedIncompleteBranches: []
+    - id: NENHUM_PLANO_EM_DOMINIO_COMPLETO
+      domains:
+        C-INST:
+          members:
+            - I
+          complete: true
+        C-PLANO:
+          members:
+            - P1
+            - P2
+          complete: true
+      facts:
+        - fact: F-DESACORDO
+          bindings:
+            instituicao: I
+          value: T
+        - fact: F-ELABORA-PLANO
+          bindings:
+            instituicao: I
+            plano: P1
+          value: F
+        - fact: F-ELABORA-PLANO
+          bindings:
+            instituicao: I
+            plano: P2
+          value: F
+      events: []
+      expected:
+        - branchId: B-PLANO
+          bindings:
+            i: I
+          scope: applicable
+          assertion: F
+      expectedIncompleteBranches: []
+    - id: NENHUM_TESTEMUNHO_DOMINIO_INCOMPLETO
+      domains:
+        C-INST:
+          members:
+            - I
+          complete: true
+        C-PLANO:
+          members:
+            - P1
+            - P2
+          complete: false
+      facts:
+        - fact: F-DESACORDO
+          bindings:
+            instituicao: I
+          value: T
+        - fact: F-ELABORA-PLANO
+          bindings:
+            instituicao: I
+            plano: P1
+          value: F
+        - fact: F-ELABORA-PLANO
+          bindings:
+            instituicao: I
+            plano: P2
+          value: F
+      events: []
+      expected:
+        - branchId: B-PLANO
+          bindings:
+            i: I
+          scope: applicable
+          assertion: U
+      expectedIncompleteBranches: []
+    - id: DESACORDO_NAO_DETERMINADO
+      domains:
+        C-INST:
+          members:
+            - I
+          complete: true
+        C-PLANO:
+          members:
+            - P1
+            - P2
+          complete: true
+      facts:
+        - fact: F-ELABORA-PLANO
+          bindings:
+            instituicao: I
+            plano: P2
+          value: T
+      events: []
+      expected:
+        - branchId: B-PLANO
+          bindings:
+            i: I
+          scope: unknown
+          assertion: U
+      expectedIncompleteBranches: []
+    - id: DESACORDO_EXPLICITAMENTE_F
+      domains:
+        C-INST:
+          members:
+            - I
+          complete: true
+        C-PLANO:
+          members:
+            - P1
+            - P2
+          complete: true
+      facts:
+        - fact: F-DESACORDO
+          bindings:
+            instituicao: I
+          value: F
+      events: []
+      expected:
+        - branchId: B-PLANO
+          bindings:
+            i: I
+          scope: outside-slice
+          assertion: U
+      expectedIncompleteBranches: []
+  claim: synthetic-factual-observation-only

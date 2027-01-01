@@ -1,0 +1,4022 @@
+[
+  {
+    "candidateId": "RC16-art-6-inc-III-base",
+    "title": "Art. 6º III — âmbito de depósitos de poupança",
+    "limitations": [
+      "Art. 6º, parágrafo único, é exceção cumulativa e restrita aos incisos II a V; não autoriza automaticamente a contratação. Vigência, escopo e conglomerado exigem comprovação. O texto explicita a categoria do contrato vigente com outra prestadora; a composição do escopo da nova proposta não recebe condição adicional sem revisão.",
+      "Fato de formalização é ocorrência; T não é autorização; F não prova conformidade integral. Inexistência de relacionamento não é deduzida por inventário incompleto."
+    ],
+    "types": [
+      "C-PROPOSTA",
+      "C-PRESTADORA",
+      "C-TOMADORA"
+    ],
+    "predicates": {
+      "F-FORMALIZA-PROPOSTA": {
+        "prestadora": "C-PRESTADORA",
+        "proposta": "C-PROPOSTA"
+      },
+      "F-MESMO-CONGLOMERADO": {
+        "prestadora": "C-PRESTADORA",
+        "tomadora": "C-TOMADORA"
+      },
+      "F-PARTES-PROPOSTA": {
+        "proposta": "C-PROPOSTA",
+        "prestadora": "C-PRESTADORA",
+        "tomadora": "C-TOMADORA"
+      },
+      "F-TOMADORA-ART1": {
+        "tomadora": "C-TOMADORA"
+      },
+      "F-VIGENTE-OUTRA-POUPANCA": {
+        "tomadora": "C-TOMADORA",
+        "prestadora": "C-PRESTADORA"
+      }
+    },
+    "eventTypes": {},
+    "branches": [
+      {
+        "id": "inc-III",
+        "bind": [
+          {
+            "variable": "c",
+            "concept": "C-PROPOSTA"
+          },
+          {
+            "variable": "p",
+            "concept": "C-PRESTADORA"
+          },
+          {
+            "variable": "t",
+            "concept": "C-TOMADORA"
+          }
+        ],
+        "when": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "fact",
+              "fact": "F-PARTES-PROPOSTA",
+              "bindings": {
+                "proposta": "c",
+                "prestadora": "p",
+                "tomadora": "t"
+              }
+            },
+            {
+              "op": "fact",
+              "fact": "F-VIGENTE-OUTRA-POUPANCA",
+              "bindings": {
+                "tomadora": "t",
+                "prestadora": "p"
+              }
+            }
+          ]
+        },
+        "assertion": {
+          "op": "fact",
+          "fact": "F-FORMALIZA-PROPOSTA",
+          "bindings": {
+            "prestadora": "p",
+            "proposta": "c"
+          }
+        },
+        "unless": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "fact",
+              "fact": "F-TOMADORA-ART1",
+              "bindings": {
+                "tomadora": "t"
+              }
+            },
+            {
+              "op": "fact",
+              "fact": "F-MESMO-CONGLOMERADO",
+              "bindings": {
+                "prestadora": "p",
+                "tomadora": "t"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "cases": [
+      {
+        "id": "exception-both-positive",
+        "domains": {
+          "C-PROPOSTA": {
+            "members": [
+              "c1"
+            ],
+            "complete": true
+          },
+          "C-PRESTADORA": {
+            "members": [
+              "p1"
+            ],
+            "complete": true
+          },
+          "C-TOMADORA": {
+            "members": [
+              "t1"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-PARTES-PROPOSTA",
+            "bindings": {
+              "proposta": "c1",
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-POUPANCA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-TOMADORA-ART1",
+            "bindings": {
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-MESMO-CONGLOMERADO",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-FORMALIZA-PROPOSTA",
+            "bindings": {
+              "prestadora": "p1",
+              "proposta": "c1"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "inc-III",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "exception-documented",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "exception-institution-not-proven",
+        "domains": {
+          "C-PROPOSTA": {
+            "members": [
+              "c1"
+            ],
+            "complete": true
+          },
+          "C-PRESTADORA": {
+            "members": [
+              "p1"
+            ],
+            "complete": true
+          },
+          "C-TOMADORA": {
+            "members": [
+              "t1"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-PARTES-PROPOSTA",
+            "bindings": {
+              "proposta": "c1",
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-POUPANCA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-MESMO-CONGLOMERADO",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-FORMALIZA-PROPOSTA",
+            "bindings": {
+              "prestadora": "p1",
+              "proposta": "c1"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "inc-III",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "unknown",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "conglomerate-false-formalization-false",
+        "domains": {
+          "C-PROPOSTA": {
+            "members": [
+              "c1"
+            ],
+            "complete": true
+          },
+          "C-PRESTADORA": {
+            "members": [
+              "p1"
+            ],
+            "complete": true
+          },
+          "C-TOMADORA": {
+            "members": [
+              "t1"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-PARTES-PROPOSTA",
+            "bindings": {
+              "proposta": "c1",
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-POUPANCA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-TOMADORA-ART1",
+            "bindings": {
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-MESMO-CONGLOMERADO",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-FORMALIZA-PROPOSTA",
+            "bindings": {
+              "prestadora": "p1",
+              "proposta": "c1"
+            },
+            "value": "F"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "inc-III",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "applicable",
+            "assertion": "F"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "vigencia-fact-negative",
+        "domains": {
+          "C-PROPOSTA": {
+            "members": [
+              "c1"
+            ],
+            "complete": true
+          },
+          "C-PRESTADORA": {
+            "members": [
+              "p1"
+            ],
+            "complete": true
+          },
+          "C-TOMADORA": {
+            "members": [
+              "t1"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-PARTES-PROPOSTA",
+            "bindings": {
+              "proposta": "c1",
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-POUPANCA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-TOMADORA-ART1",
+            "bindings": {
+              "tomadora": "t1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-MESMO-CONGLOMERADO",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-FORMALIZA-PROPOSTA",
+            "bindings": {
+              "prestadora": "p1",
+              "proposta": "c1"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "inc-III",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "second-prestadora-unrelated",
+        "domains": {
+          "C-PROPOSTA": {
+            "members": [
+              "c1"
+            ],
+            "complete": true
+          },
+          "C-PRESTADORA": {
+            "members": [
+              "p1",
+              "p2"
+            ],
+            "complete": false
+          },
+          "C-TOMADORA": {
+            "members": [
+              "t1"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-PARTES-PROPOSTA",
+            "bindings": {
+              "proposta": "c1",
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-POUPANCA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-TOMADORA-ART1",
+            "bindings": {
+              "tomadora": "t1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-FORMALIZA-PROPOSTA",
+            "bindings": {
+              "prestadora": "p1",
+              "proposta": "c1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-PARTES-PROPOSTA",
+            "bindings": {
+              "proposta": "c1",
+              "prestadora": "p2",
+              "tomadora": "t1"
+            },
+            "value": "F"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "inc-III",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          },
+          {
+            "branchId": "inc-III",
+            "bindings": {
+              "c": "c1",
+              "p": "p2",
+              "t": "t1"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": [
+          "inc-III"
+        ]
+      }
+    ]
+  },
+  {
+    "candidateId": "RC16-art-6-inc-IV-base",
+    "title": "Art. 6º IV — âmbito de contas de pagamento pré-pagas",
+    "limitations": [
+      "Art. 6º, parágrafo único, é exceção cumulativa e restrita aos incisos II a V; não autoriza automaticamente a contratação. Vigência, escopo e conglomerado exigem comprovação. O texto explicita a categoria do contrato vigente com outra prestadora; a composição do escopo da nova proposta não recebe condição adicional sem revisão.",
+      "Fato de formalização é ocorrência; T não é autorização; F não prova conformidade integral. Inexistência de relacionamento não é deduzida por inventário incompleto."
+    ],
+    "types": [
+      "C-PROPOSTA",
+      "C-PRESTADORA",
+      "C-TOMADORA"
+    ],
+    "predicates": {
+      "F-FORMALIZA-PROPOSTA": {
+        "prestadora": "C-PRESTADORA",
+        "proposta": "C-PROPOSTA"
+      },
+      "F-MESMO-CONGLOMERADO": {
+        "prestadora": "C-PRESTADORA",
+        "tomadora": "C-TOMADORA"
+      },
+      "F-PARTES-PROPOSTA": {
+        "proposta": "C-PROPOSTA",
+        "prestadora": "C-PRESTADORA",
+        "tomadora": "C-TOMADORA"
+      },
+      "F-TOMADORA-ART1": {
+        "tomadora": "C-TOMADORA"
+      },
+      "F-VIGENTE-OUTRA-PREPAGA": {
+        "tomadora": "C-TOMADORA",
+        "prestadora": "C-PRESTADORA"
+      }
+    },
+    "eventTypes": {},
+    "branches": [
+      {
+        "id": "inc-IV",
+        "bind": [
+          {
+            "variable": "c",
+            "concept": "C-PROPOSTA"
+          },
+          {
+            "variable": "p",
+            "concept": "C-PRESTADORA"
+          },
+          {
+            "variable": "t",
+            "concept": "C-TOMADORA"
+          }
+        ],
+        "when": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "fact",
+              "fact": "F-PARTES-PROPOSTA",
+              "bindings": {
+                "proposta": "c",
+                "prestadora": "p",
+                "tomadora": "t"
+              }
+            },
+            {
+              "op": "fact",
+              "fact": "F-VIGENTE-OUTRA-PREPAGA",
+              "bindings": {
+                "tomadora": "t",
+                "prestadora": "p"
+              }
+            }
+          ]
+        },
+        "assertion": {
+          "op": "fact",
+          "fact": "F-FORMALIZA-PROPOSTA",
+          "bindings": {
+            "prestadora": "p",
+            "proposta": "c"
+          }
+        },
+        "unless": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "fact",
+              "fact": "F-TOMADORA-ART1",
+              "bindings": {
+                "tomadora": "t"
+              }
+            },
+            {
+              "op": "fact",
+              "fact": "F-MESMO-CONGLOMERADO",
+              "bindings": {
+                "prestadora": "p",
+                "tomadora": "t"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "cases": [
+      {
+        "id": "exception-both-positive",
+        "domains": {
+          "C-PROPOSTA": {
+            "members": [
+              "c1"
+            ],
+            "complete": true
+          },
+          "C-PRESTADORA": {
+            "members": [
+              "p1"
+            ],
+            "complete": true
+          },
+          "C-TOMADORA": {
+            "members": [
+              "t1"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-PARTES-PROPOSTA",
+            "bindings": {
+              "proposta": "c1",
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-PREPAGA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-TOMADORA-ART1",
+            "bindings": {
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-MESMO-CONGLOMERADO",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-FORMALIZA-PROPOSTA",
+            "bindings": {
+              "prestadora": "p1",
+              "proposta": "c1"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "inc-IV",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "exception-documented",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "exception-institution-not-proven",
+        "domains": {
+          "C-PROPOSTA": {
+            "members": [
+              "c1"
+            ],
+            "complete": true
+          },
+          "C-PRESTADORA": {
+            "members": [
+              "p1"
+            ],
+            "complete": true
+          },
+          "C-TOMADORA": {
+            "members": [
+              "t1"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-PARTES-PROPOSTA",
+            "bindings": {
+              "proposta": "c1",
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-PREPAGA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-MESMO-CONGLOMERADO",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-FORMALIZA-PROPOSTA",
+            "bindings": {
+              "prestadora": "p1",
+              "proposta": "c1"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "inc-IV",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "unknown",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "conglomerate-false-formalization-false",
+        "domains": {
+          "C-PROPOSTA": {
+            "members": [
+              "c1"
+            ],
+            "complete": true
+          },
+          "C-PRESTADORA": {
+            "members": [
+              "p1"
+            ],
+            "complete": true
+          },
+          "C-TOMADORA": {
+            "members": [
+              "t1"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-PARTES-PROPOSTA",
+            "bindings": {
+              "proposta": "c1",
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-PREPAGA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-TOMADORA-ART1",
+            "bindings": {
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-MESMO-CONGLOMERADO",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-FORMALIZA-PROPOSTA",
+            "bindings": {
+              "prestadora": "p1",
+              "proposta": "c1"
+            },
+            "value": "F"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "inc-IV",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "applicable",
+            "assertion": "F"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "vigencia-fact-negative",
+        "domains": {
+          "C-PROPOSTA": {
+            "members": [
+              "c1"
+            ],
+            "complete": true
+          },
+          "C-PRESTADORA": {
+            "members": [
+              "p1"
+            ],
+            "complete": true
+          },
+          "C-TOMADORA": {
+            "members": [
+              "t1"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-PARTES-PROPOSTA",
+            "bindings": {
+              "proposta": "c1",
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-PREPAGA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-TOMADORA-ART1",
+            "bindings": {
+              "tomadora": "t1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-MESMO-CONGLOMERADO",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-FORMALIZA-PROPOSTA",
+            "bindings": {
+              "prestadora": "p1",
+              "proposta": "c1"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "inc-IV",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "second-prestadora-unrelated",
+        "domains": {
+          "C-PROPOSTA": {
+            "members": [
+              "c1"
+            ],
+            "complete": true
+          },
+          "C-PRESTADORA": {
+            "members": [
+              "p1",
+              "p2"
+            ],
+            "complete": false
+          },
+          "C-TOMADORA": {
+            "members": [
+              "t1"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-PARTES-PROPOSTA",
+            "bindings": {
+              "proposta": "c1",
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-PREPAGA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-TOMADORA-ART1",
+            "bindings": {
+              "tomadora": "t1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-FORMALIZA-PROPOSTA",
+            "bindings": {
+              "prestadora": "p1",
+              "proposta": "c1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-PARTES-PROPOSTA",
+            "bindings": {
+              "proposta": "c1",
+              "prestadora": "p2",
+              "tomadora": "t1"
+            },
+            "value": "F"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "inc-IV",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          },
+          {
+            "branchId": "inc-IV",
+            "bindings": {
+              "c": "c1",
+              "p": "p2",
+              "t": "t1"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": [
+          "inc-IV"
+        ]
+      }
+    ]
+  },
+  {
+    "candidateId": "RC16-art-6-inc-V-base",
+    "title": "Art. 6º V — âmbito de contas de pagamento pós-pagas",
+    "limitations": [
+      "Art. 6º, parágrafo único, é exceção cumulativa e restrita aos incisos II a V; não autoriza automaticamente a contratação. Vigência, escopo e conglomerado exigem comprovação. O texto explicita a categoria do contrato vigente com outra prestadora; a composição do escopo da nova proposta não recebe condição adicional sem revisão.",
+      "Fato de formalização é ocorrência; T não é autorização; F não prova conformidade integral. Inexistência de relacionamento não é deduzida por inventário incompleto."
+    ],
+    "types": [
+      "C-PROPOSTA",
+      "C-PRESTADORA",
+      "C-TOMADORA"
+    ],
+    "predicates": {
+      "F-FORMALIZA-PROPOSTA": {
+        "prestadora": "C-PRESTADORA",
+        "proposta": "C-PROPOSTA"
+      },
+      "F-MESMO-CONGLOMERADO": {
+        "prestadora": "C-PRESTADORA",
+        "tomadora": "C-TOMADORA"
+      },
+      "F-PARTES-PROPOSTA": {
+        "proposta": "C-PROPOSTA",
+        "prestadora": "C-PRESTADORA",
+        "tomadora": "C-TOMADORA"
+      },
+      "F-TOMADORA-ART1": {
+        "tomadora": "C-TOMADORA"
+      },
+      "F-VIGENTE-OUTRA-POSPAGA": {
+        "tomadora": "C-TOMADORA",
+        "prestadora": "C-PRESTADORA"
+      }
+    },
+    "eventTypes": {},
+    "branches": [
+      {
+        "id": "inc-V",
+        "bind": [
+          {
+            "variable": "c",
+            "concept": "C-PROPOSTA"
+          },
+          {
+            "variable": "p",
+            "concept": "C-PRESTADORA"
+          },
+          {
+            "variable": "t",
+            "concept": "C-TOMADORA"
+          }
+        ],
+        "when": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "fact",
+              "fact": "F-PARTES-PROPOSTA",
+              "bindings": {
+                "proposta": "c",
+                "prestadora": "p",
+                "tomadora": "t"
+              }
+            },
+            {
+              "op": "fact",
+              "fact": "F-VIGENTE-OUTRA-POSPAGA",
+              "bindings": {
+                "tomadora": "t",
+                "prestadora": "p"
+              }
+            }
+          ]
+        },
+        "assertion": {
+          "op": "fact",
+          "fact": "F-FORMALIZA-PROPOSTA",
+          "bindings": {
+            "prestadora": "p",
+            "proposta": "c"
+          }
+        },
+        "unless": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "fact",
+              "fact": "F-TOMADORA-ART1",
+              "bindings": {
+                "tomadora": "t"
+              }
+            },
+            {
+              "op": "fact",
+              "fact": "F-MESMO-CONGLOMERADO",
+              "bindings": {
+                "prestadora": "p",
+                "tomadora": "t"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "cases": [
+      {
+        "id": "exception-both-positive",
+        "domains": {
+          "C-PROPOSTA": {
+            "members": [
+              "c1"
+            ],
+            "complete": true
+          },
+          "C-PRESTADORA": {
+            "members": [
+              "p1"
+            ],
+            "complete": true
+          },
+          "C-TOMADORA": {
+            "members": [
+              "t1"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-PARTES-PROPOSTA",
+            "bindings": {
+              "proposta": "c1",
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-POSPAGA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-TOMADORA-ART1",
+            "bindings": {
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-MESMO-CONGLOMERADO",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-FORMALIZA-PROPOSTA",
+            "bindings": {
+              "prestadora": "p1",
+              "proposta": "c1"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "inc-V",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "exception-documented",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "exception-institution-not-proven",
+        "domains": {
+          "C-PROPOSTA": {
+            "members": [
+              "c1"
+            ],
+            "complete": true
+          },
+          "C-PRESTADORA": {
+            "members": [
+              "p1"
+            ],
+            "complete": true
+          },
+          "C-TOMADORA": {
+            "members": [
+              "t1"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-PARTES-PROPOSTA",
+            "bindings": {
+              "proposta": "c1",
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-POSPAGA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-MESMO-CONGLOMERADO",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-FORMALIZA-PROPOSTA",
+            "bindings": {
+              "prestadora": "p1",
+              "proposta": "c1"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "inc-V",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "unknown",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "conglomerate-false-formalization-false",
+        "domains": {
+          "C-PROPOSTA": {
+            "members": [
+              "c1"
+            ],
+            "complete": true
+          },
+          "C-PRESTADORA": {
+            "members": [
+              "p1"
+            ],
+            "complete": true
+          },
+          "C-TOMADORA": {
+            "members": [
+              "t1"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-PARTES-PROPOSTA",
+            "bindings": {
+              "proposta": "c1",
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-POSPAGA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-TOMADORA-ART1",
+            "bindings": {
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-MESMO-CONGLOMERADO",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-FORMALIZA-PROPOSTA",
+            "bindings": {
+              "prestadora": "p1",
+              "proposta": "c1"
+            },
+            "value": "F"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "inc-V",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "applicable",
+            "assertion": "F"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "vigencia-fact-negative",
+        "domains": {
+          "C-PROPOSTA": {
+            "members": [
+              "c1"
+            ],
+            "complete": true
+          },
+          "C-PRESTADORA": {
+            "members": [
+              "p1"
+            ],
+            "complete": true
+          },
+          "C-TOMADORA": {
+            "members": [
+              "t1"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-PARTES-PROPOSTA",
+            "bindings": {
+              "proposta": "c1",
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-POSPAGA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-TOMADORA-ART1",
+            "bindings": {
+              "tomadora": "t1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-MESMO-CONGLOMERADO",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-FORMALIZA-PROPOSTA",
+            "bindings": {
+              "prestadora": "p1",
+              "proposta": "c1"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "inc-V",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "second-prestadora-unrelated",
+        "domains": {
+          "C-PROPOSTA": {
+            "members": [
+              "c1"
+            ],
+            "complete": true
+          },
+          "C-PRESTADORA": {
+            "members": [
+              "p1",
+              "p2"
+            ],
+            "complete": false
+          },
+          "C-TOMADORA": {
+            "members": [
+              "t1"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-PARTES-PROPOSTA",
+            "bindings": {
+              "proposta": "c1",
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-POSPAGA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-TOMADORA-ART1",
+            "bindings": {
+              "tomadora": "t1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-FORMALIZA-PROPOSTA",
+            "bindings": {
+              "prestadora": "p1",
+              "proposta": "c1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-PARTES-PROPOSTA",
+            "bindings": {
+              "proposta": "c1",
+              "prestadora": "p2",
+              "tomadora": "t1"
+            },
+            "value": "F"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "inc-V",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          },
+          {
+            "branchId": "inc-V",
+            "bindings": {
+              "c": "c1",
+              "p": "p2",
+              "t": "t1"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": [
+          "inc-V"
+        ]
+      }
+    ]
+  },
+  {
+    "candidateId": "RC16-art-6-caput-base",
+    "title": "Art. 6º caput — seis hipóteses com exceções locais",
+    "limitations": [
+      "Veda formalização nas hipóteses enumeradas; exceções permanecem dentro de cada ramo, sem liberar contratação automaticamente. Negação de exceção exige demonstração, não ausência de dados; alcance da composição e nomenclatura pendentes.",
+      "A apresentação é por ramo e não converte ausência de ramo aplicável em permissão. Não resolve finalidade de correspondente, similaridade de nomenclatura ou regulamentação específica."
+    ],
+    "types": [
+      "C-PROPOSTA",
+      "C-PRESTADORA",
+      "C-TOMADORA"
+    ],
+    "predicates": {
+      "F-FINALIDADE-CORRESPONDENTE": {
+        "proposta": "C-PROPOSTA"
+      },
+      "F-FORMALIZA-PROPOSTA": {
+        "prestadora": "C-PRESTADORA",
+        "proposta": "C-PROPOSTA"
+      },
+      "F-MESMO-CONGLOMERADO": {
+        "prestadora": "C-PRESTADORA",
+        "tomadora": "C-TOMADORA"
+      },
+      "F-NOMENCLATURA-REGRA-ESPECIFICA": {
+        "tomadora": "C-TOMADORA"
+      },
+      "F-PARTES-PROPOSTA": {
+        "proposta": "C-PROPOSTA",
+        "prestadora": "C-PRESTADORA",
+        "tomadora": "C-TOMADORA"
+      },
+      "F-REGULADA-TOMADORA": {
+        "tomadora": "C-TOMADORA"
+      },
+      "F-TERMO-SFN-SPB": {
+        "tomadora": "C-TOMADORA"
+      },
+      "F-TOMADORA-ART1": {
+        "tomadora": "C-TOMADORA"
+      },
+      "F-VIGENTE-OUTRA-POSPAGA": {
+        "tomadora": "C-TOMADORA",
+        "prestadora": "C-PRESTADORA"
+      },
+      "F-VIGENTE-OUTRA-POUPANCA": {
+        "tomadora": "C-TOMADORA",
+        "prestadora": "C-PRESTADORA"
+      },
+      "F-VIGENTE-OUTRA-PREPAGA": {
+        "tomadora": "C-TOMADORA",
+        "prestadora": "C-PRESTADORA"
+      },
+      "F-VIGENTE-OUTRA-VISTA": {
+        "tomadora": "C-TOMADORA",
+        "prestadora": "C-PRESTADORA"
+      }
+    },
+    "eventTypes": {},
+    "branches": [
+      {
+        "id": "inc-I",
+        "bind": [
+          {
+            "variable": "c",
+            "concept": "C-PROPOSTA"
+          },
+          {
+            "variable": "p",
+            "concept": "C-PRESTADORA"
+          },
+          {
+            "variable": "t",
+            "concept": "C-TOMADORA"
+          }
+        ],
+        "when": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "fact",
+              "fact": "F-PARTES-PROPOSTA",
+              "bindings": {
+                "proposta": "c",
+                "prestadora": "p",
+                "tomadora": "t"
+              }
+            },
+            {
+              "op": "fact",
+              "fact": "F-FINALIDADE-CORRESPONDENTE",
+              "bindings": {
+                "proposta": "c"
+              }
+            }
+          ]
+        },
+        "assertion": {
+          "op": "fact",
+          "fact": "F-FORMALIZA-PROPOSTA",
+          "bindings": {
+            "prestadora": "p",
+            "proposta": "c"
+          }
+        }
+      },
+      {
+        "id": "inc-II",
+        "bind": [
+          {
+            "variable": "c",
+            "concept": "C-PROPOSTA"
+          },
+          {
+            "variable": "p",
+            "concept": "C-PRESTADORA"
+          },
+          {
+            "variable": "t",
+            "concept": "C-TOMADORA"
+          }
+        ],
+        "when": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "fact",
+              "fact": "F-PARTES-PROPOSTA",
+              "bindings": {
+                "proposta": "c",
+                "prestadora": "p",
+                "tomadora": "t"
+              }
+            },
+            {
+              "op": "fact",
+              "fact": "F-VIGENTE-OUTRA-VISTA",
+              "bindings": {
+                "tomadora": "t",
+                "prestadora": "p"
+              }
+            }
+          ]
+        },
+        "assertion": {
+          "op": "fact",
+          "fact": "F-FORMALIZA-PROPOSTA",
+          "bindings": {
+            "prestadora": "p",
+            "proposta": "c"
+          }
+        },
+        "unless": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "fact",
+              "fact": "F-TOMADORA-ART1",
+              "bindings": {
+                "tomadora": "t"
+              }
+            },
+            {
+              "op": "fact",
+              "fact": "F-MESMO-CONGLOMERADO",
+              "bindings": {
+                "prestadora": "p",
+                "tomadora": "t"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "inc-III",
+        "bind": [
+          {
+            "variable": "c",
+            "concept": "C-PROPOSTA"
+          },
+          {
+            "variable": "p",
+            "concept": "C-PRESTADORA"
+          },
+          {
+            "variable": "t",
+            "concept": "C-TOMADORA"
+          }
+        ],
+        "when": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "fact",
+              "fact": "F-PARTES-PROPOSTA",
+              "bindings": {
+                "proposta": "c",
+                "prestadora": "p",
+                "tomadora": "t"
+              }
+            },
+            {
+              "op": "fact",
+              "fact": "F-VIGENTE-OUTRA-POUPANCA",
+              "bindings": {
+                "tomadora": "t",
+                "prestadora": "p"
+              }
+            }
+          ]
+        },
+        "assertion": {
+          "op": "fact",
+          "fact": "F-FORMALIZA-PROPOSTA",
+          "bindings": {
+            "prestadora": "p",
+            "proposta": "c"
+          }
+        },
+        "unless": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "fact",
+              "fact": "F-TOMADORA-ART1",
+              "bindings": {
+                "tomadora": "t"
+              }
+            },
+            {
+              "op": "fact",
+              "fact": "F-MESMO-CONGLOMERADO",
+              "bindings": {
+                "prestadora": "p",
+                "tomadora": "t"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "inc-IV",
+        "bind": [
+          {
+            "variable": "c",
+            "concept": "C-PROPOSTA"
+          },
+          {
+            "variable": "p",
+            "concept": "C-PRESTADORA"
+          },
+          {
+            "variable": "t",
+            "concept": "C-TOMADORA"
+          }
+        ],
+        "when": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "fact",
+              "fact": "F-PARTES-PROPOSTA",
+              "bindings": {
+                "proposta": "c",
+                "prestadora": "p",
+                "tomadora": "t"
+              }
+            },
+            {
+              "op": "fact",
+              "fact": "F-VIGENTE-OUTRA-PREPAGA",
+              "bindings": {
+                "tomadora": "t",
+                "prestadora": "p"
+              }
+            }
+          ]
+        },
+        "assertion": {
+          "op": "fact",
+          "fact": "F-FORMALIZA-PROPOSTA",
+          "bindings": {
+            "prestadora": "p",
+            "proposta": "c"
+          }
+        },
+        "unless": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "fact",
+              "fact": "F-TOMADORA-ART1",
+              "bindings": {
+                "tomadora": "t"
+              }
+            },
+            {
+              "op": "fact",
+              "fact": "F-MESMO-CONGLOMERADO",
+              "bindings": {
+                "prestadora": "p",
+                "tomadora": "t"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "inc-V",
+        "bind": [
+          {
+            "variable": "c",
+            "concept": "C-PROPOSTA"
+          },
+          {
+            "variable": "p",
+            "concept": "C-PRESTADORA"
+          },
+          {
+            "variable": "t",
+            "concept": "C-TOMADORA"
+          }
+        ],
+        "when": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "fact",
+              "fact": "F-PARTES-PROPOSTA",
+              "bindings": {
+                "proposta": "c",
+                "prestadora": "p",
+                "tomadora": "t"
+              }
+            },
+            {
+              "op": "fact",
+              "fact": "F-VIGENTE-OUTRA-POSPAGA",
+              "bindings": {
+                "tomadora": "t",
+                "prestadora": "p"
+              }
+            }
+          ]
+        },
+        "assertion": {
+          "op": "fact",
+          "fact": "F-FORMALIZA-PROPOSTA",
+          "bindings": {
+            "prestadora": "p",
+            "proposta": "c"
+          }
+        },
+        "unless": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "fact",
+              "fact": "F-TOMADORA-ART1",
+              "bindings": {
+                "tomadora": "t"
+              }
+            },
+            {
+              "op": "fact",
+              "fact": "F-MESMO-CONGLOMERADO",
+              "bindings": {
+                "prestadora": "p",
+                "tomadora": "t"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "inc-VI",
+        "bind": [
+          {
+            "variable": "c",
+            "concept": "C-PROPOSTA"
+          },
+          {
+            "variable": "p",
+            "concept": "C-PRESTADORA"
+          },
+          {
+            "variable": "t",
+            "concept": "C-TOMADORA"
+          }
+        ],
+        "when": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "fact",
+              "fact": "F-PARTES-PROPOSTA",
+              "bindings": {
+                "proposta": "c",
+                "prestadora": "p",
+                "tomadora": "t"
+              }
+            },
+            {
+              "op": "fact",
+              "fact": "F-TERMO-SFN-SPB",
+              "bindings": {
+                "tomadora": "t"
+              }
+            }
+          ]
+        },
+        "assertion": {
+          "op": "fact",
+          "fact": "F-FORMALIZA-PROPOSTA",
+          "bindings": {
+            "prestadora": "p",
+            "proposta": "c"
+          }
+        },
+        "unless": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "fact",
+              "fact": "F-REGULADA-TOMADORA",
+              "bindings": {
+                "tomadora": "t"
+              }
+            },
+            {
+              "op": "fact",
+              "fact": "F-NOMENCLATURA-REGRA-ESPECIFICA",
+              "bindings": {
+                "tomadora": "t"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "cases": [
+      {
+        "id": "same-group-does-not-exempt-correspondent",
+        "domains": {
+          "C-PROPOSTA": {
+            "members": [
+              "c1"
+            ],
+            "complete": true
+          },
+          "C-PRESTADORA": {
+            "members": [
+              "p1"
+            ],
+            "complete": true
+          },
+          "C-TOMADORA": {
+            "members": [
+              "t1"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-PARTES-PROPOSTA",
+            "bindings": {
+              "proposta": "c1",
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-FINALIDADE-CORRESPONDENTE",
+            "bindings": {
+              "proposta": "c1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-VISTA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-POUPANCA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-PREPAGA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-POSPAGA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-TOMADORA-ART1",
+            "bindings": {
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-MESMO-CONGLOMERADO",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-TERMO-SFN-SPB",
+            "bindings": {
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-REGULADA-TOMADORA",
+            "bindings": {
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-NOMENCLATURA-REGRA-ESPECIFICA",
+            "bindings": {
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-FORMALIZA-PROPOSTA",
+            "bindings": {
+              "prestadora": "p1",
+              "proposta": "c1"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "inc-I",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          },
+          {
+            "branchId": "inc-II",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "exception-documented",
+            "assertion": "U"
+          },
+          {
+            "branchId": "inc-III",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "exception-documented",
+            "assertion": "U"
+          },
+          {
+            "branchId": "inc-IV",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "exception-documented",
+            "assertion": "U"
+          },
+          {
+            "branchId": "inc-V",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "exception-documented",
+            "assertion": "U"
+          },
+          {
+            "branchId": "inc-VI",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "exception-documented",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "nomenclature-exception-distinct",
+        "domains": {
+          "C-PROPOSTA": {
+            "members": [
+              "c1"
+            ],
+            "complete": true
+          },
+          "C-PRESTADORA": {
+            "members": [
+              "p1"
+            ],
+            "complete": true
+          },
+          "C-TOMADORA": {
+            "members": [
+              "t1"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-PARTES-PROPOSTA",
+            "bindings": {
+              "proposta": "c1",
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-FINALIDADE-CORRESPONDENTE",
+            "bindings": {
+              "proposta": "c1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-VISTA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-POUPANCA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-PREPAGA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-POSPAGA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-TOMADORA-ART1",
+            "bindings": {
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-MESMO-CONGLOMERADO",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-TERMO-SFN-SPB",
+            "bindings": {
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-REGULADA-TOMADORA",
+            "bindings": {
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-NOMENCLATURA-REGRA-ESPECIFICA",
+            "bindings": {
+              "tomadora": "t1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-FORMALIZA-PROPOSTA",
+            "bindings": {
+              "prestadora": "p1",
+              "proposta": "c1"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "inc-I",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          },
+          {
+            "branchId": "inc-II",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "exception-documented",
+            "assertion": "U"
+          },
+          {
+            "branchId": "inc-III",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "exception-documented",
+            "assertion": "U"
+          },
+          {
+            "branchId": "inc-IV",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "exception-documented",
+            "assertion": "U"
+          },
+          {
+            "branchId": "inc-V",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "exception-documented",
+            "assertion": "U"
+          },
+          {
+            "branchId": "inc-VI",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "different-modalities-and-unknown-exception",
+        "domains": {
+          "C-PROPOSTA": {
+            "members": [
+              "c1"
+            ],
+            "complete": true
+          },
+          "C-PRESTADORA": {
+            "members": [
+              "p1"
+            ],
+            "complete": true
+          },
+          "C-TOMADORA": {
+            "members": [
+              "t1"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-PARTES-PROPOSTA",
+            "bindings": {
+              "proposta": "c1",
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-FINALIDADE-CORRESPONDENTE",
+            "bindings": {
+              "proposta": "c1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-VISTA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-POUPANCA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-PREPAGA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-POSPAGA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-TOMADORA-ART1",
+            "bindings": {
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-TERMO-SFN-SPB",
+            "bindings": {
+              "tomadora": "t1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-FORMALIZA-PROPOSTA",
+            "bindings": {
+              "prestadora": "p1",
+              "proposta": "c1"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "inc-I",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          },
+          {
+            "branchId": "inc-II",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          },
+          {
+            "branchId": "inc-III",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "unknown",
+            "assertion": "U"
+          },
+          {
+            "branchId": "inc-IV",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          },
+          {
+            "branchId": "inc-V",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "unknown",
+            "assertion": "U"
+          },
+          {
+            "branchId": "inc-VI",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "confirmed-counterpart-outside",
+        "domains": {
+          "C-PROPOSTA": {
+            "members": [
+              "c1"
+            ],
+            "complete": true
+          },
+          "C-PRESTADORA": {
+            "members": [
+              "p1"
+            ],
+            "complete": true
+          },
+          "C-TOMADORA": {
+            "members": [
+              "t1"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-PARTES-PROPOSTA",
+            "bindings": {
+              "proposta": "c1",
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-FINALIDADE-CORRESPONDENTE",
+            "bindings": {
+              "proposta": "c1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-VISTA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-POUPANCA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-PREPAGA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-POSPAGA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-TOMADORA-ART1",
+            "bindings": {
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-MESMO-CONGLOMERADO",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-TERMO-SFN-SPB",
+            "bindings": {
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-REGULADA-TOMADORA",
+            "bindings": {
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-NOMENCLATURA-REGRA-ESPECIFICA",
+            "bindings": {
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-FORMALIZA-PROPOSTA",
+            "bindings": {
+              "prestadora": "p1",
+              "proposta": "c1"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "inc-I",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          },
+          {
+            "branchId": "inc-II",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          },
+          {
+            "branchId": "inc-III",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          },
+          {
+            "branchId": "inc-IV",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          },
+          {
+            "branchId": "inc-V",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          },
+          {
+            "branchId": "inc-VI",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "formalization-negative-only-active-poupanca",
+        "domains": {
+          "C-PROPOSTA": {
+            "members": [
+              "c1"
+            ],
+            "complete": true
+          },
+          "C-PRESTADORA": {
+            "members": [
+              "p1"
+            ],
+            "complete": true
+          },
+          "C-TOMADORA": {
+            "members": [
+              "t1"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-PARTES-PROPOSTA",
+            "bindings": {
+              "proposta": "c1",
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-FINALIDADE-CORRESPONDENTE",
+            "bindings": {
+              "proposta": "c1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-VISTA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-POUPANCA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-PREPAGA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-VIGENTE-OUTRA-POSPAGA",
+            "bindings": {
+              "tomadora": "t1",
+              "prestadora": "p1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-TOMADORA-ART1",
+            "bindings": {
+              "tomadora": "t1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-TERMO-SFN-SPB",
+            "bindings": {
+              "tomadora": "t1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-FORMALIZA-PROPOSTA",
+            "bindings": {
+              "prestadora": "p1",
+              "proposta": "c1"
+            },
+            "value": "F"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "inc-I",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          },
+          {
+            "branchId": "inc-II",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          },
+          {
+            "branchId": "inc-III",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "applicable",
+            "assertion": "F"
+          },
+          {
+            "branchId": "inc-IV",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          },
+          {
+            "branchId": "inc-V",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          },
+          {
+            "branchId": "inc-VI",
+            "bindings": {
+              "c": "c1",
+              "p": "p1",
+              "t": "t1"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      }
+    ]
+  },
+  {
+    "candidateId": "RC16-art-10-par-3-base",
+    "title": "Art. 10 §3 — sigilo, acesso SCR e fornecimento de dados",
+    "limitations": [
+      "Agregado obrigatório inclui não realização das condutas proibidas. A regulação de sigilo exige revisão.",
+      "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.",
+      "Não determina atendimento à LC 105; fato de sigilo precisa evidência revisada. Ausência de acesso não prova ausência de fornecimento e vice-versa."
+    ],
+    "types": [
+      "C-PRESTADORA",
+      "C-TOMADORA",
+      "C-TAREFA-ACESSORIA"
+    ],
+    "predicates": {
+      "F-DISPONIBILIZA-ACESSO-SCR": {
+        "prestadora": "C-PRESTADORA",
+        "tomadora": "C-TOMADORA",
+        "tarefa": "C-TAREFA-ACESSORIA"
+      },
+      "F-FORNECE-DADOS-SCR": {
+        "prestadora": "C-PRESTADORA",
+        "tomadora": "C-TOMADORA",
+        "tarefa": "C-TAREFA-ACESSORIA"
+      },
+      "F-SIGILO-BANCARIO-LC105": {
+        "prestadora": "C-PRESTADORA",
+        "tarefa": "C-TAREFA-ACESSORIA"
+      },
+      "F-TAREFA-CONTEXTO": {
+        "tarefa": "C-TAREFA-ACESSORIA",
+        "prestadora": "C-PRESTADORA",
+        "tomadora": "C-TOMADORA"
+      },
+      "F-TAREFA-CREDITO": {
+        "tarefa": "C-TAREFA-ACESSORIA"
+      }
+    },
+    "eventTypes": {},
+    "branches": [
+      {
+        "id": "sigilo",
+        "bind": [
+          {
+            "variable": "p",
+            "concept": "C-PRESTADORA"
+          },
+          {
+            "variable": "t",
+            "concept": "C-TOMADORA"
+          },
+          {
+            "variable": "x",
+            "concept": "C-TAREFA-ACESSORIA"
+          }
+        ],
+        "when": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "fact",
+              "fact": "F-TAREFA-CONTEXTO",
+              "bindings": {
+                "tarefa": "x",
+                "prestadora": "p",
+                "tomadora": "t"
+              }
+            },
+            {
+              "op": "fact",
+              "fact": "F-TAREFA-CREDITO",
+              "bindings": {
+                "tarefa": "x"
+              }
+            }
+          ]
+        },
+        "assertion": {
+          "op": "fact",
+          "fact": "F-SIGILO-BANCARIO-LC105",
+          "bindings": {
+            "prestadora": "p",
+            "tarefa": "x"
+          }
+        }
+      },
+      {
+        "id": "acesso-scr",
+        "bind": [
+          {
+            "variable": "p",
+            "concept": "C-PRESTADORA"
+          },
+          {
+            "variable": "t",
+            "concept": "C-TOMADORA"
+          },
+          {
+            "variable": "x",
+            "concept": "C-TAREFA-ACESSORIA"
+          }
+        ],
+        "when": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "fact",
+              "fact": "F-TAREFA-CONTEXTO",
+              "bindings": {
+                "tarefa": "x",
+                "prestadora": "p",
+                "tomadora": "t"
+              }
+            },
+            {
+              "op": "fact",
+              "fact": "F-TAREFA-CREDITO",
+              "bindings": {
+                "tarefa": "x"
+              }
+            }
+          ]
+        },
+        "assertion": {
+          "op": "not",
+          "operand": {
+            "op": "fact",
+            "fact": "F-DISPONIBILIZA-ACESSO-SCR",
+            "bindings": {
+              "prestadora": "p",
+              "tomadora": "t",
+              "tarefa": "x"
+            }
+          }
+        }
+      },
+      {
+        "id": "dados-scr",
+        "bind": [
+          {
+            "variable": "p",
+            "concept": "C-PRESTADORA"
+          },
+          {
+            "variable": "t",
+            "concept": "C-TOMADORA"
+          },
+          {
+            "variable": "x",
+            "concept": "C-TAREFA-ACESSORIA"
+          }
+        ],
+        "when": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "fact",
+              "fact": "F-TAREFA-CONTEXTO",
+              "bindings": {
+                "tarefa": "x",
+                "prestadora": "p",
+                "tomadora": "t"
+              }
+            },
+            {
+              "op": "fact",
+              "fact": "F-TAREFA-CREDITO",
+              "bindings": {
+                "tarefa": "x"
+              }
+            }
+          ]
+        },
+        "assertion": {
+          "op": "not",
+          "operand": {
+            "op": "fact",
+            "fact": "F-FORNECE-DADOS-SCR",
+            "bindings": {
+              "prestadora": "p",
+              "tomadora": "t",
+              "tarefa": "x"
+            }
+          }
+        }
+      }
+    ],
+    "cases": [
+      {
+        "id": "all-three-factual-observations",
+        "domains": {
+          "C-PRESTADORA": {
+            "members": [
+              "p1"
+            ],
+            "complete": true
+          },
+          "C-TOMADORA": {
+            "members": [
+              "t1"
+            ],
+            "complete": true
+          },
+          "C-TAREFA-ACESSORIA": {
+            "members": [
+              "x1"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-TAREFA-CONTEXTO",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1",
+              "tarefa": "x1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-TAREFA-CREDITO",
+            "bindings": {
+              "tarefa": "x1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-SIGILO-BANCARIO-LC105",
+            "bindings": {
+              "prestadora": "p1",
+              "tarefa": "x1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-DISPONIBILIZA-ACESSO-SCR",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1",
+              "tarefa": "x1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-FORNECE-DADOS-SCR",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1",
+              "tarefa": "x1"
+            },
+            "value": "F"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "sigilo",
+            "bindings": {
+              "p": "p1",
+              "t": "t1",
+              "x": "x1"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          },
+          {
+            "branchId": "acesso-scr",
+            "bindings": {
+              "p": "p1",
+              "t": "t1",
+              "x": "x1"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          },
+          {
+            "branchId": "dados-scr",
+            "bindings": {
+              "p": "p1",
+              "t": "t1",
+              "x": "x1"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "access-without-data-supply",
+        "domains": {
+          "C-PRESTADORA": {
+            "members": [
+              "p1"
+            ],
+            "complete": true
+          },
+          "C-TOMADORA": {
+            "members": [
+              "t1"
+            ],
+            "complete": true
+          },
+          "C-TAREFA-ACESSORIA": {
+            "members": [
+              "x1"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-TAREFA-CONTEXTO",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1",
+              "tarefa": "x1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-TAREFA-CREDITO",
+            "bindings": {
+              "tarefa": "x1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-SIGILO-BANCARIO-LC105",
+            "bindings": {
+              "prestadora": "p1",
+              "tarefa": "x1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-DISPONIBILIZA-ACESSO-SCR",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1",
+              "tarefa": "x1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-FORNECE-DADOS-SCR",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1",
+              "tarefa": "x1"
+            },
+            "value": "F"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "sigilo",
+            "bindings": {
+              "p": "p1",
+              "t": "t1",
+              "x": "x1"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          },
+          {
+            "branchId": "acesso-scr",
+            "bindings": {
+              "p": "p1",
+              "t": "t1",
+              "x": "x1"
+            },
+            "scope": "applicable",
+            "assertion": "F"
+          },
+          {
+            "branchId": "dados-scr",
+            "bindings": {
+              "p": "p1",
+              "t": "t1",
+              "x": "x1"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "data-supply-without-access",
+        "domains": {
+          "C-PRESTADORA": {
+            "members": [
+              "p1"
+            ],
+            "complete": true
+          },
+          "C-TOMADORA": {
+            "members": [
+              "t1"
+            ],
+            "complete": true
+          },
+          "C-TAREFA-ACESSORIA": {
+            "members": [
+              "x1"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-TAREFA-CONTEXTO",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1",
+              "tarefa": "x1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-TAREFA-CREDITO",
+            "bindings": {
+              "tarefa": "x1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-SIGILO-BANCARIO-LC105",
+            "bindings": {
+              "prestadora": "p1",
+              "tarefa": "x1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-DISPONIBILIZA-ACESSO-SCR",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1",
+              "tarefa": "x1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-FORNECE-DADOS-SCR",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1",
+              "tarefa": "x1"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "sigilo",
+            "bindings": {
+              "p": "p1",
+              "t": "t1",
+              "x": "x1"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          },
+          {
+            "branchId": "acesso-scr",
+            "bindings": {
+              "p": "p1",
+              "t": "t1",
+              "x": "x1"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          },
+          {
+            "branchId": "dados-scr",
+            "bindings": {
+              "p": "p1",
+              "t": "t1",
+              "x": "x1"
+            },
+            "scope": "applicable",
+            "assertion": "F"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "missing-data-and-sigilo",
+        "domains": {
+          "C-PRESTADORA": {
+            "members": [
+              "p1"
+            ],
+            "complete": true
+          },
+          "C-TOMADORA": {
+            "members": [
+              "t1"
+            ],
+            "complete": true
+          },
+          "C-TAREFA-ACESSORIA": {
+            "members": [
+              "x1"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-TAREFA-CONTEXTO",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1",
+              "tarefa": "x1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-TAREFA-CREDITO",
+            "bindings": {
+              "tarefa": "x1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-DISPONIBILIZA-ACESSO-SCR",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1",
+              "tarefa": "x1"
+            },
+            "value": "F"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "sigilo",
+            "bindings": {
+              "p": "p1",
+              "t": "t1",
+              "x": "x1"
+            },
+            "scope": "applicable",
+            "assertion": "U"
+          },
+          {
+            "branchId": "acesso-scr",
+            "bindings": {
+              "p": "p1",
+              "t": "t1",
+              "x": "x1"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          },
+          {
+            "branchId": "dados-scr",
+            "bindings": {
+              "p": "p1",
+              "t": "t1",
+              "x": "x1"
+            },
+            "scope": "applicable",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "credit-scope-unknown",
+        "domains": {
+          "C-PRESTADORA": {
+            "members": [
+              "p1"
+            ],
+            "complete": true
+          },
+          "C-TOMADORA": {
+            "members": [
+              "t1"
+            ],
+            "complete": true
+          },
+          "C-TAREFA-ACESSORIA": {
+            "members": [
+              "x1"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-TAREFA-CONTEXTO",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1",
+              "tarefa": "x1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-SIGILO-BANCARIO-LC105",
+            "bindings": {
+              "prestadora": "p1",
+              "tarefa": "x1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-DISPONIBILIZA-ACESSO-SCR",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1",
+              "tarefa": "x1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-FORNECE-DADOS-SCR",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1",
+              "tarefa": "x1"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "sigilo",
+            "bindings": {
+              "p": "p1",
+              "t": "t1",
+              "x": "x1"
+            },
+            "scope": "unknown",
+            "assertion": "U"
+          },
+          {
+            "branchId": "acesso-scr",
+            "bindings": {
+              "p": "p1",
+              "t": "t1",
+              "x": "x1"
+            },
+            "scope": "unknown",
+            "assertion": "U"
+          },
+          {
+            "branchId": "dados-scr",
+            "bindings": {
+              "p": "p1",
+              "t": "t1",
+              "x": "x1"
+            },
+            "scope": "unknown",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      }
+    ]
+  },
+  {
+    "candidateId": "RC16-art-20-caput-base",
+    "title": "Art. 20 caput — informação BCB e sítio eletrônico",
+    "limitations": [
+      "Duas destinações distintas; forma de reporte externo pendente.",
+      "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.",
+      "Atualização é fato sintético; meio, periodicidade e conteúdo efetivo de reporte BCB não resolvidos. Não implica obrigação para contrato não vigente ou parte não identificada."
+    ],
+    "types": [
+      "C-PRESTADORA",
+      "C-TOMADORA",
+      "C-CONTRATO"
+    ],
+    "predicates": {
+      "F-CONTRATO-VIGENTE": {
+        "contrato": "C-CONTRATO"
+      },
+      "F-INFO-TOMADORA-BCB": {
+        "prestadora": "C-PRESTADORA",
+        "tomadora": "C-TOMADORA"
+      },
+      "F-INFO-TOMADORA-SITE": {
+        "prestadora": "C-PRESTADORA",
+        "tomadora": "C-TOMADORA"
+      },
+      "F-PARTES-CONTRATO": {
+        "contrato": "C-CONTRATO",
+        "prestadora": "C-PRESTADORA",
+        "tomadora": "C-TOMADORA"
+      }
+    },
+    "eventTypes": {},
+    "branches": [
+      {
+        "id": "bcb",
+        "bind": [
+          {
+            "variable": "p",
+            "concept": "C-PRESTADORA"
+          },
+          {
+            "variable": "t",
+            "concept": "C-TOMADORA"
+          },
+          {
+            "variable": "c",
+            "concept": "C-CONTRATO"
+          }
+        ],
+        "when": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "fact",
+              "fact": "F-PARTES-CONTRATO",
+              "bindings": {
+                "contrato": "c",
+                "prestadora": "p",
+                "tomadora": "t"
+              }
+            },
+            {
+              "op": "fact",
+              "fact": "F-CONTRATO-VIGENTE",
+              "bindings": {
+                "contrato": "c"
+              }
+            }
+          ]
+        },
+        "assertion": {
+          "op": "fact",
+          "fact": "F-INFO-TOMADORA-BCB",
+          "bindings": {
+            "prestadora": "p",
+            "tomadora": "t"
+          }
+        }
+      },
+      {
+        "id": "site",
+        "bind": [
+          {
+            "variable": "p",
+            "concept": "C-PRESTADORA"
+          },
+          {
+            "variable": "t",
+            "concept": "C-TOMADORA"
+          },
+          {
+            "variable": "c",
+            "concept": "C-CONTRATO"
+          }
+        ],
+        "when": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "fact",
+              "fact": "F-PARTES-CONTRATO",
+              "bindings": {
+                "contrato": "c",
+                "prestadora": "p",
+                "tomadora": "t"
+              }
+            },
+            {
+              "op": "fact",
+              "fact": "F-CONTRATO-VIGENTE",
+              "bindings": {
+                "contrato": "c"
+              }
+            }
+          ]
+        },
+        "assertion": {
+          "op": "fact",
+          "fact": "F-INFO-TOMADORA-SITE",
+          "bindings": {
+            "prestadora": "p",
+            "tomadora": "t"
+          }
+        }
+      }
+    ],
+    "cases": [
+      {
+        "id": "both-destinations",
+        "domains": {
+          "C-PRESTADORA": {
+            "members": [
+              "p1"
+            ],
+            "complete": true
+          },
+          "C-TOMADORA": {
+            "members": [
+              "t1"
+            ],
+            "complete": true
+          },
+          "C-CONTRATO": {
+            "members": [
+              "c1"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-PARTES-CONTRATO",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1",
+              "contrato": "c1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-CONTRATO-VIGENTE",
+            "bindings": {
+              "contrato": "c1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-INFO-TOMADORA-BCB",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-INFO-TOMADORA-SITE",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "bcb",
+            "bindings": {
+              "p": "p1",
+              "t": "t1",
+              "c": "c1"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          },
+          {
+            "branchId": "site",
+            "bindings": {
+              "p": "p1",
+              "t": "t1",
+              "c": "c1"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "site-failed-bcb-observed",
+        "domains": {
+          "C-PRESTADORA": {
+            "members": [
+              "p1"
+            ],
+            "complete": true
+          },
+          "C-TOMADORA": {
+            "members": [
+              "t1"
+            ],
+            "complete": true
+          },
+          "C-CONTRATO": {
+            "members": [
+              "c1"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-PARTES-CONTRATO",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1",
+              "contrato": "c1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-CONTRATO-VIGENTE",
+            "bindings": {
+              "contrato": "c1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-INFO-TOMADORA-BCB",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-INFO-TOMADORA-SITE",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "F"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "bcb",
+            "bindings": {
+              "p": "p1",
+              "t": "t1",
+              "c": "c1"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          },
+          {
+            "branchId": "site",
+            "bindings": {
+              "p": "p1",
+              "t": "t1",
+              "c": "c1"
+            },
+            "scope": "applicable",
+            "assertion": "F"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "site-observed-bcb-unknown",
+        "domains": {
+          "C-PRESTADORA": {
+            "members": [
+              "p1"
+            ],
+            "complete": true
+          },
+          "C-TOMADORA": {
+            "members": [
+              "t1"
+            ],
+            "complete": true
+          },
+          "C-CONTRATO": {
+            "members": [
+              "c1"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-PARTES-CONTRATO",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1",
+              "contrato": "c1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-CONTRATO-VIGENTE",
+            "bindings": {
+              "contrato": "c1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-INFO-TOMADORA-SITE",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "bcb",
+            "bindings": {
+              "p": "p1",
+              "t": "t1",
+              "c": "c1"
+            },
+            "scope": "applicable",
+            "assertion": "U"
+          },
+          {
+            "branchId": "site",
+            "bindings": {
+              "p": "p1",
+              "t": "t1",
+              "c": "c1"
+            },
+            "scope": "applicable",
+            "assertion": "T"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "contract-not-active",
+        "domains": {
+          "C-PRESTADORA": {
+            "members": [
+              "p1"
+            ],
+            "complete": true
+          },
+          "C-TOMADORA": {
+            "members": [
+              "t1"
+            ],
+            "complete": true
+          },
+          "C-CONTRATO": {
+            "members": [
+              "c1"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-PARTES-CONTRATO",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1",
+              "contrato": "c1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-CONTRATO-VIGENTE",
+            "bindings": {
+              "contrato": "c1"
+            },
+            "value": "F"
+          },
+          {
+            "fact": "F-INFO-TOMADORA-BCB",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-INFO-TOMADORA-SITE",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "bcb",
+            "bindings": {
+              "p": "p1",
+              "t": "t1",
+              "c": "c1"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          },
+          {
+            "branchId": "site",
+            "bindings": {
+              "p": "p1",
+              "t": "t1",
+              "c": "c1"
+            },
+            "scope": "outside-slice",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      },
+      {
+        "id": "contract-vigencia-unknown",
+        "domains": {
+          "C-PRESTADORA": {
+            "members": [
+              "p1"
+            ],
+            "complete": true
+          },
+          "C-TOMADORA": {
+            "members": [
+              "t1"
+            ],
+            "complete": true
+          },
+          "C-CONTRATO": {
+            "members": [
+              "c1"
+            ],
+            "complete": true
+          }
+        },
+        "facts": [
+          {
+            "fact": "F-PARTES-CONTRATO",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1",
+              "contrato": "c1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-INFO-TOMADORA-BCB",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          },
+          {
+            "fact": "F-INFO-TOMADORA-SITE",
+            "bindings": {
+              "prestadora": "p1",
+              "tomadora": "t1"
+            },
+            "value": "T"
+          }
+        ],
+        "events": [],
+        "expected": [
+          {
+            "branchId": "bcb",
+            "bindings": {
+              "p": "p1",
+              "t": "t1",
+              "c": "c1"
+            },
+            "scope": "unknown",
+            "assertion": "U"
+          },
+          {
+            "branchId": "site",
+            "bindings": {
+              "p": "p1",
+              "t": "t1",
+              "c": "c1"
+            },
+            "scope": "unknown",
+            "assertion": "U"
+          }
+        ],
+        "expectedIncompleteBranches": []
+      }
+    ]
+  }
+]

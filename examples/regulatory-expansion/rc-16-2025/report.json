@@ -1,0 +1,2712 @@
+{
+  "schemaVersion": "regulatory-expansion-report/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "catalogSha256": {
+      "16": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "17": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d"
+    },
+    "reg15LockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "priorPin": {
+    "merge": "0513547317c5f369a5ab7769f90f53b05818b87b",
+    "locks": {
+      "16": "4f39f2d1b6867bac1a482d4136e1507c5ec46ad5bdcca66b91a23bbc2d6500bc",
+      "17": "8f43896bb1c938c2069fc807539c3b96af7911dde84fa42d1a3ae15b0fdf0eba"
+    }
+  },
+  "resolution": 16,
+  "models": 6,
+  "syntheticCases": 30,
+  "historicalModelCases": 766,
+  "priorModelCount": 3,
+  "reviewStatus": "pending",
+  "strictGate": "blocked",
+  "operationalEvidence": "not-collected",
+  "coverage": {
+    "eligible": 84,
+    "priorExperimental": 3,
+    "newExperimental": 6,
+    "deferredAfterSelectionReview": 4,
+    "notSelectedThisBatch": 71,
+    "residualNativePartial": 126,
+    "rows": [
+      {
+        "candidateId": "RC16-art-10-caput-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-010-caput--candidato--responder-por-politicas-procedimentos-e-controles-enumer--2d64c00df025",
+        "target": {
+          "ref": "BR-RC16-art-10-caput-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:4d29ae906b5bbd6065c29261edb210cac5a9a1dc43b82bdb08891daa86f014a4"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "As obrigações materiais de normas de KYC, fraude e PLD-FT não foram convertidas neste recorte.",
+          "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-10-par-3-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-010-par-003--candidato--observar-sigilo-bancario-e-vedacao-de-acesso-forneciment--27f138136e12",
+        "target": {
+          "ref": "BR-RC16-art-10-par-3-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:373200c8e4e009328bb6d75e7e6a8b0063d8b7bbbc8f4e507d35646e86458035"
+        },
+        "disposition": "new-experimental-slice",
+        "originalLimitations": [
+          "Agregado obrigatório inclui não realização das condutas proibidas. A regulação de sigilo exige revisão.",
+          "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+        ],
+        "questionRefs": [],
+        "improvement": "Decomposição explícita do agregado em três assertivas independentes, preservando a negação específica das duas condutas vedadas e condição comum de tarefa acessória de crédito.",
+        "remainingLimitations": [
+          "Agregado obrigatório inclui não realização das condutas proibidas. A regulação de sigilo exige revisão.",
+          "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.",
+          "Não determina atendimento à LC 105; fato de sigilo precisa evidência revisada. Ausência de acesso não prova ausência de fornecimento e vice-versa."
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-13-caput-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-013-caput--candidato--designar-diretor-responsavel--6b485f5713e8",
+        "target": {
+          "ref": "BR-RC16-art-13-caput-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:5bd5e40b7423552423d0f9e9e7d11492c0ae73a8542fb5cb7f2fb7e0afda7dab"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-14-caput-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-014-caput--candidato--assegurar-relacionamento-com-cliente-nos-itens-enumerado--769516b98de7",
+        "target": {
+          "ref": "BR-RC16-art-14-caput-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:b75e49c0af490710de98bb027d642e17bf10e4976de9c327abe8696f42836469"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Recorte do inciso I: identificação de prestadora em superfície ao cliente. Os incisos II e III têm domínios próprios (informação e política); conjunção com quantificação plana imporia dependências/vacuidades artificiais. Manter fórmulas filhas independentes."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-15-caput-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-015-caput--candidato--aplicar-tarifas-permitidas-na-regulacao-as-instituicoes--7fba85f6fcfc",
+        "target": {
+          "ref": "BR-RC16-art-15-caput-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:b8e96080e0fa4cc9a092bda95840d14bde9e9e77af3b7618d6e9dd1ab355b7bb"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Tabela regulatória vigente de tarifas precisa de resolução externa.",
+          "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-16-caput-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-016-caput--candidato--atender-demandas-de-seus-clientes--76c961cdaf7e",
+        "target": {
+          "ref": "BR-RC16-art-16-caput-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:5d8ab4a5d6779908014daa41d109b5ecec205cd4867f712552677b6705453e62"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-17-caput-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-017-caput--candidato--instituir-mecanismos-de-acompanhamento-e-controle--d897dda81063",
+        "target": {
+          "ref": "BR-RC16-art-17-caput-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:5249d8584689da91f9fd1c18cd9e5df0efc1967c227a04dac52b1096f4207fc5"
+        },
+        "disposition": "deferred-after-selection-review",
+        "originalLimitations": [
+          "Mecanismos devem abranger os incisos; a existência não demonstra efetividade.",
+          "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+        ],
+        "questionRefs": [],
+        "reason": "Existência de mecanismos é o único predicado assertivo; cobertura dos incisos e efetividade demandam outra decomposição e evidência; repetir predicado único não acrescenta melhoria de composição.",
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-17-inc-III-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-017-inc-iii--candidato--identificar-e-corrigir-eventuais-deficiencias--399e59ececb9",
+        "target": {
+          "ref": "BR-RC16-art-17-inc-III-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:18b5e40c842b86c21d0a32f60f61243c12943c10620a8448738df167011a900d"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "O agrupamento não fixa critério de efetividade nem prazos.",
+          "Revisão obrigatória das ambiguidades de origem: RC16-A-15.",
+          "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A15",
+            "kind": "OpenQuestion",
+            "digest": "sha256:d19c8f9d6b786827edd15c9244d96ca000324794f9402f13ba6a3519f3aaaf1e"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-17-par-unico-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-017-par-unico--candidato--testar-mecanismos-de-acompanhamento-e-controle--afcd80ded2fd",
+        "target": {
+          "ref": "BR-RC16-art-17-par-unico-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:6ee7ee9d2b1f1fca9ab96d55c7ad463074de65785866e4642e94cfee44ef133e"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Frequência mínima anual representada como metadado temporal; o calendário, evidência e teste da periodicidade não são calculados."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-18-caput-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-018-caput--candidato--instituir-controle-de-qualidade-da-atuacao-da-tomadora--71e669450a68",
+        "target": {
+          "ref": "BR-RC16-art-18-caput-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:7a19e13621a81979a26a53b587f3979fb72232c28201a31e31963dc746c8fe33"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Efetividade depende de indicadores e parâmetros adequados.",
+          "Revisão obrigatória das ambiguidades de origem: RC16-A-15.",
+          "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A15",
+            "kind": "OpenQuestion",
+            "digest": "sha256:d19c8f9d6b786827edd15c9244d96ca000324794f9402f13ba6a3519f3aaaf1e"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-18-par-1-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-018-par-001--candidato--formalizar-e-prever-mecanismos-contratuais-e-medidas-por--e2ecb6a3e2a0",
+        "target": {
+          "ref": "BR-RC16-art-18-par-1-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:2fe74b5830f1476f55a51f6f74e4c88de959460c1c3405807df8258c4737528b"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Predicado de cláusula contratual, não autorização automática de medida; gravidade e padrões exigem revisão.",
+          "Revisão obrigatória das ambiguidades de origem: RC16-A-15.",
+          "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A15",
+            "kind": "OpenQuestion",
+            "digest": "sha256:d19c8f9d6b786827edd15c9244d96ca000324794f9402f13ba6a3519f3aaaf1e"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-18-par-1-formalize",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-018-par-001--candidato--formalizar-contratualmente-mecanismos-de-controle-de-qua--1737cdb12d42",
+        "target": {
+          "ref": "BR-RC16-art-18-par-1-formalize",
+          "kind": "BusinessRule",
+          "digest": "sha256:4e9e045c665739979e008e64020a9766b30589e1326b97974dd5991fb87332ba"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Predicado de cláusula contratual, não autorização automática de medida; gravidade e padrões exigem revisão.",
+          "Revisão obrigatória das ambiguidades de origem: RC16-A-15."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A15",
+            "kind": "OpenQuestion",
+            "digest": "sha256:d19c8f9d6b786827edd15c9244d96ca000324794f9402f13ba6a3519f3aaaf1e"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-18-par-1-measures",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-018-par-001--candidato--prever-medidas-irregularidades-ou-inobservancia-dos-padr--53705d2389ff",
+        "target": {
+          "ref": "BR-RC16-art-18-par-1-measures",
+          "kind": "BusinessRule",
+          "digest": "sha256:4053885b3be91dce391d8187e1ad7c6532fdeff8bc5c55e5f983aabb93209a75"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Predicado de cláusula contratual, não autorização automática de medida; gravidade e padrões exigem revisão.",
+          "Revisão obrigatória das ambiguidades de origem: RC16-A-15.",
+          "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: incluindo possibilidade de suspensão e encerramento em casos graves."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A15",
+            "kind": "OpenQuestion",
+            "digest": "sha256:d19c8f9d6b786827edd15c9244d96ca000324794f9402f13ba6a3519f3aaaf1e"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-20-caput-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-020-caput--candidato--manter-atualizadas-informacoes-sobre-tomadoras-com-contr--12bbbd47f5ed",
+        "target": {
+          "ref": "BR-RC16-art-20-caput-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:19d45c8602a28c8abf2683669d73f60ca19f20ab4d93ed7700370fcf13b9530c"
+        },
+        "disposition": "new-experimental-slice",
+        "originalLimitations": [
+          "Duas destinações distintas; forma de reporte externo pendente.",
+          "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+        ],
+        "questionRefs": [],
+        "improvement": "Separar as duas destinações do caput conforme incisos I–II, preservando contrato vigente como guarda e sem deduzir atualização de um destino a partir do outro.",
+        "remainingLimitations": [
+          "Duas destinações distintas; forma de reporte externo pendente.",
+          "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.",
+          "Atualização é fato sintético; meio, periodicidade e conteúdo efetivo de reporte BCB não resolvidos. Não implica obrigação para contrato não vigente ou parte não identificada."
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-21-caput-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-021-caput--candidato--manter-a-disposicao-dados-e-documentos-para-bcb--eaa5407da03d",
+        "target": {
+          "ref": "BR-RC16-art-21-caput-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:f79da4833b72da9d3d475171f059a1155d9a3e2789f14b99e4b8d2642888aca7"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Recorte do inciso II: guarda de registros de controle por aplicação. As classes contratuais e procedimentos do inciso I têm eventos e domínios distintos, não reunidos em quantificação plana. Prazo mínimo não autoriza descarte."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-21-inc-I-al-a-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-021-inc-i-al-a--candidato--reter-documentacao-dos-procedimentos-art-7-1--71e31f2074f4",
+        "target": {
+          "ref": "BR-RC16-art-21-inc-I-al-a-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:52e63928b1c193ae4e5e33ce9fe2113b5a996273a07b27f0236d6c675ae1d311"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Período mínimo e evento são metadados; apuração de data, retenções complementares e manutenção à disposição exigem revisão.",
+          "Revisão obrigatória das ambiguidades de origem: RC16-A-16."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A16",
+            "kind": "OpenQuestion",
+            "digest": "sha256:24464340a01ecdd2de47b61f61119ed5dfed2075066ea8790e307abb9233d8d1"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-21-inc-I-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-021-inc-i--candidato--reter-classes-de-documentos-especificadas--65a60d57fb24",
+        "target": {
+          "ref": "BR-RC16-art-21-inc-I-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:7edab230d193805453211ea2561f1fe64391c0b0ca43421d1c6075e336c5eb28"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Recorte da alínea b: contrato retido por cinco anos da extinção. A alínea a tem documentação e vínculo próprio; manter sua fórmula separada para não depender de existência de documentos. Não há permissão de descarte."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-23-caput-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-023-caput--candidato--adotar-medidas-execucao-e-disciplinamento-de-aspectos-en--18476f9e47c3",
+        "target": {
+          "ref": "BR-RC16-art-23-caput-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:0a7d5db7df6838cc517ff14f2373a8fcb8453dbc7c9661d8bd3e8f7663cb6b41"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Recorte enumerado dos sete aspectos de atuação complementar, não exaure a competência do BCB nem determina seus exercícios. A permissão caput permanece distinta das permissões filhas."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-23-inc-I-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-023-inc-i--candidato--detalhar-escopo-servicos-art-4--24df21f06ade",
+        "target": {
+          "ref": "BR-RC16-art-23-inc-I-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:b5157966c7431af333688957a49513c13f6c5b275228ee41b03ff381b91340bb"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de ato complementar ou obrigação já aplicável às instituições."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-23-inc-II-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-023-inc-ii--candidato--acrescentar-servicos-de-sua-competencia-ao-escopo-baas--2dccb82d4c5e",
+        "target": {
+          "ref": "BR-RC16-art-23-inc-II-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:678fec44d3ae017e4b895e3c52b1f71b2fa660a286292451c14da860b0867c9d"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de ato complementar ou obrigação já aplicável às instituições."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-23-inc-III-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-023-inc-iii--candidato--disciplinar-exigencia-de-certificacoes-e-requisitos-tecn--6ee3c5e9501d",
+        "target": {
+          "ref": "BR-RC16-art-23-inc-III-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:0c77176cade380f58f6275e5bcd6d339a764ad1f76f09a00243c63a8fdb5d0fc"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de ato complementar ou obrigação já aplicável às instituições."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-23-inc-IV-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-023-inc-iv--candidato--disciplinar-escopo-do-relatorio-especializado-art-7-ii-e--b33829caccdd",
+        "target": {
+          "ref": "BR-RC16-art-23-inc-IV-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:8bb5fbee94364031b97a4b49deb2ddfefe60e1be481cd4bb7449ceaabcc956f8"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de ato complementar ou obrigação já aplicável às instituições."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-23-inc-V-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-023-inc-v--candidato--adequar-mecanismos-do-cap-vii--e2af50b32c7b",
+        "target": {
+          "ref": "BR-RC16-art-23-inc-V-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:ddcb061ca84fde2c953db744581f8a6e7187bff88f33adbeabbca33ae6f2d8d2"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de ato complementar ou obrigação já aplicável às instituições."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-23-inc-VI-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-023-inc-vi--candidato--disciplinar-forma-de-disponibilizacao-das-informacoes-ar--aa67d632c6a3",
+        "target": {
+          "ref": "BR-RC16-art-23-inc-VI-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:1fd95255f97b1aed800a4b61511f7907d0eb5a6eeb578e0053f6f7c222e15eb5"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de ato complementar ou obrigação já aplicável às instituições."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-23-inc-VII-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-023-inc-vii--candidato--disciplinar-requisitos-tecnicos-e-procedimentos-operacio--7ee5c834aa90",
+        "target": {
+          "ref": "BR-RC16-art-23-inc-VII-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:5108fb8308eedc83fc30ebba221d41c2201da67a17eb1759e4dcc0353ace1d20"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Faculdade normativa no contexto das atribuições legais do BCB; o predicado não afirma emissão, vigência, conteúdo de ato complementar ou obrigação já aplicável às instituições."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-23-par-unico-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-023-par-unico--candidato--observar-diretrizes-gerais--97f15ca4437a",
+        "target": {
+          "ref": "BR-RC16-art-23-par-unico-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:d5ab28bfe83c51a4db0cf6f5ad3b2d86c4faa8b49485c4fc02c2dc2b99e96f3e"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Agrupa as duas diretrizes para o detalhamento do inciso I. Não mede necessidade, adequação ou eficiência nem autoriza ato complementar."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-24-inc-I-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-024-inc-i--candidato--vetar-ou-restringir-contratacao-e-fixar-prazo-de-adequac--c5eb969a3335",
+        "target": {
+          "ref": "BR-RC16-art-24-inc-I-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:c4c79f952b8b689ffda4d3b2c3c92af8aa7f3dfd702cbca5af71168d9ff3fdc1"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Recorte explícito da faculdade de vetar/restringir após constatação. Composição da referência textual à limitação de atuação e estabelecimento de prazo de adequação permanece a revisar (RC16-A-10); não presume decisão, execução ou validade."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A10",
+            "kind": "OpenQuestion",
+            "digest": "sha256:a827e5ce71d1727a9cdcbf55ff8ff11f8de0edf4cc4025e42809ef0a43af85e8"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-4-caput-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-004-caput--candidato--restringir-escopo-a-um-ou-mais-servicos-enumerados--af93696bdd56",
+        "target": {
+          "ref": "BR-RC16-art-4-caput-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:e3b76c7a46e289b39b52cb0ba1d5c35e67b210abecf5d9df51ee9b823d3629d5"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "A classificação de serviços inovadores e atos complementares é externa ao modelo; não se presume que a lista esteja congelada.",
+          "Revisão obrigatória das ambiguidades de origem: RC16-A-02.",
+          "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A02",
+            "kind": "OpenQuestion",
+            "digest": "sha256:620e9b15074702bc73adf8ffcce01ecf2170912cc5322991cb8dc51585cf62b8"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-4-par-1-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-004-par-001--candidato--restringir-condicoes-de-prestacao-dos-servicos--fc9c39d589df",
+        "target": {
+          "ref": "BR-RC16-art-4-par-1-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:b0d44706ad6980e8ba2be8cebdc6f5f5df5f3727abf6b7d08a03d984c3be7c36"
+        },
+        "disposition": "prior-experimental-slice",
+        "originalLimitations": [
+          "Agrega as condições tipadas de autorização/segmento/regulação e canal eletrônico integrado dos incisos; não resolve as normas externas nem pressupõe existência dos serviços. Quantificação compartilhada é aproximação estrutural."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-4-par-1-inc-I-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-004-par-001-inc-i--candidato--restringir-prestacao-as-instituicoes-do-art-1--72e30726b321",
+        "target": {
+          "ref": "BR-RC16-art-4-par-1-inc-I-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:2daf37cb6f76cad245adf63a214cefe62afcf94351b8997519711af60c55fc0e"
+        },
+        "disposition": "deferred-after-selection-review",
+        "originalLimitations": [
+          "As normas de segmento e autorizações precisam de resolução e evidência independentes.",
+          "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+        ],
+        "questionRefs": [],
+        "reason": "Escopo local do inciso I já validado no piloto caput §1 REG16; prioridade a hipóteses ainda não observadas.",
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-4-par-6-inc-III-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-004-par-006-inc-iii--candidato--ofertar-como-baas-servicos-nao-previstos--e466355dd104",
+        "target": {
+          "ref": "BR-RC16-art-4-par-6-inc-III-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:b17f824bfca45ec38a876eca38fc53002a748ab46fba1c8f998074950c0318ab"
+        },
+        "disposition": "deferred-after-selection-review",
+        "originalLimitations": [
+          "O escopo do contrato entre instituição e pessoa jurídica e a classificação afirmativa de serviço fora do rol precisam ser demonstrados; não basta ausência de cadastro. A assertiva de oferta permanece recorte proposicional, sem testar legalidade de novas categorias.",
+          "Revisão obrigatória das ambiguidades de origem: RC16-A-02."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A02",
+            "kind": "OpenQuestion",
+            "digest": "sha256:620e9b15074702bc73adf8ffcce01ecf2170912cc5322991cb8dc51585cf62b8"
+          }
+        ],
+        "reason": "Classificação afirmativa fora do rol e escopo contratual dependem de resolução RC16-A-02; predicados atuais já isolam a condição, a decomposição adicional não elimina a lacuna.",
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-5-caput-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-005-caput--candidato--assegurar-regras-e-criterios-de-baas-nas-politicas-estra--752accab0557",
+        "target": {
+          "ref": "BR-RC16-art-5-caput-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:a6df343e7ef88eb0c1717970b2db283df3899e389947266569c4f33503dee69f"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Não demonstra efetividade do gerenciamento de riscos.",
+          "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-5-par-2-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-005-par-002--candidato--aprovar-politicas-estrategias-e-estruturas--c46d0dfc3e14",
+        "target": {
+          "ref": "BR-RC16-art-5-par-2-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:9b8951347672d3528bc4841f848789ecc5dc3db107896071d34e8546a252d829"
+        },
+        "disposition": "prior-experimental-slice",
+        "originalLimitations": [
+          "Existência ou inexistência comprovada do conselho são predicados distintos; ausência de evidência não escolhe a diretoria. Não há garantia de cobertura ou exclusividade no modelo de fatos nem de aprovação material.",
+          "As duas implicações de escolha condicional não demonstram a ocorrência da aprovação."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-6-caput-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-006-caput--candidato--vedar-formalizacao-contratos-nas-hipoteses-dos-incisos--29280c73a702",
+        "target": {
+          "ref": "BR-RC16-art-6-caput-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:f5b55ba1c30f96f9508609798c67a10ce302dae851efb302d93ec84f3f1af974"
+        },
+        "disposition": "new-experimental-slice",
+        "originalLimitations": [
+          "Veda formalização nas hipóteses enumeradas; exceções permanecem dentro de cada ramo, sem liberar contratação automaticamente. Negação de exceção exige demonstração, não ausência de dados; alcance da composição e nomenclatura pendentes."
+        ],
+        "questionRefs": [],
+        "improvement": "Separar OR agregado em observações por hipótese, deixando I sem exceção, II–V com exceção comum cumulativa restrita, VI com sua distinta exceção nomenclatural.",
+        "remainingLimitations": [
+          "Veda formalização nas hipóteses enumeradas; exceções permanecem dentro de cada ramo, sem liberar contratação automaticamente. Negação de exceção exige demonstração, não ausência de dados; alcance da composição e nomenclatura pendentes.",
+          "A apresentação é por ramo e não converte ausência de ramo aplicável em permissão. Não resolve finalidade de correspondente, similaridade de nomenclatura ou regulamentação específica."
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-6-inc-I-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-006-inc-i--candidato--formalizar-contrato-tomadora-atuar-em-nome-da-prestadora--984d37abc681",
+        "target": {
+          "ref": "BR-RC16-art-6-inc-I-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:0216766b22ace46ec87b0c348c144787ddf563250b9ef000fec7c0e4256a404f"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "A caracterização de atuação em nome da prestadora é matéria da regulamentação de correspondentes.",
+          "Revisão obrigatória das ambiguidades de origem: RC16-A-04."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A04",
+            "kind": "OpenQuestion",
+            "digest": "sha256:bafc9b05675d9af93ccb50941b60ba54f91b0fd2ef8a15d1d79c1b3b8166bd20"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-6-inc-II-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-006-inc-ii--candidato--formalizar-contrato-tomadora-com-contrato-vigente-de-dep--25c5f3f3aeec",
+        "target": {
+          "ref": "BR-RC16-art-6-inc-II-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:1d68ae4e5b422a62172fa3af135fae046cdbd0bd760ab993c7f15902290844fc"
+        },
+        "disposition": "prior-experimental-slice",
+        "originalLimitations": [
+          "Art. 6º, parágrafo único, é exceção cumulativa e restrita aos incisos II a V; não autoriza automaticamente a contratação. Vigência, escopo e conglomerado exigem comprovação. O texto explicita a categoria do contrato vigente com outra prestadora; a composição do escopo da nova proposta não recebe condição adicional sem revisão."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-6-inc-III-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-006-inc-iii--candidato--formalizar-contrato-tomadora-com-contrato-vigente-de-pou--4c176510f138",
+        "target": {
+          "ref": "BR-RC16-art-6-inc-III-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:636e584eb3e56d3846a7a3c62b49a73ee412cae3d1d1cc7e9e7dde8153f211d2"
+        },
+        "disposition": "new-experimental-slice",
+        "originalLimitations": [
+          "Art. 6º, parágrafo único, é exceção cumulativa e restrita aos incisos II a V; não autoriza automaticamente a contratação. Vigência, escopo e conglomerado exigem comprovação. O texto explicita a categoria do contrato vigente com outra prestadora; a composição do escopo da nova proposta não recebe condição adicional sem revisão."
+        ],
+        "questionRefs": [],
+        "improvement": "Avaliação independente da vigência de outra prestadora para depósitos de poupança; exceção cumulativa local, sem extrapolar outras modalidades.",
+        "remainingLimitations": [
+          "Art. 6º, parágrafo único, é exceção cumulativa e restrita aos incisos II a V; não autoriza automaticamente a contratação. Vigência, escopo e conglomerado exigem comprovação. O texto explicita a categoria do contrato vigente com outra prestadora; a composição do escopo da nova proposta não recebe condição adicional sem revisão.",
+          "Fato de formalização é ocorrência; T não é autorização; F não prova conformidade integral. Inexistência de relacionamento não é deduzida por inventário incompleto."
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-6-inc-IV-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-006-inc-iv--candidato--formalizar-contrato-tomadora-com-contrato-vigente-de-con--49d263834353",
+        "target": {
+          "ref": "BR-RC16-art-6-inc-IV-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:430aee0d6610a2eaa4c1b75ee05208e0248503604d482b55ac8bf2be7513fd93"
+        },
+        "disposition": "new-experimental-slice",
+        "originalLimitations": [
+          "Art. 6º, parágrafo único, é exceção cumulativa e restrita aos incisos II a V; não autoriza automaticamente a contratação. Vigência, escopo e conglomerado exigem comprovação. O texto explicita a categoria do contrato vigente com outra prestadora; a composição do escopo da nova proposta não recebe condição adicional sem revisão."
+        ],
+        "questionRefs": [],
+        "improvement": "Avaliação independente da vigência de outra prestadora para contas de pagamento pré-pagas; exceção cumulativa local, sem extrapolar outras modalidades.",
+        "remainingLimitations": [
+          "Art. 6º, parágrafo único, é exceção cumulativa e restrita aos incisos II a V; não autoriza automaticamente a contratação. Vigência, escopo e conglomerado exigem comprovação. O texto explicita a categoria do contrato vigente com outra prestadora; a composição do escopo da nova proposta não recebe condição adicional sem revisão.",
+          "Fato de formalização é ocorrência; T não é autorização; F não prova conformidade integral. Inexistência de relacionamento não é deduzida por inventário incompleto."
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-6-inc-V-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-006-inc-v--candidato--formalizar-contrato-tomadora-com-contrato-vigente-de-con--43f941a513eb",
+        "target": {
+          "ref": "BR-RC16-art-6-inc-V-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:c65349f94db23b1627e557a5a8c7ecf12d515006f2bf0506a665d4b225e8248e"
+        },
+        "disposition": "new-experimental-slice",
+        "originalLimitations": [
+          "Art. 6º, parágrafo único, é exceção cumulativa e restrita aos incisos II a V; não autoriza automaticamente a contratação. Vigência, escopo e conglomerado exigem comprovação. O texto explicita a categoria do contrato vigente com outra prestadora; a composição do escopo da nova proposta não recebe condição adicional sem revisão."
+        ],
+        "questionRefs": [],
+        "improvement": "Avaliação independente da vigência de outra prestadora para contas de pagamento pós-pagas; exceção cumulativa local, sem extrapolar outras modalidades.",
+        "remainingLimitations": [
+          "Art. 6º, parágrafo único, é exceção cumulativa e restrita aos incisos II a V; não autoriza automaticamente a contratação. Vigência, escopo e conglomerado exigem comprovação. O texto explicita a categoria do contrato vigente com outra prestadora; a composição do escopo da nova proposta não recebe condição adicional sem revisão.",
+          "Fato de formalização é ocorrência; T não é autorização; F não prova conformidade integral. Inexistência de relacionamento não é deduzida por inventário incompleto."
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-6-inc-VI-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-006-inc-vi--candidato--formalizar-contrato-tomadora-com-termos-caracteristicos--346d8963b0a2",
+        "target": {
+          "ref": "BR-RC16-art-6-inc-VI-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:2c0d559469324faba6672ceb7a0f8898d4ae99e40bef521559eaca863b3cfbf8"
+        },
+        "disposition": "deferred-after-selection-review",
+        "originalLimitations": [
+          "Não define termos característicos nem limiar de similaridade; a exceção depende cumulativamente de autorização e da regulamentação específica.",
+          "Revisão obrigatória das ambiguidades de origem: RC16-A-05."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A05",
+            "kind": "OpenQuestion",
+            "digest": "sha256:0d5481772821e4b88c2240ea701d3bcfb8d9b64afa334b5ae0e5def4481cf2bf"
+          }
+        ],
+        "reason": "Recorte VI já é exercitado pelo caput neste lote com exceção própria; teste dedicado deve considerar evidência de nomenclatura e regulamentação específica RC16-A-05 sem inventar similaridade.",
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-7-caput-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-007-caput--candidato--implementar-procedimentos-minimos--30b5831f23a5",
+        "target": {
+          "ref": "BR-RC16-art-7-caput-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:feca2631e64fb9f076a7ff93fecb72e3bcec6042716553480437bddb11f23fea"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "As dimensões mínimas são detalhadas nos incisos; a ordem temporal depende de evidência.",
+          "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.",
+          "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: antes da contratação e durante prestação."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-7-inc-II-al-c-availability",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-007-inc-ii-al-c--candidato--verificar-capacidade-disponibilidade-de-dados--bfdf63787ac8",
+        "target": {
+          "ref": "BR-RC16-art-7-inc-II-al-c-availability",
+          "kind": "BusinessRule",
+          "digest": "sha256:d72be6b641afd69967dd9aae638529be24b126dd9421f806185beda4560eee6f"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "O predicado é a verificação de capacidade para a dimensão nomeada; não prova propriedade técnica real.",
+          "Revisão obrigatória das ambiguidades de origem: RC16-A-06."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A06",
+            "kind": "OpenQuestion",
+            "digest": "sha256:a1c801f30cebb6e672087654b15aabede5d62dedaab7eac5ffe6a8f8707105cc"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-7-inc-II-al-c-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-007-inc-ii-al-c--candidato--verificar-capacidade-confidencialidade-integridade-dispo--3ac488b5c8f1",
+        "target": {
+          "ref": "BR-RC16-art-7-inc-II-al-c-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:d13e84aa6f7e843330fdb29bfe69da7175efd70490e17d8309577294e9617a32"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "As quatro dimensões precisam de evidências distintas e critérios revisados.",
+          "Revisão obrigatória das ambiguidades de origem: RC16-A-06.",
+          "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A06",
+            "kind": "OpenQuestion",
+            "digest": "sha256:a1c801f30cebb6e672087654b15aabede5d62dedaab7eac5ffe6a8f8707105cc"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-7-inc-II-al-c-confidentiality",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-007-inc-ii-al-c--candidato--verificar-capacidade-confidencialidade-de-dados--28cf2780c2d5",
+        "target": {
+          "ref": "BR-RC16-art-7-inc-II-al-c-confidentiality",
+          "kind": "BusinessRule",
+          "digest": "sha256:bdb75afea20bc819668ee53c3236a1c38015e3fd8c14f9326489473d5a4fc5eb"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "O predicado é a verificação de capacidade para a dimensão nomeada; não prova propriedade técnica real.",
+          "Revisão obrigatória das ambiguidades de origem: RC16-A-06."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A06",
+            "kind": "OpenQuestion",
+            "digest": "sha256:a1c801f30cebb6e672087654b15aabede5d62dedaab7eac5ffe6a8f8707105cc"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-7-inc-II-al-c-integrity",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-007-inc-ii-al-c--candidato--verificar-capacidade-integridade-de-dados--97e4fe24ef64",
+        "target": {
+          "ref": "BR-RC16-art-7-inc-II-al-c-integrity",
+          "kind": "BusinessRule",
+          "digest": "sha256:c473c51569e7d3f94d3f1a569a68a53a0553e9f21353574a606efd86d677eca3"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "O predicado é a verificação de capacidade para a dimensão nomeada; não prova propriedade técnica real.",
+          "Revisão obrigatória das ambiguidades de origem: RC16-A-06."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A06",
+            "kind": "OpenQuestion",
+            "digest": "sha256:a1c801f30cebb6e672087654b15aabede5d62dedaab7eac5ffe6a8f8707105cc"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-7-inc-II-al-c-recovery",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-007-inc-ii-al-c--candidato--verificar-capacidade-recuperacao-de-dados--210ec0262aad",
+        "target": {
+          "ref": "BR-RC16-art-7-inc-II-al-c-recovery",
+          "kind": "BusinessRule",
+          "digest": "sha256:ff59bd95de7f745dd5b28478857bf18071cffb1a72304a160d16ea3e67a9147a"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "O predicado é a verificação de capacidade para a dimensão nomeada; não prova propriedade técnica real.",
+          "Revisão obrigatória das ambiguidades de origem: RC16-A-06."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A06",
+            "kind": "OpenQuestion",
+            "digest": "sha256:a1c801f30cebb6e672087654b15aabede5d62dedaab7eac5ffe6a8f8707105cc"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-7-inc-II-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-007-inc-ii--candidato--verificar-capacidade-da-tomadora-nas-dimensoes-enumerada--b7d1f2506be5",
+        "target": {
+          "ref": "BR-RC16-art-7-inc-II-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:98f235a2b5581c970d0cb467efa1fd7e674103d56111856605d214a79f206a1d"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "As oito dimensões são predicados de verificação de capacidade da mesma avaliação, respeitando condições de certificação exigida e relatório existente; profundidade e suficiência continuam RC16-A-06."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A06",
+            "kind": "OpenQuestion",
+            "digest": "sha256:a1c801f30cebb6e672087654b15aabede5d62dedaab7eac5ffe6a8f8707105cc"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-7-par-1-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-007-par-001--candidato--documentar-e-atualizar-procedimentos-e-informacoes-da-ve--8b5a10b0a495",
+        "target": {
+          "ref": "BR-RC16-art-7-par-1-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:743c8061ed52c8321f34df85c7fdc3aa5dad63322fd8b14d627b231bdb0884b3"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Não se inventa intervalo periódico para a atualização permanente.",
+          "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: permanentemente."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-8-caput-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-008-caput--candidato--prever-clausulas-minimas-dos-incisos--f94b85c7b1ed",
+        "target": {
+          "ref": "BR-RC16-art-8-caput-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:8607605ae1605254da2139972e0cfa1e0a966f8749a998147f4bb6b2827f85fd"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Agrega o conteúdo mínimo dos quinze incisos, inclusive condições e vedações contratuais como conteúdo e não conduta real; não afirma execução, suficiência da redação ou cumprimento."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-8-inc-IX-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-008-inc-ix--candidato--prever-obrigacao-informacao-permanente-da-tomadora-sobre--7dd363215f59",
+        "target": {
+          "ref": "BR-RC16-art-8-inc-IX-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:14242fbcfbc05078eb73eee9dfccf750df883fab229a6449893bf1b1a31867c2"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Predicado sobre conteúdo da cláusula; não afirma execução, suficiência da redação ou conformidade material.",
+          "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-8-inc-V-al-b-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-008-inc-v-al-b--candidato--prever-acesso-certificacoes-e-relatorios-do-art-7-ii-d-e--a83be8a72c2b",
+        "target": {
+          "ref": "BR-RC16-art-8-inc-V-al-b-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:bc90546a0dcc655d4afe0c5024002ed5ba27796a0e7606e0ee03b56780800a40"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Predicado sobre conteúdo da cláusula; não afirma execução, suficiência da redação ou conformidade material."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-8-inc-V-al-c-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-008-inc-v-al-c--candidato--prever-acesso-informacoes-e-recursos-de-monitoramento-do--732aa5d36f19",
+        "target": {
+          "ref": "BR-RC16-art-8-inc-V-al-c-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:cd7acd2e2dad59820bde2c1c4d8bd26cd23328a2ef7c0cb3a791d74825094e7d"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Predicado sobre conteúdo da cláusula; não afirma execução, suficiência da redação ou conformidade material."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-8-inc-V-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-008-inc-v--candidato--prever-acesso-da-prestadora-aos-itens-enumerados--4151dffce251",
+        "target": {
+          "ref": "BR-RC16-art-8-inc-V-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:18b554bb92a3b4faa6dc59243e900059cc4d25ec142cec5b24c14fdd7e02cd98"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Composição explícita das cláusulas filhas; cada condição de conteúdo mantém o seu alcance, incluindo referências externas. A presença e redação não comprovam execução nem conformidade material."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-8-inc-VI-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-008-inc-vi--candidato--prever-obrigacao-notificacao-previa-pela-tomadora-da-con--7b6a3848a8b1",
+        "target": {
+          "ref": "BR-RC16-art-8-inc-VI-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:37329313fbc2c4c94704fc9a42c95f9278a39a33a9c43f8191a6c4056394f770"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Predicado sobre conteúdo da cláusula; não afirma execução, suficiência da redação ou conformidade material.",
+          "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.",
+          "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: relevância considerada pela prestadora."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-8-inc-XI-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-008-inc-xi--candidato--prever-vedacao-cobranca-em-nome-proprio-pela-tomadora-de--dfd3c367746d",
+        "target": {
+          "ref": "BR-RC16-art-8-inc-XI-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:c41775c81e84b3c133de3f9cd05275eb59ccca2f6e81bda2f04a0c8cd40cc791"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Predicado sobre conteúdo da cláusula; não afirma execução, suficiência da redação ou conformidade material.",
+          "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-8-inc-XIV-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-008-inc-xiv--candidato--prever-vedacao-pagamentos-recebimentos-e-depositos-em-co--5bd09f0fa730",
+        "target": {
+          "ref": "BR-RC16-art-8-inc-XIV-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:eac6e86544b3783787f641ce84cbf0f974400f75f91ed83ec62d30abadd08911"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Predicado sobre conteúdo da cláusula; não afirma execução, suficiência da redação ou conformidade material.",
+          "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-8-inc-XV-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-008-inc-xv--candidato--prever-vedacao-subcontratacao-pela-tomadora-dos-servicos--a1e6813c95b9",
+        "target": {
+          "ref": "BR-RC16-art-8-inc-XV-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:763eae03ed6399e16a88d150a72ca7c09b2ccf60e543f383d38d0299d027c5bc"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Predicado sobre conteúdo da cláusula; não afirma execução, suficiência da redação ou conformidade material.",
+          "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-8-par-1-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-008-par-001--candidato--incluir-no-objeto-contratual-atendimento-em-nome-da-pres--b64884706215",
+        "target": {
+          "ref": "BR-RC16-art-8-par-1-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:c5c4692d67b4ab6668bf94c81d9fbc0c00560f9bd79e16bc491e1ef1c60351e8"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "A caracterização de atuação em nome é questão interpretativa; afirmação descreve o objeto proibido.",
+          "Revisão obrigatória das ambiguidades de origem: RC16-A-04."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A04",
+            "kind": "OpenQuestion",
+            "digest": "sha256:bafc9b05675d9af93ccb50941b60ba54f91b0fd2ef8a15d1d79c1b3b8166bd20"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-8-par-2-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-008-par-002--candidato--compreender-papeis-e-responsabilidades-do-inciso-ii--b7023c576e6f",
+        "target": {
+          "ref": "BR-RC16-art-8-par-2-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:e5dc7b70cbc46dcde46c387d4d18bd8dc8c520cc53b6c3e33a3e246f94e5f500"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Reúne cláusulas de papéis, informação, esclarecimentos, compartilhamento e obrigações; preserva condições e escopo do §2º nas leituras das cláusulas, sem afirmar execução."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-8-par-2-inc-II-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-008-par-002-inc-ii--candidato--prever-obrigacao-tomadora-informar-que-nao-e-instituicao--5f54460e6d31",
+        "target": {
+          "ref": "BR-RC16-art-8-par-2-inc-II-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:e5b46b98671a68f135c015cdac9a731d2d35478c84efd8dc381d56219acc15a2"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+          "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: conforme o caso."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-8-par-2-inc-III-al-a-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-008-par-002-inc-iii-al-a--candidato--prever-esclarecimentos-servicos-prestados-inclusive-ence--feee0deecbca",
+        "target": {
+          "ref": "BR-RC16-art-8-par-2-inc-III-al-a-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:8dcb0a410671cdf774b4f13abc456a5e83f0756b44508265944a845f1f47a2c9"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+          "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: art. 8 §6."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-8-par-2-inc-III-al-b-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-008-par-002-inc-iii-al-b--candidato--prever-esclarecimentos-procedimentos-para-portabilidade--0466c7801b2d",
+        "target": {
+          "ref": "BR-RC16-art-8-par-2-inc-III-al-b-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:a1eb33f77c734b7fda610f18691ce4e061a96c3abad3db66fb3114b16f8ba856"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+          "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: conforme interesse do cliente."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-8-par-2-inc-III-al-c-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-008-par-002-inc-iii-al-c--candidato--prever-esclarecimentos-cessao-exercicio-de-direitos-iden--7323c917ef64",
+        "target": {
+          "ref": "BR-RC16-art-8-par-2-inc-III-al-c-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:8e7e15e08ddce7280e9ca5ed145285586f5681a7ed029de9e835307eb5a2616e"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+          "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: quando houver cessão de crédito."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-8-par-2-inc-III-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-008-par-002-inc-iii--candidato--prever-responsabilidades-esclarecimentos-ao-cliente-sobr--9a854d723bfd",
+        "target": {
+          "ref": "BR-RC16-art-8-par-2-inc-III-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:e22dfac855e12ee20f52c21799f55e35f03052a892bad2c257fe0c18dc8851ff"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Composição explícita das cláusulas filhas; cada condição de conteúdo mantém o seu alcance, incluindo referências externas. A presença e redação não comprovam execução nem conformidade material."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-8-par-2-inc-V-al-a-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-008-par-002-inc-v-al-a--candidato--prever-obrigacao-tomadora-prover-informacoes-para-kyc-ri--dd0ba06a6823",
+        "target": {
+          "ref": "BR-RC16-art-8-par-2-inc-V-al-a-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:754ec6313c7bb27e6f64fa7c95d441980b1dd63bab0397b6055e97a360cc5567"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+          "Revisão obrigatória das ambiguidades de origem: RC16-A-09."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A09",
+            "kind": "OpenQuestion",
+            "digest": "sha256:0252e31451fcc85e65b26517152c72878ffe7e9e8c683c5bf04cdb6d7e666863"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-8-par-2-inc-V-al-b-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-008-par-002-inc-v-al-b--candidato--prever-obrigacao-tomadora-divulgar-tarifas-claras-e-prec--e46d848ae4e7",
+        "target": {
+          "ref": "BR-RC16-art-8-par-2-inc-V-al-b-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:8f1a2cb0dac73f9c53fcb8568fc473124e3ad4841c6c4cd648c1210ab873a1d8"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+          "Revisão obrigatória das ambiguidades de origem: RC16-A-09."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A09",
+            "kind": "OpenQuestion",
+            "digest": "sha256:0252e31451fcc85e65b26517152c72878ffe7e9e8c683c5bf04cdb6d7e666863"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-8-par-2-inc-V-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-008-par-002-inc-v--candidato--prever-obrigacoes-deveres-da-tomadora--a317b3d71e53",
+        "target": {
+          "ref": "BR-RC16-art-8-par-2-inc-V-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:241a1d5c3d71e168b3d22403b6a59bc3afedbdef3c92ef3709938da98a3c79cc"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Composição explícita das cláusulas filhas; cada condição de conteúdo mantém o seu alcance, incluindo referências externas. A presença e redação não comprovam execução nem conformidade material.",
+          "Revisão obrigatória das ambiguidades de origem: RC16-A-09."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A09",
+            "kind": "OpenQuestion",
+            "digest": "sha256:0252e31451fcc85e65b26517152c72878ffe7e9e8c683c5bf04cdb6d7e666863"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-8-par-4-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-008-par-004--candidato--definir-parametros-de-relevancia-para-notificacao-do-inc--c783ed50fbc7",
+        "target": {
+          "ref": "BR-RC16-art-8-par-4-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:b9218ef27b4efa97d2e64d08ddd5934003e414d5b861993590a206f824af38b4"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Preserva consideração da classificação existente de nuvem/processamento somente quando existente; relevância não é calculada por este perfil, RC16-A-07."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A07",
+            "kind": "OpenQuestion",
+            "digest": "sha256:8d02c3904ffdd6082cb778d0d95d3c64b201b7210c32b3dbd22dcb5856b1cc26"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-8-par-4-inc-II-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-008-par-004-inc-ii--candidato--considerar-classificacao-de-relevancia-de-servicos-de-nu--f620a8285ca0",
+        "target": {
+          "ref": "BR-RC16-art-8-par-4-inc-II-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:166093919e1bce3b3ae2b416dc1238f15f7665dc801da724d1f681bd1e514a9a"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Não obriga criar classificação inexistente; critérios adotados dependem da regulamentação aplicável.",
+          "Revisão obrigatória das ambiguidades de origem: RC16-A-07."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A07",
+            "kind": "OpenQuestion",
+            "digest": "sha256:8d02c3904ffdd6082cb778d0d95d3c64b201b7210c32b3dbd22dcb5856b1cc26"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-8-par-6-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-008-par-006--candidato--prever-regime-de-resolucao-e-encerramento--85600b32eb57",
+        "target": {
+          "ref": "BR-RC16-art-8-par-6-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:ddb1c3b16efb4471a4ff1415a8ae6a9ed248b12d518c56b727104c24f2245f38"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Agrega conteúdo contratual das contingências de resolução e encerramento, não sua ocorrência. Antecedência, extensão e inadimplemento são conservados, mas não calculados."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-8-par-6-inc-I-al-a-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-008-par-006-inc-i-al-a--candidato--prever-obrigacao-pleno-acesso-do-responsavel-pelo-regime--de854786daae",
+        "target": {
+          "ref": "BR-RC16-art-8-par-6-inc-I-al-a-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:62a7973808ff77a535c34816ce26d0d60b50c288bf61b412dc098bc3fb448ac6"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+          "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: regime de resolução."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-8-par-6-inc-I-al-b-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-008-par-006-inc-i-al-b--candidato--prever-obrigacao-notificacao-de-intencao-de-interrupcao--3071d39b690d",
+        "target": {
+          "ref": "BR-RC16-art-8-par-6-inc-I-al-b-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:20a7ffa8e3d192d4ef1018c82a383c29d01d561e3ac3ee1cb4c5a92c1ab49d2d"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+          "Revisão obrigatória das ambiguidades de origem: RC16-A-16.",
+          "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.",
+          "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: regime de resolução."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A16",
+            "kind": "OpenQuestion",
+            "digest": "sha256:24464340a01ecdd2de47b61f61119ed5dfed2075066ea8790e307abb9233d8d1"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-8-par-6-inc-I-al-b-item-1-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-008-par-006-inc-i-al-b-item-001--candidato--prever-obrigacao-tomadora-aceitar-pedido-de-extensao-por--6da6a527e1f2",
+        "target": {
+          "ref": "BR-RC16-art-8-par-6-inc-I-al-b-item-1-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:9cb8c26576fc30c973f1df8c4a2934b30daea2ff30b6f826470319d2c03bfb9c"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+          "Revisão obrigatória das ambiguidades de origem: RC16-A-16.",
+          "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: pedido do responsável pelo regime."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A16",
+            "kind": "OpenQuestion",
+            "digest": "sha256:24464340a01ecdd2de47b61f61119ed5dfed2075066ea8790e307abb9233d8d1"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-8-par-6-inc-I-al-b-item-2-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-008-par-006-inc-i-al-b-item-002--candidato--prever-aplicacao-notificacao-previa-mesmo-por-inadimplem--0a41510a713c",
+        "target": {
+          "ref": "BR-RC16-art-8-par-6-inc-I-al-b-item-2-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:055b3e03382ecd5b4ea12cda497d0e30f62c3264db277f25127c850807bef39a"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+          "Revisão obrigatória das ambiguidades de origem: RC16-A-16."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A16",
+            "kind": "OpenQuestion",
+            "digest": "sha256:24464340a01ecdd2de47b61f61119ed5dfed2075066ea8790e307abb9233d8d1"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-8-par-6-inc-II-al-a-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-008-par-006-inc-ii-al-a--candidato--prever-continuidade-ou-nao-dos-servicos-ao-cliente--d31de07aa0ca",
+        "target": {
+          "ref": "BR-RC16-art-8-par-6-inc-II-al-a-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:aeb0ca0e20635244ba3afc1e1668e5e0ea89e631095587c0b1e0d5a29a9fe5ca"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+          "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: encerramento."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-8-par-6-inc-II-al-b-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-008-par-006-inc-ii-al-b--candidato--prever-obrigacao-transparencia-pela-tomadora-das-consequ--3051119b0959",
+        "target": {
+          "ref": "BR-RC16-art-8-par-6-inc-II-al-b-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:339e5038e5155d03c2a1db116b384014fa80d1dc372705acb08c78d04c2051ab"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+          "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: encerramento."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-8-par-6-inc-II-al-c-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-008-par-006-inc-ii-al-c--candidato--prever-opcao-cliente-encerrar-relacionamento-com-prestad--49f797cca2da",
+        "target": {
+          "ref": "BR-RC16-art-8-par-6-inc-II-al-c-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:e921940f93693e97b5de78b3226cca540f6bc93a0421cf997a7814bca9d0c2ac"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "Predicado sobre presença e conteúdo normativo da cláusula condicionada; não verifica a ocorrência do evento nem execução.",
+          "Condição de origem preservada na leitura ou metadado, ainda sem predicado de aplicabilidade separado: encerramento; no que couber."
+        ],
+        "questionRefs": [],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-9-caput-availability",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-009-caput--candidato--garantir-disponibilidade-de-servicos--a53ed7fdf1f8",
+        "target": {
+          "ref": "BR-RC16-art-9-caput-availability",
+          "kind": "BusinessRule",
+          "digest": "sha256:df631d4cc666027be5d4d75f7b7926f07f0573fa95aab52e809c090ad01d4a5f"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "O predicado descreve a dimensão de responsabilidade; não define métrica ou critério suficiente para demonstrá-la.",
+          "Revisão obrigatória das ambiguidades de origem: RC16-A-12."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A12",
+            "kind": "OpenQuestion",
+            "digest": "sha256:0893e9bd662ded0f8e46cafbfa2a606e17c68a724a0cf39cd4adee6b03c7bf2e"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-9-caput-base",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-009-caput--candidato--garantir-confiabilidade-integridade-disponibilidade-segu--195509e44224",
+        "target": {
+          "ref": "BR-RC16-art-9-caput-base",
+          "kind": "BusinessRule",
+          "digest": "sha256:4d80dba6bb659bf93f9490b0b8323853ff4b5c1bfa7774cad87cb3d4f357fa36"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "As propriedades e a regulação aplicável exigem critérios e evidências independentes; o modelo não prova garantia técnica.",
+          "Revisão obrigatória das ambiguidades de origem: RC16-A-12.",
+          "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A12",
+            "kind": "OpenQuestion",
+            "digest": "sha256:0893e9bd662ded0f8e46cafbfa2a606e17c68a724a0cf39cd4adee6b03c7bf2e"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-9-caput-confidentiality",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-009-caput--candidato--garantir-sigilo-de-servicos--76762bcc9025",
+        "target": {
+          "ref": "BR-RC16-art-9-caput-confidentiality",
+          "kind": "BusinessRule",
+          "digest": "sha256:86d6e3bfe95d1c9a3f5b8b12607291fb1fd8d0a7f9b9d9139a80bf7bc21b0f73"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "O predicado descreve a dimensão de responsabilidade; não define métrica ou critério suficiente para demonstrá-la.",
+          "Revisão obrigatória das ambiguidades de origem: RC16-A-12."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A12",
+            "kind": "OpenQuestion",
+            "digest": "sha256:0893e9bd662ded0f8e46cafbfa2a606e17c68a724a0cf39cd4adee6b03c7bf2e"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-9-caput-integrity",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-009-caput--candidato--garantir-integridade-de-servicos--77bc5323900c",
+        "target": {
+          "ref": "BR-RC16-art-9-caput-integrity",
+          "kind": "BusinessRule",
+          "digest": "sha256:a53de2c32ced7d9251b88605880854b5515b5513f7dc58d702987ccbef2f2a90"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "O predicado descreve a dimensão de responsabilidade; não define métrica ou critério suficiente para demonstrá-la.",
+          "Revisão obrigatória das ambiguidades de origem: RC16-A-12."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A12",
+            "kind": "OpenQuestion",
+            "digest": "sha256:0893e9bd662ded0f8e46cafbfa2a606e17c68a724a0cf39cd4adee6b03c7bf2e"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-9-caput-regulation",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-009-caput--candidato--cumprir-legislacao-e-regulamentacao-aplicaveis--8d5ec45ca4ca",
+        "target": {
+          "ref": "BR-RC16-art-9-caput-regulation",
+          "kind": "BusinessRule",
+          "digest": "sha256:544469bb2eb06a37d293cada87909752ff3c6d3c88fd88afa05610f2662efd83"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "O predicado descreve a dimensão de responsabilidade; não define métrica ou critério suficiente para demonstrá-la.",
+          "Revisão obrigatória das ambiguidades de origem: RC16-A-12."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A12",
+            "kind": "OpenQuestion",
+            "digest": "sha256:0893e9bd662ded0f8e46cafbfa2a606e17c68a724a0cf39cd4adee6b03c7bf2e"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-9-caput-reliability",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-009-caput--candidato--garantir-confiabilidade-de-servicos--171389776221",
+        "target": {
+          "ref": "BR-RC16-art-9-caput-reliability",
+          "kind": "BusinessRule",
+          "digest": "sha256:e222b0f9bb6d5402512b46c9eb5e30fe48f6914e0aa7fd9360f95013d7f74785"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "O predicado descreve a dimensão de responsabilidade; não define métrica ou critério suficiente para demonstrá-la.",
+          "Revisão obrigatória das ambiguidades de origem: RC16-A-12."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A12",
+            "kind": "OpenQuestion",
+            "digest": "sha256:0893e9bd662ded0f8e46cafbfa2a606e17c68a724a0cf39cd4adee6b03c7bf2e"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      },
+      {
+        "candidateId": "RC16-art-9-caput-security",
+        "canonicalCandidate": "br-bcb-cmn-rc-2025-016--art-009-caput--candidato--garantir-seguranca-de-servicos--23b608537589",
+        "target": {
+          "ref": "BR-RC16-art-9-caput-security",
+          "kind": "BusinessRule",
+          "digest": "sha256:c86a13b12e3e5bca37ef18a9b067d9d588278d81126dc59a590a8a8e0b59367d"
+        },
+        "disposition": "not-selected-this-batch",
+        "originalLimitations": [
+          "O predicado descreve a dimensão de responsabilidade; não define métrica ou critério suficiente para demonstrá-la.",
+          "Revisão obrigatória das ambiguidades de origem: RC16-A-12."
+        ],
+        "questionRefs": [
+          {
+            "ref": "Q-RC16-A12",
+            "kind": "OpenQuestion",
+            "digest": "sha256:0893e9bd662ded0f8e46cafbfa2a606e17c68a724a0cf39cd4adee6b03c7bf2e"
+          }
+        ],
+        "reviewStatus": "pending",
+        "strictGate": "blocked"
+      }
+    ]
+  },
+  "results": [
+    {
+      "candidateId": "RC16-art-6-inc-III-base",
+      "target": {
+        "ref": "BR-RC16-art-6-inc-III-base",
+        "digest": "sha256:636e584eb3e56d3846a7a3c62b49a73ee412cae3d1d1cc7e9e7dde8153f211d2"
+      },
+      "results": [
+        {
+          "id": "exception-both-positive",
+          "observations": [
+            {
+              "branchId": "inc-III",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "exception-documented",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "exception-institution-not-proven",
+          "observations": [
+            {
+              "branchId": "inc-III",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "unknown",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "conglomerate-false-formalization-false",
+          "observations": [
+            {
+              "branchId": "inc-III",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "applicable",
+              "assertion": "F"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "vigencia-fact-negative",
+          "observations": [
+            {
+              "branchId": "inc-III",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "second-prestadora-unrelated",
+          "observations": [
+            {
+              "branchId": "inc-III",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "inc-III",
+              "bindings": {
+                "c": "c1",
+                "p": "p2",
+                "t": "t1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [
+            "inc-III"
+          ],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        }
+      ]
+    },
+    {
+      "candidateId": "RC16-art-6-inc-IV-base",
+      "target": {
+        "ref": "BR-RC16-art-6-inc-IV-base",
+        "digest": "sha256:430aee0d6610a2eaa4c1b75ee05208e0248503604d482b55ac8bf2be7513fd93"
+      },
+      "results": [
+        {
+          "id": "exception-both-positive",
+          "observations": [
+            {
+              "branchId": "inc-IV",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "exception-documented",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "exception-institution-not-proven",
+          "observations": [
+            {
+              "branchId": "inc-IV",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "unknown",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "conglomerate-false-formalization-false",
+          "observations": [
+            {
+              "branchId": "inc-IV",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "applicable",
+              "assertion": "F"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "vigencia-fact-negative",
+          "observations": [
+            {
+              "branchId": "inc-IV",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "second-prestadora-unrelated",
+          "observations": [
+            {
+              "branchId": "inc-IV",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "inc-IV",
+              "bindings": {
+                "c": "c1",
+                "p": "p2",
+                "t": "t1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [
+            "inc-IV"
+          ],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        }
+      ]
+    },
+    {
+      "candidateId": "RC16-art-6-inc-V-base",
+      "target": {
+        "ref": "BR-RC16-art-6-inc-V-base",
+        "digest": "sha256:c65349f94db23b1627e557a5a8c7ecf12d515006f2bf0506a665d4b225e8248e"
+      },
+      "results": [
+        {
+          "id": "exception-both-positive",
+          "observations": [
+            {
+              "branchId": "inc-V",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "exception-documented",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "exception-institution-not-proven",
+          "observations": [
+            {
+              "branchId": "inc-V",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "unknown",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "conglomerate-false-formalization-false",
+          "observations": [
+            {
+              "branchId": "inc-V",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "applicable",
+              "assertion": "F"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "vigencia-fact-negative",
+          "observations": [
+            {
+              "branchId": "inc-V",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "second-prestadora-unrelated",
+          "observations": [
+            {
+              "branchId": "inc-V",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "inc-V",
+              "bindings": {
+                "c": "c1",
+                "p": "p2",
+                "t": "t1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [
+            "inc-V"
+          ],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        }
+      ]
+    },
+    {
+      "candidateId": "RC16-art-6-caput-base",
+      "target": {
+        "ref": "BR-RC16-art-6-caput-base",
+        "digest": "sha256:f5b55ba1c30f96f9508609798c67a10ce302dae851efb302d93ec84f3f1af974"
+      },
+      "results": [
+        {
+          "id": "same-group-does-not-exempt-correspondent",
+          "observations": [
+            {
+              "branchId": "inc-I",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "inc-II",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "exception-documented",
+              "assertion": "U"
+            },
+            {
+              "branchId": "inc-III",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "exception-documented",
+              "assertion": "U"
+            },
+            {
+              "branchId": "inc-IV",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "exception-documented",
+              "assertion": "U"
+            },
+            {
+              "branchId": "inc-V",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "exception-documented",
+              "assertion": "U"
+            },
+            {
+              "branchId": "inc-VI",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "exception-documented",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "nomenclature-exception-distinct",
+          "observations": [
+            {
+              "branchId": "inc-I",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            },
+            {
+              "branchId": "inc-II",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "exception-documented",
+              "assertion": "U"
+            },
+            {
+              "branchId": "inc-III",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "exception-documented",
+              "assertion": "U"
+            },
+            {
+              "branchId": "inc-IV",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "exception-documented",
+              "assertion": "U"
+            },
+            {
+              "branchId": "inc-V",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "exception-documented",
+              "assertion": "U"
+            },
+            {
+              "branchId": "inc-VI",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "different-modalities-and-unknown-exception",
+          "observations": [
+            {
+              "branchId": "inc-I",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            },
+            {
+              "branchId": "inc-II",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            },
+            {
+              "branchId": "inc-III",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "unknown",
+              "assertion": "U"
+            },
+            {
+              "branchId": "inc-IV",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            },
+            {
+              "branchId": "inc-V",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "unknown",
+              "assertion": "U"
+            },
+            {
+              "branchId": "inc-VI",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "confirmed-counterpart-outside",
+          "observations": [
+            {
+              "branchId": "inc-I",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            },
+            {
+              "branchId": "inc-II",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            },
+            {
+              "branchId": "inc-III",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            },
+            {
+              "branchId": "inc-IV",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            },
+            {
+              "branchId": "inc-V",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            },
+            {
+              "branchId": "inc-VI",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "formalization-negative-only-active-poupanca",
+          "observations": [
+            {
+              "branchId": "inc-I",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            },
+            {
+              "branchId": "inc-II",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            },
+            {
+              "branchId": "inc-III",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "applicable",
+              "assertion": "F"
+            },
+            {
+              "branchId": "inc-IV",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            },
+            {
+              "branchId": "inc-V",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            },
+            {
+              "branchId": "inc-VI",
+              "bindings": {
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        }
+      ]
+    },
+    {
+      "candidateId": "RC16-art-10-par-3-base",
+      "target": {
+        "ref": "BR-RC16-art-10-par-3-base",
+        "digest": "sha256:373200c8e4e009328bb6d75e7e6a8b0063d8b7bbbc8f4e507d35646e86458035"
+      },
+      "results": [
+        {
+          "id": "all-three-factual-observations",
+          "observations": [
+            {
+              "branchId": "sigilo",
+              "bindings": {
+                "p": "p1",
+                "t": "t1",
+                "x": "x1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "acesso-scr",
+              "bindings": {
+                "p": "p1",
+                "t": "t1",
+                "x": "x1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "dados-scr",
+              "bindings": {
+                "p": "p1",
+                "t": "t1",
+                "x": "x1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "access-without-data-supply",
+          "observations": [
+            {
+              "branchId": "sigilo",
+              "bindings": {
+                "p": "p1",
+                "t": "t1",
+                "x": "x1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "acesso-scr",
+              "bindings": {
+                "p": "p1",
+                "t": "t1",
+                "x": "x1"
+              },
+              "scope": "applicable",
+              "assertion": "F"
+            },
+            {
+              "branchId": "dados-scr",
+              "bindings": {
+                "p": "p1",
+                "t": "t1",
+                "x": "x1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "data-supply-without-access",
+          "observations": [
+            {
+              "branchId": "sigilo",
+              "bindings": {
+                "p": "p1",
+                "t": "t1",
+                "x": "x1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "acesso-scr",
+              "bindings": {
+                "p": "p1",
+                "t": "t1",
+                "x": "x1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "dados-scr",
+              "bindings": {
+                "p": "p1",
+                "t": "t1",
+                "x": "x1"
+              },
+              "scope": "applicable",
+              "assertion": "F"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "missing-data-and-sigilo",
+          "observations": [
+            {
+              "branchId": "sigilo",
+              "bindings": {
+                "p": "p1",
+                "t": "t1",
+                "x": "x1"
+              },
+              "scope": "applicable",
+              "assertion": "U"
+            },
+            {
+              "branchId": "acesso-scr",
+              "bindings": {
+                "p": "p1",
+                "t": "t1",
+                "x": "x1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "dados-scr",
+              "bindings": {
+                "p": "p1",
+                "t": "t1",
+                "x": "x1"
+              },
+              "scope": "applicable",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "credit-scope-unknown",
+          "observations": [
+            {
+              "branchId": "sigilo",
+              "bindings": {
+                "p": "p1",
+                "t": "t1",
+                "x": "x1"
+              },
+              "scope": "unknown",
+              "assertion": "U"
+            },
+            {
+              "branchId": "acesso-scr",
+              "bindings": {
+                "p": "p1",
+                "t": "t1",
+                "x": "x1"
+              },
+              "scope": "unknown",
+              "assertion": "U"
+            },
+            {
+              "branchId": "dados-scr",
+              "bindings": {
+                "p": "p1",
+                "t": "t1",
+                "x": "x1"
+              },
+              "scope": "unknown",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        }
+      ]
+    },
+    {
+      "candidateId": "RC16-art-20-caput-base",
+      "target": {
+        "ref": "BR-RC16-art-20-caput-base",
+        "digest": "sha256:19d45c8602a28c8abf2683669d73f60ca19f20ab4d93ed7700370fcf13b9530c"
+      },
+      "results": [
+        {
+          "id": "both-destinations",
+          "observations": [
+            {
+              "branchId": "bcb",
+              "bindings": {
+                "p": "p1",
+                "t": "t1",
+                "c": "c1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "site",
+              "bindings": {
+                "p": "p1",
+                "t": "t1",
+                "c": "c1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "site-failed-bcb-observed",
+          "observations": [
+            {
+              "branchId": "bcb",
+              "bindings": {
+                "p": "p1",
+                "t": "t1",
+                "c": "c1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "site",
+              "bindings": {
+                "p": "p1",
+                "t": "t1",
+                "c": "c1"
+              },
+              "scope": "applicable",
+              "assertion": "F"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "site-observed-bcb-unknown",
+          "observations": [
+            {
+              "branchId": "bcb",
+              "bindings": {
+                "p": "p1",
+                "t": "t1",
+                "c": "c1"
+              },
+              "scope": "applicable",
+              "assertion": "U"
+            },
+            {
+              "branchId": "site",
+              "bindings": {
+                "p": "p1",
+                "t": "t1",
+                "c": "c1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "contract-not-active",
+          "observations": [
+            {
+              "branchId": "bcb",
+              "bindings": {
+                "p": "p1",
+                "t": "t1",
+                "c": "c1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            },
+            {
+              "branchId": "site",
+              "bindings": {
+                "p": "p1",
+                "t": "t1",
+                "c": "c1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        },
+        {
+          "id": "contract-vigencia-unknown",
+          "observations": [
+            {
+              "branchId": "bcb",
+              "bindings": {
+                "p": "p1",
+                "t": "t1",
+                "c": "c1"
+              },
+              "scope": "unknown",
+              "assertion": "U"
+            },
+            {
+              "branchId": "site",
+              "bindings": {
+                "p": "p1",
+                "t": "t1",
+                "c": "c1"
+              },
+              "scope": "unknown",
+              "assertion": "U"
+            }
+          ],
+          "incompleteBranches": [],
+          "claim": "synthetic-factual-observation-only",
+          "strictGate": "blocked"
+        }
+      ]
+    }
+  ]
+}

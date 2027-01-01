@@ -1,0 +1,73 @@
+{
+  "selected": [
+    {
+      "candidateId": "RC17-art-8-caput-base",
+      "improvement": "Separar guarda de enquadramento humano e exceções comprovadas; testar desconhecido versus fora de recorte.",
+      "remainingLimitations": [
+        "A-11: os predicados F-ART8-INC-I e F-ART8-INC-II registram evidências separadas; não se introduz all/any para sua composição. F-ART8-INCISOS-ENQUADRAMENTO é entrada de revisão humana documentada, não resultado inferido pelo modelo nem substituto da interpretação pendente.",
+        "Sem avaliação válida do vínculo e dos dois incisos não há decisão automática. A ausência de prova de sujeição à autorização, de evidência dos incisos ou de evidência de exceção não autoriza concluir a vedação, nem sua não incidência.",
+        "As hipóteses do § 2º são preservadas como exceções separadas, somente quando comprovadas; o modelo não decide enquadramento à legislação do inciso I nem classifica atividades acessórias/operacionais do inciso II (A-05/A-06).",
+        "A modalidade prohibition é herdada do candidato; a asserção positiva representa a conduta objeto da vedação, não uma permissão ou ordem de contratação. Art. 8º § 1º e seu prazo são tratados separadamente.",
+        "Formulação parcial de incidência condicionada à avaliação; não aprovada, não executável como decisão de conformidade, não resolve A-11 e não modifica o gate de promoção pendente.",
+        "A-11 permanece pendente; o fato de enquadramento é entrada documental sintética, não composição inferida de incisos. Exceção documentada não aprova contratação."
+      ]
+    },
+    {
+      "candidateId": "RC17-art-9-par-1-base",
+      "improvement": "Manter instituição universal e testemunha existencial local de plano; domínio incompleto não prova ausência.",
+      "remainingLimitations": [
+        "Exige determinação do desacordo, preserva as exceções §4 sem compor a dispensa de elaboração do plano.",
+        "Exceções a revisar no catálogo: art-9-par-4-inc-I, art-9-par-4-inc-II.",
+        "O predicado institucional de desacordo não individualiza lacunas e as exceções §4 continuam sem composição. A ausência de unless neste experimento não nega exceção; resultado é apenas testemunha factual no recorte."
+      ]
+    },
+    {
+      "candidateId": "RC17-art-9-par-2-inc-I-base",
+      "improvement": "Verificar testemunha conjunta dos seis predicados, sem reunir provas distribuídas de complexidades diferentes; distinguir domínio incompleto e testemunha positiva.",
+      "remainingLimitations": [
+        "Não quantifica complexidade ou comprova suficiência do procedimento, etapa ou prazo. Prazo máximo do §3 é restrição temporal distinta.",
+        "Ambiguidades pendentes: RC17-A-07.",
+        "Modela somente existência de procedimento, etapa e prazo com fundamentação comum no modelo original; não garante suficiência dos conjuntos, complexidade adequada ou prazo jurídico."
+      ]
+    },
+    {
+      "candidateId": "RC17-art-9-par-2-inc-II-base",
+      "improvement": "Compor elaboração e apresentação do mesmo plano sob existencial local; não combinar eventos de planos diferentes.",
+      "remainingLimitations": [
+        "Recorte de elaboração e apresentação do plano do §1; aplicabilidade e exceções do §4 não resolvidas. Prazo de 120 dias consta separado, sem cálculo de data final.",
+        "Ambiguidades pendentes: RC17-A-13.",
+        "Não calcula prazo de 120 dias, não resolve contagem A-13, não dispensa exceções §4. Eventual plano existente não demonstra conformidade."
+      ]
+    },
+    {
+      "candidateId": "RC17-art-10-caput-base",
+      "improvement": "Projetar dois deveres como observações independentes sob mesma guarda; efetivação não implica comunicação.",
+      "remainingLimitations": [
+        "Contexto da alteração exclusiva, com dois deveres e prazos de marcos distintos nos incisos. Não calcula os prazos.",
+        "Ramos representam separação estrutural dos incisos, sem computar prazos anuais/90 dias, definir incidência ou fazer inferência de adimplemento."
+      ]
+    }
+  ],
+  "deferred": [
+    {
+      "candidateId": "RC17-art-3-par-1-base",
+      "reason": "Guarda de filiação não compõe condições cumulativas dos incisos I e II; sem fatos tipados adequados para tais condições, novo piloto seria recorte trivial ou inferência A10 indevida."
+    },
+    {
+      "candidateId": "RC17-art-7-caput-base",
+      "reason": "Formulação usa informação genérica já tipada e aplicabilidade declarada; decompor classes/canais/terceiros exige predicados específicos fora das referências nativas deste candidato."
+    },
+    {
+      "candidateId": "RC17-art-8-par-1-base",
+      "reason": "A condição de vínculo anterior é factual, mas depende da incidência do caput e prazo de um ano; sem composição segura ou política anual, piloto seria pequeno guard sem tratar limitação prioritária."
+    },
+    {
+      "candidateId": "RC17-art-9-caput-base",
+      "reason": "Predicado único de realizar avaliação não representa composição posterior nem demonstra aderência; baixo ganho técnico neste lote."
+    },
+    {
+      "candidateId": "RC17-art-9-par-2-base",
+      "reason": "A formulação REG12 repete o recorte do inciso I; piloto do inciso I testa a mesma estrutura, enquanto escopo do inciso II possui modelo próprio. Evitar duplicidade analítica."
+    }
+  ]
+}

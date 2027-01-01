@@ -18,7 +18,7 @@ const basePins={16:'08d9ec4411989d33779566120e2299ab4ddab47c4aa00058917c951e4787
 const expected={16:['RC16-art-4-par-1-base','RC16-art-5-par-2-base','RC16-art-6-inc-II-base'],17:['RC17-art-3-caput-base','RC17-art-5-caput-base','RC17-art-10-inc-II-base']};
 const git=(repo,rev,path)=>execFileSync('git',['-C',repo,'show',rev+':'+path],{maxBuffer:16*1024*1024});
 const baseDir=n=>resolve(work,'../regulatory-structural-review','rc-'+n+'-2025');
-function verifySource(n,repo){
+export function verifySource(n,repo){
   const d=baseDir(n),bytes=readFileSync(join(d,'projection-lock.json'));assert.equal(hash(bytes),basePins[n]);const p=parseJson(bytes);
   assert.equal(p.sourcePin.revision,sourcePin.revision);assert.equal(p.sourcePin.lockSha256,sourcePin.reg15LockSha256);
   const matrixBytes=readFileSync(join(d,'residual-matrix.json'));assert.equal(hash(matrixBytes),p.files['residual-matrix.json']);
@@ -48,7 +48,7 @@ function nativeFacts(expr){
   if(expr.op==='implies')return [...nativeFacts(expr.antecedent),...nativeFacts(expr.consequent)];
   return expr.operands.flatMap(nativeFacts);
 }
-function verifyPilot(n,pilot,base,context,contract){
+export function verifyPilot(n,pilot,base,context,contract,phase='prd-reg16-experimental'){
   const {cases,...model}=pilot;validateModel(model);
   assert.equal(cases.length,5);assert.equal(new Set(cases.map(c=>c.id)).size,cases.length);assert.ok(pilot.limitations?.length);
   const id='BR-'+pilot.candidateId,byId=new Map(base.artifacts.map(a=>[a.artifact.metadata.id,a])),target=byId.get(id);
@@ -73,7 +73,7 @@ function verifyPilot(n,pilot,base,context,contract){
     assert.deepEqual(observed.incompleteBranches,c.expectedIncompleteBranches);
     assert.equal(observed.strictGate,'blocked');return {id:c.id,...observed};
   });
-  const idx=contract.indexes.get(n),alias=idx.byId.get(pilot.candidateId),name=canonical(idx.act,alias.fragmentRefs,'regra',pilot.title,'prd-reg16-experimental',pilot.candidateId,contract.g);
+  const idx=contract.indexes.get(n),alias=idx.byId.get(pilot.candidateId),name=canonical(idx.act,alias.fragmentRefs,'regra',pilot.title,phase,pilot.candidateId,contract.g);
   return {file:'models/'+name+'.yaml',artifact:{apiVersion:'sbvr-experimental/v1',kind:'ExperimentalRuleModel',metadata:{name,status:'draft'},spec:{sourcePin,sourceCandidate:pilot.candidateId,canonicalCandidate:alias.canonicalName,target:{ref:id,digest:target.digest},sourceLocator:s.sourceIdentity.sourceLocator,sourceTextSha256:s.sourceIdentity.sourceTextSha256,
     modality:s.modality,reviewStatus:'pending',strictGate:'blocked',originalLimitations:s.review.limitations,questionRefs:s.review.questionRefs,model,cases,claim:'synthetic-factual-observation-only'}},results};
 }
@@ -98,11 +98,11 @@ export function check(repo,generate=false){
     })};
   }finally{rmSync(tmp,{recursive:true,force:true});}
 }
-export function evaluateRegistered(file,snapshotPath){
-  const path=resolve(work,file),rel=relative(work,path);
+export function evaluateRegistered(file,snapshotPath,root=work){
+  const path=resolve(root,file),rel=relative(root,path);
   assert.ok(rel!=='..'&&!rel.startsWith('..'+sep)&&!isAbsolute(rel),'Model must be registered in this example');
   const m=/^rc-(16|17)-2025[\/](models[\/].+\.yaml)$/.exec(rel);assert.ok(m,'Expected a registered model path');
-  const folder=join(work,'rc-'+m[1]+'-2025'),lock=JSON.parse(readFileSync(join(folder,'projection-lock.json'),'utf8')),bytes=readFileSync(path);
+  const folder=join(root,'rc-'+m[1]+'-2025'),lock=JSON.parse(readFileSync(join(folder,'projection-lock.json'),'utf8')),bytes=readFileSync(path);
   assert.equal(hash(bytes),lock.artifacts[m[2]],'Registered model digest mismatch');
   const artifact=parse(bytes.toString());assert.equal(artifact.apiVersion,'sbvr-experimental/v1');assert.equal(artifact.metadata.status,'draft');assert.equal(artifact.spec.strictGate,'blocked');
   const snapshot=JSON.parse(readFileSync(resolve(snapshotPath),'utf8'));
