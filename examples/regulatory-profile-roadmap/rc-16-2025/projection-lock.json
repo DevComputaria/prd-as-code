@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "regulatory-profile-roadmap-lock/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "catalogSha256": {
+      "16": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "17": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d"
+    },
+    "reg15LockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "parentPin": {
+    "merge": "fcfdbec4861360b01f904d1acc1e29d32d067f4c",
+    "locks": {
+      "16": "70ba5bcad842a3de4b73a687464e0998351411292e3e6d58d131a6cfa81318f4",
+      "17": "88331f38a667d3a6cc385f11ab8192cbb672a83d777d90c56126c3b500840fa7"
+    }
+  },
+  "resolution": 16,
+  "inputReviewSha256": "b5ee437f1711e365a4933f0cac7ddb7b74eda4d7d3bdaf8cd858ef335740706a",
+  "nativeContractSha256": "941edb2b5120cf1db3771a0a77272421f7c5c904cad51506a789431999f7795f",
+  "rc17PlanSha256": "11e81dd903b28d88afb7a38356db8fe0b2cf54e733d2b8b58f2ce95b60740986",
+  "reportSha256": "9915da094bab6fefdcba3ce9120e07caade5e4697c172237f7e876ae57b5789d"
+}

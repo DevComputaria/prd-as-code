@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- REG-18: triagem do perfil de 94 candidatos consolidada (84 RC16/10 RC17),
+  com 71 novas revisões RC16: 23 recortes técnicos, 6 extensões de perfil,
+  9 bloqueios externos/humanos e 33 recortes estruturais/documentais.
+  Relatórios versionados, locks, critérios de teste por candidato e contrato
+  proposto em cinco etapas para formalização nativa aditiva v3. Sem
+  implementação ou promoção do perfil nativo, fórmulas existentes e
+  ReviewRecord preservados. Strict permanece bloqueado.
+
 - REG-17: expansão aditiva do perfil experimental em 11 modelos YAML
   (6 RC16/5 RC17), 55 casos sintéticos adicionais, seleção e locks por
   resolução. Matriz dos 94 candidatos de engenharia de perfil: 3 com

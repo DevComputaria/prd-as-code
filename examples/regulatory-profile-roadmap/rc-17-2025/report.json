@@ -1,0 +1,610 @@
+{
+  "schemaVersion": "regulatory-profile-roadmap-report/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "catalogSha256": {
+      "16": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "17": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d"
+    },
+    "reg15LockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "parentPin": {
+    "merge": "fcfdbec4861360b01f904d1acc1e29d32d067f4c",
+    "locks": {
+      "16": "70ba5bcad842a3de4b73a687464e0998351411292e3e6d58d131a6cfa81318f4",
+      "17": "88331f38a667d3a6cc385f11ab8192cbb672a83d777d90c56126c3b500840fa7"
+    }
+  },
+  "resolution": 17,
+  "nativeContractStatus": "proposed-not-implemented",
+  "totalEligible": 10,
+  "newCandidateReviews": 0,
+  "counts": {
+    "technical-slice": 0,
+    "profile-extension-required": 0,
+    "external-or-human-blocked": 0,
+    "structural-only-slice": 0,
+    "deferred-existing-reason": 5,
+    "experiment-existing-slice": 5
+  },
+  "nativePartial": 33,
+  "strictGate": "blocked",
+  "reviewStatus": "pending",
+  "operationalEvidence": "not-collected",
+  "records": [
+    {
+      "recordName": "br-bcb-cmn-rc-2025-017--art-010-caput--auditoria--qualificacao-de-lacuna-do-perfil-nativo--71de9826375b",
+      "candidateId": "RC17-art-10-caput-base",
+      "canonicalCandidate": "br-bcb-cmn-rc-2025-017--art-010-caput--candidato--adequar-nome-empresarial--4a5b15c102d5",
+      "target": {
+        "ref": "BR-RC17-art-10-caput-base",
+        "kind": "BusinessRule",
+        "digest": "sha256:5dc1f2c41f0f6b94ff32b353e40e4a795be00256ff3a900aa13d0d81ab1eb2ae"
+      },
+      "source": {
+        "fragmentId": "art-10-caput",
+        "sourceLocator": "2025/normativos_52767#art-10-caput",
+        "sourceTextSha256": "94340ce8bc6eb77271a52334370baf23f442969104b92f1f70fa30dfadce431a"
+      },
+      "originalLimitations": [
+        "Contexto da alteração exclusiva, com dois deveres e prazos de marcos distintos nos incisos. Não calcula os prazos."
+      ],
+      "questionRefs": [],
+      "categoryActions": [
+        {
+          "category": "composition",
+          "workstream": "profile-engineering",
+          "requiredAction": "Separar ramos e relações normativas; preservar modalidade, condição e exceção."
+        },
+        {
+          "category": "evidence",
+          "workstream": "operational-evidence",
+          "requiredAction": "Definir e coletar evidência do fato, origem e momento; ausência de dado não prova ausência do fato."
+        },
+        {
+          "category": "scope",
+          "workstream": "scope-review",
+          "requiredAction": "Delimitar sujeito, papel, objeto e aplicabilidade; se ambíguo, submeter a revisão humana."
+        },
+        {
+          "category": "temporal",
+          "workstream": "temporal-engineering",
+          "requiredAction": "Modelar evento, unidade, relógio/calendário e evidência de marco; não inferir vencimento."
+        }
+      ],
+      "previousDisposition": "new-experimental-slice",
+      "disposition": "experiment-existing-slice",
+      "improvement": "Projetar dois deveres como observações independentes sob mesma guarda; efetivação não implica comunicação.",
+      "nativeStatus": "partial",
+      "reviewStatus": "pending",
+      "strictGate": "blocked",
+      "operationalEvidence": "not-collected",
+      "nativePredicateRefs": [
+        "FACT-RC17-F-ALTERACAO-UNICA",
+        "FACT-RC17-F-COMUNICA-NOME",
+        "FACT-RC17-F-EFETIVA-NOME"
+      ]
+    },
+    {
+      "recordName": "br-bcb-cmn-rc-2025-017--art-003-par-001--auditoria--qualificacao-de-lacuna-do-perfil-nativo--88ae73126ad7",
+      "candidateId": "RC17-art-3-par-1-base",
+      "canonicalCandidate": "br-bcb-cmn-rc-2025-017--art-003-par-001--candidato--utilizar-nome-do-conglomerado-na-nomenclatura--f00b8d1f2c56",
+      "target": {
+        "ref": "BR-RC17-art-3-par-1-base",
+        "kind": "BusinessRule",
+        "digest": "sha256:5d203927b6e7dc36d7716927429beb079e71cab4a3f2e3c66af805280fc3f235"
+      },
+      "source": {
+        "fragmentId": "art-3-par-1",
+        "sourceLocator": "2025/normativos_52767#art-3-par-1",
+        "sourceTextSha256": "b92af3aa3d8ecc96011f3b5fd3520d5314b09acfdca4d55c2640aba8a17fbc10"
+      },
+      "originalLimitations": [
+        "Recorte da filiação e da conduta apenas. Os incisos I e II e o art. 2º condicionam a permissão: não resolvidos neste modelo nem dispensados.",
+        "Ambiguidades pendentes: RC17-A-10.",
+        "Referências condicionantes conservadas no catálogo: art-3-par-1-inc-I, art-3-par-1-inc-II."
+      ],
+      "questionRefs": [
+        {
+          "ref": "Q-RC17-A10",
+          "kind": "OpenQuestion",
+          "digest": "sha256:7b56be56acea0822f1e2719d30cc4d6d70f6cdc8b655212903a24c3dd2434bc4"
+        }
+      ],
+      "categoryActions": [
+        {
+          "category": "composition",
+          "workstream": "profile-engineering",
+          "requiredAction": "Separar ramos e relações normativas; preservar modalidade, condição e exceção."
+        },
+        {
+          "category": "evidence",
+          "workstream": "operational-evidence",
+          "requiredAction": "Definir e coletar evidência do fato, origem e momento; ausência de dado não prova ausência do fato."
+        },
+        {
+          "category": "human-interpretation",
+          "workstream": "legal-review",
+          "requiredAction": "Obter decisão formal de revisor competente e independente; não inferir conclusão."
+        }
+      ],
+      "previousDisposition": "deferred-after-selection-review",
+      "disposition": "deferred-existing-reason",
+      "rationale": "Guarda de filiação não compõe condições cumulativas dos incisos I e II; sem fatos tipados adequados para tais condições, novo piloto seria recorte trivial ou inferência A10 indevida.",
+      "nativeStatus": "partial",
+      "reviewStatus": "pending",
+      "strictGate": "blocked",
+      "operationalEvidence": "not-collected",
+      "nativePredicateRefs": [
+        "FACT-RC17-F-MEMBRO-CONGLOMERADO",
+        "FACT-RC17-F-NOME-CONGLOMERADO"
+      ]
+    },
+    {
+      "recordName": "br-bcb-cmn-rc-2025-017--art-007-caput--auditoria--qualificacao-de-lacuna-do-perfil-nativo--0b7371381aee",
+      "candidateId": "RC17-art-7-caput-base",
+      "canonicalCandidate": "br-bcb-cmn-rc-2025-017--art-007-caput--candidato--fazer-constar-informacoes-claras-na-apresentacao-publica--a5d259084788",
+      "target": {
+        "ref": "BR-RC17-art-7-caput-base",
+        "kind": "BusinessRule",
+        "digest": "sha256:42e7b6c0024746a4709ce7c896299e3b921e4c4dd3afb5076d76150dfea28af9"
+      },
+      "source": {
+        "fragmentId": "art-7-caput",
+        "sourceLocator": "2025/normativos_52767#art-7-caput",
+        "sourceTextSha256": "5749c422d98c6a4ecccb8bcb2bf2e8a6fccb8153fd667c81b02673a42e072df6"
+      },
+      "originalLimitations": [
+        "Informações enumeradas nos incisos; condicionadas à autorização ou filiação. Cada classe tem recorte próprio nos incisos sem pressupor existência das quatro classes. Não determina a cobertura dos canais nem a clareza, nem modela integralmente a extensão por correspondentes/parcerias do parágrafo único."
+      ],
+      "questionRefs": [],
+      "categoryActions": [
+        {
+          "category": "composition",
+          "workstream": "profile-engineering",
+          "requiredAction": "Separar ramos e relações normativas; preservar modalidade, condição e exceção."
+        },
+        {
+          "category": "evidence",
+          "workstream": "operational-evidence",
+          "requiredAction": "Definir e coletar evidência do fato, origem e momento; ausência de dado não prova ausência do fato."
+        },
+        {
+          "category": "human-interpretation",
+          "workstream": "legal-review",
+          "requiredAction": "Obter decisão formal de revisor competente e independente; não inferir conclusão."
+        },
+        {
+          "category": "scope",
+          "workstream": "scope-review",
+          "requiredAction": "Delimitar sujeito, papel, objeto e aplicabilidade; se ambíguo, submeter a revisão humana."
+        }
+      ],
+      "previousDisposition": "deferred-after-selection-review",
+      "disposition": "deferred-existing-reason",
+      "rationale": "Formulação usa informação genérica já tipada e aplicabilidade declarada; decompor classes/canais/terceiros exige predicados específicos fora das referências nativas deste candidato.",
+      "nativeStatus": "partial",
+      "reviewStatus": "pending",
+      "strictGate": "blocked",
+      "operationalEvidence": "not-collected",
+      "nativePredicateRefs": [
+        "FACT-RC17-F-DIVULGA-INFO",
+        "FACT-RC17-F-INFO-APLICAVEL"
+      ]
+    },
+    {
+      "recordName": "br-bcb-cmn-rc-2025-017--art-008-caput--auditoria--qualificacao-de-lacuna-do-perfil-nativo--0388e57db888",
+      "candidateId": "RC17-art-8-caput-base",
+      "canonicalCandidate": "br-bcb-cmn-rc-2025-017--art-008-caput--candidato--vedar-contratacao-parceria-entidades-nao-sujeitas-a-auto--70e3f252e4b6",
+      "target": {
+        "ref": "BR-RC17-art-8-caput-base",
+        "kind": "BusinessRule",
+        "digest": "sha256:03dad040205bd5cdbb693fe2183bf285da4f4504a27efb32b2d4ce6d8a47dea0"
+      },
+      "source": {
+        "fragmentId": "art-8-caput",
+        "sourceLocator": "2025/normativos_52767#art-8-caput",
+        "sourceTextSha256": "5df82657648dc4ae060ba3de066ca71e92ea0c873d78f340c84edc948cd75996"
+      },
+      "originalLimitations": [
+        "A-11: os predicados F-ART8-INC-I e F-ART8-INC-II registram evidências separadas; não se introduz all/any para sua composição. F-ART8-INCISOS-ENQUADRAMENTO é entrada de revisão humana documentada, não resultado inferido pelo modelo nem substituto da interpretação pendente.",
+        "Sem avaliação válida do vínculo e dos dois incisos não há decisão automática. A ausência de prova de sujeição à autorização, de evidência dos incisos ou de evidência de exceção não autoriza concluir a vedação, nem sua não incidência.",
+        "As hipóteses do § 2º são preservadas como exceções separadas, somente quando comprovadas; o modelo não decide enquadramento à legislação do inciso I nem classifica atividades acessórias/operacionais do inciso II (A-05/A-06).",
+        "A modalidade prohibition é herdada do candidato; a asserção positiva representa a conduta objeto da vedação, não uma permissão ou ordem de contratação. Art. 8º § 1º e seu prazo são tratados separadamente.",
+        "Formulação parcial de incidência condicionada à avaliação; não aprovada, não executável como decisão de conformidade, não resolve A-11 e não modifica o gate de promoção pendente."
+      ],
+      "questionRefs": [
+        {
+          "ref": "Q-RC17-A11",
+          "kind": "OpenQuestion",
+          "digest": "sha256:cb4dcfcad204517f0f534359178a4a4cefab05b6df1c8d0473762913e679c0d0"
+        }
+      ],
+      "categoryActions": [
+        {
+          "category": "composition",
+          "workstream": "profile-engineering",
+          "requiredAction": "Separar ramos e relações normativas; preservar modalidade, condição e exceção."
+        },
+        {
+          "category": "evidence",
+          "workstream": "operational-evidence",
+          "requiredAction": "Definir e coletar evidência do fato, origem e momento; ausência de dado não prova ausência do fato."
+        },
+        {
+          "category": "exception",
+          "workstream": "scope-review",
+          "requiredAction": "Preservar alcance e dependências da exceção; não tratá-la como autorização genérica."
+        },
+        {
+          "category": "external-norm",
+          "workstream": "external-source",
+          "requiredAction": "Identificar ato externo e revisão vigente, capturar fonte oficial e avaliar escopo."
+        },
+        {
+          "category": "human-interpretation",
+          "workstream": "legal-review",
+          "requiredAction": "Obter decisão formal de revisor competente e independente; não inferir conclusão."
+        },
+        {
+          "category": "scope",
+          "workstream": "scope-review",
+          "requiredAction": "Delimitar sujeito, papel, objeto e aplicabilidade; se ambíguo, submeter a revisão humana."
+        }
+      ],
+      "previousDisposition": "new-experimental-slice",
+      "disposition": "experiment-existing-slice",
+      "improvement": "Separar guarda de enquadramento humano e exceções comprovadas; testar desconhecido versus fora de recorte.",
+      "nativeStatus": "partial",
+      "reviewStatus": "pending",
+      "strictGate": "blocked",
+      "operationalEvidence": "not-collected",
+      "nativePredicateRefs": [
+        "FACT-RC17-F-ART8-EXCECAO-I",
+        "FACT-RC17-F-ART8-EXCECAO-II",
+        "FACT-RC17-F-ART8-FIRMA-VINCULO",
+        "FACT-RC17-F-ART8-INCISOS-ENQUADRAMENTO",
+        "FACT-RC17-F-ART8-NAO-SUJEITA",
+        "FACT-RC17-F-ART8-OFERTA"
+      ]
+    },
+    {
+      "recordName": "br-bcb-cmn-rc-2025-017--art-008-par-001--auditoria--qualificacao-de-lacuna-do-perfil-nativo--8005198f157d",
+      "candidateId": "RC17-art-8-par-1-base",
+      "canonicalCandidate": "br-bcb-cmn-rc-2025-017--art-008-par-001--candidato--adequar-contratos-e-parcerias-anteriores-a-vigencia--1b2acff32a65",
+      "target": {
+        "ref": "BR-RC17-art-8-par-1-base",
+        "kind": "BusinessRule",
+        "digest": "sha256:03df1174dab92b070df2372f24b66ea168ff872c0ccb352b49db93abe25c1d74"
+      },
+      "source": {
+        "fragmentId": "art-8-par-1",
+        "sourceLocator": "2025/normativos_52767#art-8-par-1",
+        "sourceTextSha256": "52f25e0cf793a3bea202c6111832be2b303d4e0e7acd11c9e0e090a1637b4198"
+      },
+      "originalLimitations": [
+        "A incidência e as medidas de adequação dependem do caput (A-11) e das exceções do §2; nenhuma conjunção/disjunção dos incisos foi assumida. Prazo consta em restrição temporal documental."
+      ],
+      "questionRefs": [],
+      "categoryActions": [
+        {
+          "category": "composition",
+          "workstream": "profile-engineering",
+          "requiredAction": "Separar ramos e relações normativas; preservar modalidade, condição e exceção."
+        },
+        {
+          "category": "evidence",
+          "workstream": "operational-evidence",
+          "requiredAction": "Definir e coletar evidência do fato, origem e momento; ausência de dado não prova ausência do fato."
+        },
+        {
+          "category": "exception",
+          "workstream": "scope-review",
+          "requiredAction": "Preservar alcance e dependências da exceção; não tratá-la como autorização genérica."
+        },
+        {
+          "category": "scope",
+          "workstream": "scope-review",
+          "requiredAction": "Delimitar sujeito, papel, objeto e aplicabilidade; se ambíguo, submeter a revisão humana."
+        },
+        {
+          "category": "temporal",
+          "workstream": "temporal-engineering",
+          "requiredAction": "Modelar evento, unidade, relógio/calendário e evidência de marco; não inferir vencimento."
+        }
+      ],
+      "previousDisposition": "deferred-after-selection-review",
+      "disposition": "deferred-existing-reason",
+      "rationale": "A condição de vínculo anterior é factual, mas depende da incidência do caput e prazo de um ano; sem composição segura ou política anual, piloto seria pequeno guard sem tratar limitação prioritária.",
+      "nativeStatus": "partial",
+      "reviewStatus": "pending",
+      "strictGate": "blocked",
+      "operationalEvidence": "not-collected",
+      "nativePredicateRefs": [
+        "FACT-RC17-F-MEDIDAS-ADEQUACAO-VINCULO",
+        "FACT-RC17-F-VINCULO-ANTERIOR",
+        "FACT-RC17-F-VINCULO-INST"
+      ]
+    },
+    {
+      "recordName": "br-bcb-cmn-rc-2025-017--art-009-caput--auditoria--qualificacao-de-lacuna-do-perfil-nativo--d59849691992",
+      "candidateId": "RC17-art-9-caput-base",
+      "canonicalCandidate": "br-bcb-cmn-rc-2025-017--art-009-caput--candidato--avaliar-aderencia-a-resolucao--488288e9e2b2",
+      "target": {
+        "ref": "BR-RC17-art-9-caput-base",
+        "kind": "BusinessRule",
+        "digest": "sha256:e42020c6b2e92c056404fae51af25b4b9da5dfcddd0919c5a99dc6091748a81f"
+      },
+      "source": {
+        "fragmentId": "art-9-caput",
+        "sourceLocator": "2025/normativos_52767#art-9-caput",
+        "sourceTextSha256": "5a71b2d9526cf43ccb82b2cab9290111fa0705face86ab1f275351f35151571a"
+      },
+      "originalLimitations": [
+        "Recorte da obrigação de avaliar; cláusulas dependentes e decomposições tratadas separadamente. ",
+        "Expressa a obrigação de realizar avaliação, não uma afirmação de aderência nem um algoritmo de compliance."
+      ],
+      "questionRefs": [],
+      "categoryActions": [
+        {
+          "category": "composition",
+          "workstream": "profile-engineering",
+          "requiredAction": "Separar ramos e relações normativas; preservar modalidade, condição e exceção."
+        },
+        {
+          "category": "evidence",
+          "workstream": "operational-evidence",
+          "requiredAction": "Definir e coletar evidência do fato, origem e momento; ausência de dado não prova ausência do fato."
+        },
+        {
+          "category": "profile-expressivity",
+          "workstream": "profile-engineering",
+          "requiredAction": "Modelar escopo lógico, quantificadores locais e estado desconhecido; testar sem promoção."
+        }
+      ],
+      "previousDisposition": "deferred-after-selection-review",
+      "disposition": "deferred-existing-reason",
+      "rationale": "Predicado único de realizar avaliação não representa composição posterior nem demonstra aderência; baixo ganho técnico neste lote.",
+      "nativeStatus": "partial",
+      "reviewStatus": "pending",
+      "strictGate": "blocked",
+      "operationalEvidence": "not-collected",
+      "nativePredicateRefs": [
+        "FACT-RC17-F-AVALIA-ADERENCIA"
+      ]
+    },
+    {
+      "recordName": "br-bcb-cmn-rc-2025-017--art-009-par-001--auditoria--qualificacao-de-lacuna-do-perfil-nativo--04b45a8ae0ad",
+      "candidateId": "RC17-art-9-par-1-base",
+      "canonicalCandidate": "br-bcb-cmn-rc-2025-017--art-009-par-001--candidato--elaborar-plano-de-adequacao--c4ec023f05e9",
+      "target": {
+        "ref": "BR-RC17-art-9-par-1-base",
+        "kind": "BusinessRule",
+        "digest": "sha256:4c188029b1d157de54fc06f019206a7eac64b8aa7500971b61a2f90939af6f9f"
+      },
+      "source": {
+        "fragmentId": "art-9-par-1",
+        "sourceLocator": "2025/normativos_52767#art-9-par-1",
+        "sourceTextSha256": "6399498945e5c28d8f72e47d44508a80b6a75c7ae5d6315819e20daf5f79120f"
+      },
+      "originalLimitations": [
+        "Exige determinação do desacordo, preserva as exceções §4 sem compor a dispensa de elaboração do plano.",
+        "Exceções a revisar no catálogo: art-9-par-4-inc-I, art-9-par-4-inc-II."
+      ],
+      "questionRefs": [],
+      "categoryActions": [
+        {
+          "category": "evidence",
+          "workstream": "operational-evidence",
+          "requiredAction": "Definir e coletar evidência do fato, origem e momento; ausência de dado não prova ausência do fato."
+        },
+        {
+          "category": "exception",
+          "workstream": "scope-review",
+          "requiredAction": "Preservar alcance e dependências da exceção; não tratá-la como autorização genérica."
+        },
+        {
+          "category": "profile-expressivity",
+          "workstream": "profile-engineering",
+          "requiredAction": "Modelar escopo lógico, quantificadores locais e estado desconhecido; testar sem promoção."
+        },
+        {
+          "category": "scope",
+          "workstream": "scope-review",
+          "requiredAction": "Delimitar sujeito, papel, objeto e aplicabilidade; se ambíguo, submeter a revisão humana."
+        }
+      ],
+      "previousDisposition": "new-experimental-slice",
+      "disposition": "experiment-existing-slice",
+      "improvement": "Manter instituição universal e testemunha existencial local de plano; domínio incompleto não prova ausência.",
+      "nativeStatus": "partial",
+      "reviewStatus": "pending",
+      "strictGate": "blocked",
+      "operationalEvidence": "not-collected",
+      "nativePredicateRefs": [
+        "FACT-RC17-F-DESACORDO",
+        "FACT-RC17-F-ELABORA-PLANO"
+      ]
+    },
+    {
+      "recordName": "br-bcb-cmn-rc-2025-017--art-009-par-002--auditoria--qualificacao-de-lacuna-do-perfil-nativo--adbafd2e1b4a",
+      "candidateId": "RC17-art-9-par-2-base",
+      "canonicalCandidate": "br-bcb-cmn-rc-2025-017--art-009-par-002--candidato--compreender-conteudo-e-prazo-dos-incisos--79c37df64dc1",
+      "target": {
+        "ref": "BR-RC17-art-9-par-2-base",
+        "kind": "BusinessRule",
+        "digest": "sha256:8ecfdec06f3bfa7fe8b1796ff485f4a47d489808864aca7a7906c2be90ff3850"
+      },
+      "source": {
+        "fragmentId": "art-9-par-2",
+        "sourceLocator": "2025/normativos_52767#art-9-par-2",
+        "sourceTextSha256": "4a4fe536f2621ecaafd70091ffda1da7941ff6ddb124671d6825e9acecaab1ca"
+      },
+      "originalLimitations": [
+        "Recorte de conteúdo do plano do inciso I; obrigação de elaboração e apresentação no inciso II está em formulações próprias. Nenhuma métrica de complexidade."
+      ],
+      "questionRefs": [],
+      "categoryActions": [
+        {
+          "category": "composition",
+          "workstream": "profile-engineering",
+          "requiredAction": "Separar ramos e relações normativas; preservar modalidade, condição e exceção."
+        },
+        {
+          "category": "human-interpretation",
+          "workstream": "legal-review",
+          "requiredAction": "Obter decisão formal de revisor competente e independente; não inferir conclusão."
+        },
+        {
+          "category": "temporal",
+          "workstream": "temporal-engineering",
+          "requiredAction": "Modelar evento, unidade, relógio/calendário e evidência de marco; não inferir vencimento."
+        }
+      ],
+      "previousDisposition": "deferred-after-selection-review",
+      "disposition": "deferred-existing-reason",
+      "rationale": "A formulação REG12 repete o recorte do inciso I; piloto do inciso I testa a mesma estrutura, enquanto escopo do inciso II possui modelo próprio. Evitar duplicidade analítica.",
+      "nativeStatus": "partial",
+      "reviewStatus": "pending",
+      "strictGate": "blocked",
+      "operationalEvidence": "not-collected",
+      "nativePredicateRefs": [
+        "FACT-RC17-F-ETAPA-BASE",
+        "FACT-RC17-F-PLANO-ETAPA",
+        "FACT-RC17-F-PLANO-PRAZO",
+        "FACT-RC17-F-PLANO-PROCEDIMENTO",
+        "FACT-RC17-F-PRAZO-BASE",
+        "FACT-RC17-F-PROCEDIMENTO-BASE"
+      ]
+    },
+    {
+      "recordName": "br-bcb-cmn-rc-2025-017--art-009-par-002-inc-i--auditoria--qualificacao-de-lacuna-do-perfil-nativo--5b14af00e86f",
+      "candidateId": "RC17-art-9-par-2-inc-I-base",
+      "canonicalCandidate": "br-bcb-cmn-rc-2025-017--art-009-par-002-inc-i--candidato--compreender-procedimentos-etapas-e-prazo--78943f2a854e",
+      "target": {
+        "ref": "BR-RC17-art-9-par-2-inc-I-base",
+        "kind": "BusinessRule",
+        "digest": "sha256:ee5d6b1d56b73e67a89e3077c02b86ccbfc9e71bb5d023513e9c94a6df3faf59"
+      },
+      "source": {
+        "fragmentId": "art-9-par-2-inc-I",
+        "sourceLocator": "2025/normativos_52767#art-9-par-2-inc-I",
+        "sourceTextSha256": "0b775aca590f30a4fe6ceab82c98ca8f4b2d506399209c5ab37a98a8a1bb9a41"
+      },
+      "originalLimitations": [
+        "Não quantifica complexidade ou comprova suficiência do procedimento, etapa ou prazo. Prazo máximo do §3 é restrição temporal distinta.",
+        "Ambiguidades pendentes: RC17-A-07."
+      ],
+      "questionRefs": [
+        {
+          "ref": "Q-RC17-A07",
+          "kind": "OpenQuestion",
+          "digest": "sha256:6005a13445ac71719c538cb584f0f76b84abd35328c7fd4abb0c2a4cd8cc4622"
+        }
+      ],
+      "categoryActions": [
+        {
+          "category": "evidence",
+          "workstream": "operational-evidence",
+          "requiredAction": "Definir e coletar evidência do fato, origem e momento; ausência de dado não prova ausência do fato."
+        },
+        {
+          "category": "human-interpretation",
+          "workstream": "legal-review",
+          "requiredAction": "Obter decisão formal de revisor competente e independente; não inferir conclusão."
+        },
+        {
+          "category": "profile-expressivity",
+          "workstream": "profile-engineering",
+          "requiredAction": "Modelar escopo lógico, quantificadores locais e estado desconhecido; testar sem promoção."
+        },
+        {
+          "category": "temporal",
+          "workstream": "temporal-engineering",
+          "requiredAction": "Modelar evento, unidade, relógio/calendário e evidência de marco; não inferir vencimento."
+        }
+      ],
+      "previousDisposition": "new-experimental-slice",
+      "disposition": "experiment-existing-slice",
+      "improvement": "Verificar testemunha conjunta dos seis predicados, sem reunir provas distribuídas de complexidades diferentes; distinguir domínio incompleto e testemunha positiva.",
+      "nativeStatus": "partial",
+      "reviewStatus": "pending",
+      "strictGate": "blocked",
+      "operationalEvidence": "not-collected",
+      "nativePredicateRefs": [
+        "FACT-RC17-F-ETAPA-BASE",
+        "FACT-RC17-F-PLANO-ETAPA",
+        "FACT-RC17-F-PLANO-PRAZO",
+        "FACT-RC17-F-PLANO-PROCEDIMENTO",
+        "FACT-RC17-F-PRAZO-BASE",
+        "FACT-RC17-F-PROCEDIMENTO-BASE"
+      ]
+    },
+    {
+      "recordName": "br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--auditoria--qualificacao-de-lacuna-do-perfil-nativo--45842bd71a94",
+      "candidateId": "RC17-art-9-par-2-inc-II-base",
+      "canonicalCandidate": "br-bcb-cmn-rc-2025-017--art-009-par-002-inc-ii--candidato--elaborar-e-apresentar-plano-ao-bcb--dbbbfb0cea9b",
+      "target": {
+        "ref": "BR-RC17-art-9-par-2-inc-II-base",
+        "kind": "BusinessRule",
+        "digest": "sha256:4b891d46c848fd57aa15c44b493f434d2c3ea4ac8f3b292bf0b3506c47953fe4"
+      },
+      "source": {
+        "fragmentId": "art-9-par-2-inc-II",
+        "sourceLocator": "2025/normativos_52767#art-9-par-2-inc-II",
+        "sourceTextSha256": "9e3cf468c85d29e3cd89417ea71d11deae9040c473ceb5c41ad108fe09866a16"
+      },
+      "originalLimitations": [
+        "Recorte de elaboração e apresentação do plano do §1; aplicabilidade e exceções do §4 não resolvidas. Prazo de 120 dias consta separado, sem cálculo de data final.",
+        "Ambiguidades pendentes: RC17-A-13."
+      ],
+      "questionRefs": [
+        {
+          "ref": "Q-RC17-A13",
+          "kind": "OpenQuestion",
+          "digest": "sha256:7ce6b28bf3201c8845df631714b6addee84851651a4df40a6df1906e27fe0074"
+        }
+      ],
+      "categoryActions": [
+        {
+          "category": "composition",
+          "workstream": "profile-engineering",
+          "requiredAction": "Separar ramos e relações normativas; preservar modalidade, condição e exceção."
+        },
+        {
+          "category": "evidence",
+          "workstream": "operational-evidence",
+          "requiredAction": "Definir e coletar evidência do fato, origem e momento; ausência de dado não prova ausência do fato."
+        },
+        {
+          "category": "exception",
+          "workstream": "scope-review",
+          "requiredAction": "Preservar alcance e dependências da exceção; não tratá-la como autorização genérica."
+        },
+        {
+          "category": "scope",
+          "workstream": "scope-review",
+          "requiredAction": "Delimitar sujeito, papel, objeto e aplicabilidade; se ambíguo, submeter a revisão humana."
+        },
+        {
+          "category": "temporal",
+          "workstream": "temporal-engineering",
+          "requiredAction": "Modelar evento, unidade, relógio/calendário e evidência de marco; não inferir vencimento."
+        }
+      ],
+      "previousDisposition": "new-experimental-slice",
+      "disposition": "experiment-existing-slice",
+      "improvement": "Compor elaboração e apresentação do mesmo plano sob existencial local; não combinar eventos de planos diferentes.",
+      "nativeStatus": "partial",
+      "reviewStatus": "pending",
+      "strictGate": "blocked",
+      "operationalEvidence": "not-collected",
+      "nativePredicateRefs": [
+        "FACT-RC17-F-APRESENTA-PLANO",
+        "FACT-RC17-F-DESACORDO",
+        "FACT-RC17-F-ELABORA-PLANO"
+      ]
+    }
+  ]
+}
