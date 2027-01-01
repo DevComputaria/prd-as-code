@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "regulatory-experimental-lock/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "catalogSha256": {
+      "16": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "17": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d"
+    },
+    "reg15LockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "resolution": 17,
+  "pilotsSha256": "055e034553bda6bc5c7d6f747c153a9e9d78a5bc1085ca5ed790119b168993bc",
+  "reportSha256": "de324e09cd47fe0eb0032f4a5b7382317bacf1cce59a534272b256730181716b",
+  "artifacts": {
+    "models/br-bcb-cmn-rc-2025-017--art-003-caput--regra--recorte-factual-de-nomenclatura-e-autorizacao-especifica--476b80749deb.yaml": "cb99c8fe186f9dee9076ef63b8d898ff6dd37b651b7dda4277578ac117669077",
+    "models/br-bcb-cmn-rc-2025-017--art-005-caput--regra--recorte-factual-de-apresentacao-publica-e-autorizacao-es--ef1af1766320.yaml": "a6303bfb0997b98dfe20e92898bf5bb311dda6277811a9032c773ed56cb1b57b",
+    "models/br-bcb-cmn-rc-2025-017--art-010-inc-ii--regra--evento-de-efetivacao-e-comunicacao-prazo-sintetico-de-90--3cf6c25c4d12.yaml": "8928f1ec474a4a972c783af50fb66f702cc5e5770c82b4e127d004409401a283"
+  }
+}

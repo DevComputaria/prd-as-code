@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- REG-16: avaliador experimental open-world com lógica forte de Kleene,
+  quantificadores locais/domínio incompleto, guardas e exceções isoladas,
+  datas sintéticas e rejeição de conflitos/tipos. 6 pilotos YAML de
+  recortes RC16/17 e 30 casos sintéticos pinados ao catálogo LexFlow,
+  além de testes semânticos. Não altera perfil nativo v2, 159 parciais,
+  3 sem fórmula ou 29 questões; nenhuma aprovação/evidência.
+
 - REG-15: três referências YAML não executáveis dos caputs RC16,
   159 registros de revisão residual e 53 relações normativas,
   vinculados a IDs/digests, questões, requisitos diretos e cenários

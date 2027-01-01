@@ -1,0 +1,485 @@
+apiVersion: sbvr-experimental/v1
+kind: ExperimentalRuleModel
+metadata:
+  name: br-bcb-cmn-rc-2025-016--art-004-par-001--regra--art-4o-1-escopos-locais-dos-incisos-i-e-ii--844594412076
+  status: draft
+spec:
+  sourcePin:
+    repository: DevComputaria/LexFlow
+    revision: cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6
+    catalogSha256:
+      "16": 471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7
+      "17": 16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d
+    reg15LockSha256: 01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353
+  sourceCandidate: RC16-art-4-par-1-base
+  canonicalCandidate: br-bcb-cmn-rc-2025-016--art-004-par-001--candidato--restringir-condicoes-de-prestacao-dos-servicos--fc9c39d589df
+  target:
+    ref: BR-RC16-art-4-par-1-base
+    digest: sha256:b0d44706ad6980e8ba2be8cebdc6f5f5df5f3727abf6b7d08a03d984c3be7c36
+  sourceLocator: 2025/normativos_52766#art-4-par-1
+  sourceTextSha256: afb5a5bd6b2ce666d6aefc16e3f06afad3d1243696d3d52a4c0975ff935fb51f
+  modality: obligation
+  reviewStatus: pending
+  strictGate: blocked
+  originalLimitations:
+    - Agrega as condições tipadas de autorização/segmento/regulação e canal eletrônico integrado dos incisos; não resolve as normas externas nem pressupõe existência dos serviços. Quantificação compartilhada é aproximação estrutural.
+  questionRefs: []
+  model:
+    candidateId: RC16-art-4-par-1-base
+    title: Art. 4º §1 — escopos locais dos incisos I e II
+    limitations:
+      - Agrega as condições tipadas de autorização/segmento/regulação e canal eletrônico integrado dos incisos; não resolve as normas externas nem pressupõe existência dos serviços. Quantificação compartilhada é aproximação estrutural.
+      - "Projeção experimental separa quantificadores por inciso: o inciso I independe de tomadora enumerada. Sem prova de completude dos universos, autorização material ou cobertura de legislação externa."
+    types:
+      - C-PRESTADORA
+      - C-SERVICO
+      - C-TOMADORA
+    predicates:
+      F-AUTORIZACAO-SERVICO:
+        prestadora: C-PRESTADORA
+        servico: C-SERVICO
+      F-CANAL-ELETRONICO-INTEGRADO:
+        prestadora: C-PRESTADORA
+        tomadora: C-TOMADORA
+        servico: C-SERVICO
+      F-LEGISLACAO-SERVICO-OBSERVADA:
+        prestadora: C-PRESTADORA
+        servico: C-SERVICO
+      F-PRESTADORA-INSTITUICAO-ART1:
+        prestadora: C-PRESTADORA
+      F-PROCEDIMENTO-CONTRATUAL-OBSERVADO:
+        prestadora: C-PRESTADORA
+        tomadora: C-TOMADORA
+        servico: C-SERVICO
+      F-SEGMENTO-ROL-EXAUSTIVO:
+        prestadora: C-PRESTADORA
+      F-SERVICO-PARTES:
+        prestadora: C-PRESTADORA
+        tomadora: C-TOMADORA
+        servico: C-SERVICO
+      F-SERVICO-PRESTADORA:
+        prestadora: C-PRESTADORA
+        servico: C-SERVICO
+      F-SERVICO-ROL-SEGMENTO:
+        prestadora: C-PRESTADORA
+        servico: C-SERVICO
+    eventTypes: {}
+    branches:
+      - id: inc-I
+        bind:
+          - variable: p
+            concept: C-PRESTADORA
+          - variable: s
+            concept: C-SERVICO
+        when:
+          op: fact
+          fact: F-SERVICO-PRESTADORA
+          bindings:
+            prestadora: p
+            servico: s
+        assertion:
+          op: all
+          operands:
+            - op: fact
+              fact: F-PRESTADORA-INSTITUICAO-ART1
+              bindings:
+                prestadora: p
+            - op: fact
+              fact: F-AUTORIZACAO-SERVICO
+              bindings:
+                prestadora: p
+                servico: s
+            - op: implies
+              antecedent:
+                op: fact
+                fact: F-SEGMENTO-ROL-EXAUSTIVO
+                bindings:
+                  prestadora: p
+              consequent:
+                op: fact
+                fact: F-SERVICO-ROL-SEGMENTO
+                bindings:
+                  prestadora: p
+                  servico: s
+            - op: fact
+              fact: F-LEGISLACAO-SERVICO-OBSERVADA
+              bindings:
+                prestadora: p
+                servico: s
+      - id: inc-II
+        bind:
+          - variable: p
+            concept: C-PRESTADORA
+          - variable: s
+            concept: C-SERVICO
+          - variable: t
+            concept: C-TOMADORA
+        when:
+          op: fact
+          fact: F-SERVICO-PARTES
+          bindings:
+            prestadora: p
+            tomadora: t
+            servico: s
+        assertion:
+          op: all
+          operands:
+            - op: fact
+              fact: F-CANAL-ELETRONICO-INTEGRADO
+              bindings:
+                prestadora: p
+                tomadora: t
+                servico: s
+            - op: fact
+              fact: F-PROCEDIMENTO-CONTRATUAL-OBSERVADO
+              bindings:
+                prestadora: p
+                tomadora: t
+                servico: s
+  cases:
+    - id: local-escopes-complete
+      domains:
+        C-PRESTADORA:
+          members:
+            - p1
+          complete: true
+        C-SERVICO:
+          members:
+            - s1
+          complete: true
+        C-TOMADORA:
+          members:
+            - t1
+          complete: true
+      facts:
+        - fact: F-SERVICO-PRESTADORA
+          bindings:
+            prestadora: p1
+            servico: s1
+          value: T
+        - fact: F-PRESTADORA-INSTITUICAO-ART1
+          bindings:
+            prestadora: p1
+          value: T
+        - fact: F-AUTORIZACAO-SERVICO
+          bindings:
+            prestadora: p1
+            servico: s1
+          value: T
+        - fact: F-SEGMENTO-ROL-EXAUSTIVO
+          bindings:
+            prestadora: p1
+          value: T
+        - fact: F-SERVICO-ROL-SEGMENTO
+          bindings:
+            prestadora: p1
+            servico: s1
+          value: T
+        - fact: F-LEGISLACAO-SERVICO-OBSERVADA
+          bindings:
+            prestadora: p1
+            servico: s1
+          value: T
+        - fact: F-SERVICO-PARTES
+          bindings:
+            prestadora: p1
+            tomadora: t1
+            servico: s1
+          value: T
+        - fact: F-CANAL-ELETRONICO-INTEGRADO
+          bindings:
+            prestadora: p1
+            tomadora: t1
+            servico: s1
+          value: T
+        - fact: F-PROCEDIMENTO-CONTRATUAL-OBSERVADO
+          bindings:
+            prestadora: p1
+            tomadora: t1
+            servico: s1
+          value: T
+      events: []
+      expected:
+        - branchId: inc-I
+          bindings:
+            p: p1
+            s: s1
+          scope: applicable
+          assertion: T
+        - branchId: inc-II
+          bindings:
+            p: p1
+            s: s1
+            t: t1
+          scope: applicable
+          assertion: T
+      expectedIncompleteBranches: []
+    - id: no-tomadora-enumerated
+      domains:
+        C-PRESTADORA:
+          members:
+            - p1
+          complete: true
+        C-SERVICO:
+          members:
+            - s1
+          complete: true
+        C-TOMADORA:
+          members: []
+          complete: true
+      facts:
+        - fact: F-SERVICO-PRESTADORA
+          bindings:
+            prestadora: p1
+            servico: s1
+          value: T
+        - fact: F-PRESTADORA-INSTITUICAO-ART1
+          bindings:
+            prestadora: p1
+          value: T
+        - fact: F-AUTORIZACAO-SERVICO
+          bindings:
+            prestadora: p1
+            servico: s1
+          value: T
+        - fact: F-SEGMENTO-ROL-EXAUSTIVO
+          bindings:
+            prestadora: p1
+          value: T
+        - fact: F-SERVICO-ROL-SEGMENTO
+          bindings:
+            prestadora: p1
+            servico: s1
+          value: T
+        - fact: F-LEGISLACAO-SERVICO-OBSERVADA
+          bindings:
+            prestadora: p1
+            servico: s1
+          value: T
+      events: []
+      expected:
+        - branchId: inc-I
+          bindings:
+            p: p1
+            s: s1
+          scope: applicable
+          assertion: T
+      expectedIncompleteBranches: []
+    - id: unknown-guard-incomplete-tomadora-domain
+      domains:
+        C-PRESTADORA:
+          members:
+            - p1
+          complete: true
+        C-SERVICO:
+          members:
+            - s1
+          complete: true
+        C-TOMADORA:
+          members:
+            - t1
+          complete: false
+      facts:
+        - fact: F-SERVICO-PRESTADORA
+          bindings:
+            prestadora: p1
+            servico: s1
+          value: T
+        - fact: F-PRESTADORA-INSTITUICAO-ART1
+          bindings:
+            prestadora: p1
+          value: T
+        - fact: F-AUTORIZACAO-SERVICO
+          bindings:
+            prestadora: p1
+            servico: s1
+          value: T
+        - fact: F-SEGMENTO-ROL-EXAUSTIVO
+          bindings:
+            prestadora: p1
+          value: T
+        - fact: F-SERVICO-ROL-SEGMENTO
+          bindings:
+            prestadora: p1
+            servico: s1
+          value: T
+        - fact: F-LEGISLACAO-SERVICO-OBSERVADA
+          bindings:
+            prestadora: p1
+            servico: s1
+          value: T
+        - fact: F-CANAL-ELETRONICO-INTEGRADO
+          bindings:
+            prestadora: p1
+            tomadora: t1
+            servico: s1
+          value: T
+        - fact: F-PROCEDIMENTO-CONTRATUAL-OBSERVADO
+          bindings:
+            prestadora: p1
+            tomadora: t1
+            servico: s1
+          value: T
+      events: []
+      expected:
+        - branchId: inc-I
+          bindings:
+            p: p1
+            s: s1
+          scope: applicable
+          assertion: T
+        - branchId: inc-II
+          bindings:
+            p: p1
+            s: s1
+            t: t1
+          scope: unknown
+          assertion: U
+      expectedIncompleteBranches:
+        - inc-II
+    - id: explicit-no-service-and-channel-false
+      domains:
+        C-PRESTADORA:
+          members:
+            - p1
+          complete: true
+        C-SERVICO:
+          members:
+            - s1
+          complete: true
+        C-TOMADORA:
+          members:
+            - t1
+          complete: true
+      facts:
+        - fact: F-SERVICO-PRESTADORA
+          bindings:
+            prestadora: p1
+            servico: s1
+          value: F
+        - fact: F-PRESTADORA-INSTITUICAO-ART1
+          bindings:
+            prestadora: p1
+          value: T
+        - fact: F-AUTORIZACAO-SERVICO
+          bindings:
+            prestadora: p1
+            servico: s1
+          value: T
+        - fact: F-SEGMENTO-ROL-EXAUSTIVO
+          bindings:
+            prestadora: p1
+          value: T
+        - fact: F-SERVICO-ROL-SEGMENTO
+          bindings:
+            prestadora: p1
+            servico: s1
+          value: T
+        - fact: F-LEGISLACAO-SERVICO-OBSERVADA
+          bindings:
+            prestadora: p1
+            servico: s1
+          value: T
+        - fact: F-SERVICO-PARTES
+          bindings:
+            prestadora: p1
+            tomadora: t1
+            servico: s1
+          value: T
+        - fact: F-CANAL-ELETRONICO-INTEGRADO
+          bindings:
+            prestadora: p1
+            tomadora: t1
+            servico: s1
+          value: F
+        - fact: F-PROCEDIMENTO-CONTRATUAL-OBSERVADO
+          bindings:
+            prestadora: p1
+            tomadora: t1
+            servico: s1
+          value: T
+      events: []
+      expected:
+        - branchId: inc-I
+          bindings:
+            p: p1
+            s: s1
+          scope: outside-slice
+          assertion: U
+        - branchId: inc-II
+          bindings:
+            p: p1
+            s: s1
+            t: t1
+          scope: applicable
+          assertion: F
+      expectedIncompleteBranches: []
+    - id: segment-guard-unknown
+      domains:
+        C-PRESTADORA:
+          members:
+            - p1
+          complete: true
+        C-SERVICO:
+          members:
+            - s1
+          complete: true
+        C-TOMADORA:
+          members:
+            - t1
+          complete: true
+      facts:
+        - fact: F-SERVICO-PRESTADORA
+          bindings:
+            prestadora: p1
+            servico: s1
+          value: T
+        - fact: F-PRESTADORA-INSTITUICAO-ART1
+          bindings:
+            prestadora: p1
+          value: T
+        - fact: F-AUTORIZACAO-SERVICO
+          bindings:
+            prestadora: p1
+            servico: s1
+          value: T
+        - fact: F-LEGISLACAO-SERVICO-OBSERVADA
+          bindings:
+            prestadora: p1
+            servico: s1
+          value: T
+        - fact: F-SERVICO-PARTES
+          bindings:
+            prestadora: p1
+            tomadora: t1
+            servico: s1
+          value: T
+        - fact: F-CANAL-ELETRONICO-INTEGRADO
+          bindings:
+            prestadora: p1
+            tomadora: t1
+            servico: s1
+          value: T
+        - fact: F-PROCEDIMENTO-CONTRATUAL-OBSERVADO
+          bindings:
+            prestadora: p1
+            tomadora: t1
+            servico: s1
+          value: T
+      events: []
+      expected:
+        - branchId: inc-I
+          bindings:
+            p: p1
+            s: s1
+          scope: applicable
+          assertion: U
+        - branchId: inc-II
+          bindings:
+            p: p1
+            s: s1
+            t: t1
+          scope: applicable
+          assertion: T
+      expectedIncompleteBranches: []
+  claim: synthetic-factual-observation-only

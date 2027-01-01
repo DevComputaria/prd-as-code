@@ -1,0 +1,274 @@
+apiVersion: sbvr-experimental/v1
+kind: ExperimentalRuleModel
+metadata:
+  name: br-bcb-cmn-rc-2025-017--art-003-caput--regra--recorte-factual-de-nomenclatura-e-autorizacao-especifica--476b80749deb
+  status: draft
+spec:
+  sourcePin:
+    repository: DevComputaria/LexFlow
+    revision: cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6
+    catalogSha256:
+      "16": 471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7
+      "17": 16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d
+    reg15LockSha256: 01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353
+  sourceCandidate: RC17-art-3-caput-base
+  canonicalCandidate: br-bcb-cmn-rc-2025-017--art-003-caput--candidato--utilizar-termo-na-nomenclatura-que-sugira-atividade-ou-t--bf9b3ad6f21b
+  target:
+    ref: BR-RC17-art-3-caput-base
+    digest: sha256:c9e672ad819b2c3c2095a8f895ea0864dbe1a2294e49ceaa45502291bd5e374e
+  sourceLocator: 2025/normativos_52767#art-3-caput
+  sourceTextSha256: 9dc4db32e64f3525eb4fff9bababee8811eb5025a08e43bd63177baa5e5fca93
+  modality: prohibition
+  reviewStatus: pending
+  strictGate: blocked
+  originalLimitations:
+    - A ausência de autorização específica é premissa fática comprovada, não inferida de registro faltante. Não se define método de semelhança fonética/morfológica nem composição das exceções §§1–2.
+    - "Ambiguidades pendentes: RC17-A-02."
+    - "Exceções a revisar no catálogo: art-3-par-1, art-3-par-2."
+  questionRefs:
+    - Q-RC17-A02
+  model:
+    candidateId: RC17-art-3-caput-base
+    title: Recorte factual de nomenclatura e autorização específica
+    limitations:
+      - A ausência de autorização específica é premissa fática comprovada, não inferida de registro faltante. Não se define método de semelhança fonética/morfológica nem composição das exceções §§1–2.
+      - "Ambiguidades pendentes: RC17-A-02."
+      - "Exceções a revisar no catálogo: art-3-par-1, art-3-par-2."
+      - Recorte experimental dos predicados de REG12, sem decisão de vedação ou permissão. Exceções normativas continuam sem fórmula; ausência de ramo unless não implica exceção legal inexistente. Uma hipótese que dependa de exceção está fora da avaliação deste perfil.
+      - F na evidência de ausência de autorização apenas retira o recorte; não prova que a autorização existe. U não equivale a F.
+    types:
+      - C-INST
+      - C-TERMO
+      - C-OBJETO
+    predicates:
+      F-SUGERE-OBJETO:
+        termo: C-TERMO
+        objeto: C-OBJETO
+      F-SEM-AUSENCIA-AUTORIZACAO-ESPECIFICA-COMPROVADA:
+        instituicao: C-INST
+        objeto: C-OBJETO
+      F-NOMENCLATURA-TERMO:
+        instituicao: C-INST
+        termo: C-TERMO
+    eventTypes: {}
+    branches:
+      - id: B-RECORTE
+        bind:
+          - variable: i
+            concept: C-INST
+          - variable: t
+            concept: C-TERMO
+          - variable: o
+            concept: C-OBJETO
+        when:
+          op: all
+          operands:
+            - op: fact
+              fact: F-SUGERE-OBJETO
+              bindings:
+                termo: t
+                objeto: o
+            - op: fact
+              fact: F-SEM-AUSENCIA-AUTORIZACAO-ESPECIFICA-COMPROVADA
+              bindings:
+                instituicao: i
+                objeto: o
+        assertion:
+          op: fact
+          fact: F-NOMENCLATURA-TERMO
+          bindings:
+            instituicao: i
+            termo: t
+  cases:
+    - id: AUSENCIA_COMPROVADA_CONDUTA_T
+      domains:
+        C-INST:
+          members:
+            - INST-A
+          complete: true
+        C-TERMO:
+          members:
+            - TERMO-A
+          complete: true
+        C-OBJETO:
+          members:
+            - OBJETO-A
+          complete: true
+      facts:
+        - fact: F-SUGERE-OBJETO
+          bindings:
+            termo: TERMO-A
+            objeto: OBJETO-A
+          value: T
+        - fact: F-SEM-AUSENCIA-AUTORIZACAO-ESPECIFICA-COMPROVADA
+          bindings:
+            instituicao: INST-A
+            objeto: OBJETO-A
+          value: T
+        - fact: F-NOMENCLATURA-TERMO
+          bindings:
+            instituicao: INST-A
+            termo: TERMO-A
+          value: T
+      events: []
+      expected:
+        - branchId: B-RECORTE
+          bindings:
+            i: INST-A
+            t: TERMO-A
+            o: OBJETO-A
+          scope: applicable
+          assertion: T
+      expectedIncompleteBranches: []
+    - id: AUSENCIA_COMPROVADA_CONDUTA_F
+      domains:
+        C-INST:
+          members:
+            - INST-A
+          complete: true
+        C-TERMO:
+          members:
+            - TERMO-A
+          complete: true
+        C-OBJETO:
+          members:
+            - OBJETO-A
+          complete: true
+      facts:
+        - fact: F-SUGERE-OBJETO
+          bindings:
+            termo: TERMO-A
+            objeto: OBJETO-A
+          value: T
+        - fact: F-SEM-AUSENCIA-AUTORIZACAO-ESPECIFICA-COMPROVADA
+          bindings:
+            instituicao: INST-A
+            objeto: OBJETO-A
+          value: T
+        - fact: F-NOMENCLATURA-TERMO
+          bindings:
+            instituicao: INST-A
+            termo: TERMO-A
+          value: F
+      events: []
+      expected:
+        - branchId: B-RECORTE
+          bindings:
+            i: INST-A
+            t: TERMO-A
+            o: OBJETO-A
+          scope: applicable
+          assertion: F
+      expectedIncompleteBranches: []
+    - id: SEM_PROVA_AUSENCIA
+      domains:
+        C-INST:
+          members:
+            - INST-A
+          complete: true
+        C-TERMO:
+          members:
+            - TERMO-A
+          complete: true
+        C-OBJETO:
+          members:
+            - OBJETO-A
+          complete: true
+      facts:
+        - fact: F-SUGERE-OBJETO
+          bindings:
+            termo: TERMO-A
+            objeto: OBJETO-A
+          value: T
+        - fact: F-NOMENCLATURA-TERMO
+          bindings:
+            instituicao: INST-A
+            termo: TERMO-A
+          value: T
+      events: []
+      expected:
+        - branchId: B-RECORTE
+          bindings:
+            i: INST-A
+            t: TERMO-A
+            o: OBJETO-A
+          scope: unknown
+          assertion: U
+      expectedIncompleteBranches: []
+    - id: AUSENCIA_COMPROVADA_FACTO_F
+      domains:
+        C-INST:
+          members:
+            - INST-A
+          complete: true
+        C-TERMO:
+          members:
+            - TERMO-A
+          complete: true
+        C-OBJETO:
+          members:
+            - OBJETO-A
+          complete: true
+      facts:
+        - fact: F-SUGERE-OBJETO
+          bindings:
+            termo: TERMO-A
+            objeto: OBJETO-A
+          value: T
+        - fact: F-SEM-AUSENCIA-AUTORIZACAO-ESPECIFICA-COMPROVADA
+          bindings:
+            instituicao: INST-A
+            objeto: OBJETO-A
+          value: F
+        - fact: F-NOMENCLATURA-TERMO
+          bindings:
+            instituicao: INST-A
+            termo: TERMO-A
+          value: T
+      events: []
+      expected:
+        - branchId: B-RECORTE
+          bindings:
+            i: INST-A
+            t: TERMO-A
+            o: OBJETO-A
+          scope: outside-slice
+          assertion: U
+      expectedIncompleteBranches: []
+    - id: DOMINIO_INCOMPLETO_SEM_ASSOCIACAO_CONDUTA
+      domains:
+        C-INST:
+          members:
+            - INST-A
+          complete: true
+        C-TERMO:
+          members:
+            - TERMO-A
+          complete: true
+        C-OBJETO:
+          members:
+            - OBJETO-A
+          complete: false
+      facts:
+        - fact: F-SUGERE-OBJETO
+          bindings:
+            termo: TERMO-A
+            objeto: OBJETO-A
+          value: T
+        - fact: F-SEM-AUSENCIA-AUTORIZACAO-ESPECIFICA-COMPROVADA
+          bindings:
+            instituicao: INST-A
+            objeto: OBJETO-A
+          value: T
+      events: []
+      expected:
+        - branchId: B-RECORTE
+          bindings:
+            i: INST-A
+            t: TERMO-A
+            o: OBJETO-A
+          scope: applicable
+          assertion: U
+      expectedIncompleteBranches:
+        - B-RECORTE
+  claim: synthetic-factual-observation-only
