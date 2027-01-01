@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-009-caput--regra--responsabilidade-de-disponibilidade-no-servico-identific--4c87ede7b721",
+    "digest": "sha256:50c8b856ba19dbf6f6fe2da4e5c7f6c66330f53c8e150c79d465408f023fea2c"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC16-C-PRESTADORA": {
+        "members": [
+          "PREST"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-SERVICO": {
+        "members": [
+          "SERV"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC16-F-SERVICO-PRESTADORA",
+        "bindings": {
+          "prestadora": "PREST",
+          "servico": "SERV"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-GARANTIA-DISPONIBILIDADE",
+        "bindings": {
+          "prestadora": "PREST",
+          "servico": "SERV"
+        },
+        "value": "T"
+      }
+    ],
+    "events": []
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-007-par-001--regra--documentacao-e-atualizacao-dos-procedimentos-em-evidenci--226775604e9b",
+    "digest": "sha256:13538f11fec53dc9fd198702500815f379a936ef3e1448952432ca4e24d79f61"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC16-C-PROCEDIMENTO": {
+        "members": [
+          "PROC"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC16-F-DOCUMENTADO",
+        "bindings": {
+          "procedimento": "PROC"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-ATUALIZADO-PERMANENTE",
+        "bindings": {
+          "procedimento": "PROC"
+        },
+        "value": "T"
+      }
+    ],
+    "events": []
+  }
+}

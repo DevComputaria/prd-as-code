@@ -1,0 +1,43 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: RuleFormalization
+metadata:
+  id: RFORM-br-bcb-cmn-rc-2025-016--art-013-caput--regra--art-13-designacao-individual-do-diretor--fb0f8cfdb3a2
+  title: Art. 13 — designação individual do diretor
+  status: draft
+spec:
+  profile: sbvr-typed/v3
+  target:
+    ref: BR-RC16-art-13-caput-base
+    digest: sha256:5bd5e40b7423552423d0f9e9e7d11492c0ae73a8542fb5cb7f2fb7e0afda7dab
+  sourceIdentity:
+    candidateId: RC16-art-13-caput-base
+    sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-13-caput
+    sourceTextSha256: 8767b39495e40bdedf7d05c49be132cc627b4e1963da4a7732dfa31a68e849cf
+    canonicalCandidate: br-bcb-cmn-rc-2025-016--art-013-caput--candidato--designar-diretor-responsavel--6b485f5713e8
+  branches:
+    - id: designacao
+      sourceFragmentRef: art-13-caput
+      modality: obligation
+      bind:
+        - variable: i
+          conceptRef: TERM-RC16-C-INSTITUICAO
+      when:
+        op: fact
+        factRef: FACT-RC16-F-INSTITUICAO-PAPEL-BAAS
+        bindings:
+          instituicao: i
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-DIRETOR-DESIGNADO
+        bindings:
+          instituicao: i
+  review:
+    status: pending
+  claim: candidate-factual-observation-only
+  strictGate: blocked
+  limitations:
+    - O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.
+    - Papel BaaS e designação são fatos sintéticos vinculados à mesma instituição; a autorização, documento e vigência demandam evidência externa.
+    - "REG24: technical factual recorte only; underlying review, scope, evidence and legal limitations remain."
+  questionRefs: []

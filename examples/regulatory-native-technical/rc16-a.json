@@ -1,0 +1,3622 @@
+{
+  "models": [
+    {
+      "candidateId": "RC16-art-10-caput-base",
+      "title": "Art. 10 caput — responsabilidade por KYC, fraude e PLD-FT",
+      "limitations": [
+        "As obrigações materiais de normas de KYC, fraude e PLD-FT não foram convertidas neste recorte.",
+        "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.",
+        "Recorte distingue responsabilidades documentadas; não comprova execução, eficácia nem adequação das políticas ou normas externas."
+      ],
+      "types": [
+        "C-PRESTADORA"
+      ],
+      "predicates": {
+        "F-RESP-FRAUDE": {
+          "prestadora": "C-PRESTADORA"
+        },
+        "F-RESP-KYC": {
+          "prestadora": "C-PRESTADORA"
+        },
+        "F-RESP-PLD-FT": {
+          "prestadora": "C-PRESTADORA"
+        }
+      },
+      "eventTypes": {},
+      "branches": [
+        {
+          "id": "kyc",
+          "bind": [
+            {
+              "variable": "p",
+              "concept": "C-PRESTADORA"
+            }
+          ],
+          "assertion": {
+            "op": "fact",
+            "fact": "F-RESP-KYC",
+            "bindings": {
+              "prestadora": "p"
+            }
+          }
+        },
+        {
+          "id": "fraude",
+          "bind": [
+            {
+              "variable": "p",
+              "concept": "C-PRESTADORA"
+            }
+          ],
+          "assertion": {
+            "op": "fact",
+            "fact": "F-RESP-FRAUDE",
+            "bindings": {
+              "prestadora": "p"
+            }
+          }
+        },
+        {
+          "id": "pld-ft",
+          "bind": [
+            {
+              "variable": "p",
+              "concept": "C-PRESTADORA"
+            }
+          ],
+          "assertion": {
+            "op": "fact",
+            "fact": "F-RESP-PLD-FT",
+            "bindings": {
+              "prestadora": "p"
+            }
+          }
+        }
+      ],
+      "cases": [
+        {
+          "id": "responsabilidades-distintas-documentadas",
+          "domains": {
+            "C-PRESTADORA": {
+              "members": [
+                "p1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-RESP-KYC",
+              "value": "T",
+              "bindings": {
+                "prestadora": "p1"
+              }
+            },
+            {
+              "fact": "F-RESP-FRAUDE",
+              "value": "T",
+              "bindings": {
+                "prestadora": "p1"
+              }
+            },
+            {
+              "fact": "F-RESP-PLD-FT",
+              "value": "T",
+              "bindings": {
+                "prestadora": "p1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "kyc",
+              "bindings": {
+                "p": "p1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "fraude",
+              "bindings": {
+                "p": "p1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "pld-ft",
+              "bindings": {
+                "p": "p1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "fraude-distinta-negativa-pld-sem-fato",
+          "domains": {
+            "C-PRESTADORA": {
+              "members": [
+                "p1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-RESP-KYC",
+              "value": "T",
+              "bindings": {
+                "prestadora": "p1"
+              }
+            },
+            {
+              "fact": "F-RESP-FRAUDE",
+              "value": "F",
+              "bindings": {
+                "prestadora": "p1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "kyc",
+              "bindings": {
+                "p": "p1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "fraude",
+              "bindings": {
+                "p": "p1"
+              },
+              "scope": "applicable",
+              "assertion": "F"
+            },
+            {
+              "branchId": "pld-ft",
+              "bindings": {
+                "p": "p1"
+              },
+              "scope": "applicable",
+              "assertion": "U"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "kyc-ausente-nao-inferido",
+          "domains": {
+            "C-PRESTADORA": {
+              "members": [
+                "p1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-RESP-FRAUDE",
+              "value": "T",
+              "bindings": {
+                "prestadora": "p1"
+              }
+            },
+            {
+              "fact": "F-RESP-PLD-FT",
+              "value": "T",
+              "bindings": {
+                "prestadora": "p1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "kyc",
+              "bindings": {
+                "p": "p1"
+              },
+              "scope": "applicable",
+              "assertion": "U"
+            },
+            {
+              "branchId": "fraude",
+              "bindings": {
+                "p": "p1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "pld-ft",
+              "bindings": {
+                "p": "p1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "outra-prestadora-incompleta",
+          "domains": {
+            "C-PRESTADORA": {
+              "members": [
+                "p1",
+                "p2"
+              ],
+              "complete": false
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-RESP-KYC",
+              "value": "T",
+              "bindings": {
+                "prestadora": "p1"
+              }
+            },
+            {
+              "fact": "F-RESP-FRAUDE",
+              "value": "F",
+              "bindings": {
+                "prestadora": "p2"
+              }
+            },
+            {
+              "fact": "F-RESP-PLD-FT",
+              "value": "T",
+              "bindings": {
+                "prestadora": "p2"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "kyc",
+              "bindings": {
+                "p": "p1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "kyc",
+              "bindings": {
+                "p": "p2"
+              },
+              "scope": "applicable",
+              "assertion": "U"
+            },
+            {
+              "branchId": "fraude",
+              "bindings": {
+                "p": "p1"
+              },
+              "scope": "applicable",
+              "assertion": "U"
+            },
+            {
+              "branchId": "fraude",
+              "bindings": {
+                "p": "p2"
+              },
+              "scope": "applicable",
+              "assertion": "F"
+            },
+            {
+              "branchId": "pld-ft",
+              "bindings": {
+                "p": "p1"
+              },
+              "scope": "applicable",
+              "assertion": "U"
+            },
+            {
+              "branchId": "pld-ft",
+              "bindings": {
+                "p": "p2"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            }
+          ],
+          "expectedIncompleteBranches": [
+            "kyc",
+            "fraude",
+            "pld-ft"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "RC16-art-13-caput-base",
+      "title": "Art. 13 — designação individual do diretor",
+      "limitations": [
+        "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.",
+        "Papel BaaS e designação são fatos sintéticos vinculados à mesma instituição; a autorização, documento e vigência demandam evidência externa."
+      ],
+      "types": [
+        "C-INSTITUICAO"
+      ],
+      "predicates": {
+        "F-DIRETOR-DESIGNADO": {
+          "instituicao": "C-INSTITUICAO"
+        },
+        "F-INSTITUICAO-PAPEL-BAAS": {
+          "instituicao": "C-INSTITUICAO"
+        }
+      },
+      "eventTypes": {},
+      "branches": [
+        {
+          "id": "designacao",
+          "bind": [
+            {
+              "variable": "i",
+              "concept": "C-INSTITUICAO"
+            }
+          ],
+          "assertion": {
+            "op": "fact",
+            "fact": "F-DIRETOR-DESIGNADO",
+            "bindings": {
+              "instituicao": "i"
+            }
+          },
+          "when": {
+            "op": "fact",
+            "fact": "F-INSTITUICAO-PAPEL-BAAS",
+            "bindings": {
+              "instituicao": "i"
+            }
+          }
+        }
+      ],
+      "cases": [
+        {
+          "id": "papel-e-designacao",
+          "domains": {
+            "C-INSTITUICAO": {
+              "members": [
+                "i1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-INSTITUICAO-PAPEL-BAAS",
+              "value": "T",
+              "bindings": {
+                "instituicao": "i1"
+              }
+            },
+            {
+              "fact": "F-DIRETOR-DESIGNADO",
+              "value": "T",
+              "bindings": {
+                "instituicao": "i1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "designacao",
+              "bindings": {
+                "i": "i1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "papel-fora-do-recorte",
+          "domains": {
+            "C-INSTITUICAO": {
+              "members": [
+                "i1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-INSTITUICAO-PAPEL-BAAS",
+              "value": "F",
+              "bindings": {
+                "instituicao": "i1"
+              }
+            },
+            {
+              "fact": "F-DIRETOR-DESIGNADO",
+              "value": "T",
+              "bindings": {
+                "instituicao": "i1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "designacao",
+              "bindings": {
+                "i": "i1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "papel-incerto",
+          "domains": {
+            "C-INSTITUICAO": {
+              "members": [
+                "i1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-DIRETOR-DESIGNADO",
+              "value": "T",
+              "bindings": {
+                "instituicao": "i1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "designacao",
+              "bindings": {
+                "i": "i1"
+              },
+              "scope": "unknown",
+              "assertion": "U"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "designacao-de-outra-instituicao",
+          "domains": {
+            "C-INSTITUICAO": {
+              "members": [
+                "i1",
+                "i2"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-INSTITUICAO-PAPEL-BAAS",
+              "value": "T",
+              "bindings": {
+                "instituicao": "i1"
+              }
+            },
+            {
+              "fact": "F-DIRETOR-DESIGNADO",
+              "value": "F",
+              "bindings": {
+                "instituicao": "i1"
+              }
+            },
+            {
+              "fact": "F-INSTITUICAO-PAPEL-BAAS",
+              "value": "T",
+              "bindings": {
+                "instituicao": "i2"
+              }
+            },
+            {
+              "fact": "F-DIRETOR-DESIGNADO",
+              "value": "T",
+              "bindings": {
+                "instituicao": "i2"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "designacao",
+              "bindings": {
+                "i": "i1"
+              },
+              "scope": "applicable",
+              "assertion": "F"
+            },
+            {
+              "branchId": "designacao",
+              "bindings": {
+                "i": "i2"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "designacao-nao-observada",
+          "domains": {
+            "C-INSTITUICAO": {
+              "members": [
+                "i1"
+              ],
+              "complete": false
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-INSTITUICAO-PAPEL-BAAS",
+              "value": "T",
+              "bindings": {
+                "instituicao": "i1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "designacao",
+              "bindings": {
+                "i": "i1"
+              },
+              "scope": "applicable",
+              "assertion": "U"
+            }
+          ],
+          "expectedIncompleteBranches": [
+            "designacao"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "RC16-art-16-caput-base",
+      "title": "Art. 16 — responsabilidade pela demanda",
+      "limitations": [
+        "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.",
+        "Fato de responsabilidade não comprova atendimento, resolução nem execução delegada; escopo do art. 4º requer comprovação."
+      ],
+      "types": [
+        "C-PRESTADORA",
+        "C-DEMANDA"
+      ],
+      "predicates": {
+        "F-DEMANDA-CONTEXTO": {
+          "demanda": "C-DEMANDA",
+          "prestadora": "C-PRESTADORA"
+        },
+        "F-RESP-DEMANDA": {
+          "prestadora": "C-PRESTADORA",
+          "demanda": "C-DEMANDA"
+        }
+      },
+      "eventTypes": {},
+      "branches": [
+        {
+          "id": "responsabilidade",
+          "bind": [
+            {
+              "variable": "p",
+              "concept": "C-PRESTADORA"
+            },
+            {
+              "variable": "d",
+              "concept": "C-DEMANDA"
+            }
+          ],
+          "assertion": {
+            "op": "fact",
+            "fact": "F-RESP-DEMANDA",
+            "bindings": {
+              "prestadora": "p",
+              "demanda": "d"
+            }
+          },
+          "when": {
+            "op": "fact",
+            "fact": "F-DEMANDA-CONTEXTO",
+            "bindings": {
+              "demanda": "d",
+              "prestadora": "p"
+            }
+          }
+        }
+      ],
+      "cases": [
+        {
+          "id": "demanda-identificada",
+          "domains": {
+            "C-PRESTADORA": {
+              "members": [
+                "p1"
+              ],
+              "complete": true
+            },
+            "C-DEMANDA": {
+              "members": [
+                "d1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-DEMANDA-CONTEXTO",
+              "value": "T",
+              "bindings": {
+                "prestadora": "p1",
+                "demanda": "d1"
+              }
+            },
+            {
+              "fact": "F-RESP-DEMANDA",
+              "value": "T",
+              "bindings": {
+                "prestadora": "p1",
+                "demanda": "d1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "responsabilidade",
+              "bindings": {
+                "p": "p1",
+                "d": "d1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "responsabilidade-negada",
+          "domains": {
+            "C-PRESTADORA": {
+              "members": [
+                "p1"
+              ],
+              "complete": true
+            },
+            "C-DEMANDA": {
+              "members": [
+                "d1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-DEMANDA-CONTEXTO",
+              "value": "T",
+              "bindings": {
+                "prestadora": "p1",
+                "demanda": "d1"
+              }
+            },
+            {
+              "fact": "F-RESP-DEMANDA",
+              "value": "F",
+              "bindings": {
+                "prestadora": "p1",
+                "demanda": "d1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "responsabilidade",
+              "bindings": {
+                "p": "p1",
+                "d": "d1"
+              },
+              "scope": "applicable",
+              "assertion": "F"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "demanda-sem-vinculo-conhecido",
+          "domains": {
+            "C-PRESTADORA": {
+              "members": [
+                "p1"
+              ],
+              "complete": true
+            },
+            "C-DEMANDA": {
+              "members": [
+                "d1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-RESP-DEMANDA",
+              "value": "T",
+              "bindings": {
+                "prestadora": "p1",
+                "demanda": "d1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "responsabilidade",
+              "bindings": {
+                "p": "p1",
+                "d": "d1"
+              },
+              "scope": "unknown",
+              "assertion": "U"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "outra-demanda-nao-herda-contexto",
+          "domains": {
+            "C-PRESTADORA": {
+              "members": [
+                "p1"
+              ],
+              "complete": true
+            },
+            "C-DEMANDA": {
+              "members": [
+                "d1",
+                "d2"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-DEMANDA-CONTEXTO",
+              "value": "T",
+              "bindings": {
+                "prestadora": "p1",
+                "demanda": "d1"
+              }
+            },
+            {
+              "fact": "F-RESP-DEMANDA",
+              "value": "T",
+              "bindings": {
+                "prestadora": "p1",
+                "demanda": "d1"
+              }
+            },
+            {
+              "fact": "F-DEMANDA-CONTEXTO",
+              "value": "F",
+              "bindings": {
+                "prestadora": "p1",
+                "demanda": "d2"
+              }
+            },
+            {
+              "fact": "F-RESP-DEMANDA",
+              "value": "T",
+              "bindings": {
+                "prestadora": "p1",
+                "demanda": "d2"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "responsabilidade",
+              "bindings": {
+                "p": "p1",
+                "d": "d1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "responsabilidade",
+              "bindings": {
+                "p": "p1",
+                "d": "d2"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "responsabilidade-sem-evidencia",
+          "domains": {
+            "C-PRESTADORA": {
+              "members": [
+                "p1"
+              ],
+              "complete": true
+            },
+            "C-DEMANDA": {
+              "members": [
+                "d1"
+              ],
+              "complete": false
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-DEMANDA-CONTEXTO",
+              "value": "T",
+              "bindings": {
+                "prestadora": "p1",
+                "demanda": "d1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "responsabilidade",
+              "bindings": {
+                "p": "p1",
+                "d": "d1"
+              },
+              "scope": "applicable",
+              "assertion": "U"
+            }
+          ],
+          "expectedIncompleteBranches": [
+            "responsabilidade"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "RC16-art-17-inc-III-base",
+      "title": "Art. 17 III — identificação e correção de deficiência",
+      "limitations": [
+        "O agrupamento não fixa critério de efetividade nem prazos.",
+        "Revisão obrigatória das ambiguidades de origem: RC16-A-15.",
+        "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.",
+        "A correção é observação sintética distinta da identificação; a suficiência e o prazo de correção não são estabelecidos e RC16-A-15 continua pendente."
+      ],
+      "types": [
+        "C-INSTITUICAO",
+        "C-MECANISMO",
+        "C-DEFICIENCIA"
+      ],
+      "predicates": {
+        "F-DEFICIENCIA-CORRIGIDA": {
+          "instituicao": "C-INSTITUICAO",
+          "deficiencia": "C-DEFICIENCIA"
+        },
+        "F-DEFICIENCIA-IDENTIFICADA": {
+          "instituicao": "C-INSTITUICAO",
+          "deficiencia": "C-DEFICIENCIA"
+        },
+        "F-DEFICIENCIA-MECANISMO": {
+          "deficiencia": "C-DEFICIENCIA",
+          "mecanismo": "C-MECANISMO"
+        },
+        "F-MECANISMO-INSTITUICAO": {
+          "mecanismo": "C-MECANISMO",
+          "instituicao": "C-INSTITUICAO"
+        }
+      },
+      "eventTypes": {},
+      "branches": [
+        {
+          "id": "identificacao",
+          "bind": [
+            {
+              "variable": "i",
+              "concept": "C-INSTITUICAO"
+            },
+            {
+              "variable": "m",
+              "concept": "C-MECANISMO"
+            },
+            {
+              "variable": "d",
+              "concept": "C-DEFICIENCIA"
+            }
+          ],
+          "assertion": {
+            "op": "fact",
+            "fact": "F-DEFICIENCIA-IDENTIFICADA",
+            "bindings": {
+              "instituicao": "i",
+              "deficiencia": "d"
+            }
+          },
+          "when": {
+            "op": "all",
+            "operands": [
+              {
+                "op": "fact",
+                "fact": "F-MECANISMO-INSTITUICAO",
+                "bindings": {
+                  "mecanismo": "m",
+                  "instituicao": "i"
+                }
+              },
+              {
+                "op": "fact",
+                "fact": "F-DEFICIENCIA-MECANISMO",
+                "bindings": {
+                  "deficiencia": "d",
+                  "mecanismo": "m"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "correcao",
+          "bind": [
+            {
+              "variable": "i",
+              "concept": "C-INSTITUICAO"
+            },
+            {
+              "variable": "m",
+              "concept": "C-MECANISMO"
+            },
+            {
+              "variable": "d",
+              "concept": "C-DEFICIENCIA"
+            }
+          ],
+          "assertion": {
+            "op": "fact",
+            "fact": "F-DEFICIENCIA-CORRIGIDA",
+            "bindings": {
+              "instituicao": "i",
+              "deficiencia": "d"
+            }
+          },
+          "when": {
+            "op": "all",
+            "operands": [
+              {
+                "op": "fact",
+                "fact": "F-MECANISMO-INSTITUICAO",
+                "bindings": {
+                  "mecanismo": "m",
+                  "instituicao": "i"
+                }
+              },
+              {
+                "op": "fact",
+                "fact": "F-DEFICIENCIA-MECANISMO",
+                "bindings": {
+                  "deficiencia": "d",
+                  "mecanismo": "m"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "cases": [
+        {
+          "id": "identificada-e-corrigida",
+          "domains": {
+            "C-INSTITUICAO": {
+              "members": [
+                "i1"
+              ],
+              "complete": true
+            },
+            "C-MECANISMO": {
+              "members": [
+                "m1"
+              ],
+              "complete": true
+            },
+            "C-DEFICIENCIA": {
+              "members": [
+                "d1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-MECANISMO-INSTITUICAO",
+              "value": "T",
+              "bindings": {
+                "instituicao": "i1",
+                "mecanismo": "m1"
+              }
+            },
+            {
+              "fact": "F-DEFICIENCIA-MECANISMO",
+              "value": "T",
+              "bindings": {
+                "deficiencia": "d1",
+                "mecanismo": "m1"
+              }
+            },
+            {
+              "fact": "F-DEFICIENCIA-IDENTIFICADA",
+              "value": "T",
+              "bindings": {
+                "instituicao": "i1",
+                "deficiencia": "d1"
+              }
+            },
+            {
+              "fact": "F-DEFICIENCIA-CORRIGIDA",
+              "value": "T",
+              "bindings": {
+                "instituicao": "i1",
+                "deficiencia": "d1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "identificacao",
+              "bindings": {
+                "i": "i1",
+                "m": "m1",
+                "d": "d1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "correcao",
+              "bindings": {
+                "i": "i1",
+                "m": "m1",
+                "d": "d1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "identificada-correcao-negada",
+          "domains": {
+            "C-INSTITUICAO": {
+              "members": [
+                "i1"
+              ],
+              "complete": true
+            },
+            "C-MECANISMO": {
+              "members": [
+                "m1"
+              ],
+              "complete": true
+            },
+            "C-DEFICIENCIA": {
+              "members": [
+                "d1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-MECANISMO-INSTITUICAO",
+              "value": "T",
+              "bindings": {
+                "instituicao": "i1",
+                "mecanismo": "m1"
+              }
+            },
+            {
+              "fact": "F-DEFICIENCIA-MECANISMO",
+              "value": "T",
+              "bindings": {
+                "deficiencia": "d1",
+                "mecanismo": "m1"
+              }
+            },
+            {
+              "fact": "F-DEFICIENCIA-IDENTIFICADA",
+              "value": "T",
+              "bindings": {
+                "instituicao": "i1",
+                "deficiencia": "d1"
+              }
+            },
+            {
+              "fact": "F-DEFICIENCIA-CORRIGIDA",
+              "value": "F",
+              "bindings": {
+                "instituicao": "i1",
+                "deficiencia": "d1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "identificacao",
+              "bindings": {
+                "i": "i1",
+                "m": "m1",
+                "d": "d1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "correcao",
+              "bindings": {
+                "i": "i1",
+                "m": "m1",
+                "d": "d1"
+              },
+              "scope": "applicable",
+              "assertion": "F"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "identificada-correcao-ausente",
+          "domains": {
+            "C-INSTITUICAO": {
+              "members": [
+                "i1"
+              ],
+              "complete": true
+            },
+            "C-MECANISMO": {
+              "members": [
+                "m1"
+              ],
+              "complete": true
+            },
+            "C-DEFICIENCIA": {
+              "members": [
+                "d1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-MECANISMO-INSTITUICAO",
+              "value": "T",
+              "bindings": {
+                "instituicao": "i1",
+                "mecanismo": "m1"
+              }
+            },
+            {
+              "fact": "F-DEFICIENCIA-MECANISMO",
+              "value": "T",
+              "bindings": {
+                "deficiencia": "d1",
+                "mecanismo": "m1"
+              }
+            },
+            {
+              "fact": "F-DEFICIENCIA-IDENTIFICADA",
+              "value": "T",
+              "bindings": {
+                "instituicao": "i1",
+                "deficiencia": "d1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "identificacao",
+              "bindings": {
+                "i": "i1",
+                "m": "m1",
+                "d": "d1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "correcao",
+              "bindings": {
+                "i": "i1",
+                "m": "m1",
+                "d": "d1"
+              },
+              "scope": "applicable",
+              "assertion": "U"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "vinculo-mecanismo-incerto",
+          "domains": {
+            "C-INSTITUICAO": {
+              "members": [
+                "i1"
+              ],
+              "complete": true
+            },
+            "C-MECANISMO": {
+              "members": [
+                "m1"
+              ],
+              "complete": true
+            },
+            "C-DEFICIENCIA": {
+              "members": [
+                "d1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-MECANISMO-INSTITUICAO",
+              "value": "T",
+              "bindings": {
+                "instituicao": "i1",
+                "mecanismo": "m1"
+              }
+            },
+            {
+              "fact": "F-DEFICIENCIA-IDENTIFICADA",
+              "value": "T",
+              "bindings": {
+                "instituicao": "i1",
+                "deficiencia": "d1"
+              }
+            },
+            {
+              "fact": "F-DEFICIENCIA-CORRIGIDA",
+              "value": "T",
+              "bindings": {
+                "instituicao": "i1",
+                "deficiencia": "d1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "identificacao",
+              "bindings": {
+                "i": "i1",
+                "m": "m1",
+                "d": "d1"
+              },
+              "scope": "unknown",
+              "assertion": "U"
+            },
+            {
+              "branchId": "correcao",
+              "bindings": {
+                "i": "i1",
+                "m": "m1",
+                "d": "d1"
+              },
+              "scope": "unknown",
+              "assertion": "U"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "correcao-outra-deficiencia",
+          "domains": {
+            "C-INSTITUICAO": {
+              "members": [
+                "i1"
+              ],
+              "complete": true
+            },
+            "C-MECANISMO": {
+              "members": [
+                "m1"
+              ],
+              "complete": true
+            },
+            "C-DEFICIENCIA": {
+              "members": [
+                "d1",
+                "d2"
+              ],
+              "complete": false
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-MECANISMO-INSTITUICAO",
+              "value": "T",
+              "bindings": {
+                "instituicao": "i1",
+                "mecanismo": "m1"
+              }
+            },
+            {
+              "fact": "F-DEFICIENCIA-MECANISMO",
+              "value": "T",
+              "bindings": {
+                "deficiencia": "d1",
+                "mecanismo": "m1"
+              }
+            },
+            {
+              "fact": "F-DEFICIENCIA-IDENTIFICADA",
+              "value": "T",
+              "bindings": {
+                "instituicao": "i1",
+                "deficiencia": "d1"
+              }
+            },
+            {
+              "fact": "F-DEFICIENCIA-MECANISMO",
+              "value": "F",
+              "bindings": {
+                "deficiencia": "d2",
+                "mecanismo": "m1"
+              }
+            },
+            {
+              "fact": "F-DEFICIENCIA-CORRIGIDA",
+              "value": "T",
+              "bindings": {
+                "instituicao": "i1",
+                "deficiencia": "d2"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "identificacao",
+              "bindings": {
+                "i": "i1",
+                "m": "m1",
+                "d": "d1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "identificacao",
+              "bindings": {
+                "i": "i1",
+                "m": "m1",
+                "d": "d2"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            },
+            {
+              "branchId": "correcao",
+              "bindings": {
+                "i": "i1",
+                "m": "m1",
+                "d": "d1"
+              },
+              "scope": "applicable",
+              "assertion": "U"
+            },
+            {
+              "branchId": "correcao",
+              "bindings": {
+                "i": "i1",
+                "m": "m1",
+                "d": "d2"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            }
+          ],
+          "expectedIncompleteBranches": [
+            "identificacao",
+            "correcao"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "RC16-art-18-caput-base",
+      "title": "Art. 18 — instituição de mecanismos de qualidade",
+      "limitations": [
+        "Efetividade depende de indicadores e parâmetros adequados.",
+        "Revisão obrigatória das ambiguidades de origem: RC16-A-15.",
+        "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.",
+        "O predicado nativo tem apenas papel prestadora; não permite observar tomadora, mecanismo específico, indicador ou SLA. Não prova efetividade. RC16-A-15 permanece."
+      ],
+      "types": [
+        "C-PRESTADORA"
+      ],
+      "predicates": {
+        "F-CONTROLE-QUALIDADE": {
+          "prestadora": "C-PRESTADORA"
+        }
+      },
+      "eventTypes": {},
+      "branches": [
+        {
+          "id": "mecanismo-qualidade",
+          "bind": [
+            {
+              "variable": "x",
+              "concept": "C-PRESTADORA"
+            }
+          ],
+          "assertion": {
+            "op": "fact",
+            "fact": "F-CONTROLE-QUALIDADE",
+            "bindings": {
+              "prestadora": "x"
+            }
+          }
+        }
+      ],
+      "cases": [
+        {
+          "id": "mecanismo-instituido",
+          "domains": {
+            "C-PRESTADORA": {
+              "members": [
+                "x1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-CONTROLE-QUALIDADE",
+              "value": "T",
+              "bindings": {
+                "prestadora": "x1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "mecanismo-qualidade",
+              "bindings": {
+                "x": "x1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "mecanismo-negado",
+          "domains": {
+            "C-PRESTADORA": {
+              "members": [
+                "x1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-CONTROLE-QUALIDADE",
+              "value": "F",
+              "bindings": {
+                "prestadora": "x1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "mecanismo-qualidade",
+              "bindings": {
+                "x": "x1"
+              },
+              "scope": "applicable",
+              "assertion": "F"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "mecanismo-nao-observado",
+          "domains": {
+            "C-PRESTADORA": {
+              "members": [
+                "x1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "mecanismo-qualidade",
+              "bindings": {
+                "x": "x1"
+              },
+              "scope": "applicable",
+              "assertion": "U"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "outra-prestadora-sem-fato",
+          "domains": {
+            "C-PRESTADORA": {
+              "members": [
+                "x1",
+                "x2"
+              ],
+              "complete": false
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-CONTROLE-QUALIDADE",
+              "value": "T",
+              "bindings": {
+                "prestadora": "x1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "mecanismo-qualidade",
+              "bindings": {
+                "x": "x1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "mecanismo-qualidade",
+              "bindings": {
+                "x": "x2"
+              },
+              "scope": "applicable",
+              "assertion": "U"
+            }
+          ],
+          "expectedIncompleteBranches": [
+            "mecanismo-qualidade"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "RC16-art-18-par-1-formalize",
+      "title": "Art. 18 §1 — formalização contratual",
+      "limitations": [
+        "Predicado de cláusula contratual, não autorização automática de medida; gravidade e padrões exigem revisão.",
+        "Revisão obrigatória das ambiguidades de origem: RC16-A-15.",
+        "Fato de conteúdo por contrato não prova gestão de qualidade ou execução de medida. Gravidade e padrões continuam RC16-A-15."
+      ],
+      "types": [
+        "C-CONTRATO"
+      ],
+      "predicates": {
+        "F-CONTROLE-QUALIDADE-CONTRATUAL": {
+          "contrato": "C-CONTRATO"
+        }
+      },
+      "eventTypes": {},
+      "branches": [
+        {
+          "id": "formalizacao",
+          "bind": [
+            {
+              "variable": "c",
+              "concept": "C-CONTRATO"
+            }
+          ],
+          "assertion": {
+            "op": "fact",
+            "fact": "F-CONTROLE-QUALIDADE-CONTRATUAL",
+            "bindings": {
+              "contrato": "c"
+            }
+          }
+        }
+      ],
+      "cases": [
+        {
+          "id": "clausula-formalizacao-localizada",
+          "domains": {
+            "C-CONTRATO": {
+              "members": [
+                "x1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-CONTROLE-QUALIDADE-CONTRATUAL",
+              "value": "T",
+              "bindings": {
+                "contrato": "x1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "formalizacao",
+              "bindings": {
+                "c": "x1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "clausula-confirmadamente-omitida",
+          "domains": {
+            "C-CONTRATO": {
+              "members": [
+                "x1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-CONTROLE-QUALIDADE-CONTRATUAL",
+              "value": "F",
+              "bindings": {
+                "contrato": "x1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "formalizacao",
+              "bindings": {
+                "c": "x1"
+              },
+              "scope": "applicable",
+              "assertion": "F"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "minuta-nao-examinada",
+          "domains": {
+            "C-CONTRATO": {
+              "members": [
+                "x1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "formalizacao",
+              "bindings": {
+                "c": "x1"
+              },
+              "scope": "applicable",
+              "assertion": "U"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "outro-contrato-sem-fato",
+          "domains": {
+            "C-CONTRATO": {
+              "members": [
+                "x1",
+                "x2"
+              ],
+              "complete": false
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-CONTROLE-QUALIDADE-CONTRATUAL",
+              "value": "T",
+              "bindings": {
+                "contrato": "x1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "formalizacao",
+              "bindings": {
+                "c": "x1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "formalizacao",
+              "bindings": {
+                "c": "x2"
+              },
+              "scope": "applicable",
+              "assertion": "U"
+            }
+          ],
+          "expectedIncompleteBranches": [
+            "formalizacao"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "RC16-art-5-caput-base",
+      "title": "Art. 5º — critérios BaaS nas políticas de riscos",
+      "limitations": [
+        "Não demonstra efetividade do gerenciamento de riscos.",
+        "O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.",
+        "Fato nativo agrega políticas, estratégias e estruturas; não permite testar cada categoria ou versão em separado e não demonstra efetividade do gerenciamento de riscos."
+      ],
+      "types": [
+        "C-INSTITUICAO"
+      ],
+      "predicates": {
+        "F-POLITICAS-RISCO-BAAS": {
+          "instituicao": "C-INSTITUICAO"
+        }
+      },
+      "eventTypes": {},
+      "branches": [
+        {
+          "id": "criterios",
+          "bind": [
+            {
+              "variable": "x",
+              "concept": "C-INSTITUICAO"
+            }
+          ],
+          "assertion": {
+            "op": "fact",
+            "fact": "F-POLITICAS-RISCO-BAAS",
+            "bindings": {
+              "instituicao": "x"
+            }
+          }
+        }
+      ],
+      "cases": [
+        {
+          "id": "criterios-documentados",
+          "domains": {
+            "C-INSTITUICAO": {
+              "members": [
+                "x1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-POLITICAS-RISCO-BAAS",
+              "value": "T",
+              "bindings": {
+                "instituicao": "x1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "criterios",
+              "bindings": {
+                "x": "x1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "criterios-confirmadamente-ausentes",
+          "domains": {
+            "C-INSTITUICAO": {
+              "members": [
+                "x1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-POLITICAS-RISCO-BAAS",
+              "value": "F",
+              "bindings": {
+                "instituicao": "x1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "criterios",
+              "bindings": {
+                "x": "x1"
+              },
+              "scope": "applicable",
+              "assertion": "F"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "versao-nao-examinada",
+          "domains": {
+            "C-INSTITUICAO": {
+              "members": [
+                "x1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "criterios",
+              "bindings": {
+                "x": "x1"
+              },
+              "scope": "applicable",
+              "assertion": "U"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "outra-instituicao-sem-fato",
+          "domains": {
+            "C-INSTITUICAO": {
+              "members": [
+                "x1",
+                "x2"
+              ],
+              "complete": false
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-POLITICAS-RISCO-BAAS",
+              "value": "T",
+              "bindings": {
+                "instituicao": "x1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "criterios",
+              "bindings": {
+                "x": "x1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "criterios",
+              "bindings": {
+                "x": "x2"
+              },
+              "scope": "applicable",
+              "assertion": "U"
+            }
+          ],
+          "expectedIncompleteBranches": [
+            "criterios"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "RC16-art-7-inc-II-al-c-availability",
+      "title": "Art. 7º II c — verificação de disponibilidade",
+      "limitations": [
+        "O predicado é a verificação de capacidade para a dimensão nomeada; não prova propriedade técnica real.",
+        "Revisão obrigatória das ambiguidades de origem: RC16-A-06.",
+        "Fato é recorte de avaliação de capacidade de disponibilidade; não mede propriedade operacional ou limiar técnico e não resolve RC16-A-06."
+      ],
+      "types": [
+        "C-DILIGENCIA",
+        "C-CONTRATO",
+        "C-PRESTADORA",
+        "C-TOMADORA"
+      ],
+      "predicates": {
+        "F-DIL-DISPONIBILIDADE": {
+          "prestadora": "C-PRESTADORA",
+          "tomadora": "C-TOMADORA",
+          "avaliacao": "C-DILIGENCIA"
+        },
+        "F-DILIGENCIA-CONTEXTO": {
+          "avaliacao": "C-DILIGENCIA",
+          "contrato": "C-CONTRATO",
+          "prestadora": "C-PRESTADORA",
+          "tomadora": "C-TOMADORA"
+        }
+      },
+      "eventTypes": {},
+      "branches": [
+        {
+          "id": "availability",
+          "bind": [
+            {
+              "variable": "a",
+              "concept": "C-DILIGENCIA"
+            },
+            {
+              "variable": "c",
+              "concept": "C-CONTRATO"
+            },
+            {
+              "variable": "p",
+              "concept": "C-PRESTADORA"
+            },
+            {
+              "variable": "t",
+              "concept": "C-TOMADORA"
+            }
+          ],
+          "assertion": {
+            "op": "fact",
+            "fact": "F-DIL-DISPONIBILIDADE",
+            "bindings": {
+              "prestadora": "p",
+              "tomadora": "t",
+              "avaliacao": "a"
+            }
+          },
+          "when": {
+            "op": "fact",
+            "fact": "F-DILIGENCIA-CONTEXTO",
+            "bindings": {
+              "avaliacao": "a",
+              "contrato": "c",
+              "prestadora": "p",
+              "tomadora": "t"
+            }
+          }
+        }
+      ],
+      "cases": [
+        {
+          "id": "avaliacao-disponibilidade-registrada",
+          "domains": {
+            "C-DILIGENCIA": {
+              "members": [
+                "a1"
+              ],
+              "complete": true
+            },
+            "C-CONTRATO": {
+              "members": [
+                "c1"
+              ],
+              "complete": true
+            },
+            "C-PRESTADORA": {
+              "members": [
+                "p1"
+              ],
+              "complete": true
+            },
+            "C-TOMADORA": {
+              "members": [
+                "t1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-DILIGENCIA-CONTEXTO",
+              "value": "T",
+              "bindings": {
+                "avaliacao": "a1",
+                "contrato": "c1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            },
+            {
+              "fact": "F-DIL-DISPONIBILIDADE",
+              "value": "T",
+              "bindings": {
+                "avaliacao": "a1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "availability",
+              "bindings": {
+                "a": "a1",
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "avaliacao-disponibilidade-negativa",
+          "domains": {
+            "C-DILIGENCIA": {
+              "members": [
+                "a1"
+              ],
+              "complete": true
+            },
+            "C-CONTRATO": {
+              "members": [
+                "c1"
+              ],
+              "complete": true
+            },
+            "C-PRESTADORA": {
+              "members": [
+                "p1"
+              ],
+              "complete": true
+            },
+            "C-TOMADORA": {
+              "members": [
+                "t1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-DILIGENCIA-CONTEXTO",
+              "value": "T",
+              "bindings": {
+                "avaliacao": "a1",
+                "contrato": "c1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            },
+            {
+              "fact": "F-DIL-DISPONIBILIDADE",
+              "value": "F",
+              "bindings": {
+                "avaliacao": "a1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "availability",
+              "bindings": {
+                "a": "a1",
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "applicable",
+              "assertion": "F"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "observacao-disponibilidade-ausente",
+          "domains": {
+            "C-DILIGENCIA": {
+              "members": [
+                "a1"
+              ],
+              "complete": true
+            },
+            "C-CONTRATO": {
+              "members": [
+                "c1"
+              ],
+              "complete": true
+            },
+            "C-PRESTADORA": {
+              "members": [
+                "p1"
+              ],
+              "complete": true
+            },
+            "C-TOMADORA": {
+              "members": [
+                "t1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-DILIGENCIA-CONTEXTO",
+              "value": "T",
+              "bindings": {
+                "avaliacao": "a1",
+                "contrato": "c1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "availability",
+              "bindings": {
+                "a": "a1",
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "applicable",
+              "assertion": "U"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "contexto-diligencia-nao-observado",
+          "domains": {
+            "C-DILIGENCIA": {
+              "members": [
+                "a1"
+              ],
+              "complete": true
+            },
+            "C-CONTRATO": {
+              "members": [
+                "c1"
+              ],
+              "complete": true
+            },
+            "C-PRESTADORA": {
+              "members": [
+                "p1"
+              ],
+              "complete": true
+            },
+            "C-TOMADORA": {
+              "members": [
+                "t1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-DIL-DISPONIBILIDADE",
+              "value": "T",
+              "bindings": {
+                "avaliacao": "a1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "availability",
+              "bindings": {
+                "a": "a1",
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "unknown",
+              "assertion": "U"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "avaliacao-continuidade-de-outro-contrato",
+          "domains": {
+            "C-DILIGENCIA": {
+              "members": [
+                "a1"
+              ],
+              "complete": true
+            },
+            "C-CONTRATO": {
+              "members": [
+                "c1",
+                "c2"
+              ],
+              "complete": false
+            },
+            "C-PRESTADORA": {
+              "members": [
+                "p1"
+              ],
+              "complete": true
+            },
+            "C-TOMADORA": {
+              "members": [
+                "t1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-DILIGENCIA-CONTEXTO",
+              "value": "T",
+              "bindings": {
+                "avaliacao": "a1",
+                "contrato": "c1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            },
+            {
+              "fact": "F-DILIGENCIA-CONTEXTO",
+              "value": "F",
+              "bindings": {
+                "avaliacao": "a1",
+                "contrato": "c2",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            },
+            {
+              "fact": "F-DIL-DISPONIBILIDADE",
+              "value": "T",
+              "bindings": {
+                "avaliacao": "a1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "availability",
+              "bindings": {
+                "a": "a1",
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "availability",
+              "bindings": {
+                "a": "a1",
+                "c": "c2",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            }
+          ],
+          "expectedIncompleteBranches": [
+            "availability"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "RC16-art-7-inc-II-al-c-confidentiality",
+      "title": "Art. 7º II c — verificação de confidencialidade",
+      "limitations": [
+        "O predicado é a verificação de capacidade para a dimensão nomeada; não prova propriedade técnica real.",
+        "Revisão obrigatória das ambiguidades de origem: RC16-A-06.",
+        "Fato é recorte de avaliação de capacidade de confidencialidade; não mede propriedade operacional ou limiar técnico e não resolve RC16-A-06."
+      ],
+      "types": [
+        "C-DILIGENCIA",
+        "C-CONTRATO",
+        "C-PRESTADORA",
+        "C-TOMADORA"
+      ],
+      "predicates": {
+        "F-DIL-CONFIDENCIALIDADE": {
+          "prestadora": "C-PRESTADORA",
+          "tomadora": "C-TOMADORA",
+          "avaliacao": "C-DILIGENCIA"
+        },
+        "F-DILIGENCIA-CONTEXTO": {
+          "avaliacao": "C-DILIGENCIA",
+          "contrato": "C-CONTRATO",
+          "prestadora": "C-PRESTADORA",
+          "tomadora": "C-TOMADORA"
+        }
+      },
+      "eventTypes": {},
+      "branches": [
+        {
+          "id": "confidentiality",
+          "bind": [
+            {
+              "variable": "a",
+              "concept": "C-DILIGENCIA"
+            },
+            {
+              "variable": "c",
+              "concept": "C-CONTRATO"
+            },
+            {
+              "variable": "p",
+              "concept": "C-PRESTADORA"
+            },
+            {
+              "variable": "t",
+              "concept": "C-TOMADORA"
+            }
+          ],
+          "assertion": {
+            "op": "fact",
+            "fact": "F-DIL-CONFIDENCIALIDADE",
+            "bindings": {
+              "prestadora": "p",
+              "tomadora": "t",
+              "avaliacao": "a"
+            }
+          },
+          "when": {
+            "op": "fact",
+            "fact": "F-DILIGENCIA-CONTEXTO",
+            "bindings": {
+              "avaliacao": "a",
+              "contrato": "c",
+              "prestadora": "p",
+              "tomadora": "t"
+            }
+          }
+        }
+      ],
+      "cases": [
+        {
+          "id": "avaliacao-confidencialidade-registrada",
+          "domains": {
+            "C-DILIGENCIA": {
+              "members": [
+                "a1"
+              ],
+              "complete": true
+            },
+            "C-CONTRATO": {
+              "members": [
+                "c1"
+              ],
+              "complete": true
+            },
+            "C-PRESTADORA": {
+              "members": [
+                "p1"
+              ],
+              "complete": true
+            },
+            "C-TOMADORA": {
+              "members": [
+                "t1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-DILIGENCIA-CONTEXTO",
+              "value": "T",
+              "bindings": {
+                "avaliacao": "a1",
+                "contrato": "c1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            },
+            {
+              "fact": "F-DIL-CONFIDENCIALIDADE",
+              "value": "T",
+              "bindings": {
+                "avaliacao": "a1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "confidentiality",
+              "bindings": {
+                "a": "a1",
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "avaliacao-confidencialidade-negativa",
+          "domains": {
+            "C-DILIGENCIA": {
+              "members": [
+                "a1"
+              ],
+              "complete": true
+            },
+            "C-CONTRATO": {
+              "members": [
+                "c1"
+              ],
+              "complete": true
+            },
+            "C-PRESTADORA": {
+              "members": [
+                "p1"
+              ],
+              "complete": true
+            },
+            "C-TOMADORA": {
+              "members": [
+                "t1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-DILIGENCIA-CONTEXTO",
+              "value": "T",
+              "bindings": {
+                "avaliacao": "a1",
+                "contrato": "c1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            },
+            {
+              "fact": "F-DIL-CONFIDENCIALIDADE",
+              "value": "F",
+              "bindings": {
+                "avaliacao": "a1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "confidentiality",
+              "bindings": {
+                "a": "a1",
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "applicable",
+              "assertion": "F"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "evidencia-acesso-nao-avaliada",
+          "domains": {
+            "C-DILIGENCIA": {
+              "members": [
+                "a1"
+              ],
+              "complete": true
+            },
+            "C-CONTRATO": {
+              "members": [
+                "c1"
+              ],
+              "complete": true
+            },
+            "C-PRESTADORA": {
+              "members": [
+                "p1"
+              ],
+              "complete": true
+            },
+            "C-TOMADORA": {
+              "members": [
+                "t1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-DILIGENCIA-CONTEXTO",
+              "value": "T",
+              "bindings": {
+                "avaliacao": "a1",
+                "contrato": "c1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "confidentiality",
+              "bindings": {
+                "a": "a1",
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "applicable",
+              "assertion": "U"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "contexto-diligencia-nao-observado",
+          "domains": {
+            "C-DILIGENCIA": {
+              "members": [
+                "a1"
+              ],
+              "complete": true
+            },
+            "C-CONTRATO": {
+              "members": [
+                "c1"
+              ],
+              "complete": true
+            },
+            "C-PRESTADORA": {
+              "members": [
+                "p1"
+              ],
+              "complete": true
+            },
+            "C-TOMADORA": {
+              "members": [
+                "t1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-DIL-CONFIDENCIALIDADE",
+              "value": "T",
+              "bindings": {
+                "avaliacao": "a1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "confidentiality",
+              "bindings": {
+                "a": "a1",
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "unknown",
+              "assertion": "U"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "avaliacao-sigilo-de-outro-contrato",
+          "domains": {
+            "C-DILIGENCIA": {
+              "members": [
+                "a1"
+              ],
+              "complete": true
+            },
+            "C-CONTRATO": {
+              "members": [
+                "c1",
+                "c2"
+              ],
+              "complete": false
+            },
+            "C-PRESTADORA": {
+              "members": [
+                "p1"
+              ],
+              "complete": true
+            },
+            "C-TOMADORA": {
+              "members": [
+                "t1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-DILIGENCIA-CONTEXTO",
+              "value": "T",
+              "bindings": {
+                "avaliacao": "a1",
+                "contrato": "c1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            },
+            {
+              "fact": "F-DILIGENCIA-CONTEXTO",
+              "value": "F",
+              "bindings": {
+                "avaliacao": "a1",
+                "contrato": "c2",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            },
+            {
+              "fact": "F-DIL-CONFIDENCIALIDADE",
+              "value": "T",
+              "bindings": {
+                "avaliacao": "a1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "confidentiality",
+              "bindings": {
+                "a": "a1",
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "confidentiality",
+              "bindings": {
+                "a": "a1",
+                "c": "c2",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            }
+          ],
+          "expectedIncompleteBranches": [
+            "confidentiality"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "RC16-art-7-inc-II-al-c-integrity",
+      "title": "Art. 7º II c — verificação de integridade",
+      "limitations": [
+        "O predicado é a verificação de capacidade para a dimensão nomeada; não prova propriedade técnica real.",
+        "Revisão obrigatória das ambiguidades de origem: RC16-A-06.",
+        "Fato é recorte de avaliação de capacidade de integridade; não mede propriedade operacional ou limiar técnico e não resolve RC16-A-06."
+      ],
+      "types": [
+        "C-DILIGENCIA",
+        "C-CONTRATO",
+        "C-PRESTADORA",
+        "C-TOMADORA"
+      ],
+      "predicates": {
+        "F-DIL-INTEGRIDADE": {
+          "prestadora": "C-PRESTADORA",
+          "tomadora": "C-TOMADORA",
+          "avaliacao": "C-DILIGENCIA"
+        },
+        "F-DILIGENCIA-CONTEXTO": {
+          "avaliacao": "C-DILIGENCIA",
+          "contrato": "C-CONTRATO",
+          "prestadora": "C-PRESTADORA",
+          "tomadora": "C-TOMADORA"
+        }
+      },
+      "eventTypes": {},
+      "branches": [
+        {
+          "id": "integrity",
+          "bind": [
+            {
+              "variable": "a",
+              "concept": "C-DILIGENCIA"
+            },
+            {
+              "variable": "c",
+              "concept": "C-CONTRATO"
+            },
+            {
+              "variable": "p",
+              "concept": "C-PRESTADORA"
+            },
+            {
+              "variable": "t",
+              "concept": "C-TOMADORA"
+            }
+          ],
+          "assertion": {
+            "op": "fact",
+            "fact": "F-DIL-INTEGRIDADE",
+            "bindings": {
+              "prestadora": "p",
+              "tomadora": "t",
+              "avaliacao": "a"
+            }
+          },
+          "when": {
+            "op": "fact",
+            "fact": "F-DILIGENCIA-CONTEXTO",
+            "bindings": {
+              "avaliacao": "a",
+              "contrato": "c",
+              "prestadora": "p",
+              "tomadora": "t"
+            }
+          }
+        }
+      ],
+      "cases": [
+        {
+          "id": "avaliacao-integridade-registrada",
+          "domains": {
+            "C-DILIGENCIA": {
+              "members": [
+                "a1"
+              ],
+              "complete": true
+            },
+            "C-CONTRATO": {
+              "members": [
+                "c1"
+              ],
+              "complete": true
+            },
+            "C-PRESTADORA": {
+              "members": [
+                "p1"
+              ],
+              "complete": true
+            },
+            "C-TOMADORA": {
+              "members": [
+                "t1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-DILIGENCIA-CONTEXTO",
+              "value": "T",
+              "bindings": {
+                "avaliacao": "a1",
+                "contrato": "c1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            },
+            {
+              "fact": "F-DIL-INTEGRIDADE",
+              "value": "T",
+              "bindings": {
+                "avaliacao": "a1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "integrity",
+              "bindings": {
+                "a": "a1",
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "avaliacao-integridade-negativa",
+          "domains": {
+            "C-DILIGENCIA": {
+              "members": [
+                "a1"
+              ],
+              "complete": true
+            },
+            "C-CONTRATO": {
+              "members": [
+                "c1"
+              ],
+              "complete": true
+            },
+            "C-PRESTADORA": {
+              "members": [
+                "p1"
+              ],
+              "complete": true
+            },
+            "C-TOMADORA": {
+              "members": [
+                "t1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-DILIGENCIA-CONTEXTO",
+              "value": "T",
+              "bindings": {
+                "avaliacao": "a1",
+                "contrato": "c1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            },
+            {
+              "fact": "F-DIL-INTEGRIDADE",
+              "value": "F",
+              "bindings": {
+                "avaliacao": "a1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "integrity",
+              "bindings": {
+                "a": "a1",
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "applicable",
+              "assertion": "F"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "verificacao-integridade-ausente",
+          "domains": {
+            "C-DILIGENCIA": {
+              "members": [
+                "a1"
+              ],
+              "complete": true
+            },
+            "C-CONTRATO": {
+              "members": [
+                "c1"
+              ],
+              "complete": true
+            },
+            "C-PRESTADORA": {
+              "members": [
+                "p1"
+              ],
+              "complete": true
+            },
+            "C-TOMADORA": {
+              "members": [
+                "t1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-DILIGENCIA-CONTEXTO",
+              "value": "T",
+              "bindings": {
+                "avaliacao": "a1",
+                "contrato": "c1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "integrity",
+              "bindings": {
+                "a": "a1",
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "applicable",
+              "assertion": "U"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "contexto-diligencia-nao-observado",
+          "domains": {
+            "C-DILIGENCIA": {
+              "members": [
+                "a1"
+              ],
+              "complete": true
+            },
+            "C-CONTRATO": {
+              "members": [
+                "c1"
+              ],
+              "complete": true
+            },
+            "C-PRESTADORA": {
+              "members": [
+                "p1"
+              ],
+              "complete": true
+            },
+            "C-TOMADORA": {
+              "members": [
+                "t1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-DIL-INTEGRIDADE",
+              "value": "T",
+              "bindings": {
+                "avaliacao": "a1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "integrity",
+              "bindings": {
+                "a": "a1",
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "unknown",
+              "assertion": "U"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "avaliacao-integridade-de-outro-contrato",
+          "domains": {
+            "C-DILIGENCIA": {
+              "members": [
+                "a1"
+              ],
+              "complete": true
+            },
+            "C-CONTRATO": {
+              "members": [
+                "c1",
+                "c2"
+              ],
+              "complete": false
+            },
+            "C-PRESTADORA": {
+              "members": [
+                "p1"
+              ],
+              "complete": true
+            },
+            "C-TOMADORA": {
+              "members": [
+                "t1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-DILIGENCIA-CONTEXTO",
+              "value": "T",
+              "bindings": {
+                "avaliacao": "a1",
+                "contrato": "c1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            },
+            {
+              "fact": "F-DILIGENCIA-CONTEXTO",
+              "value": "F",
+              "bindings": {
+                "avaliacao": "a1",
+                "contrato": "c2",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            },
+            {
+              "fact": "F-DIL-INTEGRIDADE",
+              "value": "T",
+              "bindings": {
+                "avaliacao": "a1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "integrity",
+              "bindings": {
+                "a": "a1",
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "integrity",
+              "bindings": {
+                "a": "a1",
+                "c": "c2",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            }
+          ],
+          "expectedIncompleteBranches": [
+            "integrity"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "RC16-art-7-inc-II-al-c-recovery",
+      "title": "Art. 7º II c — verificação de recuperação",
+      "limitations": [
+        "O predicado é a verificação de capacidade para a dimensão nomeada; não prova propriedade técnica real.",
+        "Revisão obrigatória das ambiguidades de origem: RC16-A-06.",
+        "Fato é recorte de avaliação de capacidade de recuperação; não mede propriedade operacional ou limiar técnico e não resolve RC16-A-06."
+      ],
+      "types": [
+        "C-DILIGENCIA",
+        "C-CONTRATO",
+        "C-PRESTADORA",
+        "C-TOMADORA"
+      ],
+      "predicates": {
+        "F-DIL-RECUPERACAO": {
+          "prestadora": "C-PRESTADORA",
+          "tomadora": "C-TOMADORA",
+          "avaliacao": "C-DILIGENCIA"
+        },
+        "F-DILIGENCIA-CONTEXTO": {
+          "avaliacao": "C-DILIGENCIA",
+          "contrato": "C-CONTRATO",
+          "prestadora": "C-PRESTADORA",
+          "tomadora": "C-TOMADORA"
+        }
+      },
+      "eventTypes": {},
+      "branches": [
+        {
+          "id": "recovery",
+          "bind": [
+            {
+              "variable": "a",
+              "concept": "C-DILIGENCIA"
+            },
+            {
+              "variable": "c",
+              "concept": "C-CONTRATO"
+            },
+            {
+              "variable": "p",
+              "concept": "C-PRESTADORA"
+            },
+            {
+              "variable": "t",
+              "concept": "C-TOMADORA"
+            }
+          ],
+          "assertion": {
+            "op": "fact",
+            "fact": "F-DIL-RECUPERACAO",
+            "bindings": {
+              "prestadora": "p",
+              "tomadora": "t",
+              "avaliacao": "a"
+            }
+          },
+          "when": {
+            "op": "fact",
+            "fact": "F-DILIGENCIA-CONTEXTO",
+            "bindings": {
+              "avaliacao": "a",
+              "contrato": "c",
+              "prestadora": "p",
+              "tomadora": "t"
+            }
+          }
+        }
+      ],
+      "cases": [
+        {
+          "id": "avaliacao-recuperacao-registrada",
+          "domains": {
+            "C-DILIGENCIA": {
+              "members": [
+                "a1"
+              ],
+              "complete": true
+            },
+            "C-CONTRATO": {
+              "members": [
+                "c1"
+              ],
+              "complete": true
+            },
+            "C-PRESTADORA": {
+              "members": [
+                "p1"
+              ],
+              "complete": true
+            },
+            "C-TOMADORA": {
+              "members": [
+                "t1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-DILIGENCIA-CONTEXTO",
+              "value": "T",
+              "bindings": {
+                "avaliacao": "a1",
+                "contrato": "c1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            },
+            {
+              "fact": "F-DIL-RECUPERACAO",
+              "value": "T",
+              "bindings": {
+                "avaliacao": "a1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "recovery",
+              "bindings": {
+                "a": "a1",
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "avaliacao-recuperacao-negativa",
+          "domains": {
+            "C-DILIGENCIA": {
+              "members": [
+                "a1"
+              ],
+              "complete": true
+            },
+            "C-CONTRATO": {
+              "members": [
+                "c1"
+              ],
+              "complete": true
+            },
+            "C-PRESTADORA": {
+              "members": [
+                "p1"
+              ],
+              "complete": true
+            },
+            "C-TOMADORA": {
+              "members": [
+                "t1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-DILIGENCIA-CONTEXTO",
+              "value": "T",
+              "bindings": {
+                "avaliacao": "a1",
+                "contrato": "c1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            },
+            {
+              "fact": "F-DIL-RECUPERACAO",
+              "value": "F",
+              "bindings": {
+                "avaliacao": "a1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "recovery",
+              "bindings": {
+                "a": "a1",
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "applicable",
+              "assertion": "F"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "registro-restauracao-ausente",
+          "domains": {
+            "C-DILIGENCIA": {
+              "members": [
+                "a1"
+              ],
+              "complete": true
+            },
+            "C-CONTRATO": {
+              "members": [
+                "c1"
+              ],
+              "complete": true
+            },
+            "C-PRESTADORA": {
+              "members": [
+                "p1"
+              ],
+              "complete": true
+            },
+            "C-TOMADORA": {
+              "members": [
+                "t1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-DILIGENCIA-CONTEXTO",
+              "value": "T",
+              "bindings": {
+                "avaliacao": "a1",
+                "contrato": "c1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "recovery",
+              "bindings": {
+                "a": "a1",
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "applicable",
+              "assertion": "U"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "contexto-diligencia-nao-observado",
+          "domains": {
+            "C-DILIGENCIA": {
+              "members": [
+                "a1"
+              ],
+              "complete": true
+            },
+            "C-CONTRATO": {
+              "members": [
+                "c1"
+              ],
+              "complete": true
+            },
+            "C-PRESTADORA": {
+              "members": [
+                "p1"
+              ],
+              "complete": true
+            },
+            "C-TOMADORA": {
+              "members": [
+                "t1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-DIL-RECUPERACAO",
+              "value": "T",
+              "bindings": {
+                "avaliacao": "a1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "recovery",
+              "bindings": {
+                "a": "a1",
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "unknown",
+              "assertion": "U"
+            }
+          ],
+          "expectedIncompleteBranches": []
+        },
+        {
+          "id": "avaliacao-recuperacao-de-outro-contrato",
+          "domains": {
+            "C-DILIGENCIA": {
+              "members": [
+                "a1"
+              ],
+              "complete": true
+            },
+            "C-CONTRATO": {
+              "members": [
+                "c1",
+                "c2"
+              ],
+              "complete": false
+            },
+            "C-PRESTADORA": {
+              "members": [
+                "p1"
+              ],
+              "complete": true
+            },
+            "C-TOMADORA": {
+              "members": [
+                "t1"
+              ],
+              "complete": true
+            }
+          },
+          "facts": [
+            {
+              "fact": "F-DILIGENCIA-CONTEXTO",
+              "value": "T",
+              "bindings": {
+                "avaliacao": "a1",
+                "contrato": "c1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            },
+            {
+              "fact": "F-DILIGENCIA-CONTEXTO",
+              "value": "F",
+              "bindings": {
+                "avaliacao": "a1",
+                "contrato": "c2",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            },
+            {
+              "fact": "F-DIL-RECUPERACAO",
+              "value": "T",
+              "bindings": {
+                "avaliacao": "a1",
+                "prestadora": "p1",
+                "tomadora": "t1"
+              }
+            }
+          ],
+          "events": [],
+          "expected": [
+            {
+              "branchId": "recovery",
+              "bindings": {
+                "a": "a1",
+                "c": "c1",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "applicable",
+              "assertion": "T"
+            },
+            {
+              "branchId": "recovery",
+              "bindings": {
+                "a": "a1",
+                "c": "c2",
+                "p": "p1",
+                "t": "t1"
+              },
+              "scope": "outside-slice",
+              "assertion": "U"
+            }
+          ],
+          "expectedIncompleteBranches": [
+            "recovery"
+          ]
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "review": [
+    {
+      "candidateId": "RC16-art-10-caput-base",
+      "improvement": "Três ramos independentes por prestadora, preservando a quantificação e fatos nativos."
+    },
+    {
+      "candidateId": "RC16-art-13-caput-base",
+      "improvement": "Guarda do papel BaaS por instituição e designação própria, sem atribuir designação da prestadora à tomadora."
+    },
+    {
+      "candidateId": "RC16-art-16-caput-base",
+      "improvement": "Preservar vínculo prestadora-demanda e guarda própria, sem equiparar atendimento delegado à transferência de responsabilidade."
+    },
+    {
+      "candidateId": "RC16-art-17-inc-III-base",
+      "improvement": "Separar fatos de identificar/corrigir, preservando a guarda conjunta mecanismo-instituição-deficiência."
+    },
+    {
+      "candidateId": "RC16-art-18-caput-base",
+      "improvement": "Observação por prestadora sem inventar parâmetros de qualidade."
+    },
+    {
+      "candidateId": "RC16-art-18-par-1-formalize",
+      "improvement": "Separar conteúdo de formalização contratual de execução de medidas."
+    },
+    {
+      "candidateId": "RC16-art-5-caput-base",
+      "improvement": "Registrar fato agregado por instituição, sem desmembrar categorias não tipadas nativamente."
+    },
+    {
+      "candidateId": "RC16-art-7-inc-II-al-c-availability",
+      "improvement": "Preservar a verificação de disponibilidade exclusivamente sob vínculo de diligência do contrato, prestadora e tomadora."
+    },
+    {
+      "candidateId": "RC16-art-7-inc-II-al-c-confidentiality",
+      "improvement": "Preservar a verificação de confidencialidade exclusivamente sob vínculo de diligência do contrato, prestadora e tomadora."
+    },
+    {
+      "candidateId": "RC16-art-7-inc-II-al-c-integrity",
+      "improvement": "Preservar a verificação de integridade exclusivamente sob vínculo de diligência do contrato, prestadora e tomadora."
+    },
+    {
+      "candidateId": "RC16-art-7-inc-II-al-c-recovery",
+      "improvement": "Preservar a verificação de recuperação exclusivamente sob vínculo de diligência do contrato, prestadora e tomadora."
+    }
+  ]
+}

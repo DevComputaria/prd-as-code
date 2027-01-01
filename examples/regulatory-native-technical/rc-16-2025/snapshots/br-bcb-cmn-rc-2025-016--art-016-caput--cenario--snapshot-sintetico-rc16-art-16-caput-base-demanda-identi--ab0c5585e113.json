@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-016-caput--regra--art-16-responsabilidade-pela-demanda--04a5fe0d3caa",
+    "digest": "sha256:3a9a92cb922de259eb878714da3177bc7edd1fb2a3d1f3ea33ffa98bebe65a3f"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC16-C-PRESTADORA": {
+        "members": [
+          "p1"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-DEMANDA": {
+        "members": [
+          "d1"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC16-F-DEMANDA-CONTEXTO",
+        "value": "T",
+        "bindings": {
+          "prestadora": "p1",
+          "demanda": "d1"
+        }
+      },
+      {
+        "fact": "FACT-RC16-F-RESP-DEMANDA",
+        "value": "T",
+        "bindings": {
+          "prestadora": "p1",
+          "demanda": "d1"
+        }
+      }
+    ],
+    "events": []
+  }
+}

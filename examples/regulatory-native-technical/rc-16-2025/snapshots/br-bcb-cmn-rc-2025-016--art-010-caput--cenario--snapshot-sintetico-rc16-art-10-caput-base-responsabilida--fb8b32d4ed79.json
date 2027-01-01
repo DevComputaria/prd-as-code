@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-010-caput--regra--art-10-caput-responsabilidade-por-kyc-fraude-e-pld-ft--2edd6f8c1fb6",
+    "digest": "sha256:49450bf945d91d349a751f44a483b1193e04179a7298ced1206588532e464140"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC16-C-PRESTADORA": {
+        "members": [
+          "p1"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC16-F-RESP-KYC",
+        "value": "T",
+        "bindings": {
+          "prestadora": "p1"
+        }
+      },
+      {
+        "fact": "FACT-RC16-F-RESP-FRAUDE",
+        "value": "T",
+        "bindings": {
+          "prestadora": "p1"
+        }
+      },
+      {
+        "fact": "FACT-RC16-F-RESP-PLD-FT",
+        "value": "T",
+        "bindings": {
+          "prestadora": "p1"
+        }
+      }
+    ],
+    "events": []
+  }
+}

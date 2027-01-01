@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-007-inc-ii-al-c--regra--art-7o-ii-c-verificacao-de-disponibilidade--2f837774b057",
+    "digest": "sha256:82185cfa2bc09fd142e24c4c1a93b09625960f208cfcad6365aad9200461256a"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC16-C-DILIGENCIA": {
+        "members": [
+          "a1"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-CONTRATO": {
+        "members": [
+          "c1"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-PRESTADORA": {
+        "members": [
+          "p1"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-TOMADORA": {
+        "members": [
+          "t1"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC16-F-DILIGENCIA-CONTEXTO",
+        "value": "T",
+        "bindings": {
+          "avaliacao": "a1",
+          "contrato": "c1",
+          "prestadora": "p1",
+          "tomadora": "t1"
+        }
+      },
+      {
+        "fact": "FACT-RC16-F-DIL-DISPONIBILIDADE",
+        "value": "T",
+        "bindings": {
+          "avaliacao": "a1",
+          "prestadora": "p1",
+          "tomadora": "t1"
+        }
+      }
+    ],
+    "events": []
+  }
+}

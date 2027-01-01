@@ -1,0 +1,49 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: RuleFormalization
+metadata:
+  id: RFORM-br-bcb-cmn-rc-2025-016--art-009-caput--regra--responsabilidade-de-integridade-no-servico-identificado--5c5d36cf4252
+  title: Responsabilidade de integridade no serviço identificado
+  status: draft
+spec:
+  profile: sbvr-typed/v3
+  target:
+    ref: BR-RC16-art-9-caput-integrity
+    digest: sha256:a53de2c32ced7d9251b88605880854b5515b5513f7dc58d702987ccbef2f2a90
+  sourceIdentity:
+    candidateId: RC16-art-9-caput-integrity
+    sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-9-caput
+    sourceTextSha256: 32eddc58a71bfff2b5ae8d37543ed6880c0304027fd00f1303dbfc6ef61d4d03
+    canonicalCandidate: br-bcb-cmn-rc-2025-016--art-009-caput--candidato--garantir-integridade-de-servicos--77bc5323900c
+  branches:
+    - id: B-INTEGRIDADE
+      sourceFragmentRef: art-9-caput
+      modality: obligation
+      bind:
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: s
+          conceptRef: TERM-RC16-C-SERVICO
+      when:
+        op: fact
+        factRef: FACT-RC16-F-SERVICO-PRESTADORA
+        bindings:
+          prestadora: p
+          servico: s
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-GARANTIA-INTEGRIDADE
+        bindings:
+          prestadora: p
+          servico: s
+  review:
+    status: pending
+  claim: candidate-factual-observation-only
+  strictGate: blocked
+  limitations:
+    - O predicado descreve a dimensão de responsabilidade; não define métrica ou critério suficiente para demonstrá-la.
+    - "Revisão obrigatória das ambiguidades de origem: RC16-A-12."
+    - O fato de garantia de integridade é uma entrada sintética de evidência da dimensão de responsabilidade. O recorte não define métrica, teste operacional, indicador, limiar, cobertura ou satisfação jurídica do dever; não substitui os demais predicados do caput.
+    - "REG24: technical factual recorte only; underlying review, scope, evidence and legal limitations remain."
+  questionRefs:
+    - Q-RC16-A12

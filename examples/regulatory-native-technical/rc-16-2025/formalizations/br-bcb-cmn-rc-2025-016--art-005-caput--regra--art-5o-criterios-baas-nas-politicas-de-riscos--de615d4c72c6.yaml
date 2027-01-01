@@ -1,0 +1,39 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: RuleFormalization
+metadata:
+  id: RFORM-br-bcb-cmn-rc-2025-016--art-005-caput--regra--art-5o-criterios-baas-nas-politicas-de-riscos--de615d4c72c6
+  title: Art. 5º — critérios BaaS nas políticas de riscos
+  status: draft
+spec:
+  profile: sbvr-typed/v3
+  target:
+    ref: BR-RC16-art-5-caput-base
+    digest: sha256:a6df343e7ef88eb0c1717970b2db283df3899e389947266569c4f33503dee69f
+  sourceIdentity:
+    candidateId: RC16-art-5-caput-base
+    sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-5-caput
+    sourceTextSha256: b0df0544a0288a161e30213feeccf9e65b39141464da2c883abd804f65eabef3
+    canonicalCandidate: br-bcb-cmn-rc-2025-016--art-005-caput--candidato--assegurar-regras-e-criterios-de-baas-nas-politicas-estra--752accab0557
+  branches:
+    - id: criterios
+      sourceFragmentRef: art-5-caput
+      modality: obligation
+      bind:
+        - variable: x
+          conceptRef: TERM-RC16-C-INSTITUICAO
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-POLITICAS-RISCO-BAAS
+        bindings:
+          instituicao: x
+  review:
+    status: pending
+  claim: candidate-factual-observation-only
+  strictGate: blocked
+  limitations:
+    - Não demonstra efetividade do gerenciamento de riscos.
+    - O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.
+    - Fato nativo agrega políticas, estratégias e estruturas; não permite testar cada categoria ou versão em separado e não demonstra efetividade do gerenciamento de riscos.
+    - "REG24: technical factual recorte only; underlying review, scope, evidence and legal limitations remain."
+  questionRefs: []

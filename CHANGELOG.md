@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- REG-24: 23 recortes técnicos RC16 qualificados na REG18 implementados
+  como RFORM nativas aditivas, 46 ramos/109 novos casos sintéticos
+  com T/F/U e escopo local. Todos os 88 casos anteriores reexecutados.
+  40 RFORM (32 RC16/8 RC17), 197 execuções, 381 observações e uma
+  rejeição esperada, 37/94 candidatos do perfil com recorte nativo.
+  1001 digests anteriores, dois ReviewRecord e 981 decisões
+  preservados. Sem promoção: 159 parciais, 3 sem fórmula, 29 questões
+  e strict bloqueado; NATIVE-05 exige revisão competente e evidência.
+
 - REG-23: portados os nove pilotos restantes (5 RC16/4 RC17) para
   RuleFormalization nativa aditiva, 45 novos casos reexecutados e
   43 anteriores novamente verificados. 17 RFORM, 80/85 paridades

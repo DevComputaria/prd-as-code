@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-008-par-006-inc-i-al-b-item-002--regra--clausula-de-notificacao-previa-por-inadimplemento-de-rem--7fb57c8edc94",
+    "digest": "sha256:27d30a6a0b1b1c4931ef2899fe6a72126c8e4c4318d2c9c9da093f97e35f42aa"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC16-C-CONTRATO": {
+        "members": [
+          "CT"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC16-F-CLAUSULA-AVISO-INADIMPLEMENTO",
+        "bindings": {
+          "contrato": "CT"
+        },
+        "value": "T"
+      }
+    ],
+    "events": []
+  }
+}

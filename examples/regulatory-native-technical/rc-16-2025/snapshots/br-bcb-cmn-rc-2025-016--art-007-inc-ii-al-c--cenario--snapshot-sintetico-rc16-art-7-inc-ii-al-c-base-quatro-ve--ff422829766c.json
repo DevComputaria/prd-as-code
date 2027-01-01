@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-007-inc-ii-al-c--regra--verificacoes-independentes-das-quatro-dimensoes-de-dados--833da62c77bd",
+    "digest": "sha256:31775948679a30ac69d8228d2fcdeba8913396108e187b456defa6ee56252a97"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC16-C-DILIGENCIA": {
+        "members": [
+          "AV"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-CONTRATO": {
+        "members": [
+          "CT"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-PRESTADORA": {
+        "members": [
+          "PREST"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-TOMADORA": {
+        "members": [
+          "TOMA"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC16-F-DILIGENCIA-CONTEXTO",
+        "bindings": {
+          "avaliacao": "AV",
+          "contrato": "CT",
+          "prestadora": "PREST",
+          "tomadora": "TOMA"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-DIL-CONFIDENCIALIDADE",
+        "bindings": {
+          "prestadora": "PREST",
+          "tomadora": "TOMA",
+          "avaliacao": "AV"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-DIL-INTEGRIDADE",
+        "bindings": {
+          "prestadora": "PREST",
+          "tomadora": "TOMA",
+          "avaliacao": "AV"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-DIL-DISPONIBILIDADE",
+        "bindings": {
+          "prestadora": "PREST",
+          "tomadora": "TOMA",
+          "avaliacao": "AV"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-DIL-RECUPERACAO",
+        "bindings": {
+          "prestadora": "PREST",
+          "tomadora": "TOMA",
+          "avaliacao": "AV"
+        },
+        "value": "T"
+      }
+    ],
+    "events": []
+  }
+}

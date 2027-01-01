@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "regulatory-native-technical-lock/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "catalogSha256": {
+      "16": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "17": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d"
+    },
+    "reg15LockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "pins": {
+    "merge": "55928edf8a59817bf6faa03085f927ea7ee1b9d5",
+    "reg23Locks": {
+      "16": "2eafdbb8218af7a241a78448b00317a4efa6cc6b351486e2dcdb7a7817f7eeba",
+      "17": "8cd541500371b5394ed214869eca563e3832449f255eacd4e07235dd63ad1c48"
+    },
+    "reg18ReviewSha256": "b5ee437f1711e365a4933f0cac7ddb7b74eda4d7d3bdaf8cd858ef335740706a",
+    "reg18LockSha256": "4198ab18b13ffaf34148234c2075e0239716f7ee20561f1b2a6ef625c2b1d83e"
+  },
+  "resolution": 16,
+  "groupSha256": {
+    "a": "319bd22bf2a7b2e94275fa6f0c445c6eae52ce87357bb3590dc64978265dd570",
+    "b": "b65ad0306fb149ee0b42f971bb6046c2d8fa96924d7df2f66571d1b5042ba95c"
+  },
+  "reportSha256": "3603df50e486c5cfaca84b1e9cf88090855887f122255be532175c2205a54b17",
+  "residualCoverageSha256": "45cb9a0a07833ca78bea8653793d8937ceae74449ff6f80cebc83a0bfde880b6",
+  "artifacts": {
+    "formalizations/br-bcb-cmn-rc-2025-016--art-010-caput--regra--art-10-caput-responsabilidade-por-kyc-fraude-e-pld-ft--2edd6f8c1fb6.yaml": "e4b568dbeb75be25ce1166e41fcec930cb93b02cca34408d47a077c1ea70d08a",
+    "formalizations/br-bcb-cmn-rc-2025-016--art-013-caput--regra--art-13-designacao-individual-do-diretor--fb0f8cfdb3a2.yaml": "556c5d86fe4b406ef8f8e3927135292623df1e8412bf7699f877410bb8a2a477",
+    "formalizations/br-bcb-cmn-rc-2025-016--art-016-caput--regra--art-16-responsabilidade-pela-demanda--04a5fe0d3caa.yaml": "1d338b37d84ba8f76d9af491a07c0133f8ba5155b3d7923313736f3c1bf65df0",
+    "formalizations/br-bcb-cmn-rc-2025-016--art-017-inc-iii--regra--art-17-iii-identificacao-e-correcao-de-deficiencia--5c71d833791e.yaml": "e0d8a88dab46f5ec83cdd3e92d71057bf6310205211f92e2c6206c2ab8b8b213",
+    "formalizations/br-bcb-cmn-rc-2025-016--art-018-caput--regra--art-18-instituicao-de-mecanismos-de-qualidade--c2d2bf51ed53.yaml": "d9b8a1be8339a8f3b816cb67c674265de5c00bea8eca443915d36bf35dfb9700",
+    "formalizations/br-bcb-cmn-rc-2025-016--art-018-par-001--regra--art-18-1-formalizacao-contratual--37d75dd01d8a.yaml": "efd6da3b9f9264955df256605b3767ad34f9b48a7f6f75775aad4c0757df06f5",
+    "formalizations/br-bcb-cmn-rc-2025-016--art-005-caput--regra--art-5o-criterios-baas-nas-politicas-de-riscos--de615d4c72c6.yaml": "d647a8f9433f9d83e7f8179ddd0bfecb183cc84771789dc4f51c80f9f669ccce",
+    "formalizations/br-bcb-cmn-rc-2025-016--art-007-inc-ii-al-c--regra--art-7o-ii-c-verificacao-de-disponibilidade--2f837774b057.yaml": "0f16c86e1fef751d63afe4f551e01d17d29b270d0f9b86c024a02577715f23ea",
+    "formalizations/br-bcb-cmn-rc-2025-016--art-007-inc-ii-al-c--regra--art-7o-ii-c-verificacao-de-confidencialidade--e7cd6cbf44d6.yaml": "9b368d098d150760ea322cb012aa5be0d4e7b7dffb3576ec3fac98a3ca5ccb48",
+    "formalizations/br-bcb-cmn-rc-2025-016--art-007-inc-ii-al-c--regra--art-7o-ii-c-verificacao-de-integridade--57d0300fe2a2.yaml": "3c06a3e00183a32456952dc40da9389c78bdffafc5d24516d45f563304c4acd6",
+    "formalizations/br-bcb-cmn-rc-2025-016--art-007-inc-ii-al-c--regra--art-7o-ii-c-verificacao-de-recuperacao--1863eab4304d.yaml": "2f9b3b5faca6eaefd9ad8d17aeffde1457ff43ad6b8eb679c8425abcc3fdb634",
+    "formalizations/br-bcb-cmn-rc-2025-016--art-007-inc-ii-al-c--regra--verificacoes-independentes-das-quatro-dimensoes-de-dados--833da62c77bd.yaml": "764e744f3f10057d2c0ebf15145af185eeaead01ac07df22899faa1a95be4b23",
+    "formalizations/br-bcb-cmn-rc-2025-016--art-007-inc-ii--regra--capacidade-verificada-por-dimensao-e-condicoes-documenta--e95814e43bc2.yaml": "dc68c18085de3075847d45ea3981a3ba08ae31854cc4a0e884847c499e50dc35",
+    "formalizations/br-bcb-cmn-rc-2025-016--art-007-par-001--regra--documentacao-e-atualizacao-dos-procedimentos-em-evidenci--226775604e9b.yaml": "405a103eb499f4af00f1f0fc1906ef8bbbe3a253be2513ca4e44d783ca09034e",
+    "formalizations/br-bcb-cmn-rc-2025-016--art-008-par-004--regra--criterios-de-relevancia-e-consideracao-de-classificacao--ac01c5117520.yaml": "321365b53602c3c8b63600e92ea67632618dced6c96be6f930c6171a6f4e6656",
+    "formalizations/br-bcb-cmn-rc-2025-016--art-008-par-004-inc-ii--regra--consideracao-factual-da-classificacao-de-nuvem-existente--c9f9ab76ec36.yaml": "d6d03f227a6ca3dea7d9c4dd4e6600f0d81ab595bfc52c8a3adb4580a9473b05",
+    "formalizations/br-bcb-cmn-rc-2025-016--art-008-par-006-inc-i-al-b-item-002--regra--clausula-de-notificacao-previa-por-inadimplemento-de-rem--7fb57c8edc94.yaml": "4b6bd096711168469df95a15b75046bd08f4900d0901bc0c6933885b91a3602e",
+    "formalizations/br-bcb-cmn-rc-2025-016--art-009-caput--regra--responsabilidade-de-disponibilidade-no-servico-identific--4c87ede7b721.yaml": "3a048c1851ef86bb258182608b41b95814ba967c326920ef5115eaac2cd6ecaf",
+    "formalizations/br-bcb-cmn-rc-2025-016--art-009-caput--regra--responsabilidade-de-sigilo-no-servico-identificado--cac1e0c8d364.yaml": "8ba250feaef8c473c4d6ff3505bb345948623434bb1dd4f3f724d5020fdc2985",
+    "formalizations/br-bcb-cmn-rc-2025-016--art-009-caput--regra--responsabilidade-de-integridade-no-servico-identificado--5c5d36cf4252.yaml": "4db6ca71a52faf6b3896a9603c6d42aacda93ae9199d85d61ec85382fdd50f51",
+    "formalizations/br-bcb-cmn-rc-2025-016--art-009-caput--regra--responsabilidade-de-confiabilidade-no-servico-identifica--d7a22489f699.yaml": "6dcb815ac983755cebe450a4e8077444af884b219c83a6a822e92bf56e74350a",
+    "formalizations/br-bcb-cmn-rc-2025-016--art-009-caput--regra--responsabilidade-de-seguranca-no-servico-identificado--45c86458aa05.yaml": "b8212a5f9daee10314dc08da8776613dbdda239056fb18f2b9a275b4f4d8b079",
+    "formalizations/br-bcb-cmn-rc-2025-016--art-009-caput--regra--responsabilidades-independentes-pelo-servico-prestado--b64bde6bda3d.yaml": "f72575c651bede96d9c5a928ebc79aa576b38dd906815077882a01e13208618b"
+  },
+  "snapshots": {
+    "snapshots/br-bcb-cmn-rc-2025-016--art-010-caput--cenario--snapshot-sintetico-rc16-art-10-caput-base-responsabilida--fb8b32d4ed79.json": "c87c713415b80e35b7d184ce28e8acd3bf33974f3925d1327693019092e05125",
+    "snapshots/br-bcb-cmn-rc-2025-016--art-013-caput--cenario--snapshot-sintetico-rc16-art-13-caput-base-papel-e-design--a626d208ba61.json": "250b1ca8c14ead22802012730623b86d7ccca4299dd2f1fc76041bd3b41d03cf",
+    "snapshots/br-bcb-cmn-rc-2025-016--art-016-caput--cenario--snapshot-sintetico-rc16-art-16-caput-base-demanda-identi--ab0c5585e113.json": "da6d01168bfdd52e443f623fb806b8b587b938a5650d284ba3914beef8038968",
+    "snapshots/br-bcb-cmn-rc-2025-016--art-017-inc-iii--cenario--snapshot-sintetico-rc16-art-17-inc-iii-base-identificada--b2322d4df53d.json": "27b087148a0f5dca5ab615055987a09b7d6214b8245cb9021a09b14e75cbcd58",
+    "snapshots/br-bcb-cmn-rc-2025-016--art-018-caput--cenario--snapshot-sintetico-rc16-art-18-caput-base-mecanismo-inst--83a7159c5dc3.json": "759d884beb08290747f3e503d040e0067fdbcc6182b596efc092cf74539d2cd0",
+    "snapshots/br-bcb-cmn-rc-2025-016--art-018-par-001--cenario--snapshot-sintetico-rc16-art-18-par-1-formalize-clausula--3caa0a7b98ea.json": "2d6d53bc89031177b497a3714a86c32cceed22c1cc6e6b54346c3b7e07cb8c17",
+    "snapshots/br-bcb-cmn-rc-2025-016--art-005-caput--cenario--snapshot-sintetico-rc16-art-5-caput-base-criterios-docum--39c5187a00a4.json": "dd3bf3c98f2eeba7976661a93bf6a806bf61d01a8de823a75b0fef7343e01305",
+    "snapshots/br-bcb-cmn-rc-2025-016--art-007-inc-ii-al-c--cenario--snapshot-sintetico-rc16-art-7-inc-ii-al-c-availability-a--469aac7ae1e0.json": "71a8f155efdd7af40035392117a63fd6e804963219e9c33651e498645c6243b1",
+    "snapshots/br-bcb-cmn-rc-2025-016--art-007-inc-ii-al-c--cenario--snapshot-sintetico-rc16-art-7-inc-ii-al-c-confidentialit--fa5c9f823c6d.json": "b8f35422db48e3289f25d8f42e8afd37944820978d1150b5cddca6986a525602",
+    "snapshots/br-bcb-cmn-rc-2025-016--art-007-inc-ii-al-c--cenario--snapshot-sintetico-rc16-art-7-inc-ii-al-c-integrity-aval--f4997d7f7fbc.json": "4d8b6f80310a8de2f5ef3d41a99f00b34bb17e538c3008262be0693153984f27",
+    "snapshots/br-bcb-cmn-rc-2025-016--art-007-inc-ii-al-c--cenario--snapshot-sintetico-rc16-art-7-inc-ii-al-c-recovery-avali--73b5b570ac2a.json": "3ba8a8073d2ab01a30e1f38a3823ab32c3af6af7a07c03ede3a8aa986b756114",
+    "snapshots/br-bcb-cmn-rc-2025-016--art-007-inc-ii-al-c--cenario--snapshot-sintetico-rc16-art-7-inc-ii-al-c-base-quatro-ve--ff422829766c.json": "d88d6c86ee0581aace0a616330598163ba8403e5608d61df38da3cbecd4346ab",
+    "snapshots/br-bcb-cmn-rc-2025-016--art-007-inc-ii--cenario--snapshot-sintetico-rc16-art-7-inc-ii-base-todas-dimensoe--751259135a44.json": "4d0d71dcf1d14e44c59ad6fe373a87a02a2680221daf85758c7e3b97de0d2bbc",
+    "snapshots/br-bcb-cmn-rc-2025-016--art-007-par-001--cenario--snapshot-sintetico-rc16-art-7-par-1-base-documentado-e-a--1df720c56f5b.json": "c3aabf7fa6a660acc9faafd4e5557ce7087737005582794dfc61057e5445a6b2",
+    "snapshots/br-bcb-cmn-rc-2025-016--art-008-par-004--cenario--snapshot-sintetico-rc16-art-8-par-4-base-parametros-e-cl--ae9fb81c24b6.json": "13db9b2506535c859fdbd0c836a4035f6f1d5ac210860dcea15e7084b03e2a97",
+    "snapshots/br-bcb-cmn-rc-2025-016--art-008-par-004-inc-ii--cenario--snapshot-sintetico-rc16-art-8-par-4-inc-ii-base-classifi--d2c3d5787c71.json": "395e7bb7d2fd013396339ef7487f61f9430c33aaed99ab7863f661f0ec840b5e",
+    "snapshots/br-bcb-cmn-rc-2025-016--art-008-par-006-inc-i-al-b-item-002--cenario--snapshot-sintetico-rc16-art-8-par-6-inc-i-al-b-item-2-ba--b4a5bbacaed1.json": "294ebe42bb79c713eb554bea6131cb3420f4e6e172d6d86fdc62a8b028f011cd",
+    "snapshots/br-bcb-cmn-rc-2025-016--art-009-caput--cenario--snapshot-sintetico-rc16-art-9-caput-availability-disponi--6f2f5a337511.json": "961c5e11a1819059123a17940116b7466b32d34100460e5b972213a7e1ee487e",
+    "snapshots/br-bcb-cmn-rc-2025-016--art-009-caput--cenario--snapshot-sintetico-rc16-art-9-caput-confidentiality-sigi--f50a0e31dbe6.json": "67bd1f305573d01cbd1cb15b897331630bd37a5772e1a4345360cc7840a714c8",
+    "snapshots/br-bcb-cmn-rc-2025-016--art-009-caput--cenario--snapshot-sintetico-rc16-art-9-caput-integrity-integridad--cf255b6668b4.json": "576dd559dfe30720d0d5b2583b4ac5e6a302daff2a7ca4f3225b52f11a15e4b1",
+    "snapshots/br-bcb-cmn-rc-2025-016--art-009-caput--cenario--snapshot-sintetico-rc16-art-9-caput-reliability-confiabi--e7c93752315b.json": "005ea923e252343aaa2440f03dfd44e57a842cd896e6dcae1cf95507aee86df8",
+    "snapshots/br-bcb-cmn-rc-2025-016--art-009-caput--cenario--snapshot-sintetico-rc16-art-9-caput-security-seguranca-d--3148146200b7.json": "937a3e03fac7c682e056a6008aa2f2f5cc02a346ac599c38a4dce9ca7f7ed9dc",
+    "snapshots/br-bcb-cmn-rc-2025-016--art-009-caput--cenario--snapshot-sintetico-rc16-art-9-caput-base-seis-evidencias--447a6c18a4c3.json": "7125ecd795c9cdf4c3ddd34b250151c1bb536f3f36903621a76f4860c77ef7aa"
+  }
+}

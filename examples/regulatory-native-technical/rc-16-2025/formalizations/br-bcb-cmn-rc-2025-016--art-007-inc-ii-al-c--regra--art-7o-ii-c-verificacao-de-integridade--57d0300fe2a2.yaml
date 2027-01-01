@@ -1,0 +1,56 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: RuleFormalization
+metadata:
+  id: RFORM-br-bcb-cmn-rc-2025-016--art-007-inc-ii-al-c--regra--art-7o-ii-c-verificacao-de-integridade--57d0300fe2a2
+  title: Art. 7º II c — verificação de integridade
+  status: draft
+spec:
+  profile: sbvr-typed/v3
+  target:
+    ref: BR-RC16-art-7-inc-II-al-c-integrity
+    digest: sha256:c473c51569e7d3f94d3f1a569a68a53a0553e9f21353574a606efd86d677eca3
+  sourceIdentity:
+    candidateId: RC16-art-7-inc-II-al-c-integrity
+    sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-7-inc-II-al-c
+    sourceTextSha256: 5fc6ace25a92f407edd284def0b85d9cfd123cc08129ac9661ec8f76b2c5eb29
+    canonicalCandidate: br-bcb-cmn-rc-2025-016--art-007-inc-ii-al-c--candidato--verificar-capacidade-integridade-de-dados--97e4fe24ef64
+  branches:
+    - id: integrity
+      sourceFragmentRef: art-7-inc-II-al-c
+      modality: obligation
+      bind:
+        - variable: a
+          conceptRef: TERM-RC16-C-DILIGENCIA
+        - variable: c
+          conceptRef: TERM-RC16-C-CONTRATO
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: t
+          conceptRef: TERM-RC16-C-TOMADORA
+      when:
+        op: fact
+        factRef: FACT-RC16-F-DILIGENCIA-CONTEXTO
+        bindings:
+          avaliacao: a
+          contrato: c
+          prestadora: p
+          tomadora: t
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-DIL-INTEGRIDADE
+        bindings:
+          prestadora: p
+          tomadora: t
+          avaliacao: a
+  review:
+    status: pending
+  claim: candidate-factual-observation-only
+  strictGate: blocked
+  limitations:
+    - O predicado é a verificação de capacidade para a dimensão nomeada; não prova propriedade técnica real.
+    - "Revisão obrigatória das ambiguidades de origem: RC16-A-06."
+    - Fato é recorte de avaliação de capacidade de integridade; não mede propriedade operacional ou limiar técnico e não resolve RC16-A-06.
+    - "REG24: technical factual recorte only; underlying review, scope, evidence and legal limitations remain."
+  questionRefs:
+    - Q-RC16-A06

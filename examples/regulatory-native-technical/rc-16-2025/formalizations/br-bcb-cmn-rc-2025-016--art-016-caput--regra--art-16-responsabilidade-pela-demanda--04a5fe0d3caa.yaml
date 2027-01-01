@@ -1,0 +1,47 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: RuleFormalization
+metadata:
+  id: RFORM-br-bcb-cmn-rc-2025-016--art-016-caput--regra--art-16-responsabilidade-pela-demanda--04a5fe0d3caa
+  title: Art. 16 — responsabilidade pela demanda
+  status: draft
+spec:
+  profile: sbvr-typed/v3
+  target:
+    ref: BR-RC16-art-16-caput-base
+    digest: sha256:5d8ab4a5d6779908014daa41d109b5ecec205cd4867f712552677b6705453e62
+  sourceIdentity:
+    candidateId: RC16-art-16-caput-base
+    sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-16-caput
+    sourceTextSha256: 0dc85897d52f725053c373bc5dd895b19b2d4fb915620779bcea5207573d7c4a
+    canonicalCandidate: br-bcb-cmn-rc-2025-016--art-016-caput--candidato--atender-demandas-de-seus-clientes--76c961cdaf7e
+  branches:
+    - id: responsabilidade
+      sourceFragmentRef: art-16-caput
+      modality: obligation
+      bind:
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: d
+          conceptRef: TERM-RC16-C-DEMANDA
+      when:
+        op: fact
+        factRef: FACT-RC16-F-DEMANDA-CONTEXTO
+        bindings:
+          demanda: d
+          prestadora: p
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-RESP-DEMANDA
+        bindings:
+          prestadora: p
+          demanda: d
+  review:
+    status: pending
+  claim: candidate-factual-observation-only
+  strictGate: blocked
+  limitations:
+    - O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.
+    - Fato de responsabilidade não comprova atendimento, resolução nem execução delegada; escopo do art. 4º requer comprovação.
+    - "REG24: technical factual recorte only; underlying review, scope, evidence and legal limitations remain."
+  questionRefs: []

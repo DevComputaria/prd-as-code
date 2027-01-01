@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "regulatory-native-technical-report/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "catalogSha256": {
+      "16": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "17": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d"
+    },
+    "reg15LockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "pins": {
+    "merge": "55928edf8a59817bf6faa03085f927ea7ee1b9d5",
+    "reg23Locks": {
+      "16": "2eafdbb8218af7a241a78448b00317a4efa6cc6b351486e2dcdb7a7817f7eeba",
+      "17": "8cd541500371b5394ed214869eca563e3832449f255eacd4e07235dd63ad1c48"
+    },
+    "reg18ReviewSha256": "b5ee437f1711e365a4933f0cac7ddb7b74eda4d7d3bdaf8cd858ef335740706a",
+    "reg18LockSha256": "4198ab18b13ffaf34148234c2075e0239716f7ee20561f1b2a6ef625c2b1d83e"
+  },
+  "resolution": 17,
+  "strictGate": "blocked",
+  "reviewStatus": "pending",
+  "operationalEvidence": "not-collected",
+  "preservedArtifacts": 280,
+  "reviewRecords": 2,
+  "historicalDecisionCases": 215,
+  "priorRform": 8,
+  "addedRform": 0,
+  "totalRform": 8,
+  "reviewedTechnical": 0,
+  "blockedTechnical": [],
+  "priorNativeCases": 43,
+  "newNativeCases": 0,
+  "totalNativeCases": 43,
+  "observations": 51,
+  "expectedRejections": 0,
+  "residualCoverage": {
+    "schemaVersion": "regulatory-native-residual-coverage/v1",
+    "resolution": 17,
+    "totalPartial": 33,
+    "withNativeSlice": 8,
+    "withoutNativeSlice": 25,
+    "profileTotal": 10,
+    "profileWithNativeSlice": 5,
+    "profileWithoutNativeSlice": 5,
+    "syntheticCases": 43,
+    "strictGate": "blocked"
+  },
+  "candidates": []
+}

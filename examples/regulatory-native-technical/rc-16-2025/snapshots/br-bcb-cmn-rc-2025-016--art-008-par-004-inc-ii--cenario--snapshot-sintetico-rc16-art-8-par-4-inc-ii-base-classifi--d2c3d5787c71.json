@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-008-par-004-inc-ii--regra--consideracao-factual-da-classificacao-de-nuvem-existente--c9f9ab76ec36",
+    "digest": "sha256:eeb430dc28e0c396fc3553fa38a6d98d49a7eae90817462b0c46f6fd5e8c0cf0"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC16-C-PRESTADORA": {
+        "members": [
+          "PREST"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC16-F-CLASSIFICACAO-NUVEM-EXISTE",
+        "bindings": {
+          "prestadora": "PREST"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-CLASSIFICACAO-NUVEM-CONSIDERADA",
+        "bindings": {
+          "prestadora": "PREST"
+        },
+        "value": "T"
+      }
+    ],
+    "events": []
+  }
+}

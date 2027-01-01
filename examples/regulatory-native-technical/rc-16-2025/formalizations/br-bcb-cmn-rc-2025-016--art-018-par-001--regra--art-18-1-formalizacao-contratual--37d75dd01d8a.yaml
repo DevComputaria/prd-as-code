@@ -1,0 +1,40 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: RuleFormalization
+metadata:
+  id: RFORM-br-bcb-cmn-rc-2025-016--art-018-par-001--regra--art-18-1-formalizacao-contratual--37d75dd01d8a
+  title: Art. 18 §1 — formalização contratual
+  status: draft
+spec:
+  profile: sbvr-typed/v3
+  target:
+    ref: BR-RC16-art-18-par-1-formalize
+    digest: sha256:4e9e045c665739979e008e64020a9766b30589e1326b97974dd5991fb87332ba
+  sourceIdentity:
+    candidateId: RC16-art-18-par-1-formalize
+    sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-18-par-1
+    sourceTextSha256: a314aa89ebf91347f7464eeeac0e5f0e29fa0afa774485e63e8f3b832ba96056
+    canonicalCandidate: br-bcb-cmn-rc-2025-016--art-018-par-001--candidato--formalizar-contratualmente-mecanismos-de-controle-de-qua--1737cdb12d42
+  branches:
+    - id: formalizacao
+      sourceFragmentRef: art-18-par-1
+      modality: obligation
+      bind:
+        - variable: c
+          conceptRef: TERM-RC16-C-CONTRATO
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-CONTROLE-QUALIDADE-CONTRATUAL
+        bindings:
+          contrato: c
+  review:
+    status: pending
+  claim: candidate-factual-observation-only
+  strictGate: blocked
+  limitations:
+    - Predicado de cláusula contratual, não autorização automática de medida; gravidade e padrões exigem revisão.
+    - "Revisão obrigatória das ambiguidades de origem: RC16-A-15."
+    - Fato de conteúdo por contrato não prova gestão de qualidade ou execução de medida. Gravidade e padrões continuam RC16-A-15.
+    - "REG24: technical factual recorte only; underlying review, scope, evidence and legal limitations remain."
+  questionRefs:
+    - Q-RC16-A15

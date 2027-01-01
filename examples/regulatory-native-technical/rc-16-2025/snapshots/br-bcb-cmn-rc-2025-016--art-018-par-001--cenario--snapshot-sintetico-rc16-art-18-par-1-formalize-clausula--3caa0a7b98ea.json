@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-018-par-001--regra--art-18-1-formalizacao-contratual--37d75dd01d8a",
+    "digest": "sha256:2c70388b8b14097e92b8751ff5b43ae4fcc65f01da16f37f28801e5ebd34eeac"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC16-C-CONTRATO": {
+        "members": [
+          "x1"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC16-F-CONTROLE-QUALIDADE-CONTRATUAL",
+        "value": "T",
+        "bindings": {
+          "contrato": "x1"
+        }
+      }
+    ],
+    "events": []
+  }
+}

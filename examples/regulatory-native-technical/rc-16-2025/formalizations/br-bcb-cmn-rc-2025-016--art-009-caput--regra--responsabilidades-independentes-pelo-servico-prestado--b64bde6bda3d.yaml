@@ -1,0 +1,150 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: RuleFormalization
+metadata:
+  id: RFORM-br-bcb-cmn-rc-2025-016--art-009-caput--regra--responsabilidades-independentes-pelo-servico-prestado--b64bde6bda3d
+  title: Responsabilidades independentes pelo serviço prestado
+  status: draft
+spec:
+  profile: sbvr-typed/v3
+  target:
+    ref: BR-RC16-art-9-caput-base
+    digest: sha256:4d80dba6bb659bf93f9490b0b8323853ff4b5c1bfa7774cad87cb3d4f357fa36
+  sourceIdentity:
+    candidateId: RC16-art-9-caput-base
+    sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-9-caput
+    sourceTextSha256: 32eddc58a71bfff2b5ae8d37543ed6880c0304027fd00f1303dbfc6ef61d4d03
+    canonicalCandidate: br-bcb-cmn-rc-2025-016--art-009-caput--candidato--garantir-confiabilidade-integridade-disponibilidade-segu--195509e44224
+  branches:
+    - id: B-GARANTIA-CONFIABILIDADE
+      sourceFragmentRef: art-9-caput
+      modality: obligation
+      bind:
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: s
+          conceptRef: TERM-RC16-C-SERVICO
+      when:
+        op: fact
+        factRef: FACT-RC16-F-SERVICO-PRESTADORA
+        bindings:
+          prestadora: p
+          servico: s
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-GARANTIA-CONFIABILIDADE
+        bindings:
+          prestadora: p
+          servico: s
+    - id: B-GARANTIA-INTEGRIDADE
+      sourceFragmentRef: art-9-caput
+      modality: obligation
+      bind:
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: s
+          conceptRef: TERM-RC16-C-SERVICO
+      when:
+        op: fact
+        factRef: FACT-RC16-F-SERVICO-PRESTADORA
+        bindings:
+          prestadora: p
+          servico: s
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-GARANTIA-INTEGRIDADE
+        bindings:
+          prestadora: p
+          servico: s
+    - id: B-GARANTIA-DISPONIBILIDADE
+      sourceFragmentRef: art-9-caput
+      modality: obligation
+      bind:
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: s
+          conceptRef: TERM-RC16-C-SERVICO
+      when:
+        op: fact
+        factRef: FACT-RC16-F-SERVICO-PRESTADORA
+        bindings:
+          prestadora: p
+          servico: s
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-GARANTIA-DISPONIBILIDADE
+        bindings:
+          prestadora: p
+          servico: s
+    - id: B-GARANTIA-SEGURANCA
+      sourceFragmentRef: art-9-caput
+      modality: obligation
+      bind:
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: s
+          conceptRef: TERM-RC16-C-SERVICO
+      when:
+        op: fact
+        factRef: FACT-RC16-F-SERVICO-PRESTADORA
+        bindings:
+          prestadora: p
+          servico: s
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-GARANTIA-SEGURANCA
+        bindings:
+          prestadora: p
+          servico: s
+    - id: B-GARANTIA-SIGILO
+      sourceFragmentRef: art-9-caput
+      modality: obligation
+      bind:
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: s
+          conceptRef: TERM-RC16-C-SERVICO
+      when:
+        op: fact
+        factRef: FACT-RC16-F-SERVICO-PRESTADORA
+        bindings:
+          prestadora: p
+          servico: s
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-GARANTIA-SIGILO
+        bindings:
+          prestadora: p
+          servico: s
+    - id: B-GARANTIA-REGULACAO
+      sourceFragmentRef: art-9-caput
+      modality: obligation
+      bind:
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: s
+          conceptRef: TERM-RC16-C-SERVICO
+      when:
+        op: fact
+        factRef: FACT-RC16-F-SERVICO-PRESTADORA
+        bindings:
+          prestadora: p
+          servico: s
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-GARANTIA-REGULACAO
+        bindings:
+          prestadora: p
+          servico: s
+  review:
+    status: pending
+  claim: candidate-factual-observation-only
+  strictGate: blocked
+  limitations:
+    - As propriedades e a regulação aplicável exigem critérios e evidências independentes; o modelo não prova garantia técnica.
+    - "Revisão obrigatória das ambiguidades de origem: RC16-A-12."
+    - O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.
+    - Separam-se as cinco propriedades de responsabilidade e o cumprimento da legislação/regulamentação aplicável; os fatos são entradas sintéticas do modelo, não atestam garantias técnicas, suficiência de evidência ou conformidade regulatória. Sem identificação da norma externa ou critério independente, F-GARANTIA-REGULACAO não pode ser inferido a partir das outras cinco dimensões.
+    - "REG24: technical factual recorte only; underlying review, scope, evidence and legal limitations remain."
+  questionRefs:
+    - Q-RC16-A12

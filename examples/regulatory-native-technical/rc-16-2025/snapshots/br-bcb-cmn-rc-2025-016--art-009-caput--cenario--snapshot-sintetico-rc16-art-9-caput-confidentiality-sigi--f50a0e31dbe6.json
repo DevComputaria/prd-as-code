@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-009-caput--regra--responsabilidade-de-sigilo-no-servico-identificado--cac1e0c8d364",
+    "digest": "sha256:743fee3f3533a107af36f0b864e421d87ef9a638563f70e50f7988b12e937879"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC16-C-PRESTADORA": {
+        "members": [
+          "PREST"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-SERVICO": {
+        "members": [
+          "SERV"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC16-F-SERVICO-PRESTADORA",
+        "bindings": {
+          "prestadora": "PREST",
+          "servico": "SERV"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-GARANTIA-SIGILO",
+        "bindings": {
+          "prestadora": "PREST",
+          "servico": "SERV"
+        },
+        "value": "T"
+      }
+    ],
+    "events": []
+  }
+}

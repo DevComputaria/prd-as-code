@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-008-par-004--regra--criterios-de-relevancia-e-consideracao-de-classificacao--ac01c5117520",
+    "digest": "sha256:91fd5a8179d7dd7f9bca334534ec082930520c10946fc011e975a78e72781664"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC16-C-PRESTADORA": {
+        "members": [
+          "PREST"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC16-F-RELEVANCIA-CRITERIOS",
+        "bindings": {
+          "prestadora": "PREST"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-CLASSIFICACAO-NUVEM-EXISTE",
+        "bindings": {
+          "prestadora": "PREST"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-CLASSIFICACAO-NUVEM-CONSIDERADA",
+        "bindings": {
+          "prestadora": "PREST"
+        },
+        "value": "T"
+      }
+    ],
+    "events": []
+  }
+}

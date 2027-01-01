@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-007-inc-ii-al-c--regra--art-7o-ii-c-verificacao-de-integridade--57d0300fe2a2",
+    "digest": "sha256:888c9dcc9ee216a8e75e2ee3f3eb98bbfb03060ab4e5cf9773aa7152a664c4ad"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC16-C-DILIGENCIA": {
+        "members": [
+          "a1"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-CONTRATO": {
+        "members": [
+          "c1"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-PRESTADORA": {
+        "members": [
+          "p1"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-TOMADORA": {
+        "members": [
+          "t1"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC16-F-DILIGENCIA-CONTEXTO",
+        "value": "T",
+        "bindings": {
+          "avaliacao": "a1",
+          "contrato": "c1",
+          "prestadora": "p1",
+          "tomadora": "t1"
+        }
+      },
+      {
+        "fact": "FACT-RC16-F-DIL-INTEGRIDADE",
+        "value": "T",
+        "bindings": {
+          "avaliacao": "a1",
+          "prestadora": "p1",
+          "tomadora": "t1"
+        }
+      }
+    ],
+    "events": []
+  }
+}

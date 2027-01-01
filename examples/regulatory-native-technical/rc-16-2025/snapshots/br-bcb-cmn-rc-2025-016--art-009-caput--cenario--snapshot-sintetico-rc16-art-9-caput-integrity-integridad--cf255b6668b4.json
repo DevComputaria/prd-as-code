@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "sbvr-observation/v1",
+  "formalization": {
+    "ref": "RFORM-br-bcb-cmn-rc-2025-016--art-009-caput--regra--responsabilidade-de-integridade-no-servico-identificado--5c5d36cf4252",
+    "digest": "sha256:48bdafea651a88602c45ec61e77e442a37b789b88dc6642dd5312cf5970273fe"
+  },
+  "datasetKind": "synthetic",
+  "snapshot": {
+    "domains": {
+      "TERM-RC16-C-PRESTADORA": {
+        "members": [
+          "PREST"
+        ],
+        "complete": true
+      },
+      "TERM-RC16-C-SERVICO": {
+        "members": [
+          "SERV"
+        ],
+        "complete": true
+      }
+    },
+    "facts": [
+      {
+        "fact": "FACT-RC16-F-SERVICO-PRESTADORA",
+        "bindings": {
+          "prestadora": "PREST",
+          "servico": "SERV"
+        },
+        "value": "T"
+      },
+      {
+        "fact": "FACT-RC16-F-GARANTIA-INTEGRIDADE",
+        "bindings": {
+          "prestadora": "PREST",
+          "servico": "SERV"
+        },
+        "value": "T"
+      }
+    ],
+    "events": []
+  }
+}

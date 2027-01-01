@@ -1,0 +1,41 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: RuleFormalization
+metadata:
+  id: RFORM-br-bcb-cmn-rc-2025-016--art-018-caput--regra--art-18-instituicao-de-mecanismos-de-qualidade--c2d2bf51ed53
+  title: Art. 18 — instituição de mecanismos de qualidade
+  status: draft
+spec:
+  profile: sbvr-typed/v3
+  target:
+    ref: BR-RC16-art-18-caput-base
+    digest: sha256:7a19e13621a81979a26a53b587f3979fb72232c28201a31e31963dc746c8fe33
+  sourceIdentity:
+    candidateId: RC16-art-18-caput-base
+    sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-18-caput
+    sourceTextSha256: b5028c63c8ee60dca93ac7406e92133a2728c3b036f9f0ae59dfe398d59cf1d3
+    canonicalCandidate: br-bcb-cmn-rc-2025-016--art-018-caput--candidato--instituir-controle-de-qualidade-da-atuacao-da-tomadora--71e669450a68
+  branches:
+    - id: mecanismo-qualidade
+      sourceFragmentRef: art-18-caput
+      modality: obligation
+      bind:
+        - variable: x
+          conceptRef: TERM-RC16-C-PRESTADORA
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-CONTROLE-QUALIDADE
+        bindings:
+          prestadora: x
+  review:
+    status: pending
+  claim: candidate-factual-observation-only
+  strictGate: blocked
+  limitations:
+    - Efetividade depende de indicadores e parâmetros adequados.
+    - "Revisão obrigatória das ambiguidades de origem: RC16-A-15."
+    - O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.
+    - O predicado nativo tem apenas papel prestadora; não permite observar tomadora, mecanismo específico, indicador ou SLA. Não prova efetividade. RC16-A-15 permanece.
+    - "REG24: technical factual recorte only; underlying review, scope, evidence and legal limitations remain."
+  questionRefs:
+    - Q-RC16-A15

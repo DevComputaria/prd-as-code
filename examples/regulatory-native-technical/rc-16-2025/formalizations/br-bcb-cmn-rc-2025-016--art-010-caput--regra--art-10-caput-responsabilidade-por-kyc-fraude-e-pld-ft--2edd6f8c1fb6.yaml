@@ -1,0 +1,61 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: RuleFormalization
+metadata:
+  id: RFORM-br-bcb-cmn-rc-2025-016--art-010-caput--regra--art-10-caput-responsabilidade-por-kyc-fraude-e-pld-ft--2edd6f8c1fb6
+  title: Art. 10 caput — responsabilidade por KYC, fraude e PLD-FT
+  status: draft
+spec:
+  profile: sbvr-typed/v3
+  target:
+    ref: BR-RC16-art-10-caput-base
+    digest: sha256:4d29ae906b5bbd6065c29261edb210cac5a9a1dc43b82bdb08891daa86f014a4
+  sourceIdentity:
+    candidateId: RC16-art-10-caput-base
+    sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-10-caput
+    sourceTextSha256: 6e0fb625b7b6b67857ae35b76a47af1a98f9df3e4631673b1280316e40557bd8
+    canonicalCandidate: br-bcb-cmn-rc-2025-016--art-010-caput--candidato--responder-por-politicas-procedimentos-e-controles-enumer--2d64c00df025
+  branches:
+    - id: kyc
+      sourceFragmentRef: art-10-caput
+      modality: obligation
+      bind:
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-RESP-KYC
+        bindings:
+          prestadora: p
+    - id: fraude
+      sourceFragmentRef: art-10-caput
+      modality: obligation
+      bind:
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-RESP-FRAUDE
+        bindings:
+          prestadora: p
+    - id: pld-ft
+      sourceFragmentRef: art-10-caput
+      modality: obligation
+      bind:
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-RESP-PLD-FT
+        bindings:
+          prestadora: p
+  review:
+    status: pending
+  claim: candidate-factual-observation-only
+  strictGate: blocked
+  limitations:
+    - As obrigações materiais de normas de KYC, fraude e PLD-FT não foram convertidas neste recorte.
+    - O candidato é agrupador; sua formulação representa o recorte indicado, não substitui as partes decomponíveis.
+    - Recorte distingue responsabilidades documentadas; não comprova execução, eficácia nem adequação das políticas ou normas externas.
+    - "REG24: technical factual recorte only; underlying review, scope, evidence and legal limitations remain."
+  questionRefs: []
