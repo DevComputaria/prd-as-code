@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- REG-19 / NATIVE-01: kind nativo RuleFormalization draft (RFORM,
+  sbvr-typed/v3), schema e verificação estática de alvo/digest, origem,
+  modalidade/fragmento, escopo lexical e referências. Quatro fixtures
+  aditivas RC16/17 originadas de REG17 (sem executar fatos nativamente).
+  Digests de 984 artefatos históricos e dois ReviewRecord preservados,
+  981 casos históricos; strict bloqueado, nenhuma promoção/Evidence.
+  NATIVE-02–05 pendentes.
+
 - REG-18: triagem do perfil de 94 candidatos consolidada (84 RC16/10 RC17),
   com 71 novas revisões RC16: 23 recortes técnicos, 6 extensões de perfil,
   9 bloqueios externos/humanos e 33 recortes estruturais/documentais.

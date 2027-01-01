@@ -22,6 +22,7 @@
     "opa:server:test": "node scripts/test-opa-server.mjs",
     "opa:conformance": "node scripts/test-opa-conformance.mjs",
     "opa:report": "node scripts/opa.report.mjs",
+    "native:formalization:check": "npm run build --silent && node examples/regulatory-native-v3/project.mjs --check",
     "profile:roadmap:check": "npm run build --silent && node examples/regulatory-profile-roadmap/project.mjs --check",
     "experimental:expansion:check": "npm run build --silent && node examples/regulatory-expansion/project.mjs --check",
     "experimental:check": "npm run build --silent && node examples/regulatory-experimental/project.mjs --check",

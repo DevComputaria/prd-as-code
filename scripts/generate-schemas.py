@@ -59,13 +59,35 @@ specs['ReviewRecord']=obj({
  'targets':arr(review_target,3),'answers':arr(review_answer,1)
 })
 
+# REG-19 / NATIVE-01: a draft-only candidate, not a replacement BusinessRule.
+local_ref={'$ref':'#/$defs/localExpression'}
+local_expr={'oneOf':[
+ obj({'op':const('fact'),'factRef':ident,'bindings':{'type':'object','additionalProperties':s}}),
+ obj({'op':{'enum':['all','any']},'operands':arr(local_ref,2)}),
+ obj({'op':const('not'),'operand':local_ref}),
+ obj({'op':const('implies'),'antecedent':local_ref,'consequent':local_ref}),
+ obj({'op':{'enum':['forall','exists']},'variable':{'type':'string','pattern':'^[A-Za-z][A-Za-z0-9_]*$'},'conceptRef':ident,'body':local_ref})
+]}
+local_bind=obj({'variable':{'type':'string','pattern':'^[A-Za-z][A-Za-z0-9_]*$'},'conceptRef':ident})
+local_branch=obj({'id':{'type':'string','pattern':'^[A-Za-z][A-Za-z0-9_-]*$'},'sourceFragmentRef':s,'modality':{'enum':['necessity','obligation','prohibition','permission']},'bind':arr(local_bind,1),'when':local_ref,'unless':local_ref,'assertion':local_ref},['id','sourceFragmentRef','modality','bind','assertion'])
+formalization_source=obj({'candidateId':s,'sourceRevision':commit,'sourceLocator':s,'sourceTextSha256':sha,'canonicalCandidate':s})
+specs['RuleFormalization']=obj({
+ 'profile':const('sbvr-typed/v3'),
+ 'target':obj({'ref':ident,'digest':review_digest}),
+ 'sourceIdentity':formalization_source,'branches':arr(local_branch,1),
+ 'review':obj({'status':const('pending')}),
+ 'claim':const('candidate-factual-observation-only'),
+ 'strictGate':const('blocked'),
+ 'limitations':dict(arr(s,1),uniqueItems=True),'questionRefs':dict(arr(ident),uniqueItems=True)
+})
+
 meta=obj({'id':ident,'title':s,'status':{'enum':['draft','active','deprecated']}})
-def artifact(kind,spec):return obj({'apiVersion':const('prd.devcomputaria/v1alpha1'),'kind':const(kind),'metadata':meta,'spec':spec,'links':arr(link)},['apiVersion','kind','metadata','spec'])
-umbrella={'$schema':'http://json-schema.org/draft-07/schema#','$id':'https://prd.devcomputaria/schemas/artifact','$defs':{'expression':expr,'typedExpression':typed_expr},'oneOf':[artifact(k,v) for k,v in specs.items()]}
+def artifact(kind,spec):return obj({'apiVersion':const('prd.devcomputaria/v1alpha1'),'kind':const(kind),'metadata':obj({'id':ident,'title':s,'status':const('draft')}) if kind=='RuleFormalization' else meta,'spec':spec,'links':arr(link)},['apiVersion','kind','metadata','spec'])
+umbrella={'$schema':'http://json-schema.org/draft-07/schema#','$id':'https://prd.devcomputaria/schemas/artifact','$defs':{'expression':expr,'typedExpression':typed_expr,'localExpression':local_expr},'oneOf':[artifact(k,v) for k,v in specs.items()]}
 # IDs are identifiers, not remotely fetched schemas; validation always loads local files.
 (r/'artifact.schema.json').write_text(json.dumps(umbrella,ensure_ascii=False,indent=2)+'\n')
 for k,v in specs.items():
- schema={'$schema':'http://json-schema.org/draft-07/schema#','$defs':{'expression':expr,**({'typedExpression':typed_expr} if k=='BusinessRule' else {})},**artifact(k,v)}
+ schema={'$schema':'http://json-schema.org/draft-07/schema#','$defs':{'expression':expr,**({'typedExpression':typed_expr} if k=='BusinessRule' else {}),**({'localExpression':local_expr} if k=='RuleFormalization' else {})},**artifact(k,v)}
  (r/(k+'.schema.json')).write_text(json.dumps(schema,ensure_ascii=False,indent=2)+'\n')
 config=obj({'apiVersion':const('prd.devcomputaria/v1alpha1'),'name':s,'language':{'enum':['pt','en']},'product':s,'policies':obj({'requireCitations':{'type':'boolean'}})})
 (r/'config.schema.json').write_text(json.dumps(config,indent=2)+'\n')

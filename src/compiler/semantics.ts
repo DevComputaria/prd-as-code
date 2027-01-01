@@ -6,6 +6,7 @@ import { uniqueEdges } from '../domain/graph.js';
 import { inspectTypedRule, inspectTypedConflicts } from './sbvr-typed.js';
 import type { TypedConflict } from './sbvr-typed.js';
 import { inspectReviewRecord } from './review-record.js';
+import { inspectRuleFormalization } from './rule-formalization.js';
 interface ProcessSpec {
   nodes: { id: string; type: string; decisionRef?: string }[];
   flows: { id: string; from: string; to: string; label?: string; default?: boolean }[];
@@ -17,6 +18,7 @@ export function inspectSemantics(sources: SourceArtifact[], scenarios: Scenario[
   const typedConflicts: TypedConflict[] = [];
   const externalIdentities = new Map<string,string>();
   const reviewIdentities = new Map<string,string>();
+  const formalizationIdentities = new Map<string,string>();
   function issue(code: string, message: string, source?: SourceArtifact, severity: Diagnostic['severity'] = 'error') {
     diagnostics.push({ code, severity, message, file: source?.path, artifactId: source?.artifact.metadata.id });
   }
@@ -115,9 +117,11 @@ export function inspectSemantics(sources: SourceArtifact[], scenarios: Scenario[
       for (const scenario of p.scenarios ?? []) if (!scenarios.some(sc => sc.id === scenario)) issue('UNKNOWN_SCENARIO', `${scenario} does not exist.`, s); else edges.push({ from: scenario, to: id, relation: 'illustrates' });
     }
     if (a.kind === 'ReviewRecord') inspectReviewRecord(s,byId,reviewIdentities,issue,reference);
+    if (a.kind === 'RuleFormalization') inspectRuleFormalization(s,byId,formalizationIdentities,issue,reference);
     if (a.kind === 'Evidence') {
       reference(s, spec.subjectRef as string, 'evidence-for');
       const subject = byId.get(spec.subjectRef as string);
+      if (subject?.artifact.kind === 'RuleFormalization') issue('RFORM_NOT_EVIDENCE', 'Draft candidate formalization cannot be a compliance Evidence subject.', s);
       if (subject && subject.digest !== spec.subjectDigest) issue('STALE_EVIDENCE', 'Evidence is pinned to an older artifact digest.', s);
       if (Number.isNaN(Date.parse(spec.executedAt as string))) issue('INVALID_TIMESTAMP', 'executedAt must be a parseable timestamp.', s);
     }

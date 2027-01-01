@@ -1,0 +1,81 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: RuleFormalization
+metadata:
+  id: RFORM-br-bcb-cmn-rc-2025-017--art-008-caput--regra--guardas-documentais-e-excecoes-independentes-do-art-8o--eba5dfad6417
+  title: Guardas documentais e exceções independentes do art. 8º
+  status: draft
+spec:
+  profile: sbvr-typed/v3
+  target:
+    ref: BR-RC17-art-8-caput-base
+    digest: sha256:03dad040205bd5cdbb693fe2183bf285da4f4504a27efb32b2d4ce6d8a47dea0
+  sourceIdentity:
+    candidateId: RC17-art-8-caput-base
+    sourceRevision: 8129ac2fece8fe04e83133f8525bfbf56719f734
+    sourceLocator: 2025/normativos_52767#art-8-caput
+    sourceTextSha256: 5df82657648dc4ae060ba3de066ca71e92ea0c873d78f340c84edc948cd75996
+    canonicalCandidate: br-bcb-cmn-rc-2025-017--art-008-caput--candidato--vedar-contratacao-parceria-entidades-nao-sujeitas-a-auto--70e3f252e4b6
+  branches:
+    - id: B-INCIDENCIA
+      sourceFragmentRef: art-8-caput
+      modality: prohibition
+      bind:
+        - variable: i
+          conceptRef: TERM-RC17-C-INST
+        - variable: v
+          conceptRef: TERM-RC17-C-VINCULO
+        - variable: e
+          conceptRef: TERM-RC17-C-ART8-ENTIDADE
+        - variable: a
+          conceptRef: TERM-RC17-C-ART8-AVALIACAO-INCISOS
+      when:
+        op: all
+        operands:
+          - op: fact
+            factRef: FACT-RC17-F-ART8-OFERTA
+            bindings:
+              vinculo: v
+          - op: fact
+            factRef: FACT-RC17-F-ART8-NAO-SUJEITA
+            bindings:
+              entidade: e
+          - op: fact
+            factRef: FACT-RC17-F-ART8-INCISOS-ENQUADRAMENTO
+            bindings:
+              avaliacao: a
+              instituicao: i
+              vinculo: v
+              entidade: e
+      unless:
+        op: any
+        operands:
+          - op: fact
+            factRef: FACT-RC17-F-ART8-EXCECAO-I
+            bindings:
+              vinculo: v
+              entidade: e
+          - op: fact
+            factRef: FACT-RC17-F-ART8-EXCECAO-II
+            bindings:
+              vinculo: v
+      assertion:
+        op: fact
+        factRef: FACT-RC17-F-ART8-FIRMA-VINCULO
+        bindings:
+          instituicao: i
+          vinculo: v
+          entidade: e
+  review:
+    status: pending
+  claim: candidate-factual-observation-only
+  strictGate: blocked
+  limitations:
+    - "A-11: os predicados F-ART8-INC-I e F-ART8-INC-II registram evidências separadas; não se introduz all/any para sua composição. F-ART8-INCISOS-ENQUADRAMENTO é entrada de revisão humana documentada, não resultado inferido pelo modelo nem substituto da interpretação pendente."
+    - Sem avaliação válida do vínculo e dos dois incisos não há decisão automática. A ausência de prova de sujeição à autorização, de evidência dos incisos ou de evidência de exceção não autoriza concluir a vedação, nem sua não incidência.
+    - As hipóteses do § 2º são preservadas como exceções separadas, somente quando comprovadas; o modelo não decide enquadramento à legislação do inciso I nem classifica atividades acessórias/operacionais do inciso II (A-05/A-06).
+    - A modalidade prohibition é herdada do candidato; a asserção positiva representa a conduta objeto da vedação, não uma permissão ou ordem de contratação. Art. 8º § 1º e seu prazo são tratados separadamente.
+    - Formulação parcial de incidência condicionada à avaliação; não aprovada, não executável como decisão de conformidade, não resolve A-11 e não modifica o gate de promoção pendente.
+    - A-11 permanece pendente; o fato de enquadramento é entrada documental sintética, não composição inferida de incisos. Exceção documentada não aprova contratação.
+    - "NATIVE-01: only candidate representation and static validation; no native factual evaluation or compliance."
+  questionRefs:
+    - Q-RC17-A11

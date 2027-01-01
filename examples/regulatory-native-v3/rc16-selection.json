@@ -1,0 +1,18 @@
+[
+  {
+    "candidateId": "RC16-art-6-inc-III-base",
+    "phase": "reg17",
+    "branchSources": {
+      "inc-III": "art-6-inc-III"
+    },
+    "rationale": "Inciso III delimita contrato vigente com outra prestadora de depósitos de poupança; F-VIGENTE-OUTRA-POUPANCA e F-PARTES-PROPOSTA preservam o escopo exato. A exceção cumulativa F-TOMADORA-ART1 e F-MESMO-CONGLOMERADO permanece na mesma formulação do candidato, conforme parágrafo único, sem criar ramo ou fonte autônoma. F-FORMALIZA-PROPOSTA descreve ocorrência factual, não autorização jurídica. Vigência, enquadramento e conglomerado requerem comprovação; revisão pendente."
+  },
+  {
+    "candidateId": "RC16-art-6-inc-IV-base",
+    "phase": "reg17",
+    "branchSources": {
+      "inc-IV": "art-6-inc-IV"
+    },
+    "rationale": "Inciso IV delimita contrato vigente com outra prestadora de contas de pagamento pré-pagas; F-VIGENTE-OUTRA-PREPAGA e F-PARTES-PROPOSTA distinguem esta modalidade da poupança, depósitos à vista e pós-pagas. A exceção cumulativa F-TOMADORA-ART1 e F-MESMO-CONGLOMERADO está restrita ao ramo e mantém referência normativa no candidato, sem inventar fonte de filho. F-FORMALIZA-PROPOSTA é ocorrência factual; ausência de prova de vigência ou exceção não autoriza contratar. Revisão pendente."
+  }
+]

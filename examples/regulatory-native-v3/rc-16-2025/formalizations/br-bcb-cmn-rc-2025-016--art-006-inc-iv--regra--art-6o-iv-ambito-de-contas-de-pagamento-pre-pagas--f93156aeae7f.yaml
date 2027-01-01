@@ -1,0 +1,69 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: RuleFormalization
+metadata:
+  id: RFORM-br-bcb-cmn-rc-2025-016--art-006-inc-iv--regra--art-6o-iv-ambito-de-contas-de-pagamento-pre-pagas--f93156aeae7f
+  title: Art. 6º IV — âmbito de contas de pagamento pré-pagas
+  status: draft
+spec:
+  profile: sbvr-typed/v3
+  target:
+    ref: BR-RC16-art-6-inc-IV-base
+    digest: sha256:430aee0d6610a2eaa4c1b75ee05208e0248503604d482b55ac8bf2be7513fd93
+  sourceIdentity:
+    candidateId: RC16-art-6-inc-IV-base
+    sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+    sourceLocator: 2025/normativos_52766#art-6-inc-IV
+    sourceTextSha256: 89c128cb8a559d6dd9f5ef3356cc199188589d914b5400998d85abfec46f99cc
+    canonicalCandidate: br-bcb-cmn-rc-2025-016--art-006-inc-iv--candidato--formalizar-contrato-tomadora-com-contrato-vigente-de-con--49d263834353
+  branches:
+    - id: inc-IV
+      sourceFragmentRef: art-6-inc-IV
+      modality: prohibition
+      bind:
+        - variable: c
+          conceptRef: TERM-RC16-C-PROPOSTA
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: t
+          conceptRef: TERM-RC16-C-TOMADORA
+      when:
+        op: all
+        operands:
+          - op: fact
+            factRef: FACT-RC16-F-PARTES-PROPOSTA
+            bindings:
+              proposta: c
+              prestadora: p
+              tomadora: t
+          - op: fact
+            factRef: FACT-RC16-F-VIGENTE-OUTRA-PREPAGA
+            bindings:
+              tomadora: t
+              prestadora: p
+      unless:
+        op: all
+        operands:
+          - op: fact
+            factRef: FACT-RC16-F-TOMADORA-ART1
+            bindings:
+              tomadora: t
+          - op: fact
+            factRef: FACT-RC16-F-MESMO-CONGLOMERADO
+            bindings:
+              prestadora: p
+              tomadora: t
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-FORMALIZA-PROPOSTA
+        bindings:
+          prestadora: p
+          proposta: c
+  review:
+    status: pending
+  claim: candidate-factual-observation-only
+  strictGate: blocked
+  limitations:
+    - Art. 6º, parágrafo único, é exceção cumulativa e restrita aos incisos II a V; não autoriza automaticamente a contratação. Vigência, escopo e conglomerado exigem comprovação. O texto explicita a categoria do contrato vigente com outra prestadora; a composição do escopo da nova proposta não recebe condição adicional sem revisão.
+    - Fato de formalização é ocorrência; T não é autorização; F não prova conformidade integral. Inexistência de relacionamento não é deduzida por inventário incompleto.
+    - "NATIVE-01: only candidate representation and static validation; no native factual evaluation or compliance."
+  questionRefs: []

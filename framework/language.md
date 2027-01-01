@@ -61,3 +61,9 @@ Identidade de conta e papel declarado não autenticam competência.
 Este perfil não promove artefatos, não resolve questões bloqueantes
 e permanece incompatível com strict enquanto pendente. Veja
 [review-record](profiles/review-record.md).
+
+
+`RuleFormalization` (`sbvr-typed/v3`, prefixo RFORM) é a representação
+candidata aditiva NATIVE-01 vinculada a um BusinessRule parcial por ID e
+digest. Não substitui a regra, não executa a AST, não é Evidence e mantém
+strict bloqueado. Veja [perfil v3](profiles/sbvr-typed-v3.md).

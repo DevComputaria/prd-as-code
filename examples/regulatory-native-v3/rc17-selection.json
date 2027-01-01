@@ -1,0 +1,18 @@
+[
+  {
+    "candidateId": "RC17-art-8-caput-base",
+    "phase": "reg17",
+    "branchSources": {
+      "B-INCIDENCIA": "art-8-caput"
+    },
+    "rationale": "Recorte de incidência documental já modelado no REG17, com guarda de enquadramento humano e exceções comprovadas. Preserva Q-RC17-A11, a modalidade de proibição e o vínculo ao caput; não infere a composição dos incisos nem autorização ou conformidade a partir da asserção factual."
+  },
+  {
+    "candidateId": "RC17-art-9-par-2-inc-II-base",
+    "phase": "reg17",
+    "branchSources": {
+      "B-ELABORA-APRESENTA": "art-9-par-2-inc-II"
+    },
+    "rationale": "Recorte não temporal do REG17 que exige uma mesma testemunha local de plano elaborado e apresentado; a âncora é o inciso II do § 2º, não as exceções do § 4º. Preserva Q-RC17-A13 e a obrigação original sem calcular o prazo de 120 dias, decidir aplicabilidade ou alegar conformidade."
+  }
+]
