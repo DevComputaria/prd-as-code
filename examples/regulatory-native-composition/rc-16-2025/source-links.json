@@ -1,0 +1,103 @@
+{
+  "sourceRevision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+  "catalogPath": "normative/catalogs/rc16-normative-catalog.yaml",
+  "catalogSha256": "9a107d719200009cc99ce90b58f57126f787d8b42e25646f174e0f5686ab4a57",
+  "parent": {
+    "candidateId": "RC16-art-6-caput-base",
+    "fragmentId": "art-6-caput",
+    "sourceLocator": "2025/normativos_52766#art-6-caput",
+    "sourceTextSha256": "cd290ac578838b11ad37b40deae5615750eff886b9935061bce913e9a04da368",
+    "parent": null,
+    "children": [
+      "art-6-inc-I",
+      "art-6-inc-II",
+      "art-6-inc-III",
+      "art-6-inc-IV",
+      "art-6-inc-V",
+      "art-6-inc-VI",
+      "art-6-par-unico"
+    ],
+    "sourceContextRefs": [],
+    "modality": "prohibition"
+  },
+  "branches": [
+    {
+      "branchId": "inc-I",
+      "candidateId": "RC16-art-6-inc-I-base",
+      "fragmentId": "art-6-inc-I",
+      "sourceLocator": "2025/normativos_52766#art-6-inc-I",
+      "sourceTextSha256": "3b57ab75266062c598859d4534f01d7814c5cb7c94f77206215c707577811451",
+      "parent": "art-6-caput",
+      "children": [],
+      "sourceContextRefs": [
+        "art-6-caput"
+      ],
+      "modality": "prohibition"
+    },
+    {
+      "branchId": "inc-II",
+      "candidateId": "RC16-art-6-inc-II-base",
+      "fragmentId": "art-6-inc-II",
+      "sourceLocator": "2025/normativos_52766#art-6-inc-II",
+      "sourceTextSha256": "f282f33a2760a4448c749344d8ebf51a0d997effb3ea1d977097729a2cfb68f2",
+      "parent": "art-6-caput",
+      "children": [],
+      "sourceContextRefs": [
+        "art-6-caput"
+      ],
+      "modality": "prohibition"
+    },
+    {
+      "branchId": "inc-III",
+      "candidateId": "RC16-art-6-inc-III-base",
+      "fragmentId": "art-6-inc-III",
+      "sourceLocator": "2025/normativos_52766#art-6-inc-III",
+      "sourceTextSha256": "f4ea1a46c500534d6df12243a8483de1033120dafce0f9e6a27d97145c0a160a",
+      "parent": "art-6-caput",
+      "children": [],
+      "sourceContextRefs": [
+        "art-6-caput"
+      ],
+      "modality": "prohibition"
+    },
+    {
+      "branchId": "inc-IV",
+      "candidateId": "RC16-art-6-inc-IV-base",
+      "fragmentId": "art-6-inc-IV",
+      "sourceLocator": "2025/normativos_52766#art-6-inc-IV",
+      "sourceTextSha256": "89c128cb8a559d6dd9f5ef3356cc199188589d914b5400998d85abfec46f99cc",
+      "parent": "art-6-caput",
+      "children": [],
+      "sourceContextRefs": [
+        "art-6-caput"
+      ],
+      "modality": "prohibition"
+    },
+    {
+      "branchId": "inc-V",
+      "candidateId": "RC16-art-6-inc-V-base",
+      "fragmentId": "art-6-inc-V",
+      "sourceLocator": "2025/normativos_52766#art-6-inc-V",
+      "sourceTextSha256": "acbcbb9e6ead8593222a3977384aae3c1d7b1ac00afb4fc3c48bc36d68cc8620",
+      "parent": "art-6-caput",
+      "children": [],
+      "sourceContextRefs": [
+        "art-6-caput"
+      ],
+      "modality": "prohibition"
+    },
+    {
+      "branchId": "inc-VI",
+      "candidateId": "RC16-art-6-inc-VI-base",
+      "fragmentId": "art-6-inc-VI",
+      "sourceLocator": "2025/normativos_52766#art-6-inc-VI",
+      "sourceTextSha256": "933cf203fdabda7221e9627a065a65a582bc335c1d05a338bf3bd9a6035c4a47",
+      "parent": "art-6-caput",
+      "children": [],
+      "sourceContextRefs": [
+        "art-6-caput"
+      ],
+      "modality": "prohibition"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "schemaVersion": "regulatory-native-02-report/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "catalogSha256": {
+      "16": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "17": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d"
+    },
+    "reg15LockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "pins": {
+    "merge": "3054ed47bb033a68bfffa98a76582db56db5f661",
+    "nativeLocks": {
+      "16": "341d9c6d24d78f728017055cffcf3b169dd1e9abc11c0cf7393b453beb52abee",
+      "17": "caa0386ca6f78d1cb90616847d3f443978cd705a571bfbf460a3b924b66e7d8c"
+    },
+    "experimentalLocks": {
+      "16": "70ba5bcad842a3de4b73a687464e0998351411292e3e6d58d131a6cfa81318f4",
+      "17": "88331f38a667d3a6cc385f11ab8192cbb672a83d777d90c56126c3b500840fa7"
+    },
+    "sourceLinks": {
+      "16": "71347158cd5ea4d595a99915ada71ad219cee5ca8e28a1f4265890b528bd4c65",
+      "17": "0d6300a46ae48885006e3cf30a101a7790ab9da87c3de9969c94dac892bf0ada"
+    }
+  },
+  "resolution": 17,
+  "stage": "NATIVE-02",
+  "nativeEvaluation": "not-implemented",
+  "reviewStatus": "pending",
+  "strictGate": "blocked",
+  "priorArtifacts": 274,
+  "priorRform": 2,
+  "added": 1,
+  "reviewRecords": 2,
+  "modelCases": 215,
+  "composition": {
+    "id": "RFORM-br-bcb-cmn-rc-2025-017--art-010-caput--regra--ramos-separados-da-alteracao-exclusiva-de-nome--5bc19fcca617",
+    "file": "formalizations/br-bcb-cmn-rc-2025-017--art-010-caput--regra--ramos-separados-da-alteracao-exclusiva-de-nome--5bc19fcca617.yaml",
+    "target": {
+      "ref": "BR-RC17-art-10-caput-base",
+      "digest": "sha256:5dc1f2c41f0f6b94ff32b353e40e4a795be00256ff3a900aa13d0d81ab1eb2ae"
+    },
+    "experimental": {
+      "file": "models/br-bcb-cmn-rc-2025-017--art-010-caput--regra--ramos-separados-da-alteracao-exclusiva-de-nome--005fdc4d6982.yaml",
+      "digest": "39df143c2e9f848ab51d2fef6a6511bd0fdb00446102387e08f978463e144e48",
+      "previousCases": 5,
+      "nativeExecution": "not-implemented"
+    },
+    "branches": [
+      {
+        "id": "B-EFETIVA",
+        "sourceAnchor": {
+          "ref": "BR-RC17-art-10-inc-I-base",
+          "digest": "sha256:0271d7d85fe01f96a1d4c1840bc2830f34e6c381a770c49905bedaa47eca30af",
+          "sourceRevision": "68ef83008526d670380c155743282383bf5099f4",
+          "sourceLocator": "2025/normativos_52767#art-10-inc-I",
+          "sourceTextSha256": "699a1f4ab333f214c1e1b5892af15308ebe7bc1ccc5ff5be595374e1c1e03efd",
+          "parentFragmentRef": "art-10-caput",
+          "relation": "direct-structural-child",
+          "catalogRevision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+          "catalogSha256": "035594798bc0d3a636b8ab7de2596c31e93993e65a44cf895d243aae9eec3e36"
+        },
+        "modality": "obligation"
+      },
+      {
+        "id": "B-COMUNICA",
+        "sourceAnchor": {
+          "ref": "BR-RC17-art-10-inc-II-base",
+          "digest": "sha256:4f351d73b1540eb4256ccef44734f3ec5fd551e50cb68e07e5253ee8329d669b",
+          "sourceRevision": "68ef83008526d670380c155743282383bf5099f4",
+          "sourceLocator": "2025/normativos_52767#art-10-inc-II",
+          "sourceTextSha256": "4333c042a4e003bde3cca607e78be4b396d2f92bd00c421b3f9d07a8d97157f3",
+          "parentFragmentRef": "art-10-caput",
+          "relation": "direct-structural-child",
+          "catalogRevision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+          "catalogSha256": "035594798bc0d3a636b8ab7de2596c31e93993e65a44cf895d243aae9eec3e36"
+        },
+        "modality": "obligation"
+      }
+    ],
+    "omittedFragments": [
+      "art-10-par-unico"
+    ],
+    "changes": [
+      {
+        "branch": "B-COMUNICA",
+        "change": "child guard F-EFETIVA-NOME restored",
+        "previousGuard": {
+          "op": "fact",
+          "factRef": "FACT-RC17-F-ALTERACAO-UNICA",
+          "bindings": {
+            "instituicao": "i",
+            "alteracao": "a"
+          }
+        },
+        "childGuard": {
+          "op": "all",
+          "operands": [
+            {
+              "op": "fact",
+              "factRef": "FACT-RC17-F-ALTERACAO-UNICA",
+              "bindings": {
+                "instituicao": "i",
+                "alteracao": "a"
+              }
+            },
+            {
+              "op": "fact",
+              "factRef": "FACT-RC17-F-EFETIVA-NOME",
+              "bindings": {
+                "instituicao": "i",
+                "alteracao": "a"
+              }
+            }
+          ]
+        },
+        "historicalCaseParity": "not-claimed"
+      }
+    ],
+    "analyses": [
+      {
+        "branch": "B-EFETIVA",
+        "scopeAtoms": 1,
+        "totalAtoms": 2,
+        "claim": "propositional-abstraction-only",
+        "scope": "possible-abstraction",
+        "assertion": "contingent-abstraction"
+      },
+      {
+        "branch": "B-COMUNICA",
+        "scopeAtoms": 2,
+        "totalAtoms": 2,
+        "claim": "propositional-abstraction-only",
+        "scope": "possible-abstraction",
+        "assertion": "inconclusive",
+        "reason": "quantified-assertion"
+      }
+    ],
+    "rationale": "No catálogo normativo LexFlow fixado em cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6, ambos os incisos constam em children do art-10-caput e declaram parent e ancestorScopeRefs apontando ao caput; os candidatos correspondentes declaram sourceFragment e sourceContextRefs coerentes, modality obligation e revisão pending. A guarda F-ALTERACAO-UNICA e asserção F-EFETIVA-NOME de B-EFETIVA coincidem com o inciso I. A asserção F-COMUNICA-NOME de B-COMUNICA coincide com a do inciso II, mas o recorte REG17 usa apenas F-ALTERACAO-UNICA como guarda; o filho nativo exige também F-EFETIVA-NOME, consistente com o marco após efetivação no texto. Não tratar o recorte REG17 como equivalente ao filho: uma projeção fiel deve preservar esse segundo fato de guarda, mantendo ausência de evidência como desconhecida, sem alterar o piloto histórico. Ambos os filhos têm limitações e questões pendentes (A13; também A08 para o inciso II). O parágrafo único é outro filho direto com modalidade permission e não integra estes dois ramos. Prazos de um ano desde a vigência e de 90 dias após efetivação permanecem distintos, sem AST temporal, cálculo de datas ou alegação de conformidade."
+  }
+}

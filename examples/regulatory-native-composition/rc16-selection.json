@@ -1,0 +1,30 @@
+{
+  "candidateId": "RC16-art-6-caput-base",
+  "branchSources": {
+    "inc-I": {
+      "candidateId": "RC16-art-6-inc-I-base",
+      "fragmentId": "art-6-inc-I"
+    },
+    "inc-II": {
+      "candidateId": "RC16-art-6-inc-II-base",
+      "fragmentId": "art-6-inc-II"
+    },
+    "inc-III": {
+      "candidateId": "RC16-art-6-inc-III-base",
+      "fragmentId": "art-6-inc-III"
+    },
+    "inc-IV": {
+      "candidateId": "RC16-art-6-inc-IV-base",
+      "fragmentId": "art-6-inc-IV"
+    },
+    "inc-V": {
+      "candidateId": "RC16-art-6-inc-V-base",
+      "fragmentId": "art-6-inc-V"
+    },
+    "inc-VI": {
+      "candidateId": "RC16-art-6-inc-VI-base",
+      "fragmentId": "art-6-inc-VI"
+    }
+  },
+  "rationale": "A fonte normativa LexFlow fixada em cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6 registra os seis incisos I–VI como filhos diretos do art-6-caput e cada fragmento possui exatamente o candidato base indicado. Caput e filhos têm modalidade prohibition. Cada ramo REG17 reproduz exatamente when, unless (quando presente) e assertion da fórmula REG12 do filho, sem diferença nos conjuntos de fatos. O inciso I não tem exceção; II–V conservam a exceção cumulativa do parágrafo único; VI conserva sua exceção normativa de nomenclatura, distinta. O parágrafo único é filho textual, mas funciona como exceção nos ramos II–V, não como sétimo ramo proibitivo. A assertiva de formalização permanece fato observado; nenhuma autorização, decisão jurídica ou aprovação decorre da composição."
+}

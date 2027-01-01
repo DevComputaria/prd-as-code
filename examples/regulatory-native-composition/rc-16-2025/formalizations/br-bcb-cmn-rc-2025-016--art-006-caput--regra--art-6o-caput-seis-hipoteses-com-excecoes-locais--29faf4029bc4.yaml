@@ -1,0 +1,332 @@
+apiVersion: prd.devcomputaria/v1alpha1
+kind: RuleFormalization
+metadata:
+  id: RFORM-br-bcb-cmn-rc-2025-016--art-006-caput--regra--art-6o-caput-seis-hipoteses-com-excecoes-locais--29faf4029bc4
+  title: Art. 6º caput — seis hipóteses com exceções locais
+  status: draft
+spec:
+  profile: sbvr-typed/v3
+  target:
+    ref: BR-RC16-art-6-caput-base
+    digest: sha256:f5b55ba1c30f96f9508609798c67a10ce302dae851efb302d93ec84f3f1af974
+  sourceIdentity:
+    candidateId: RC16-art-6-caput-base
+    sourceRevision: 8129ac2fece8fe04e83133f8525bfbf56719f734
+    sourceLocator: 2025/normativos_52766#art-6-caput
+    sourceTextSha256: cd290ac578838b11ad37b40deae5615750eff886b9935061bce913e9a04da368
+    canonicalCandidate: br-bcb-cmn-rc-2025-016--art-006-caput--candidato--vedar-formalizacao-contratos-nas-hipoteses-dos-incisos--29280c73a702
+  branches:
+    - id: inc-I
+      sourceFragmentRef: art-6-inc-I
+      sourceAnchor:
+        ref: BR-RC16-art-6-inc-I-base
+        digest: sha256:0216766b22ace46ec87b0c348c144787ddf563250b9ef000fec7c0e4256a404f
+        sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+        sourceLocator: 2025/normativos_52766#art-6-inc-I
+        sourceTextSha256: 3b57ab75266062c598859d4534f01d7814c5cb7c94f77206215c707577811451
+        parentFragmentRef: art-6-caput
+        relation: direct-structural-child
+        catalogRevision: cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6
+        catalogSha256: 9a107d719200009cc99ce90b58f57126f787d8b42e25646f174e0f5686ab4a57
+      modality: prohibition
+      bind:
+        - variable: c
+          conceptRef: TERM-RC16-C-PROPOSTA
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: t
+          conceptRef: TERM-RC16-C-TOMADORA
+      when:
+        op: all
+        operands:
+          - op: fact
+            factRef: FACT-RC16-F-PARTES-PROPOSTA
+            bindings:
+              proposta: c
+              prestadora: p
+              tomadora: t
+          - op: fact
+            factRef: FACT-RC16-F-FINALIDADE-CORRESPONDENTE
+            bindings:
+              proposta: c
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-FORMALIZA-PROPOSTA
+        bindings:
+          prestadora: p
+          proposta: c
+    - id: inc-II
+      sourceFragmentRef: art-6-inc-II
+      sourceAnchor:
+        ref: BR-RC16-art-6-inc-II-base
+        digest: sha256:1d68ae4e5b422a62172fa3af135fae046cdbd0bd760ab993c7f15902290844fc
+        sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+        sourceLocator: 2025/normativos_52766#art-6-inc-II
+        sourceTextSha256: f282f33a2760a4448c749344d8ebf51a0d997effb3ea1d977097729a2cfb68f2
+        parentFragmentRef: art-6-caput
+        relation: direct-structural-child
+        catalogRevision: cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6
+        catalogSha256: 9a107d719200009cc99ce90b58f57126f787d8b42e25646f174e0f5686ab4a57
+      modality: prohibition
+      bind:
+        - variable: c
+          conceptRef: TERM-RC16-C-PROPOSTA
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: t
+          conceptRef: TERM-RC16-C-TOMADORA
+      when:
+        op: all
+        operands:
+          - op: fact
+            factRef: FACT-RC16-F-PARTES-PROPOSTA
+            bindings:
+              proposta: c
+              prestadora: p
+              tomadora: t
+          - op: fact
+            factRef: FACT-RC16-F-VIGENTE-OUTRA-VISTA
+            bindings:
+              tomadora: t
+              prestadora: p
+      unless:
+        op: all
+        operands:
+          - op: fact
+            factRef: FACT-RC16-F-TOMADORA-ART1
+            bindings:
+              tomadora: t
+          - op: fact
+            factRef: FACT-RC16-F-MESMO-CONGLOMERADO
+            bindings:
+              prestadora: p
+              tomadora: t
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-FORMALIZA-PROPOSTA
+        bindings:
+          prestadora: p
+          proposta: c
+    - id: inc-III
+      sourceFragmentRef: art-6-inc-III
+      sourceAnchor:
+        ref: BR-RC16-art-6-inc-III-base
+        digest: sha256:636e584eb3e56d3846a7a3c62b49a73ee412cae3d1d1cc7e9e7dde8153f211d2
+        sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+        sourceLocator: 2025/normativos_52766#art-6-inc-III
+        sourceTextSha256: f4ea1a46c500534d6df12243a8483de1033120dafce0f9e6a27d97145c0a160a
+        parentFragmentRef: art-6-caput
+        relation: direct-structural-child
+        catalogRevision: cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6
+        catalogSha256: 9a107d719200009cc99ce90b58f57126f787d8b42e25646f174e0f5686ab4a57
+      modality: prohibition
+      bind:
+        - variable: c
+          conceptRef: TERM-RC16-C-PROPOSTA
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: t
+          conceptRef: TERM-RC16-C-TOMADORA
+      when:
+        op: all
+        operands:
+          - op: fact
+            factRef: FACT-RC16-F-PARTES-PROPOSTA
+            bindings:
+              proposta: c
+              prestadora: p
+              tomadora: t
+          - op: fact
+            factRef: FACT-RC16-F-VIGENTE-OUTRA-POUPANCA
+            bindings:
+              tomadora: t
+              prestadora: p
+      unless:
+        op: all
+        operands:
+          - op: fact
+            factRef: FACT-RC16-F-TOMADORA-ART1
+            bindings:
+              tomadora: t
+          - op: fact
+            factRef: FACT-RC16-F-MESMO-CONGLOMERADO
+            bindings:
+              prestadora: p
+              tomadora: t
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-FORMALIZA-PROPOSTA
+        bindings:
+          prestadora: p
+          proposta: c
+    - id: inc-IV
+      sourceFragmentRef: art-6-inc-IV
+      sourceAnchor:
+        ref: BR-RC16-art-6-inc-IV-base
+        digest: sha256:430aee0d6610a2eaa4c1b75ee05208e0248503604d482b55ac8bf2be7513fd93
+        sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+        sourceLocator: 2025/normativos_52766#art-6-inc-IV
+        sourceTextSha256: 89c128cb8a559d6dd9f5ef3356cc199188589d914b5400998d85abfec46f99cc
+        parentFragmentRef: art-6-caput
+        relation: direct-structural-child
+        catalogRevision: cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6
+        catalogSha256: 9a107d719200009cc99ce90b58f57126f787d8b42e25646f174e0f5686ab4a57
+      modality: prohibition
+      bind:
+        - variable: c
+          conceptRef: TERM-RC16-C-PROPOSTA
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: t
+          conceptRef: TERM-RC16-C-TOMADORA
+      when:
+        op: all
+        operands:
+          - op: fact
+            factRef: FACT-RC16-F-PARTES-PROPOSTA
+            bindings:
+              proposta: c
+              prestadora: p
+              tomadora: t
+          - op: fact
+            factRef: FACT-RC16-F-VIGENTE-OUTRA-PREPAGA
+            bindings:
+              tomadora: t
+              prestadora: p
+      unless:
+        op: all
+        operands:
+          - op: fact
+            factRef: FACT-RC16-F-TOMADORA-ART1
+            bindings:
+              tomadora: t
+          - op: fact
+            factRef: FACT-RC16-F-MESMO-CONGLOMERADO
+            bindings:
+              prestadora: p
+              tomadora: t
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-FORMALIZA-PROPOSTA
+        bindings:
+          prestadora: p
+          proposta: c
+    - id: inc-V
+      sourceFragmentRef: art-6-inc-V
+      sourceAnchor:
+        ref: BR-RC16-art-6-inc-V-base
+        digest: sha256:c65349f94db23b1627e557a5a8c7ecf12d515006f2bf0506a665d4b225e8248e
+        sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+        sourceLocator: 2025/normativos_52766#art-6-inc-V
+        sourceTextSha256: acbcbb9e6ead8593222a3977384aae3c1d7b1ac00afb4fc3c48bc36d68cc8620
+        parentFragmentRef: art-6-caput
+        relation: direct-structural-child
+        catalogRevision: cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6
+        catalogSha256: 9a107d719200009cc99ce90b58f57126f787d8b42e25646f174e0f5686ab4a57
+      modality: prohibition
+      bind:
+        - variable: c
+          conceptRef: TERM-RC16-C-PROPOSTA
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: t
+          conceptRef: TERM-RC16-C-TOMADORA
+      when:
+        op: all
+        operands:
+          - op: fact
+            factRef: FACT-RC16-F-PARTES-PROPOSTA
+            bindings:
+              proposta: c
+              prestadora: p
+              tomadora: t
+          - op: fact
+            factRef: FACT-RC16-F-VIGENTE-OUTRA-POSPAGA
+            bindings:
+              tomadora: t
+              prestadora: p
+      unless:
+        op: all
+        operands:
+          - op: fact
+            factRef: FACT-RC16-F-TOMADORA-ART1
+            bindings:
+              tomadora: t
+          - op: fact
+            factRef: FACT-RC16-F-MESMO-CONGLOMERADO
+            bindings:
+              prestadora: p
+              tomadora: t
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-FORMALIZA-PROPOSTA
+        bindings:
+          prestadora: p
+          proposta: c
+    - id: inc-VI
+      sourceFragmentRef: art-6-inc-VI
+      sourceAnchor:
+        ref: BR-RC16-art-6-inc-VI-base
+        digest: sha256:2c0d559469324faba6672ceb7a0f8898d4ae99e40bef521559eaca863b3cfbf8
+        sourceRevision: 68ef83008526d670380c155743282383bf5099f4
+        sourceLocator: 2025/normativos_52766#art-6-inc-VI
+        sourceTextSha256: 933cf203fdabda7221e9627a065a65a582bc335c1d05a338bf3bd9a6035c4a47
+        parentFragmentRef: art-6-caput
+        relation: direct-structural-child
+        catalogRevision: cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6
+        catalogSha256: 9a107d719200009cc99ce90b58f57126f787d8b42e25646f174e0f5686ab4a57
+      modality: prohibition
+      bind:
+        - variable: c
+          conceptRef: TERM-RC16-C-PROPOSTA
+        - variable: p
+          conceptRef: TERM-RC16-C-PRESTADORA
+        - variable: t
+          conceptRef: TERM-RC16-C-TOMADORA
+      when:
+        op: all
+        operands:
+          - op: fact
+            factRef: FACT-RC16-F-PARTES-PROPOSTA
+            bindings:
+              proposta: c
+              prestadora: p
+              tomadora: t
+          - op: fact
+            factRef: FACT-RC16-F-TERMO-SFN-SPB
+            bindings:
+              tomadora: t
+      unless:
+        op: all
+        operands:
+          - op: fact
+            factRef: FACT-RC16-F-REGULADA-TOMADORA
+            bindings:
+              tomadora: t
+          - op: fact
+            factRef: FACT-RC16-F-NOMENCLATURA-REGRA-ESPECIFICA
+            bindings:
+              tomadora: t
+      assertion:
+        op: fact
+        factRef: FACT-RC16-F-FORMALIZA-PROPOSTA
+        bindings:
+          prestadora: p
+          proposta: c
+  review:
+    status: pending
+  claim: candidate-factual-observation-only
+  strictGate: blocked
+  limitations:
+    - Veda formalização nas hipóteses enumeradas; exceções permanecem dentro de cada ramo, sem liberar contratação automaticamente. Negação de exceção exige demonstração, não ausência de dados; alcance da composição e nomenclatura pendentes.
+    - A apresentação é por ramo e não converte ausência de ramo aplicável em permissão. Não resolve finalidade de correspondente, similaridade de nomenclatura ou regulamentação específica.
+    - A caracterização de atuação em nome da prestadora é matéria da regulamentação de correspondentes.
+    - "Revisão obrigatória das ambiguidades de origem: RC16-A-04."
+    - Art. 6º, parágrafo único, é exceção cumulativa e restrita aos incisos II a V; não autoriza automaticamente a contratação. Vigência, escopo e conglomerado exigem comprovação. O texto explicita a categoria do contrato vigente com outra prestadora; a composição do escopo da nova proposta não recebe condição adicional sem revisão.
+    - Não define termos característicos nem limiar de similaridade; a exceção depende cumulativamente de autorização e da regulamentação específica.
+    - "Revisão obrigatória das ambiguidades de origem: RC16-A-05."
+    - "NATIVE-02: structural child projection and bounded propositional abstraction only; no factual or deontic execution, no legal approval."
+    - "Other direct source fragments are not automatically added as branches: art-6-par-unico. Review and modality remain separate."
+  questionRefs:
+    - Q-RC16-A04
+    - Q-RC16-A05

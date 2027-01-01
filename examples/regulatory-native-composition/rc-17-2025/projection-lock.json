@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "regulatory-native-02-lock/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "catalogSha256": {
+      "16": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "17": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d"
+    },
+    "reg15LockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "pins": {
+    "merge": "3054ed47bb033a68bfffa98a76582db56db5f661",
+    "nativeLocks": {
+      "16": "341d9c6d24d78f728017055cffcf3b169dd1e9abc11c0cf7393b453beb52abee",
+      "17": "caa0386ca6f78d1cb90616847d3f443978cd705a571bfbf460a3b924b66e7d8c"
+    },
+    "experimentalLocks": {
+      "16": "70ba5bcad842a3de4b73a687464e0998351411292e3e6d58d131a6cfa81318f4",
+      "17": "88331f38a667d3a6cc385f11ab8192cbb672a83d777d90c56126c3b500840fa7"
+    },
+    "sourceLinks": {
+      "16": "71347158cd5ea4d595a99915ada71ad219cee5ca8e28a1f4265890b528bd4c65",
+      "17": "0d6300a46ae48885006e3cf30a101a7790ab9da87c3de9969c94dac892bf0ada"
+    }
+  },
+  "resolution": 17,
+  "selectionSha256": "4143fc15fb277743c472c0b2952afab935b1c60bb514c52e5577238e6a30cc31",
+  "reportSha256": "266f72a7eddcfef4a4f01694b8075f82ef93b96b7e407bef78928a1c28ac0f09",
+  "artifacts": {
+    "formalizations/br-bcb-cmn-rc-2025-017--art-010-caput--regra--ramos-separados-da-alteracao-exclusiva-de-nome--5bc19fcca617.yaml": "9531c65d6935de59dd60f5396a98eae65ea02b59ec80ad64a225e4a50d0e5a4e"
+  }
+}

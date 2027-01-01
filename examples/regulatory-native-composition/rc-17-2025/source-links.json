@@ -1,0 +1,47 @@
+{
+  "sourceRevision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+  "catalogPath": "normative/catalogs/rc17-normative-catalog.yaml",
+  "catalogSha256": "035594798bc0d3a636b8ab7de2596c31e93993e65a44cf895d243aae9eec3e36",
+  "parent": {
+    "candidateId": "RC17-art-10-caput-base",
+    "fragmentId": "art-10-caput",
+    "sourceLocator": "2025/normativos_52767#art-10-caput",
+    "sourceTextSha256": "94340ce8bc6eb77271a52334370baf23f442969104b92f1f70fa30dfadce431a",
+    "parent": null,
+    "children": [
+      "art-10-inc-I",
+      "art-10-inc-II",
+      "art-10-par-unico"
+    ],
+    "sourceContextRefs": [],
+    "modality": "obligation"
+  },
+  "branches": [
+    {
+      "branchId": "B-EFETIVA",
+      "candidateId": "RC17-art-10-inc-I-base",
+      "fragmentId": "art-10-inc-I",
+      "sourceLocator": "2025/normativos_52767#art-10-inc-I",
+      "sourceTextSha256": "699a1f4ab333f214c1e1b5892af15308ebe7bc1ccc5ff5be595374e1c1e03efd",
+      "parent": "art-10-caput",
+      "children": [],
+      "sourceContextRefs": [
+        "art-10-caput"
+      ],
+      "modality": "obligation"
+    },
+    {
+      "branchId": "B-COMUNICA",
+      "candidateId": "RC17-art-10-inc-II-base",
+      "fragmentId": "art-10-inc-II",
+      "sourceLocator": "2025/normativos_52767#art-10-inc-II",
+      "sourceTextSha256": "4333c042a4e003bde3cca607e78be4b396d2f92bd00c421b3f9d07a8d97157f3",
+      "parent": "art-10-caput",
+      "children": [],
+      "sourceContextRefs": [
+        "art-10-caput"
+      ],
+      "modality": "obligation"
+    }
+  ]
+}

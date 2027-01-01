@@ -150,12 +150,14 @@
         "draft-only RuleFormalization candidate artifact and target digest",
         "source identity and exact predicate/question/limitation preservation",
         "local binding shape, references and role types",
-        "strict unsupported diagnostic and Evidence promotion block"
+        "strict unsupported diagnostic and Evidence promotion block",
+        "explicit direct-child rule anchors with pinned projection provenance and conservative lexical lifting",
+        "bounded per-branch propositional abstraction and inconclusive diagnostics"
       ],
       "unsupported": [
         "native factual evaluation",
         "deontic inference",
-        "cross-fragment and mixed-modal composition",
+        "arbitrary cross-document or unverified structural composition",
         "temporal computation",
         "legal approval",
         "complete OMG SBVR conformance"

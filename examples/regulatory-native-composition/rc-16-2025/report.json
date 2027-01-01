@@ -1,0 +1,198 @@
+{
+  "schemaVersion": "regulatory-native-02-report/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "catalogSha256": {
+      "16": "471c8b04b724adbe998ccf0610331212e81066c412f58d3fd998ec2008cc0dd7",
+      "17": "16a3a16bfb7b2304290b1854e07856d191aeefcec03b43d105767956fe06f11d"
+    },
+    "reg15LockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "pins": {
+    "merge": "3054ed47bb033a68bfffa98a76582db56db5f661",
+    "nativeLocks": {
+      "16": "341d9c6d24d78f728017055cffcf3b169dd1e9abc11c0cf7393b453beb52abee",
+      "17": "caa0386ca6f78d1cb90616847d3f443978cd705a571bfbf460a3b924b66e7d8c"
+    },
+    "experimentalLocks": {
+      "16": "70ba5bcad842a3de4b73a687464e0998351411292e3e6d58d131a6cfa81318f4",
+      "17": "88331f38a667d3a6cc385f11ab8192cbb672a83d777d90c56126c3b500840fa7"
+    },
+    "sourceLinks": {
+      "16": "71347158cd5ea4d595a99915ada71ad219cee5ca8e28a1f4265890b528bd4c65",
+      "17": "0d6300a46ae48885006e3cf30a101a7790ab9da87c3de9969c94dac892bf0ada"
+    }
+  },
+  "resolution": 16,
+  "stage": "NATIVE-02",
+  "nativeEvaluation": "not-implemented",
+  "reviewStatus": "pending",
+  "strictGate": "blocked",
+  "priorArtifacts": 714,
+  "priorRform": 2,
+  "added": 1,
+  "reviewRecords": 0,
+  "modelCases": 766,
+  "composition": {
+    "id": "RFORM-br-bcb-cmn-rc-2025-016--art-006-caput--regra--art-6o-caput-seis-hipoteses-com-excecoes-locais--29faf4029bc4",
+    "file": "formalizations/br-bcb-cmn-rc-2025-016--art-006-caput--regra--art-6o-caput-seis-hipoteses-com-excecoes-locais--29faf4029bc4.yaml",
+    "target": {
+      "ref": "BR-RC16-art-6-caput-base",
+      "digest": "sha256:f5b55ba1c30f96f9508609798c67a10ce302dae851efb302d93ec84f3f1af974"
+    },
+    "experimental": {
+      "file": "models/br-bcb-cmn-rc-2025-016--art-006-caput--regra--art-6o-caput-seis-hipoteses-com-excecoes-locais--2c0739bcd42a.yaml",
+      "digest": "4d46490b0488fa858f1271906d4d5d70d45815577fe237ddfcff65df304c4c7b",
+      "previousCases": 5,
+      "nativeExecution": "not-implemented"
+    },
+    "branches": [
+      {
+        "id": "inc-I",
+        "sourceAnchor": {
+          "ref": "BR-RC16-art-6-inc-I-base",
+          "digest": "sha256:0216766b22ace46ec87b0c348c144787ddf563250b9ef000fec7c0e4256a404f",
+          "sourceRevision": "68ef83008526d670380c155743282383bf5099f4",
+          "sourceLocator": "2025/normativos_52766#art-6-inc-I",
+          "sourceTextSha256": "3b57ab75266062c598859d4534f01d7814c5cb7c94f77206215c707577811451",
+          "parentFragmentRef": "art-6-caput",
+          "relation": "direct-structural-child",
+          "catalogRevision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+          "catalogSha256": "9a107d719200009cc99ce90b58f57126f787d8b42e25646f174e0f5686ab4a57"
+        },
+        "modality": "prohibition"
+      },
+      {
+        "id": "inc-II",
+        "sourceAnchor": {
+          "ref": "BR-RC16-art-6-inc-II-base",
+          "digest": "sha256:1d68ae4e5b422a62172fa3af135fae046cdbd0bd760ab993c7f15902290844fc",
+          "sourceRevision": "68ef83008526d670380c155743282383bf5099f4",
+          "sourceLocator": "2025/normativos_52766#art-6-inc-II",
+          "sourceTextSha256": "f282f33a2760a4448c749344d8ebf51a0d997effb3ea1d977097729a2cfb68f2",
+          "parentFragmentRef": "art-6-caput",
+          "relation": "direct-structural-child",
+          "catalogRevision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+          "catalogSha256": "9a107d719200009cc99ce90b58f57126f787d8b42e25646f174e0f5686ab4a57"
+        },
+        "modality": "prohibition"
+      },
+      {
+        "id": "inc-III",
+        "sourceAnchor": {
+          "ref": "BR-RC16-art-6-inc-III-base",
+          "digest": "sha256:636e584eb3e56d3846a7a3c62b49a73ee412cae3d1d1cc7e9e7dde8153f211d2",
+          "sourceRevision": "68ef83008526d670380c155743282383bf5099f4",
+          "sourceLocator": "2025/normativos_52766#art-6-inc-III",
+          "sourceTextSha256": "f4ea1a46c500534d6df12243a8483de1033120dafce0f9e6a27d97145c0a160a",
+          "parentFragmentRef": "art-6-caput",
+          "relation": "direct-structural-child",
+          "catalogRevision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+          "catalogSha256": "9a107d719200009cc99ce90b58f57126f787d8b42e25646f174e0f5686ab4a57"
+        },
+        "modality": "prohibition"
+      },
+      {
+        "id": "inc-IV",
+        "sourceAnchor": {
+          "ref": "BR-RC16-art-6-inc-IV-base",
+          "digest": "sha256:430aee0d6610a2eaa4c1b75ee05208e0248503604d482b55ac8bf2be7513fd93",
+          "sourceRevision": "68ef83008526d670380c155743282383bf5099f4",
+          "sourceLocator": "2025/normativos_52766#art-6-inc-IV",
+          "sourceTextSha256": "89c128cb8a559d6dd9f5ef3356cc199188589d914b5400998d85abfec46f99cc",
+          "parentFragmentRef": "art-6-caput",
+          "relation": "direct-structural-child",
+          "catalogRevision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+          "catalogSha256": "9a107d719200009cc99ce90b58f57126f787d8b42e25646f174e0f5686ab4a57"
+        },
+        "modality": "prohibition"
+      },
+      {
+        "id": "inc-V",
+        "sourceAnchor": {
+          "ref": "BR-RC16-art-6-inc-V-base",
+          "digest": "sha256:c65349f94db23b1627e557a5a8c7ecf12d515006f2bf0506a665d4b225e8248e",
+          "sourceRevision": "68ef83008526d670380c155743282383bf5099f4",
+          "sourceLocator": "2025/normativos_52766#art-6-inc-V",
+          "sourceTextSha256": "acbcbb9e6ead8593222a3977384aae3c1d7b1ac00afb4fc3c48bc36d68cc8620",
+          "parentFragmentRef": "art-6-caput",
+          "relation": "direct-structural-child",
+          "catalogRevision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+          "catalogSha256": "9a107d719200009cc99ce90b58f57126f787d8b42e25646f174e0f5686ab4a57"
+        },
+        "modality": "prohibition"
+      },
+      {
+        "id": "inc-VI",
+        "sourceAnchor": {
+          "ref": "BR-RC16-art-6-inc-VI-base",
+          "digest": "sha256:2c0d559469324faba6672ceb7a0f8898d4ae99e40bef521559eaca863b3cfbf8",
+          "sourceRevision": "68ef83008526d670380c155743282383bf5099f4",
+          "sourceLocator": "2025/normativos_52766#art-6-inc-VI",
+          "sourceTextSha256": "933cf203fdabda7221e9627a065a65a582bc335c1d05a338bf3bd9a6035c4a47",
+          "parentFragmentRef": "art-6-caput",
+          "relation": "direct-structural-child",
+          "catalogRevision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+          "catalogSha256": "9a107d719200009cc99ce90b58f57126f787d8b42e25646f174e0f5686ab4a57"
+        },
+        "modality": "prohibition"
+      }
+    ],
+    "omittedFragments": [
+      "art-6-par-unico"
+    ],
+    "changes": [],
+    "analyses": [
+      {
+        "branch": "inc-I",
+        "scopeAtoms": 2,
+        "totalAtoms": 3,
+        "claim": "propositional-abstraction-only",
+        "scope": "possible-abstraction",
+        "assertion": "contingent-abstraction"
+      },
+      {
+        "branch": "inc-II",
+        "scopeAtoms": 4,
+        "totalAtoms": 5,
+        "claim": "propositional-abstraction-only",
+        "scope": "possible-abstraction",
+        "assertion": "contingent-abstraction"
+      },
+      {
+        "branch": "inc-III",
+        "scopeAtoms": 4,
+        "totalAtoms": 5,
+        "claim": "propositional-abstraction-only",
+        "scope": "possible-abstraction",
+        "assertion": "contingent-abstraction"
+      },
+      {
+        "branch": "inc-IV",
+        "scopeAtoms": 4,
+        "totalAtoms": 5,
+        "claim": "propositional-abstraction-only",
+        "scope": "possible-abstraction",
+        "assertion": "contingent-abstraction"
+      },
+      {
+        "branch": "inc-V",
+        "scopeAtoms": 4,
+        "totalAtoms": 5,
+        "claim": "propositional-abstraction-only",
+        "scope": "possible-abstraction",
+        "assertion": "contingent-abstraction"
+      },
+      {
+        "branch": "inc-VI",
+        "scopeAtoms": 4,
+        "totalAtoms": 5,
+        "claim": "propositional-abstraction-only",
+        "scope": "possible-abstraction",
+        "assertion": "contingent-abstraction"
+      }
+    ],
+    "rationale": "A fonte normativa LexFlow fixada em cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6 registra os seis incisos I–VI como filhos diretos do art-6-caput e cada fragmento possui exatamente o candidato base indicado. Caput e filhos têm modalidade prohibition. Cada ramo REG17 reproduz exatamente when, unless (quando presente) e assertion da fórmula REG12 do filho, sem diferença nos conjuntos de fatos. O inciso I não tem exceção; II–V conservam a exceção cumulativa do parágrafo único; VI conserva sua exceção normativa de nomenclatura, distinta. O parágrafo único é filho textual, mas funciona como exceção nos ramos II–V, não como sétimo ramo proibitivo. A assertiva de formalização permanece fato observado; nenhuma autorização, decisão jurídica ou aprovação decorre da composição."
+  }
+}
