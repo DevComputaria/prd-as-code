@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "regulatory-structural-review-lock/v1",
+  "sourcePin": {
+    "repository": "DevComputaria/LexFlow",
+    "revision": "cd6fd163d7c26f2849d5a3e0afc352e3cdce02a6",
+    "lockPath": "semantic/reg15/revision-lock.json",
+    "lockSha256": "01ded8772d0b51e64ce2e3ed1113e0bba402aed91c3c88c88b562eb3e1c3a353"
+  },
+  "basePin": {
+    "repository": "DevComputaria/prd-as-code",
+    "revision": "788066cfae09463ec3cbbd3db45bf43330266e33",
+    "locks": {
+      "16": "c0528f3ab05c60c76b4138826ad131400f363bf1975fb3da1dccbdd2ad7c1182",
+      "17": "901ecdd47abda4bce6721415440c7b78a9c10a29b5d92e30a85896e4d6c6cbe2"
+    }
+  },
+  "resolution": 17,
+  "sourceSha256": "5615372ded605f4e9e4010601b3cf6b8c8f699e9501b146be78320f8099ba1ec",
+  "files": {
+    "residual-matrix.json": "27cb877e16fcdf23219e8662ec0b9c5cf03abf7248adcba699fb589820adb72c",
+    "normative-relations.json": "98e4ee26f83dd016a52af7c4b405806b721375814a36b679ddd90968938194c8",
+    "report.json": "5b721e1897eb0660201dd730a5280b13e420419e742f690f33bf88709017047c"
+  }
+}

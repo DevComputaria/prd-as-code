@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- REG-15: três referências YAML não executáveis dos caputs RC16,
+  159 registros de revisão residual e 53 relações normativas,
+  vinculados a IDs/digests, questões, requisitos diretos e cenários
+  REG-14. Origem LexFlow versionada e projeção determinística,
+  nenhuma alteração de artefato nativo, não equivale a fórmula
+  lógica ou aprovação jurídica. Strict bloqueado.
+
 - REG-14: 95 novos recortes de decisão (71 RC16, 24 RC17) e 759
   casos explícitos; 141/141 requisitos com pelo menos um cenário de
   modelo diretamente vinculado, 981 casos totais. 380 novas mutações
